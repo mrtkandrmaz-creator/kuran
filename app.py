@@ -1842,6 +1842,7 @@ CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
 .ar{font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;direction:rtl;line-height:2;}
+div.block-container{padding-top:3.2rem!important}
 .hero{background:linear-gradient(135deg,#0f5c3f,#1b7f5a);color:#fff;border-radius:18px;padding:22px 26px;margin-bottom:18px}
 .hero h1{margin:0;color:#fff;font-size:1.9rem}
 .hero p{margin:4px 0 0;opacity:.9}
