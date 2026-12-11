@@ -1842,31 +1842,65 @@ CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
 .ar{font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;direction:rtl;line-height:2;}
-.hero{background:linear-gradient(135deg,#0f5c3f,#1b7f5a);color:#fff;border-radius:18px;padding:22px 26px;margin-bottom:18px}
-.hero h1{margin:0;color:#fff;font-size:1.9rem}
-.hero p{margin:4px 0 0;opacity:.9}
-.card-ic{font-size:2.2rem;line-height:1}
-.card-t{font-weight:800;font-size:1.1rem;margin:6px 0 2px}
-.card-d{opacity:.75;font-size:.9rem;min-height:2.6em}
+
+/* başlık bandı */
+.hero{background:linear-gradient(135deg,#0f5c3f 0%,#1b7f5a 60%,#2a9a72 100%);color:#fff;border-radius:20px;padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
+.hero::after{content:"﷽";position:absolute;right:18px;top:-6px;font-family:'Amiri',serif;font-size:5.5rem;opacity:.13;line-height:1.3;pointer-events:none}
+.hero h1{margin:0;color:#fff;font-size:1.9rem;padding:0}
+.hero p{margin:6px 0 0;opacity:.92;font-size:1rem}
+
+/* ilerleme özeti */
+.oz{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 4px}
+.oz-k{border:1px solid rgba(128,128,128,.28);border-radius:14px;padding:10px 14px;background:rgba(128,128,128,.06);display:flex;flex-direction:column;gap:1px}
+.oz-k span{font-size:.78rem;opacity:.7;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.oz-k b{font-size:1.55rem;line-height:1.2}
+.oz-k small{opacity:.6;font-size:.78rem}
+
+/* bölüm başlıkları */
+.grup{display:flex;align-items:center;gap:10px;margin:26px 0 10px;font-weight:800;font-size:1.05rem}
+.grup i{display:block;width:10px;height:10px;border-radius:3px;background:var(--c)}
+
+/* tıklanabilir kartlar */
+[class*="st-key-kart_"]{box-sizing:border-box;position:relative;gap:0!important;border:1px solid rgba(128,128,128,.28);border-radius:16px;padding:14px 16px;background:rgba(128,128,128,.06);transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;cursor:pointer;height:100%}
+[class*="st-key-kart_"]:hover{transform:translateY(-3px);border-color:var(--c);box-shadow:0 8px 20px color-mix(in srgb,var(--c) 24%,transparent)}
+[class*="st-key-kart_"]:active{transform:translateY(-1px) scale(.992)}
+[class*="st-key-kart_"]:has(button:focus-visible){outline:2px solid var(--c);outline-offset:2px}
+[class*="st-key-kart_"] [class*="st-key-git_"]{position:absolute;inset:0;margin:0;width:100%;height:100%;z-index:5}
+[class*="st-key-kart_"] [class*="st-key-git_"] [data-testid="stButton"],
+[class*="st-key-kart_"] [class*="st-key-git_"] button{width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}
+.kt{display:flex;align-items:center;gap:14px}
+.kt-ic{flex:none;width:54px;height:54px;display:grid;place-items:center;font-size:1.75rem;border-radius:15px;background:color-mix(in srgb,var(--c) 16%,transparent)}
+.kt-b{min-width:0}
+.kt-t{font-weight:800;font-size:1.02rem;line-height:1.25}
+.kt-d{opacity:.68;font-size:.85rem;margin-top:3px;line-height:1.35}
+.kt-go{margin-left:auto;flex:none;font-size:1.7rem;line-height:1;opacity:.3;transition:transform .14s ease,opacity .14s ease,color .14s ease}
+[class*="st-key-kart_"]:hover .kt-go{opacity:1;color:var(--c);transform:translateX(4px)}
 </style>
 """
 
-# anahtar: (simge, başlık, açıklama, işlev adı)
+# anahtar: (simge, başlık, açıklama, işlev adı). Sıra, kenar çubuğu menüsünün de sırasıdır.
 KARTLAR = {
-    "elifba": ("🔤", "Kur'an Öğreniyorum: Elifba", "Harfler, harekeler ve alıştırmalar", "render_elifba"),
-    "cuzler": ("📖", "Kur'an Cüzler", "30 cüz, meal ve dinleme", "render_cuzler"),
+    "elifba": ("🔤", "Elifba", "Harfler, harekeler ve alıştırmalar", "render_elifba"),
+    "cuzler": ("📖", "Kur'an Cüzler", "30 cüz, okunuş, meal ve dinleme", "render_cuzler"),
+    "tecvid": ("🎓", "Tecvid Dersleri", "Med, nun sâkin, kalkale ve test", "render_tecvid"),
+    "sureler": ("🌙", "Kısa Sûreler", "Ezber için sûre, meal ve ses", "render_sureler"),
+    "hatim": ("✅", "Hatim Takibi", "Okunan cüzleri işaretle", "render_hatim"),
     "namaz": ("🕌", "Namaz Vakitleri", "81 il için günlük vakitler", "render_namaz"),
     "esma": ("✨", "Esmâ-ül Hüsnâ", "99 isim, kartlar ve test", "render_esma"),
     "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
+    "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
+    "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
     "umre": ("🕋", "Umre", "Tavaf ve sa'y duaları, adımlar", "render_umre"),
     "mekke": ("🌇", "Mekke Gezi Rehberi", "Gezilecek yerler ve harita", "render_mekke"),
     "medine": ("🌴", "Medine Gezi Rehberi", "Ziyaret yerleri ve harita", "render_medine"),
-    "tecvid": ("🎓", "Tecvid Dersleri", "Med, nun sâkin, kalkale ve test", "render_tecvid"),
-    "sureler": ("🌙", "Kısa Sûreler", "Ezber için sûre, meal, ses", "render_sureler"),
-    "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
-    "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
-    "hatim": ("✅", "Hatim Takibi", "Okunan cüzleri işaretle", "render_hatim"),
 }
+
+# (bölüm adı, renk, kart anahtarları)
+GRUPLAR = [
+    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "tecvid", "sureler", "hatim"]),
+    ("Günlük ibadet", "#2b70c9", ["namaz", "esma", "zikir", "dualar", "kible"]),
+    ("Umre ve kutsal şehirler", "#b8860b", ["umre", "mekke", "medine"]),
+]
 
 
 def _git(sayfa):
@@ -1879,32 +1913,41 @@ def _ozet():
     esma = len(get_prog("esma_ezber", []))
     zikir = sum(get_prog("zikir", {}).get(today(), {}).values())
     sure = len(get_prog("ezber", []))
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Hatim", f"{hatim}/30 cüz")
-    c2.metric("Ezber esma", f"{esma}/99")
-    c3.metric("Bugünkü zikir", zikir)
-    c4.metric("Ezber sûre", sure)
+    kutular = [
+        ("Hatim", f"{hatim}/30", "cüz okundu"),
+        ("Ezber esma", f"{esma}/99", "isim"),
+        ("Bugünkü zikir", str(zikir), "adet"),
+        ("Ezber sûre", str(sure), "sûre"),
+    ]
+    st.markdown(
+        '<div class="oz">' + "".join(f'<div class="oz-k"><span>{a}</span><b>{b}</b><small>{c}</small></div>' for a, b, c in kutular) + "</div>",
+        unsafe_allow_html=True,
+    )
 
 
 def ana_sayfa():
+    renk_css = "".join(f".st-key-kart_{k}{{--c:{renk}}}" for _, renk, anahtarlar in GRUPLAR for k in anahtarlar)
+    st.markdown(f"<style>{renk_css}</style>", unsafe_allow_html=True)
     st.markdown(
         '<div class="hero"><h1>Kur\'an Öğreniyorum</h1>'
         "<p>Elifbadan hatme, namaz vakitlerinden umre rehberine tek yerde.</p></div>",
         unsafe_allow_html=True,
     )
     _ozet()
-    st.write("")
-    anahtarlar = list(KARTLAR)
-    for i in range(0, len(anahtarlar), 3):
-        cols = st.columns(3)
-        for col, k in zip(cols, anahtarlar[i:i + 3]):
-            simge, baslik, aciklama, _ = KARTLAR[k]
-            with col, st.container(border=True):
-                st.markdown(
-                    f'<div class="card-ic">{simge}</div><div class="card-t">{baslik}</div><div class="card-d">{aciklama}</div>',
-                    unsafe_allow_html=True,
-                )
-                st.button("Aç", key=f"kart_{k}", on_click=_git, args=(k,), use_container_width=True)
+    for ad, renk, anahtarlar in GRUPLAR:
+        st.markdown(f'<div class="grup" style="--c:{renk}"><i></i>{ad}</div>', unsafe_allow_html=True)
+        for i in range(0, len(anahtarlar), 3):
+            cols = st.columns(3)
+            for col, k in zip(cols, anahtarlar[i:i + 3]):
+                simge, baslik, aciklama, _ = KARTLAR[k]
+                with col, st.container(key=f"kart_{k}"):
+                    st.markdown(
+                        f'<div class="kt"><div class="kt-ic">{simge}</div>'
+                        f'<div class="kt-b"><div class="kt-t">{baslik}</div><div class="kt-d">{aciklama}</div></div>'
+                        '<div class="kt-go">›</div></div>',
+                        unsafe_allow_html=True,
+                    )
+                    st.button(baslik, key=f"git_{k}", on_click=_git, args=(k,))
 
 
 def kayit_paneli():
