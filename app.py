@@ -1971,13 +1971,55 @@ def kayit_paneli():
         st.caption("💾 İlerleme yalnızca yerel dosyaya kaydediliyor. Kalıcı kayıt için README'deki GitHub ayarını yapın.")
 
 
+UYGULAMA_ADI = "Kur'an"
+
+# Ana ekrana eklenince ve sekmede görünen ad ile simgeyi ayarlar (tarayıcı ve telefon için).
+_ADI_JS = """
+<script>
+try {
+  const AD = "Kur'an";
+  const d = window.parent.document;
+  d.title = AD;
+  const meta = (n, c) => { let e = d.querySelector('meta[name="' + n + '"]'); if (!e) { e = d.createElement('meta'); e.name = n; d.head.appendChild(e); } e.content = c; };
+  meta('application-name', AD);
+  meta('apple-mobile-web-app-title', AD);
+  meta('apple-mobile-web-app-capable', 'yes');
+  meta('mobile-web-app-capable', 'yes');
+  meta('theme-color', '#1b7f5a');
+  const c = document.createElement('canvas'); c.width = c.height = 192;
+  const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 192, 192); g.addColorStop(0, '#0f5c3f'); g.addColorStop(1, '#2a9a72');
+  x.fillStyle = g; x.fillRect(0, 0, 192, 192);
+  x.fillStyle = '#ffffff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = 'bold 62px "Amiri","Noto Naskh Arabic","Traditional Arabic",serif';
+  x.fillText('القرآن', 96, 100);
+  const url = c.toDataURL('image/png');
+  for (const rel of ['icon', 'apple-touch-icon']) {
+    let l = d.querySelector('link[rel="' + rel + '"]');
+    if (!l) { l = d.createElement('link'); l.rel = rel; d.head.appendChild(l); }
+    l.href = url;
+  }
+} catch (e) {}
+</script>
+"""
+
+
+def _uygulama_adi():
+    try:
+        import streamlit.components.v1 as components
+
+        components.html(_ADI_JS, height=0)
+    except Exception:
+        pass
+
+
 def main(islevler: dict):
-    st.set_page_config(page_title="Kur'an Öğreniyorum", page_icon="📖", layout="wide")
+    st.set_page_config(page_title=UYGULAMA_ADI, page_icon="📖", layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
     st.session_state.setdefault("sayfa", "ana")
 
     with st.sidebar:
-        st.markdown("### 📖 Kur'an Öğreniyorum")
+        st.markdown(f"### 📖 {UYGULAMA_ADI}")
         st.button("🏠 Ana Sayfa", on_click=_git, args=("ana",), use_container_width=True)
         for k, (simge, baslik, _, _) in KARTLAR.items():
             st.button(
@@ -1986,6 +2028,7 @@ def main(islevler: dict):
             )
         st.divider()
         kayit_paneli()
+        _uygulama_adi()
     if st.session_state.get("_prog_kirli") and time.time() - st.session_state.get("_prog_son", 0) > GH_ARALIK:
         kaydet_bulut()
 
