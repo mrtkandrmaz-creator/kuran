@@ -2,5 +2,10 @@
   "sehir": "Adıyaman",
   "hatim": [],
   "elifba_en_iyi": 5,
-  "kari": "Mişarî Râşid el-Afâsî"
+  "kari": "Mişarî Râşid el-Afâsî",
+  "elifba_yol": {
+    "tamam": [
+      0
+    ]
+  }
 }
