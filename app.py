@@ -1117,33 +1117,75 @@ def _alistirma():
         st.rerun()
 
 
-# ---------- Elifba Yolu: aşama aşama öğrenme ----------
+# ---------- Elifba Yolu: Diyanet "Elif-Ba" kitabının sırasına göre ----------
+# Sıra: harfler (benzer şekilli gruplar, ilk grupta harekeler de) -> med -> cezm -> şedde
+# -> tenvin -> peygamber isimleri -> Lafzatullah (ince/kalın) -> okuma sayfaları -> sınav.
+EY_KEY = "elifba_kitap"
+EY_GRUPLAR = ["ابتث", "جحخ", "دذرز", "سشصض", "طظعغ", "فقكل", "منهوي"]
+_HARF = {h[0]: h for h in HARFLER}
+_EY_G = [[_HARF[c] for c in s] for s in EY_GRUPLAR]
 EY_ASAMALAR = [{"id": i, "tip": "harf", "grup": i, "ad": f"Harfler {i + 1}"} for i in range(7)] + [
-    {"id": 7, "tip": "hareke", "ad": "Harekeler (üstün, esre, ötre)"},
-    {"id": 8, "tip": "cezm", "ad": "Cezm ve şedde"},
-    {"id": 9, "tip": "tenvin", "ad": "Tenvin"},
-    {"id": 10, "tip": "med", "ad": "Uzatma harfleri"},
-    {"id": 11, "tip": "kelime", "ad": "İlk kelimeler"},
-    {"id": 12, "tip": "sinav", "ad": "Elifba sınavı"},
+    {"id": 7, "tip": "med", "ad": "Med harfleri (ا و ي)"},
+    {"id": 8, "tip": "cezm", "ad": "Cezm"},
+    {"id": 9, "tip": "sedde", "ad": "Şedde"},
+    {"id": 10, "tip": "tenvin", "ad": "Tenvin"},
+    {"id": 11, "tip": "peygamber", "ad": "Peygamber isimleri"},
+    {"id": 12, "tip": "lafz", "ad": "Lafzatullah (ince ve kalın)"},
+    {"id": 13, "tip": "sure", "ad": "Okuma sayfaları (Fâtiha, Kevser, Asr, İhlâs)"},
+    {"id": 14, "tip": "sinav", "ad": "Elifba sınavı"},
 ]
+EY_ASAMALAR[0]["ad"] = "Harfler 1 ve harekeler"
 
 # (Arapça, okunuş, anlam)
-EY_KELIMELER = [
-    ("كِتَابٌ", "kitâbun", "kitap"), ("قَلَمٌ", "kalemun", "kalem"), ("بَيْتٌ", "beytun", "ev"),
-    ("رَبٌّ", "rabbun", "rab, terbiye eden"), ("نُورٌ", "nûrun", "ışık"), ("مَاءٌ", "mâ'un", "su"),
-    ("سَلَامٌ", "selâmun", "selam, barış"), ("قُرْآنٌ", "kur'ânun", "okunan, Kur'an"),
-    ("إِنْسَانٌ", "insânun", "insan"), ("مَسْجِدٌ", "mescidun", "mescit"),
-]
+EY_KELIME = {
+    "med": [("بَاب", "bâb", "kapı"), ("نُور", "nûr", "ışık"), ("كِتَاب", "kitâb", "kitap"), ("قَالَ", "kâle", "dedi"), ("دِين", "dîn", "din")],
+    "cezm": [("شَمْس", "şems", "güneş"), ("يَوْم", "yevm", "gün"), ("بَحْر", "bahr", "deniz"), ("نَجْم", "necm", "yıldız"), ("عِلْم", "ilm", "ilim, bilgi"), ("قَلْب", "kalb", "kalp")],
+    "sedde": [("رَبّ", "rabb", "rab, terbiye eden"), ("حَقّ", "hakk", "hak, gerçek"), ("أُمّ", "umm", "anne"), ("ثُمَّ", "summe", "sonra"), ("مُحَمَّد", "muhammed", "Hz. Muhammed"), ("ظَنَّ", "zanne", "sandı")],
+    "tenvin": [
+        ("كِتَابٌ", "kitâbun", "kitap"), ("قَلَمٌ", "kalemun", "kalem"), ("بَيْتٌ", "beytun", "ev"),
+        ("نُورٌ", "nûrun", "ışık"), ("مَاءٌ", "mâ'un", "su"), ("سَلَامٌ", "selâmun", "selam, barış"),
+        ("قُرْآنٌ", "kur'ânun", "okunan, Kur'an"), ("إِنْسَانٌ", "insânun", "insan"), ("مَسْجِدٌ", "mescidun", "mescit"),
+    ],
+    "peygamber": [
+        ("آدَم", "Âdem", "ilk insan ve ilk peygamber"), ("نُوح", "Nûh", "tufan peygamberi"),
+        ("إِبْرَاهِيم", "İbrâhîm", "Kâbe'yi inşa eden peygamber"), ("إِسْمَاعِيل", "İsmâ'îl", "İbrâhîm'in oğlu"),
+        ("يُوسُف", "Yûsuf", "kıssası Kur'an'da anlatılan peygamber"), ("دَاوُود", "Dâvûd", "Zebur verilen peygamber"),
+        ("سُلَيْمَان", "Süleymân", "Dâvûd'un oğlu, hükümdar peygamber"), ("مُوسَى", "Mûsâ", "Tevrat verilen peygamber"),
+        ("عِيسَى", "Îsâ", "İncil verilen peygamber"), ("مُحَمَّد", "Muhammed", "son peygamber"),
+    ],
+}
+_EY_TUM = [k for l in EY_KELIME.values() for k in l]
 
 # (soru, Arapça, doğru, [yanlışlar], açıklama)
-EY_CEZM_SORULARI = [
+EY_CEZM_S = [
     ("Harfin üzerindeki bu işaret (ْ) ne yapar?", "بْ", "Harfi sessiz okutur", ["Harfi uzatır", "Harfi iki kez okutur", "“e” sesi verir"], "Cezm (sükûn) harfi sesli değil, sessiz okutur."),
-    ("Harfin üzerindeki bu işaret (ّ) ne yapar?", "بَّ", "Harfi iki kez, vurgulu okutur", ["Harfi sessiz okutur", "Harfi uzatır", "Hiçbir şey yapmaz"], "Şedde harfi iki harf gibi okutur."),
     ("Bu nasıl okunur?", "أَبْ", "eb", ["be", "ebe", "bi"], "Hemze üstünle “e”, be cezmli olduğu için sadece “b”: eb."),
-    ("Bu nasıl okunur?", "بَّ", "bbe", ["be", "eb", "bi"], "Şeddeli be iki kez okunur: bbe."),
-    ("Bu nasıl okunur?", "رَبَّ", "rabbe", ["rabe", "rebbe", "rabb"], "Ra üstünle “ra”, şeddeli be “bbe”: rabbe."),
     ("Bu nasıl okunur?", "كُتْ", "kut", ["kit", "tuk", "kat"], "Kef ötreyle “ku”, te cezmli olduğu için “t”: kut."),
 ]
+EY_SEDDE_S = [
+    ("Harfin üzerindeki bu işaret (ّ) ne yapar?", "بَّ", "Harfi iki kez, vurgulu okutur", ["Harfi sessiz okutur", "Harfi uzatır", "Hiçbir şey yapmaz"], "Şedde harfi iki harf gibi okutur."),
+    ("Bu nasıl okunur?", "بَّ", "bbe", ["be", "eb", "bi"], "Şeddeli be iki kez okunur: bbe."),
+    ("Bu nasıl okunur?", "رَبَّ", "rabbe", ["rabe", "rebbe", "rabb"], "Ra üstünle “ra”, şeddeli be “bbe”: rabbe."),
+]
+
+# (Arapça, tür, anlam, neden)
+EY_LAFZ = [
+    ("قَالَ ٱللَّهُ", "Kalın", "Allah dedi", "Önündeki harf üstünlü"),
+    ("وَٱللَّهُ", "Kalın", "Allah", "Önündeki vav üstünlü"),
+    ("رَسُولُ ٱللَّهِ", "Kalın", "Allah'ın elçisi", "Önündeki lam ötreli"),
+    ("بِسْمِ ٱللَّهِ", "İnce", "Allah'ın adıyla", "Önündeki mim esreli"),
+    ("لِلَّهِ", "İnce", "Allah'a aittir", "Önündeki lam esreli"),
+    ("فِي ٱللَّهِ", "İnce", "Allah için, Allah uğrunda", "Önündeki ye esreli"),
+]
+
+# Okuma sayfaları: (sûre, [ayetler])
+EY_SURELER = [
+    ("Fâtiha", ["بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ", "ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", "مَٰلِكِ يَوْمِ ٱلدِّينِ", "إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", "ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", "صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ"]),
+    ("Kevser", ["إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ", "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ", "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ"]),
+    ("Asr", ["وَٱلْعَصْرِ", "إِنَّ ٱلْإِنسَٰنَ لَفِى خُسْرٍ", "إِلَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَتَوَاصَوْا۟ بِٱلْحَقِّ وَتَوَاصَوْا۟ بِٱلصَّبْرِ"]),
+    ("İhlâs", ["قُلْ هُوَ ٱللَّهُ أَحَدٌ", "ٱللَّهُ ٱلصَّمَدُ", "لَمْ يَلِدْ وَلَمْ يُولَدْ", "وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ"]),
+]
+_EY_AYETLER = [(ad, ar) for ad, l in EY_SURELER for ar in l]
 
 _EY_HR = [("َ", "üstün", 0), ("ِ", "esre", 1), ("ُ", "ötre", 2)]
 _EY_TN = [("ً", "en"), ("ٍ", "in"), ("ٌ", "un")]
@@ -1176,8 +1218,8 @@ def _ey_harf(h, havuz, rnd):
     return _ey_soru(f"Hangisi {h[1]} harfidir?", h[0], diger, "", f"{h[1]} harfi: {h[0]}", rnd)
 
 
-def _ey_hareke(rnd, i):
-    havuz = [h for h in HARFLER if h[0] not in "اع"]
+def _ey_hareke(rnd, i, havuz=None):
+    havuz = havuz or [h for h in HARFLER if h[0] not in "اع"]
     h = rnd.choice(havuz)
     isaret, ad, idx = _EY_HR[i % 3]
 
@@ -1188,6 +1230,11 @@ def _ey_hareke(rnd, i):
     yanlis = [h[2] + sesli[j] for j in range(3) if j != idx]
     yanlis.append(rnd.choice([oku(x) for x in havuz if oku(x) != oku(h) and oku(x) not in yanlis]))
     return _ey_soru("Bu nasıl okunur?", oku(h), yanlis, h[0] + isaret, f"{h[1]} harfi {ad} ile “{oku(h)}” okunur.", rnd)
+
+
+def _ey_isaret(rnd):
+    isaret, ad, _ = rnd.choice(_EY_HR)
+    return _ey_soru("Harfteki bu işaretin adı nedir?", ad.capitalize(), [x[1].capitalize() for x in _EY_HR], rnd.choice("بتج") + isaret, f"Bu işaret {ad} işaretidir.", rnd)
 
 
 def _ey_tenvin(rnd, i):
@@ -1204,66 +1251,156 @@ def _ey_med(rnd, i):
     return _ey_soru("Bu nasıl okunur?", h[2] + m[2], yanlis, h[0] + m[1] + m[0], f"Uzatma harfi sesi uzatır: {h[2]}{m[2]}.", rnd)
 
 
-def _ey_kelime(rnd, k):
-    diger = [x[1] for x in EY_KELIMELER if x != k]
+def _ey_kelime(rnd, k, liste, soru="Bu kelime nasıl okunur?"):
+    ayni = [x[1] for x in liste if x != k]
+    baska = [x[1] for x in _EY_TUM if x not in liste]
+    rnd.shuffle(ayni)
+    rnd.shuffle(baska)
+    return _ey_soru(soru, k[1], ayni + baska, k[0], f"{k[0]} = {k[1]} ({k[2]})", rnd)
+
+
+def _ey_lafz(rnd, k):
+    ar, tur, _, neden = k
+    kucuk = "kalın" if tur == "Kalın" else "ince"
+    yanlis = ["İnce" if tur == "Kalın" else "Kalın", "Hiç okunmaz", "Uzatılarak okunur"]
+    return _ey_soru("Bu ifadedeki Allah lafzının lamı nasıl okunur?", tur, yanlis, ar, f"{neden}, bu yüzden lam {kucuk} okunur.", rnd)
+
+
+def _ey_ayet(rnd, v):
+    ad, ar = v
+    ok = okunus_c(ar, 0, 0)
+    diger = [okunus_c(x[1], 0, 0) for x in _EY_AYETLER if x[1] != ar]
     rnd.shuffle(diger)
-    return _ey_soru("Bu kelime nasıl okunur?", k[1], diger, k[0], f"{k[0]} = {k[1]} ({k[2]})", rnd)
+    return _ey_soru("Bu ayet nasıl okunur?", ok, diger, ar, f"{ad} Sûresi: {ok}", rnd)
+
+
+def _ey_statik(rnd, q):
+    return _ey_soru(q[0], q[2], q[3], q[1], q[4], rnd)
 
 
 def _ey_sorular(a, rnd):
     t = a["tip"]
     if t == "harf":
         s = a["grup"]
-        G, E = HARFLER[4 * s:4 * s + 4], HARFLER[:4 * s]
+        G = _EY_G[s]
+        E = [h for g in _EY_G[:s] for h in g]
         havuz = G + E
         qs = [_ey_ad(h, havuz, rnd) for h in G]
         qs.append(_ey_ad(rnd.choice(E or G), havuz, rnd))
         qs.append(_ey_harf(rnd.choice(G), havuz, rnd))
-    elif t == "hareke":
-        qs = [_ey_hareke(rnd, i) for i in range(6)]
-    elif t == "cezm":
-        qs = [_ey_soru(q[0], q[2], q[3], q[1], q[4], rnd) for q in EY_CEZM_SORULARI]
-    elif t == "tenvin":
-        qs = [_ey_tenvin(rnd, i) for i in range(6)]
+        hp = [h for h in havuz if h[0] not in "اع"]
+        qs += [_ey_hareke(rnd, rnd.randrange(3), hp) for _ in range(2)]
+        if s == 0:
+            qs.append(_ey_isaret(rnd))
     elif t == "med":
-        qs = [_ey_med(rnd, i) for i in range(6)]
-    elif t == "kelime":
-        qs = [_ey_kelime(rnd, k) for k in rnd.sample(EY_KELIMELER, 6)]
+        qs = [_ey_med(rnd, i) for i in range(3)]
+        qs += [_ey_kelime(rnd, k, EY_KELIME["med"]) for k in rnd.sample(EY_KELIME["med"], 3)]
+    elif t in ("cezm", "sedde"):
+        qs = [_ey_statik(rnd, q) for q in (EY_CEZM_S if t == "cezm" else EY_SEDDE_S)]
+        qs += [_ey_kelime(rnd, k, EY_KELIME[t]) for k in rnd.sample(EY_KELIME[t], 3)]
+    elif t == "tenvin":
+        qs = [_ey_tenvin(rnd, i) for i in range(3)]
+        qs += [_ey_kelime(rnd, k, EY_KELIME["tenvin"]) for k in rnd.sample(EY_KELIME["tenvin"], 3)]
+    elif t == "peygamber":
+        qs = [_ey_kelime(rnd, k, EY_KELIME["peygamber"], "Bu peygamber ismi nasıl okunur?") for k in rnd.sample(EY_KELIME["peygamber"], 6)]
+    elif t == "lafz":
+        qs = [_ey_lafz(rnd, k) for k in EY_LAFZ]
+    elif t == "sure":
+        qs = [_ey_ayet(rnd, v) for v in rnd.sample(_EY_AYETLER, 6)]
     else:
-        qs = [_ey_ad(rnd.choice(HARFLER), HARFLER, rnd) for _ in range(3)]
-        qs += [_ey_hareke(rnd, i) for i in (0, 1)]
-        qs += [_ey_tenvin(rnd, 0), _ey_med(rnd, 1), _ey_kelime(rnd, rnd.choice(EY_KELIMELER))]
+        qs = [_ey_ad(rnd.choice(HARFLER), HARFLER, rnd) for _ in range(2)]
+        qs.append(_ey_hareke(rnd, rnd.randrange(3)))
+        qs.append(_ey_med(rnd, rnd.randrange(3)))
+        qs.append(_ey_statik(rnd, rnd.choice(EY_CEZM_S)))
+        qs.append(_ey_statik(rnd, rnd.choice(EY_SEDDE_S)))
+        qs.append(_ey_tenvin(rnd, rnd.randrange(3)))
+        qs.append(_ey_kelime(rnd, rnd.choice(EY_KELIME["peygamber"]), EY_KELIME["peygamber"], "Bu peygamber ismi nasıl okunur?"))
+        qs.append(_ey_lafz(rnd, rnd.choice(EY_LAFZ)))
+        qs.append(_ey_ayet(rnd, rnd.choice(_EY_AYETLER)))
     rnd.shuffle(qs)
     return qs
+
+
+def _ey_hece_satirlari(G):
+    satirlar = []
+    for h in G:
+        harf, ad, ses, kalin = h[0], h[1], h[2], h[3]
+        if harf == "ا":
+            ar, ok = ["أَ", "إِ", "أُ"], ["e", "i", "u"]
+        else:
+            sesli = ("a", "ı", "u") if kalin else ("e", "i", "u")
+            ar = [harf + m[0] for m in _EY_HR]
+            ok = [ses + x for x in sesli]
+        satirlar.append(f'<div class="eyh"><span class="ar eyh-a">{"&nbsp; ".join(ar)}</span><span><b>{ad}</b> · {" · ".join(ok)}</span></div>')
+    st.markdown("".join(satirlar), unsafe_allow_html=True)
+
+
+def _ey_kelime_listesi(liste, boyut=2.0):
+    for ar, ok, an in liste:
+        c1, c2 = st.columns([2, 3])
+        with c1:
+            arabic(ar, boyut, center=True)
+        with c2:
+            st.markdown(f"**{ok}** ({an})")
 
 
 def _ey_ogren(a):
     t = a["tip"]
     if t == "harf":
         s = a["grup"]
-        G = HARFLER[4 * s:4 * s + 4]
-        st.write("Bu aşamada şu harfleri öğreniyorsun. Her harfin adına, sesine ve yazılış şekillerine bak.")
-        cols = st.columns(4)
-        for col, h in zip(cols, G):
-            with col:
-                _harf_karti(h)
-    elif t == "hareke":
-        st.write("Harekeler, harfin hangi sesle okunacağını gösterir. Üç kısa hareke vardır: üstün, esre ve ötre.")
-        for isaret, ad, ok, ac in HAREKELER[:3]:
+        G = _EY_G[s]
+        if s == 0:
+            st.write("Kitaptaki gibi ilk grupta harflerle birlikte üç kısa harekeyi de öğreniyoruz. Hareke, harfin hangi sesle okunacağını gösterir.")
+            for isaret, ad, ok, ac in HAREKELER[:3]:
+                c1, c2 = st.columns([1, 4])
+                with c1:
+                    arabic("ب" + isaret, 2.4, center=True)
+                with c2:
+                    st.markdown(f"**{ad}** · okunuş: **{ok}**. {ac}")
+            st.markdown("---")
+        st.write("Harfler, kitaptaki gibi birbirine benzeyen şekillere göre gruplandı. Her kartta harfin adını, sesini ve ayrı, başta, ortada, sonda yazılışını gör. Harf kelimede bulunduğu yere göre şekil değiştirir.")
+        n = 4 if len(G) == 4 else 3
+        for i in range(0, len(G), n):
+            cols = st.columns(n)
+            for col, h in zip(cols, G[i:i + n]):
+                with col:
+                    _harf_karti(h)
+        st.markdown("**Hece okuma:** her harfi üstün, esre ve ötre ile oku.")
+        _ey_hece_satirlari(G)
+        if any(h[3] for h in G):
+            st.info("Kalın harflerde (خ ص ض ط ظ غ ق) üstün “a”, esre “ı” okunur: ص → sa, sı, su.")
+        if any(h[0] in BAGLANMAZ for h in G):
+            st.caption("ا د ذ ر ز و harfleri kendinden sonraki harfe bağlanmaz.")
+    elif t == "med":
+        st.write("Elif, ye ve vav harfleri uygun hareke sonrası geldiğinde sesi uzatır: üstünden sonra elif (â), esreden sonra ye (î), ötreden sonra vav (û).")
+        for harf, isaret, uzun, _ in _EY_MD:
             c1, c2 = st.columns([1, 4])
             with c1:
-                arabic("ب" + isaret, 2.4, center=True)
+                arabic("ب" + isaret + harf, 2.4, center=True)
             with c2:
-                st.markdown(f"**{ad}** · okunuş: **{ok}**. {ac}")
-        st.info("Kalın harflerde (خ ص ض غ ط ق ظ) üstün “a”, esre “ı” olarak okunur: ص → sa, sı, su.")
+                st.markdown(f"**b{uzun}**")
+        st.markdown("**Kelime okuma**")
+        _ey_kelime_listesi(EY_KELIME["med"])
     elif t == "cezm":
-        st.write("**Cezm** (ْ) harfi sessiz okutur. **Şedde** (ّ) harfi iki kez okutur.")
-        for ar, ok, ac in [("أَبْ", "eb", "be cezmli, sadece “b”"), ("بَّ", "bbe", "şeddeli harf iki kez"), ("رَبَّ", "rabbe", "ra + şeddeli be"), ("كُتْ", "kut", "te cezmli")]:
+        st.write("**Cezm** (ْ) harfin üstüne konur ve harfi sessiz okutur: ünlü sesi vermez, önceki harfe bağlanır.")
+        for ar, ok, ac in [("أَبْ", "eb", "be cezmli, sadece “b”"), ("كُتْ", "kut", "te cezmli, sadece “t”")]:
             c1, c2 = st.columns([1, 4])
             with c1:
                 arabic(ar, 2.2, center=True)
             with c2:
                 st.markdown(f"**{ok}** ({ac})")
+        st.markdown("**Kelime okuma**")
+        _ey_kelime_listesi(EY_KELIME["cezm"])
+    elif t == "sedde":
+        st.write("**Şedde** (ّ) harfin üstüne konur ve harfi iki kez, vurgulu okutur. İlk harf önceki sese bağlanır, ikincisi hareke ile okunur.")
+        for ar, ok, ac in [("بَّ", "bbe", "şeddeli harf iki kez"), ("رَبَّ", "rabbe", "ra + şeddeli be")]:
+            c1, c2 = st.columns([1, 4])
+            with c1:
+                arabic(ar, 2.2, center=True)
+            with c2:
+                st.markdown(f"**{ok}** ({ac})")
+        st.markdown("**Kelime okuma**")
+        _ey_kelime_listesi(EY_KELIME["sedde"])
     elif t == "tenvin":
         st.write("**Tenvin**, kelimenin sonunda çift hareke olarak görünür ve sonuna “n” sesi ekler.")
         for isaret, son in _EY_TN:
@@ -1272,33 +1409,39 @@ def _ey_ogren(a):
                 arabic("ب" + isaret, 2.4, center=True)
             with c2:
                 st.markdown(f"**b{son}**")
-    elif t == "med":
-        st.write("Elif, ye ve vav harfleri hareke sonrası geldiğinde sesi uzatır: üstünden sonra elif (â), esreden sonra ye (î), ötreden sonra vav (û).")
-        for harf, isaret, uzun, _ in _EY_MD:
-            c1, c2 = st.columns([1, 4])
+        st.markdown("**Kelime okuma**")
+        _ey_kelime_listesi(EY_KELIME["tenvin"])
+    elif t == "peygamber":
+        st.write("Öğrendiklerini peygamber isimlerini okuyarak pekiştir.")
+        _ey_kelime_listesi(EY_KELIME["peygamber"])
+    elif t == "lafz":
+        st.write("**Lafzatullah**, Allah lafzıdır. Lafzdaki lam, önündeki harfin harekesine göre okunur: önünde **üstün veya ötre** varsa **kalın**, **esre** varsa **ince** okunur.")
+        for ar, tur, an, neden in EY_LAFZ:
+            c1, c2, c3 = st.columns([3, 1, 3])
             with c1:
-                arabic("ب" + isaret + harf, 2.4, center=True)
+                arabic(ar, 1.8, center=True)
             with c2:
-                st.markdown(f"**b{uzun}**")
-    elif t == "kelime":
-        st.write("Öğrendiklerinle ilk kelimeleri oku. Sonundaki tenvini de oku.")
-        for ar, ok, an in EY_KELIMELER:
-            c1, c2 = st.columns([1, 4])
-            with c1:
-                arabic(ar, 2.0, center=True)
-            with c2:
-                st.markdown(f"**{ok}** ({an})")
+                st.markdown(f"**{tur}**")
+            with c3:
+                st.caption(f"{an}. {neden}.")
+    elif t == "sure":
+        st.write("Öğrendiklerinle kısa sûreleri oku. Okunuşlar yaklaşık gösterimdir. Doğru telaffuzu Kur'an Cüzler bölümünde imamların sesinden dinleyebilirsin.")
+        for i, (ad, ayetler) in enumerate(EY_SURELER):
+            with st.expander(f"{ad} Sûresi ({len(ayetler)} ayet)", expanded=i == 0):
+                for n, ar in enumerate(ayetler, 1):
+                    arabic(ar, 1.9)
+                    st.markdown(f"*{n}.* {okunus_c(ar, 0, 0)}")
     else:
-        st.write("Son aşama! Harfler, harekeler, tenvin, uzatma ve kelimelerden karışık sorular gelecek. 8 sorudan en az 7'sini bilmen gerekiyor.")
+        st.write("Son aşama! Harfler, harekeler, cezm, şedde, tenvin, peygamber isimleri, Lafzatullah ve sûre ayetlerinden karışık 10 soru gelecek. En az 9'unu bilmen gerekiyor.")
 
 
 def _ey_tamamla(asama_id):
     ss = st.session_state
-    d = get_prog("elifba_yol", {"tamam": []})
+    d = get_prog(EY_KEY, {"tamam": []})
     t = set(d.get("tamam", []))
     t.add(asama_id)
     d["tamam"] = sorted(t)
-    set_prog("elifba_yol", d)
+    set_prog(EY_KEY, d)
     ss["ey_sec"] = min(asama_id + 1, len(EY_ASAMALAR) - 1)
     ss["ey_quiz"] = None
 
@@ -1308,7 +1451,7 @@ def _ey_yeniden():
 
 
 def _ey_sifirla():
-    set_prog("elifba_yol", {"tamam": []})
+    set_prog(EY_KEY, {"tamam": []})
     st.session_state["ey_sec"] = 0
     st.session_state["ey_quiz"] = None
 
@@ -1371,7 +1514,7 @@ def _ey_serit(tamam, sec):
 
 def _elifba_yolu():
     ss = st.session_state
-    tamam = set(get_prog("elifba_yol", {"tamam": []}).get("tamam", []))
+    tamam = set(get_prog(EY_KEY, {"tamam": []}).get("tamam", []))
     ilk = next((a["id"] for a in EY_ASAMALAR if a["id"] not in tamam), EY_ASAMALAR[-1]["id"])
     ss.setdefault("ey_sec", ilk)
     acik = [a for a in EY_ASAMALAR if a["id"] == 0 or (a["id"] - 1) in tamam]
@@ -1383,7 +1526,7 @@ def _elifba_yolu():
     _ey_serit(tamam, ss["ey_sec"])
 
     def etiket(a):
-        on = "".join(h[0] + " " for h in HARFLER[4 * a["grup"]:4 * a["grup"] + 4]).strip() if a["tip"] == "harf" else ""
+        on = " ".join(h[0] for h in _EY_G[a["grup"]]) if a["tip"] == "harf" else ""
         return f"{'✓' if a['id'] in tamam else '▶'} {a['id'] + 1}. {a['ad']}" + (f"  ({on})" if on else "")
 
     etiketler = [etiket(a) for a in acik]
@@ -2175,6 +2318,8 @@ CSS = """
 .eyn.done{background:#e5a500;color:#fff}
 .eyn.lock{opacity:.55}
 .eyn.sel{outline:3px solid #2b70c9;outline-offset:2px}
+.eyh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:4px 0}
+.eyh-a{font-size:1.9rem;direction:rtl;min-width:7.5rem}
 .kt-go{margin-left:auto;flex:none;font-size:1.7rem;line-height:1;opacity:.3;transition:transform .14s ease,opacity .14s ease,color .14s ease}
 [class*="st-key-kart_"]:hover .kt-go{opacity:1;color:var(--c);transform:translateX(4px)}
 </style>
