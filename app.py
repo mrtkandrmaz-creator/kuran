@@ -1,0 +1,1252 @@
+"""Kur'an Öğreniyorum: tek dosyalık Streamlit uygulaması.
+
+Çalıştırma:  streamlit run app.py
+"""
+import json
+import random
+from datetime import date, datetime, timedelta
+from math import asin, atan2, cos, degrees, radians, sin, sqrt
+from pathlib import Path
+from types import SimpleNamespace
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+import requests
+import streamlit as st
+
+
+# ======================================================================
+# utils.py
+# ======================================================================
+"""Ortak yardımcılar: ilerleme kaydı, API çağrıları, Arapça metin gösterimi."""
+
+
+PROGRESS_FILE = Path(__file__).parent / "progress.json"
+API = "https://api.alquran.cloud/v1"
+
+
+# ---------- İlerleme kaydı ----------
+def load_progress() -> dict:
+    try:
+        return json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def save_progress(data: dict) -> None:
+    try:
+        PROGRESS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        st.warning("İlerleme kaydedilemedi (dosya yazma izni yok).")
+
+
+def get_prog(key: str, default=None):
+    return load_progress().get(key, default)
+
+
+def set_prog(key: str, value) -> None:
+    d = load_progress()
+    d[key] = value
+    save_progress(d)
+
+
+def today() -> str:
+    return date.today().isoformat()
+
+
+# ---------- API ----------
+@st.cache_data(ttl=60 * 60 * 24, show_spinner=False)
+def api_get(path: str) -> dict:
+    r = requests.get(f"{API}{path}", timeout=20)
+    r.raise_for_status()
+    return r.json()["data"]
+
+
+@st.cache_data(ttl=60 * 30, show_spinner=False)
+def get_json(url: str, params: tuple = ()) -> dict:
+    r = requests.get(url, params=dict(params), timeout=20)
+    r.raise_for_status()
+    return r.json()
+
+
+# ---------- Gösterim ----------
+def arabic(text: str, size: float = 2.0, center: bool = False) -> None:
+    align = "center" if center else "right"
+    st.markdown(
+        f'<div class="ar" style="font-size:{size}rem;text-align:{align}">{text}</div>',
+        unsafe_allow_html=True,
+    )
+
+
+def dua_block(title: str, ar: str, okunus: str, anlam: str, size: float = 1.8) -> None:
+    with st.container(border=True):
+        st.markdown(f"**{title}**")
+        arabic(ar, size)
+        st.markdown(f"*Okunuşu:* {okunus}")
+        st.markdown(f"*Anlamı:* {anlam}")
+
+
+# Besmele, ayet 1'in başında geliyorsa ayrı gösterilir
+def strip_bismillah(text: str, surah_no: int, ayah_in_surah: int) -> str:
+    if ayah_in_surah == 1 and surah_no not in (1, 9):
+        parts = text.split()
+        if len(parts) > 4:
+            return " ".join(parts[4:])
+    return text
+
+
+# ======================================================================
+# data/harfler.py
+# ======================================================================
+"""Elifba verileri: (harf, ad, ses, kalın mı, ipucu)"""
+
+HARFLER = [
+    ("ا", "Elif", "'", False, "Hemze taşıyıcısıdır. Harekeyle birlikte a, i, u gibi okunur."),
+    ("ب", "Be", "b", False, ""),
+    ("ت", "Te", "t", False, ""),
+    ("ث", "Se", "s", False, "Dil ucu üst dişlerin arasına hafifçe çıkarılarak okunur (İngilizce 'think')."),
+    ("ج", "Cim", "c", False, ""),
+    ("ح", "Ha", "h", False, "Boğazın ortasından, nefes verir gibi hırıltısız okunur. Türkçedeki h'den daha derindir."),
+    ("خ", "Hı", "h", True, "Gırtlaktan, hırıltılı çıkar; Almanca 'Bach' sesine benzer."),
+    ("د", "Dal", "d", False, ""),
+    ("ذ", "Zel", "z", False, "Dil ucu dişlerin arasındadır (İngilizce 'this')."),
+    ("ر", "Ra", "r", False, ""),
+    ("ز", "Ze", "z", False, ""),
+    ("س", "Sin", "s", False, ""),
+    ("ش", "Şın", "ş", False, ""),
+    ("ص", "Sad", "s", True, "Kalın okunan s'dir, ağız dolu ses çıkar."),
+    ("ض", "Dad", "d", True, "Kalın okunan d'dir; dilin yan kenarı üst azı dişlerine değer."),
+    ("ط", "Tı", "t", True, "Kalın okunan t'dir."),
+    ("ظ", "Zı", "z", True, "Kalın okunan zel'dir, dil dişlerin arasındadır."),
+    ("ع", "Ayn", "'", False, "Boğazın derininden çıkan sestir, Türkçede karşılığı yoktur. Hocadan dinleyerek öğrenin."),
+    ("غ", "Gayn", "g", True, "Gargara yapar gibi boğazdan, Fransızca 'r' sesine yakın okunur."),
+    ("ف", "Fe", "f", False, ""),
+    ("ق", "Kaf", "k", True, "Dilin arkasından, boğaza yakın yerden çıkan kalın k'dir."),
+    ("ك", "Kef", "k", False, "İnce k'dir."),
+    ("ل", "Lam", "l", False, ""),
+    ("م", "Mim", "m", False, ""),
+    ("ن", "Nun", "n", False, ""),
+    ("ه", "He", "h", False, "Nefes verir gibi hafif h."),
+    ("و", "Vav", "v", False, "Harekesiz uzatma harfi olduğunda 'u' gibi uzatılır."),
+    ("ي", "Ye", "y", False, "Harekesiz uzatma harfi olduğunda 'i' gibi uzatılır."),
+]
+
+# Kendinden sonraki harfe bağlanmayan harfler
+BAGLANMAZ = set("ادذرزو")
+
+TATWEEL = "ـ"
+
+
+def sekiller(h: str):
+    """(ayrı, başta, ortada, sonda)"""
+    if h in BAGLANMAZ:
+        return h, h, TATWEEL + h, TATWEEL + h
+    return h, h + TATWEEL, TATWEEL + h + TATWEEL, TATWEEL + h
+
+
+# Harekeler: (işaret, ad, okunuş, açıklama)
+HAREKELER = [
+    ("َ", "Üstün", "e / a", "Harfin üstüne konur. Kısa 'e' (kalın harflerde 'a') sesi verir."),
+    ("ِ", "Esre", "i / ı", "Harfin altına konur. Kısa 'i' (kalın harflerde 'ı') sesi verir."),
+    ("ُ", "Ötre", "u", "Harfin üstüne konan küçük vav gibi işarettir. Kısa 'u' sesi verir."),
+    ("ْ", "Cezm", "(sessiz)", "Harfin ünsüz okunduğunu, sesli çıkarılmadığını gösterir."),
+    ("ّ", "Şedde", "(çift harf)", "Harfin iki kez, vurgulu okunacağını gösterir."),
+    ("ً", "Tenvin (ᵃn)", "-en / -an", "Kelime sonunda 'an' sesi verir."),
+    ("ٍ", "Tenvin (ⁱn)", "-in", "Kelime sonunda 'in' sesi verir."),
+    ("ٌ", "Tenvin (ᵘn)", "-un", "Kelime sonunda 'un' sesi verir."),
+    ("ٰ", "Dik üstün", "â", "Küçük dik elif; sesi uzatır (med)."),
+    ("ٓ", "Med", "uzatma", "Sesin uzun okunacağını gösterir."),
+]
+
+
+# ======================================================================
+# data/esma.py
+# ======================================================================
+"""Esmâ-ül Hüsnâ: (Arapça, okunuş, anlam). Sıra numarası liste sırasıdır."""
+
+ESMA = [
+    ("الله", "Allah", "Bütün güzel isimlerin sahibi, ibadete layık tek ilah"),
+    ("الرحمن", "Er-Rahmân", "Dünyada bütün yaratılmışlara merhamet eden"),
+    ("الرحيم", "Er-Rahîm", "Âhirette müminlere merhamet eden"),
+    ("الملك", "El-Melik", "Mülkün ve her şeyin gerçek sahibi"),
+    ("القدوس", "El-Kuddûs", "Her türlü eksiklikten uzak, pek mukaddes"),
+    ("السلام", "Es-Selâm", "Esenlik veren, her türlü ayıp ve eksiklikten uzak"),
+    ("المؤمن", "El-Mü'min", "Güven veren, emniyet bahşeden"),
+    ("المهيمن", "El-Müheymin", "Her şeyi gözetip koruyan"),
+    ("العزيز", "El-Azîz", "İzzet sahibi, mağlup edilemeyen"),
+    ("الجبار", "El-Cebbâr", "Dilediğini yaptıran, her şeye hükmeden"),
+    ("المتكبر", "El-Mütekebbir", "Büyüklükte eşi olmayan"),
+    ("الخالق", "El-Hâlık", "Yaratan"),
+    ("البارئ", "El-Bâri'", "Yoktan var eden, yarattıklarını uyumlu kılan"),
+    ("المصور", "El-Musavvir", "Her şeye şekil ve suret veren"),
+    ("الغفار", "El-Gaffâr", "Günahları çok çok bağışlayan"),
+    ("القهار", "El-Kahhâr", "Her şeye galip gelen"),
+    ("الوهاب", "El-Vehhâb", "Karşılıksız çok ihsan eden"),
+    ("الرزاق", "Er-Rezzâk", "Rızık veren"),
+    ("الفتاح", "El-Fettâh", "Hayır ve rahmet kapılarını açan"),
+    ("العليم", "El-Alîm", "Her şeyi bilen"),
+    ("القابض", "El-Kâbıd", "Dilediğine rızkı daraltan, tutan"),
+    ("الباسط", "El-Bâsıt", "Dilediğine rızkı genişleten"),
+    ("الخافض", "El-Hâfıd", "Alçaltan"),
+    ("الرافع", "Er-Râfi'", "Yükselten"),
+    ("المعز", "El-Mu'izz", "İzzet veren"),
+    ("المذل", "El-Müzill", "Zillete düşüren"),
+    ("السميع", "Es-Semî'", "Her şeyi işiten"),
+    ("البصير", "El-Basîr", "Her şeyi gören"),
+    ("الحكم", "El-Hakem", "Hüküm veren, hakkı yerine getiren"),
+    ("العدل", "El-Adl", "Mutlak adalet sahibi"),
+    ("اللطيف", "El-Latîf", "Lütuf sahibi, en ince işleri bilen"),
+    ("الخبير", "El-Habîr", "Her şeyden haberdar"),
+    ("الحليم", "El-Halîm", "Cezada acele etmeyen, yumuşak davranan"),
+    ("العظيم", "El-Azîm", "Pek yüce, azamet sahibi"),
+    ("الغفور", "El-Gafûr", "Çok bağışlayan"),
+    ("الشكور", "Eş-Şekûr", "Az amele çok karşılık veren"),
+    ("العلي", "El-Aliyy", "Yüceler yücesi"),
+    ("الكبير", "El-Kebîr", "Büyüklükte sonsuz olan"),
+    ("الحفيظ", "El-Hafîz", "Koruyan, gözeten"),
+    ("المقيت", "El-Mukît", "Her yaratığın rızkını veren, her şeye gücü yeten"),
+    ("الحسيب", "El-Hasîb", "Kulların hesabını gören, kullarına yeten"),
+    ("الجليل", "El-Celîl", "Celal ve azamet sahibi"),
+    ("الكريم", "El-Kerîm", "Çok cömert, kerem sahibi"),
+    ("الرقيب", "Er-Rakîb", "Her şeyi gözeten"),
+    ("المجيب", "El-Mucîb", "Dualara karşılık veren"),
+    ("الواسع", "El-Vâsi'", "İlmi ve rahmeti geniş olan"),
+    ("الحكيم", "El-Hakîm", "Her işi hikmetle yapan"),
+    ("الودود", "El-Vedûd", "Kullarını seven, sevilmeye layık olan"),
+    ("المجيد", "El-Mecîd", "Şanı yüce, ikramı bol"),
+    ("الباعث", "El-Bâis", "Ölüleri dirilten"),
+    ("الشهيد", "Eş-Şehîd", "Her şeye şahit olan"),
+    ("الحق", "El-Hak", "Varlığı gerçek ve değişmez olan"),
+    ("الوكيل", "El-Vekîl", "Kendisine güvenilen, işleri üstlenen"),
+    ("القوي", "El-Kaviyy", "Kudret sahibi"),
+    ("المتين", "El-Metîn", "Çok sağlam, çok güçlü"),
+    ("الولي", "El-Veliyy", "Müminlerin dostu ve yardımcısı"),
+    ("الحميد", "El-Hamîd", "Övülmeye layık olan"),
+    ("المحصي", "El-Muhsî", "Her şeyi sayan, ilmiyle kuşatan"),
+    ("المبدئ", "El-Mübdi'", "Her şeyi örneksiz yaratan"),
+    ("المعيد", "El-Mu'îd", "Yarattıklarını yeniden yaratan"),
+    ("المحيي", "El-Muhyî", "Hayat veren"),
+    ("المميت", "El-Mümît", "Öldüren"),
+    ("الحي", "El-Hayy", "Ezelî ve ebedî hayat sahibi"),
+    ("القيوم", "El-Kayyûm", "Her şeyi ayakta tutan"),
+    ("الواجد", "El-Vâcid", "İstediğini bulan, hiçbir şeye muhtaç olmayan"),
+    ("الماجد", "El-Mâcid", "Şanı büyük, şerefi yüce"),
+    ("الواحد", "El-Vâhid", "Zatında ve sıfatlarında bir olan"),
+    ("الصمد", "Es-Samed", "Hiçbir şeye muhtaç olmayan, herkesin kendisine muhtaç olduğu"),
+    ("القادر", "El-Kâdir", "Her şeye gücü yeten"),
+    ("المقتدر", "El-Muktedir", "Kudretini diledikçe kullanan"),
+    ("المقدم", "El-Mukaddim", "Dilediğini öne alan"),
+    ("المؤخر", "El-Muahhir", "Dilediğini geriye bırakan"),
+    ("الأول", "El-Evvel", "Başlangıcı olmayan"),
+    ("الآخر", "El-Âhir", "Sonu olmayan"),
+    ("الظاهر", "Ez-Zâhir", "Varlığı apaçık olan"),
+    ("الباطن", "El-Bâtın", "Zatının mahiyeti kavranamayan"),
+    ("الوالي", "El-Vâlî", "Bütün kâinatı idare eden"),
+    ("المتعالي", "El-Müteâlî", "Pek yüce, her şeyden üstün"),
+    ("البر", "El-Berr", "İyilik ve ihsanı bol"),
+    ("التواب", "Et-Tevvâb", "Tövbeleri kabul eden"),
+    ("المنتقم", "El-Müntakım", "Zalimleri cezalandıran"),
+    ("العفو", "El-Afüvv", "Affı çok olan"),
+    ("الرؤوف", "Er-Raûf", "Çok şefkatli"),
+    ("مالك الملك", "Mâlikü'l-Mülk", "Mülkün sahibi"),
+    ("ذو الجلال والإكرام", "Zü'l-Celâli ve'l-İkrâm", "Celal ve ikram sahibi"),
+    ("المقسط", "El-Muksit", "Adaletle hükmeden"),
+    ("الجامع", "El-Câmi'", "Dilediğini bir araya getiren"),
+    ("الغني", "El-Ganiyy", "Hiçbir şeye ihtiyacı olmayan, zengin olan"),
+    ("المغني", "El-Mugnî", "Dilediğini zengin eden"),
+    ("المانع", "El-Mâni'", "Dilediğini engelleyen, koruyan"),
+    ("الضار", "Ed-Dârr", "Hikmetiyle zarar veren"),
+    ("النافع", "En-Nâfi'", "Fayda veren"),
+    ("النور", "En-Nûr", "Kâinatı aydınlatan, hidayet nuru veren"),
+    ("الهادي", "El-Hâdî", "Hidayet veren, doğru yolu gösteren"),
+    ("البديع", "El-Bedî'", "Eşsiz yaratan"),
+    ("الباقي", "El-Bâkî", "Varlığı sonsuz olan"),
+    ("الوارث", "El-Vâris", "Her şeyin asıl sahibi"),
+    ("الرشيد", "Er-Reşîd", "Doğru yolu gösteren"),
+    ("الصبور", "Es-Sabûr", "Çok sabırlı"),
+]
+
+
+# ======================================================================
+# data/ibadet.py
+# ======================================================================
+"""Zikir, dua ve umre içerikleri. (Arapça, okunuş, anlam)"""
+
+# ---------- Zikirler ----------
+ZIKIRLER = [
+    ("Sübhânallah", "سبحان الله", "Sübhânallah", "Allah her türlü eksiklikten uzaktır.", 33),
+    ("Elhamdülillah", "الحمد لله", "Elhamdülillâh", "Hamd Allah'a mahsustur.", 33),
+    ("Allahu Ekber", "الله أكبر", "Allâhu Ekber", "Allah en büyüktür.", 33),
+    ("Lâ ilâhe illallah", "لا إله إلا الله", "Lâ ilâhe illallâh", "Allah'tan başka ilah yoktur.", 100),
+    ("Estağfirullah", "أستغفر الله", "Estağfirullâh", "Allah'tan bağışlanma dilerim.", 100),
+    ("Salavat", "اللهم صل على سيدنا محمد", "Allâhümme salli alâ seyyidinâ Muhammed", "Allah'ım, efendimiz Muhammed'e salât eyle.", 100),
+    ("Lâ havle", "لا حول ولا قوة إلا بالله", "Lâ havle ve lâ kuvvete illâ billâh", "Güç ve kuvvet ancak Allah'ladır.", 100),
+    ("Hasbünallah", "حسبنا الله ونعم الوكيل", "Hasbünallâhü ve ni'mel vekîl", "Allah bize yeter, O ne güzel vekildir.", 100),
+    ("Sübhânallahi ve bihamdih", "سبحان الله وبحمده سبحان الله العظيم", "Sübhânallâhi ve bihamdihî, sübhânallâhil azîm", "Allah'ı hamd ile tesbih ederim; yüce Allah eksikliklerden uzaktır.", 100),
+]
+
+TESBIHAT = (
+    "Namazdan sonra yaygın tesbihat: 33 Sübhânallah, 33 Elhamdülillah, 33 Allahu Ekber; "
+    "ardından 'Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr' ile 100'ü tamamlama."
+)
+
+# ---------- Günlük dualar ----------
+DUALAR = [
+    ("Uykudan uyanınca", "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور",
+     "Elhamdülillâhillezî ahyânâ ba'de mâ emâtenâ ve ileyhin-nüşûr.",
+     "Bizi öldürdükten sonra dirilten Allah'a hamd olsun. Dönüş O'nadır."),
+    ("Uyumadan önce", "باسمك اللهم أموت وأحيا",
+     "Bismikellâhümme emûtü ve ahyâ.",
+     "Allah'ım, senin adınla ölür (uyur), senin adınla dirilirim (uyanırım)."),
+    ("Yemekten önce", "بسم الله",
+     "Bismillâh.", "Allah'ın adıyla."),
+    ("Yemekten sonra", "الحمد لله الذي أطعمنا وسقانا وجعلنا مسلمين",
+     "Elhamdülillâhillezî et'amenâ ve sekânâ ve cealenâ müslimîn.",
+     "Bizi yediren, içiren ve Müslüman kılan Allah'a hamd olsun."),
+    ("Evden çıkarken", "بسم الله توكلت على الله لا حول ولا قوة إلا بالله",
+     "Bismillâhi tevekkeltü alallâh, lâ havle ve lâ kuvvete illâ billâh.",
+     "Allah'ın adıyla, Allah'a tevekkül ettim. Güç ve kuvvet ancak Allah'ladır."),
+    ("Dünya ve âhiret iyiliği için", "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار",
+     "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr.",
+     "Rabbimiz! Bize dünyada da iyilik ver, âhirette de iyilik ver ve bizi ateş azabından koru. (Bakara, 201)"),
+    ("İlim artması için", "رب زدني علما",
+     "Rabbi zidnî ilmâ.", "Rabbim! İlmimi artır. (Tâhâ, 114)"),
+    ("Sıkıntıda kolaylık için", "رب اشرح لي صدري ويسر لي أمري",
+     "Rabbişrah lî sadrî ve yessir lî emrî.",
+     "Rabbim! Gönlüme genişlik ver ve işimi kolaylaştır. (Tâhâ, 25-26)"),
+    ("Bağışlanma için", "ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين",
+     "Rabbenâ zalemnâ enfüsenâ ve in lem tagfir lenâ ve terhamnâ lenekûnenne minel hâsirîn.",
+     "Rabbimiz! Kendimize zulmettik. Bizi bağışlamaz ve bize merhamet etmezsen kesinlikle ziyana uğrayanlardan oluruz. (A'râf, 23)"),
+]
+
+# ---------- Umre ----------
+UMRE_ADIMLAR = [
+    ("İhram", "Miykat sınırına gelmeden ya da orada boy abdesti alınır, erkekler dikişsiz iki parça ihram giyer, kadınlar normal İslami kıyafetlerini giyer. İki rekât ihram namazı kılınır ve umre niyeti yapılır."),
+    ("Niyet ve Telbiye", "Umre niyeti edilir, ardından telbiye getirilir. Telbiye, Mescid-i Haram'a girene kadar sık sık tekrarlanır."),
+    ("Tavaf", "Hacer-i Esved hizasından başlayarak Kâbe'nin etrafında, Kâbe sol tarafta kalacak şekilde 7 şavt dönülür. Erkekler ilk üç şavtta omuzlarını açar ve hızlı yürür (remel), kalan dört şavtta normal yürür."),
+    ("Tavaf namazı", "Tavaf bitince, mümkünse Makam-ı İbrahim'in gerisinde (kalabalıksa uygun bir yerde) iki rekât tavaf namazı kılınır."),
+    ("Zemzem", "Doyuncaya kadar zemzem içilir ve dua edilir."),
+    ("Sa'y", "Safa tepesinden başlayıp Merve'de biten 7 gidiş-geliş yapılır. Yeşil işaretli bölümde erkekler hızlı yürür."),
+    ("Tıraş", "Erkekler saçlarını kısaltır veya tamamen kazıtır; kadınlar saçlarının ucundan bir parmak ucu kadarını keser. Böylece umre tamamlanır ve ihramdan çıkılır."),
+]
+
+TELBIYE = (
+    "لبيك اللهم لبيك لبيك لا شريك لك لبيك إن الحمد والنعمة لك والملك لا شريك لك",
+    "Lebbeyk, Allâhümme lebbeyk. Lebbeyke lâ şerîke leke lebbeyk. İnne'l-hamde ve'n-ni'mete leke ve'l-mülk. Lâ şerîke lek.",
+    "Buyur Allah'ım, emrine hazırım. Emrine hazırım, ortağın yoktur. Hamd de nimet de mülk de senindir. Senin ortağın yoktur.",
+)
+
+UMRE_NIYET = (
+    "اللهم إني أريد العمرة فيسرها لي وتقبلها مني",
+    "Allâhümme innî ürîdül-umrate fe yessirhâ lî ve tekabbelhâ minnî.",
+    "Allah'ım! Umre yapmak istiyorum. Onu bana kolaylaştır ve benden kabul buyur.",
+)
+
+TAVAF_DUALARI = [
+    ("Tavafa başlarken (Hacer-i Esved hizasında)", "بسم الله والله أكبر",
+     "Bismillâhi vallâhü ekber.", "Allah'ın adıyla. Allah en büyüktür."),
+    ("Rükn-i Yemânî ile Hacer-i Esved arasında",
+     "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار",
+     "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr.",
+     "Rabbimiz! Bize dünyada da iyilik ver, âhirette de iyilik ver ve bizi ateş azabından koru."),
+    ("Tavaf boyunca yaygın zikir", "سبحان الله والحمد لله ولا إله إلا الله والله أكبر ولا حول ولا قوة إلا بالله",
+     "Sübhânallâhi vel-hamdü lillâhi ve lâ ilâhe illallâhü vallâhü ekber ve lâ havle ve lâ kuvvete illâ billâh.",
+     "Allah eksikliklerden uzaktır, hamd Allah'a aittir, Allah'tan başka ilah yoktur, Allah en büyüktür, güç ve kuvvet ancak Allah'ladır."),
+    ("Salavat", "اللهم صل على سيدنا محمد وعلى آل سيدنا محمد",
+     "Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed.",
+     "Allah'ım, efendimiz Muhammed'e ve ailesine salât eyle."),
+    ("Zemzem içerken", "اللهم إني أسألك علما نافعا ورزقا واسعا وشفاء من كل داء",
+     "Allâhümme innî es'elüke ilmen nâfi'an ve rızkan vâsi'an ve şifâen min külli dâ'.",
+     "Allah'ım! Senden faydalı ilim, bol rızık ve her derde şifa isterim."),
+]
+
+TAVAF_NOT = (
+    "Tavafta her şavt için okunması şart olan sabit bir dua yoktur. Kişi bildiği dua, zikir ve "
+    "Kur'an ayetlerini, anladığı dilde kendi duasını okuyabilir. Yukarıdakiler yaygın olanlardır; "
+    "hacı/umre hocanızla ya da Diyanet rehberiyle kontrol etmeniz iyi olur."
+)
+
+SAY_DUALARI = [
+    ("Safa'ya yaklaşırken (Bakara, 158)", "إن الصفا والمروة من شعائر الله",
+     "İnnes-Safâ vel-Mervete min şeâirillâh.", "Safa ile Merve Allah'ın şiarlarındandır."),
+    ("Sa'ye başlarken", "أبدأ بما بدأ الله به",
+     "Ebdeü bimâ bede'allâhü bih.", "Allah'ın başladığı yerden (Safa'dan) başlıyorum."),
+    ("Safa ve Merve'de kıbleye dönüp (3 defa)",
+     "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير لا إله إلا الله وحده أنجز وعده ونصر عبده وهزم الأحزاب وحده",
+     "Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr. Lâ ilâhe illallâhü vahdeh, enceze va'dehû ve nasara abdehû ve hezemel-ahzâbe vahdeh.",
+     "Allah'tan başka ilah yoktur; tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır, O her şeye kadirdir. Sözünü yerine getirdi, kuluna yardım etti ve düşman birliklerini tek başına bozguna uğrattı."),
+    ("Yeşil işaretli bölümde yaygın dua", "رب اغفر وارحم إنك أنت الأعز الأكرم",
+     "Rabbiğfir verham inneke entel a'azzül ekrem.",
+     "Rabbim! Bağışla ve merhamet et. Sen şüphesiz en güçlü ve en cömert olansın."),
+]
+
+SAY_NOT = (
+    "Sa'y 7 şavttır: Safa → Merve 1, Merve → Safa 2. Safa'dan başlar, Merve'de biter. "
+    "Her şavt için sabit bir dua yoktur; dilediğiniz dua ve zikri okuyabilirsiniz."
+)
+
+UMRE_KONTROL = [
+    "Pasaport ve vize, uçak bileti",
+    "Aşı kartı ve sağlık raporu",
+    "İhram takımı (erkekler için 2 adet)",
+    "Rahat, kolay çıkan terlik veya ayakkabı",
+    "Kişisel ilaçlar",
+    "Güneş kremi ve şemsiye",
+    "Küçük bir dua ve zikir defteri",
+    "Doldurulabilir su şişesi",
+    "Küçük çanta (tavaf ve sa'y için)",
+    "Adaptör ve powerbank",
+    "Suudi riyali (nakit)",
+    "Ailenin telefon numaraları ve otel adresi",
+]
+
+d = SimpleNamespace(**{k: v for k, v in dict(globals()).items() if k.isupper()})
+
+
+# ======================================================================
+# data/rehber.py
+# ======================================================================
+"""Mekke ve Medine gezi rehberi. Koordinatlar yaklaşıktır, harita için kullanılır."""
+
+MEKKE = [
+    {"ad": "Mescid-i Haram ve Kâbe", "lat": 21.4225, "lon": 39.8262,
+     "not": "İslam'ın kıblesi. Umrede tavaf burada yapılır. Hacer-i Esved köşesi tavafın başlangıç noktasıdır.",
+     "ipucu": "Kalabalığın az olduğu saatler genelde sabah namazı sonrası ve öğle sıcağıdır."},
+    {"ad": "Makâm-ı İbrâhîm", "lat": 21.4224, "lon": 39.8263,
+     "not": "Hz. İbrahim'in Kâbe'yi inşa ederken üzerinde durduğu taşın bulunduğu yer. Tavaf namazı mümkünse arkasında kılınır.",
+     "ipucu": "Kalabalıkta namaz için başka bir uygun yer seçilebilir, mutlaka orada kılmak şart değildir."},
+    {"ad": "Zemzem Kuyusu", "lat": 21.4224, "lon": 39.8265,
+     "not": "Hz. Hacer ve İsmail'e ikram edilen mübarek su. Mescid içinde çeşmelerden içilebilir.",
+     "ipucu": "İçerken niyet edilir, doyuncaya kadar içilip dua edilir."},
+    {"ad": "Safa ve Merve (Mes'a)", "lat": 21.4237, "lon": 39.8277,
+     "not": "Sa'y burada yapılır. Mescid-i Haram'a bitişik kapalı ve klimalı bir galeridir.",
+     "ipucu": "Yürümekte zorlananlar için tekerlekli sandalye ve elektrikli araç hizmeti vardır."},
+    {"ad": "Cennetü'l-Muallâ", "lat": 21.4290, "lon": 39.8318,
+     "not": "Hz. Hatice başta olmak üzere Peygamber Efendimiz'in yakınlarının ve sahabenin medfun olduğu kabristan.",
+     "ipucu": "Ziyaret saatleri ve kuralları için güncel bilgi alın."},
+    {"ad": "Cebel-i Nur (Hira Mağarası)", "lat": 21.4574, "lon": 39.8579,
+     "not": "İlk vahyin geldiği Hira Mağarası'nın bulunduğu dağ. Tırmanışı zordur ve yaklaşık 1-2 saat sürer.",
+     "ipucu": "Sabah erken saatte, bol su ve rahat ayakkabıyla gidin. Dağa çıkmak ibadet değildir, ziyaret mahiyetindedir."},
+    {"ad": "Cebel-i Sevr", "lat": 21.3794, "lon": 39.8581,
+     "not": "Hicret sırasında Peygamber Efendimiz ile Hz. Ebû Bekir'in üç gün sığındığı mağaranın bulunduğu dağ.",
+     "ipucu": "Tırmanışı zordur. Taksiyle kısa ziyaret tercih edilebilir."},
+    {"ad": "Mina", "lat": 21.4133, "lon": 39.8893,
+     "not": "Hac günlerinde şeytan taşlama ve konaklama alanı. Umre mevsiminde sakindir.",
+     "ipucu": "Hac dışı zamanlarda genelde boştur."},
+    {"ad": "Müzdelife", "lat": 21.3880, "lon": 39.9370,
+     "not": "Haccın vakfe sonrası geceyi geçirilen mekânı. Hac ibadetinin bir parçasıdır.",
+     "ipucu": "Umre için ibadet yeri değildir, ziyaret edilebilir."},
+    {"ad": "Arafat", "lat": 21.3549, "lon": 39.9843,
+     "not": "Haccın en önemli rüknü olan vakfenin yapıldığı alan. Rahmet Dağı (Cebel-i Rahme) buradadır.",
+     "ipucu": "Umre sırasında vakfe yapılmaz; ziyaret amaçlı gidilebilir."},
+]
+
+MEDINE = [
+    {"ad": "Mescid-i Nebevî", "lat": 24.4672, "lon": 39.6111,
+     "not": "Peygamber Efendimiz'in kıldırdığı mescit. Burada kılınan namazın sevabı büyüktür.",
+     "ipucu": "Kadınlar ve erkekler için ayrı giriş ve ziyaret saatleri vardır, güncel bilgi alın."},
+    {"ad": "Ravza-i Mutahhara", "lat": 24.4672, "lon": 39.6112,
+     "not": "Peygamber Efendimiz'in kabri ile minberi arasındaki bölüm. 'Cennet bahçelerinden bir bahçe' olarak anılır.",
+     "ipucu": "Ravza ziyareti için Nusuk uygulamasından randevu gerekebilir."},
+    {"ad": "Cennetü'l-Bakî", "lat": 24.4673, "lon": 39.6137,
+     "not": "Mescid-i Nebevi'nin doğusunda, binlerce sahabenin ve Ehl-i Beyt'in medfun olduğu kabristan.",
+     "ipucu": "Giriş saatleri sınırlıdır. Erkekler ve kadınlar farklı zamanlarda ziyaret eder."},
+    {"ad": "Kubâ Mescidi", "lat": 24.4394, "lon": 39.6170,
+     "not": "İslam'ın ilk mescididir. Hicret sırasında Peygamber Efendimiz inşasına katılmıştır.",
+     "ipucu": "Evinde abdest alıp burada iki rekât namaz kılmanın sevabı büyüktür."},
+    {"ad": "Kıbleteyn Mescidi", "lat": 24.4849, "lon": 39.5786,
+     "not": "Kıble'nin Kudüs'ten Kâbe'ye çevrildiği ayetin nazil olduğu mescit.",
+     "ipucu": "Kısa bir ziyaret yeterlidir."},
+    {"ad": "Uhud Dağı ve Şehitliği", "lat": 24.5036, "lon": 39.6120,
+     "not": "Uhud Savaşı'nın yapıldığı yer. Hz. Hamza başta olmak üzere 70 şehidin medfun olduğu şehitlik buradadır.",
+     "ipucu": "Şehitliği ziyaret edip Fatiha okunabilir."},
+    {"ad": "Yedi Mescitler (Mesâcid-i Seb'a)", "lat": 24.4800, "lon": 39.5980,
+     "not": "Hendek Savaşı sırasında Müslümanların savunma yaptığı bölgedeki mescitler.",
+     "ipucu": "Bölge şu an yenilenmiştir. Gidilecekse güncel bilgi alın."},
+    {"ad": "Mescid-i Mikat (Zülhuleyfe, Ebyâr-ı Ali)", "lat": 24.4135, "lon": 39.5440,
+     "not": "Medine'den Mekke'ye umre için gidenlerin ihrama girdiği mikat yeri.",
+     "ipucu": "Medine'de kalıp sonra Mekke'ye gidecekseniz ihramı buradan alırsınız."},
+]
+
+ADAB = {
+    "mekke": [
+        "Kâbe'yi ilk gördüğünüzde dua edin; bu dualar kabul edilen anlardandır.",
+        "Tavaf ve sa'y esnasında kalabalıkta kimseyi itmeyin ve sabırlı olun.",
+        "Sıcak mevsimde sık sık zemzem içip su ihtiyacınızı giderin.",
+        "Mescid-i Haram içinde fotoğraf ve selfie çekimi yasak olabilir veya ibadeti engelleyebilir; kurallara uyun.",
+        "Namaz vakitlerinde tavaf alanı kapanabilir; plana namaz saatlerini dâhil edin.",
+        "Otelinizin Haram'a mesafesini ve yürüyüş yolunu önceden öğrenin.",
+        "Yaşlı ve hasta yakınlarınız için tekerlekli sandalye hizmetini önceden araştırın.",
+    ],
+    "medine": [
+        "Medine ziyaretinde asıl niyet Mescid-i Nebevi'de ibadet etmek ve Peygamber Efendimiz'i ziyaret etmektir.",
+        "Ravza ve Peygamber Efendimiz'in kabri yanında alçak sesle konuşun, itişmeyin.",
+        "Ziyaret sırasında selam verin: 'es-Selâmü aleyke yâ Resûlallâh'.",
+        "Kubâ Mescidi'nde iki rekât namaz kılmak müstehaptır.",
+        "Hurma ve Medine'ye özgü hediyelik eşya için çarşıda pazarlık yapabilirsiniz.",
+        "Ziyaret saatleri ve randevu kuralları sık değişir; Nusuk uygulamasından güncel bilgi alın.",
+    ],
+}
+
+
+# ======================================================================
+# data/kuran.py
+# ======================================================================
+"""Cüz başlangıçları ve ezber için kısa sureler."""
+
+# (cüz no, başlangıç sure adı, sure no, ayet no)
+CUZLER = [
+    (1, "Fâtiha", 1, 1), (2, "Bakara", 2, 142), (3, "Bakara", 2, 253),
+    (4, "Âl-i İmrân", 3, 93), (5, "Nisâ", 4, 24), (6, "Nisâ", 4, 148),
+    (7, "Mâide", 5, 82), (8, "En'âm", 6, 111), (9, "A'râf", 7, 88),
+    (10, "Enfâl", 8, 41), (11, "Tevbe", 9, 93), (12, "Hûd", 11, 6),
+    (13, "Yûsuf", 12, 53), (14, "Hicr", 15, 1), (15, "İsrâ", 17, 1),
+    (16, "Kehf", 18, 75), (17, "Enbiyâ", 21, 1), (18, "Mü'minûn", 23, 1),
+    (19, "Furkân", 25, 21), (20, "Neml", 27, 56), (21, "Ankebût", 29, 46),
+    (22, "Ahzâb", 33, 31), (23, "Yâsîn", 36, 28), (24, "Zümer", 39, 32),
+    (25, "Fussilet", 41, 47), (26, "Ahkâf", 46, 1), (27, "Zâriyât", 51, 31),
+    (28, "Mücâdele", 58, 1), (29, "Mülk", 67, 1), (30, "Nebe'", 78, 1),
+]
+
+# ezber için kısa sureler: sure no -> ad
+KISA_SURELER = {
+    1: "Fâtiha", 112: "İhlâs", 113: "Felak", 114: "Nâs", 108: "Kevser",
+    110: "Nasr", 109: "Kâfirûn", 111: "Tebbet", 107: "Mâûn", 106: "Kureyş",
+    105: "Fîl", 104: "Hümeze", 103: "Asr", 102: "Tekâsür", 101: "Kâria",
+    100: "Âdiyât", 99: "Zilzâl", 98: "Beyyine", 97: "Kadir", 96: "Alak",
+    95: "Tîn", 94: "İnşirâh", 93: "Duhâ", 92: "Leyl", 91: "Şems",
+    90: "Beled", 89: "Fecr", 36: "Yâsîn (ilk ayetler)",
+}
+
+
+# ======================================================================
+# modules/ayetler.py
+# ======================================================================
+"""Ayet gösterimi (ortak). Metin ve meal api.alquran.cloud'dan, ses Mişarî Râşid el-Afâsî."""
+
+
+BESMELE = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+EDITIONS = "quran-uthmani,tr.diyanet,ar.alafasy"
+
+
+def _ayet_karti(ar, tr, audio_url, sure_no, ayet_no, ayet_in_sure):
+    with st.container(border=True):
+        metin = strip_bismillah(ar["text"], sure_no, ayet_in_sure)
+        arabic(metin, 2.0)
+        st.markdown(f"**{sure_no}:{ayet_in_sure}** — {tr['text']}")
+        if audio_url:
+            st.audio(audio_url)
+
+
+def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay"):
+    """Üç ayet listesini sayfalayarak gösterir."""
+    toplam = len(ayetler_ar)
+    sayfa_sayisi = max(1, (toplam + sayfa_boyutu - 1) // sayfa_boyutu)
+    sayfa = st.number_input("Sayfa", 1, sayfa_sayisi, 1, key=f"{key}_sayfa") if sayfa_sayisi > 1 else 1
+    st.caption(f"{toplam} ayet · sayfa {sayfa}/{sayfa_sayisi}")
+    bas = (sayfa - 1) * sayfa_boyutu
+    for a, t, s in zip(ayetler_ar[bas:bas + sayfa_boyutu], ayetler_tr[bas:bas + sayfa_boyutu], ayetler_ses[bas:bas + sayfa_boyutu]):
+        sure_no = a["surah"]["number"]
+        ayet_no = a["numberInSurah"]
+        if ayet_no == 1 and sure_no not in (1, 9):
+            st.markdown(
+                f"<div style='text-align:center;margin-top:8px'><b>{a['surah']['englishName']}</b> Sûresi</div>",
+                unsafe_allow_html=True,
+            )
+            arabic(BESMELE, 1.8, center=True)
+        _ayet_karti(a, t, s.get("audio"), sure_no, a["number"], ayet_no)
+
+
+# ======================================================================
+# modules/elifba.py
+# ======================================================================
+def _harf_karti(h):
+    harf, ad, ses, kalin, ipucu = h
+    a, b, c, d = sekiller(harf)
+    with st.container(border=True):
+        st.markdown(f'<div class="ar" style="font-size:3.2rem;text-align:center">{harf}</div>', unsafe_allow_html=True)
+        st.markdown(f"<div style='text-align:center'><b>{ad}</b> · <code>{ses}</code></div>", unsafe_allow_html=True)
+        st.markdown(
+            f'<div class="ar" style="font-size:1.6rem;text-align:center;direction:rtl">{d} &nbsp; {c} &nbsp; {b} &nbsp; {a}</div>',
+            unsafe_allow_html=True,
+        )
+        st.caption("sonda · ortada · başta · ayrı")
+        if ipucu:
+            with st.expander("Okuyuş ipucu"):
+                st.write(ipucu)
+
+
+def _harfler():
+    st.write("28 harfin adı, sesi ve yazılış şekillerine bakın. Bazı harfler (ا د ذ ر ز و) kendinden sonraki harfe bağlanmaz.")
+    for i in range(0, len(HARFLER), 4):
+        cols = st.columns(4)
+        for col, h in zip(cols, HARFLER[i:i + 4]):
+            with col:
+                _harf_karti(h)
+
+
+def _harekeler():
+    st.write("Harekeler, harfin nasıl okunacağını gösteren işaretlerdir.")
+    rows = []
+    for isaret, ad, ok, ac in HAREKELER:
+        rows.append(f"| ب{isaret} | {ad} | {ok} | {ac} |")
+    st.markdown("| Örnek | Ad | Okunuş | Açıklama |\n|---|---|---|---|\n" + "\n".join(rows))
+    st.divider()
+    st.subheader("Harekeli okuma")
+    secenek = [h for h in HARFLER if h[0] != "ا"]
+    ad = st.selectbox("Harf seçin", [f"{h[0]}  {h[1]}" for h in secenek])
+    h = secenek[[f"{x[0]}  {x[1]}" for x in secenek].index(ad)]
+    harf, hadi, ses, kalin, _ = h
+    sesliler = ("a", "ı", "u") if kalin else ("e", "i", "u")
+    cols = st.columns(3)
+    for col, (isaret, ad2), sesli in zip(cols, [("َ", "Üstün"), ("ِ", "Esre"), ("ُ", "Ötre")], sesliler):
+        with col, st.container(border=True):
+            st.markdown(f'<div class="ar" style="font-size:3rem;text-align:center">{harf}{isaret}</div>', unsafe_allow_html=True)
+            st.markdown(f"<div style='text-align:center'>{ad2}: <b>{ses}{sesli}</b></div>", unsafe_allow_html=True)
+    st.caption("Okunuşlar Türkçe harflerle yaklaşıktır; tam telaffuz için bir hocadan dinlemeniz önerilir.")
+
+
+def _yeni_soru():
+    ss = st.session_state
+    ss.eq_harf = random.choice(HARFLER)
+    ss.eq_sekil = random.randint(0, 3)
+    dogru = ss.eq_harf[1]
+    yanlis = random.sample([h[1] for h in HARFLER if h[1] != dogru], 3)
+    secenek = yanlis + [dogru]
+    random.shuffle(secenek)
+    ss.eq_secenek = secenek
+    ss.eq_kontrol = False
+    ss.eq_n = ss.get("eq_n", 0) + 1
+
+
+def _alistirma():
+    ss = st.session_state
+    ss.setdefault("eq_dogru", 0)
+    ss.setdefault("eq_toplam", 0)
+    if "eq_harf" not in ss:
+        _yeni_soru()
+
+    en_iyi = get_prog("elifba_en_iyi", 0)
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Doğru", ss.eq_dogru)
+    c2.metric("Toplam", ss.eq_toplam)
+    c3.metric("En iyi seri skoru", en_iyi)
+
+    harf = ss.eq_harf
+    gosterim = sekiller(harf[0])[ss.eq_sekil]
+    sekil_ad = ["Ayrı", "Başta", "Ortada", "Sonda"][ss.eq_sekil]
+    st.markdown(f'<div class="ar" style="font-size:5rem;text-align:center">{gosterim}</div>', unsafe_allow_html=True)
+    st.markdown(f"<div style='text-align:center'>Yazılış şekli: {sekil_ad}</div>", unsafe_allow_html=True)
+
+    secim = st.radio("Bu harfin adı nedir?", ss.eq_secenek, index=None, key=f"eq_radio_{ss.eq_n}")
+    if not ss.eq_kontrol:
+        if st.button("Kontrol et", disabled=secim is None):
+            ss.eq_kontrol = True
+            ss.eq_toplam += 1
+            if secim == harf[1]:
+                ss.eq_dogru += 1
+                ss.eq_sonuc = True
+                if ss.eq_dogru > en_iyi:
+                    set_prog("elifba_en_iyi", ss.eq_dogru)
+            else:
+                ss.eq_sonuc = False
+            st.rerun()
+    else:
+        if ss.eq_sonuc:
+            st.success("Doğru! 🎉")
+        else:
+            st.error(f"Yanlış. Doğru cevap: {harf[1]}")
+        if st.button("Sonraki soru"):
+            _yeni_soru()
+            st.rerun()
+    if st.button("Skoru sıfırla"):
+        ss.eq_dogru = 0
+        ss.eq_toplam = 0
+        _yeni_soru()
+        st.rerun()
+
+
+def render_elifba():
+    st.title("🔤 Elifba")
+    t1, t2, t3 = st.tabs(["Harfler", "Harekeler", "Alıştırma"])
+    with t1:
+        _harfler()
+    with t2:
+        _harekeler()
+    with t3:
+        _alistirma()
+
+
+# ======================================================================
+# modules/cuzler.py
+# ======================================================================
+def render_cuzler():
+    st.title("📖 Kur'an Cüzler")
+    okunan = set(get_prog("hatim", []))
+
+    st.write("30 cüzü okuyabilir, ayetleri Diyanet mealiyle ve Mişarî Râşid el-Afâsî sesiyle dinleyebilirsiniz.")
+    secenekler = [f"{n}. Cüz — {ad} {ay}" for n, ad, _, ay in CUZLER]
+    secim = st.selectbox("Cüz seçin", secenekler, index=0)
+    no = secenekler.index(secim) + 1
+    _, ad, sure_no, ayet_no = CUZLER[no - 1]
+
+    c1, c2 = st.columns([3, 1])
+    c1.info(f"{no}. cüz **{ad} Sûresi, {ayet_no}. ayet** ile başlar.")
+    isaretli = c2.checkbox("Okudum", value=no in okunan, key=f"cuz_okudum_{no}")
+    if isaretli and no not in okunan:
+        okunan.add(no)
+        set_prog("hatim", sorted(okunan))
+    elif not isaretli and no in okunan:
+        okunan.discard(no)
+        set_prog("hatim", sorted(okunan))
+
+    try:
+        with st.spinner("Cüz yükleniyor..."):
+            veri = api_get(f"/juz/{no}/editions/{EDITIONS}")
+        ar, tr, ses = (v["ayahs"] for v in veri)
+    except Exception:
+        st.error("Cüz yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.")
+        return
+
+    ayet_listesi(ar, tr, ses, sayfa_boyutu=10, key=f"cuz{no}")
+
+
+# ======================================================================
+# modules/namaz.py
+# ======================================================================
+ILLER = [
+    "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Aksaray", "Amasya", "Ankara", "Antalya", "Ardahan", "Artvin",
+    "Aydın", "Balıkesir", "Bartın", "Batman", "Bayburt", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa",
+    "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Düzce", "Edirne", "Elazığ", "Erzincan", "Erzurum",
+    "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkâri", "Hatay", "Iğdır", "Isparta", "İstanbul", "İzmir",
+    "Kahramanmaraş", "Karabük", "Karaman", "Kars", "Kastamonu", "Kayseri", "Kilis", "Kırıkkale", "Kırklareli",
+    "Kırşehir", "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Mardin", "Mersin", "Muğla", "Muş", "Nevşehir",
+    "Niğde", "Ordu", "Osmaniye", "Rize", "Sakarya", "Samsun", "Şanlıurfa", "Siirt", "Sinop", "Sivas", "Şırnak",
+    "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak",
+]
+
+VAKITLER = [("Fajr", "İmsak"), ("Sunrise", "Güneş"), ("Dhuhr", "Öğle"), ("Asr", "İkindi"), ("Maghrib", "Akşam"), ("Isha", "Yatsı")]
+
+# aladhan API için şehir adlarının Latin harfli karşılığı
+_TR = str.maketrans("ÇĞİÖŞÜçğıöşüÂâÎîÛû", "CGIOSUcgiosuAaIiUu")
+
+
+def _latin(s: str) -> str:
+    return s.translate(_TR)
+
+
+def _vakitler(sehir: str, ulke: str):
+    return get_json(
+        "https://api.aladhan.com/v1/timingsByCity",
+        (("city", _latin(sehir)), ("country", ulke), ("method", "13")),
+    )["data"]
+
+
+def render_namaz():
+    st.title("🕌 Namaz Vakitleri")
+    st.caption("Vakitler Aladhan servisinden, Diyanet hesaplama yöntemiyle alınır. Resmî vakitler için Diyanet'i esas alın.")
+
+    c1, c2 = st.columns([1, 2])
+    mod = c1.radio("Konum", ["Türkiye", "Diğer"], horizontal=True)
+    if mod == "Türkiye":
+        sehir = c2.selectbox("İl", ILLER, index=ILLER.index(get_prog("sehir", "İstanbul")))
+        ulke = "Turkey"
+    else:
+        sehir = c2.text_input("Şehir (Latin harflerle)", "Mecca")
+        ulke = st.text_input("Ülke (İngilizce)", "Saudi Arabia")
+    if mod == "Türkiye" and sehir != get_prog("sehir"):
+        set_prog("sehir", sehir)
+
+    try:
+        veri = _vakitler(sehir, ulke)
+    except Exception:
+        st.error("Vakitler alınamadı. Şehir adını kontrol edin veya internet bağlantınızı yenileyin.")
+        return
+
+    t = veri["timings"]
+    tz = ZoneInfo(veri["meta"]["timezone"])
+    simdi = datetime.now(tz)
+    miladi = veri["date"]["gregorian"]["date"]
+    hicri = veri["date"]["hijri"]
+    st.subheader(f"{sehir} · {miladi}")
+    st.caption(f"Hicrî: {hicri['day']} {hicri['month']['en']} {hicri['year']}")
+
+    zamanlar = []
+    for anahtar, ad in VAKITLER:
+        s, d = (int(x) for x in t[anahtar].split(" ")[0].split(":"))
+        zamanlar.append((ad, simdi.replace(hour=s, minute=d, second=0, microsecond=0)))
+
+    siradaki = next(((ad, z) for ad, z in zamanlar if z > simdi), None)
+    if siradaki is None:
+        siradaki = (zamanlar[0][0], zamanlar[0][1] + timedelta(days=1))
+    kalan = siradaki[1] - simdi
+    saat, dk = divmod(int(kalan.total_seconds()) // 60, 60)
+    st.success(f"Sıradaki vakit: **{siradaki[0]}** ({siradaki[1].strftime('%H:%M')}) · {saat} saat {dk} dakika kaldı")
+
+    cols = st.columns(6)
+    for col, (ad, z) in zip(cols, zamanlar):
+        with col, st.container(border=True):
+            st.markdown(f"<div style='text-align:center'>{ad}<br><b style='font-size:1.4rem'>{z.strftime('%H:%M')}</b></div>", unsafe_allow_html=True)
+
+
+# ======================================================================
+# modules/esma.py
+# ======================================================================
+def render_esma():
+    st.title("✨ Esmâ-ül Hüsnâ")
+    st.write("Allah'ın 99 güzel ismini öğrenin, ezberleyin ve kendinizi test edin.")
+    ezber = set(get_prog("esma_ezber", []))
+    st.progress(len(ezber) / len(ESMA), text=f"Ezberlenen: {len(ezber)}/{len(ESMA)}")
+
+    t1, t2, t3 = st.tabs(["Tümü", "Kartlarla çalış", "Test"])
+
+    with t1:
+        ara = st.text_input("Ara (okunuş veya anlam)")
+        for i, (ar, ok, an) in enumerate(ESMA, 1):
+            if ara and ara.lower() not in (ok + an).lower():
+                continue
+            with st.container(border=True):
+                a, b = st.columns([1, 3])
+                with a:
+                    arabic(ar, 2.0, center=True)
+                with b:
+                    st.markdown(f"**{i}. {ok}**")
+                    st.write(an)
+                if st.checkbox("Ezberledim", value=i in ezber, key=f"esma_e_{i}"):
+                    ezber.add(i)
+                else:
+                    ezber.discard(i)
+        if ezber != set(get_prog("esma_ezber", [])):
+            set_prog("esma_ezber", sorted(ezber))
+
+    with t2:
+        ss = st.session_state
+        ss.setdefault("esma_kart", 0)
+        ss.setdefault("esma_acik", False)
+        ar, ok, an = ESMA[ss.esma_kart]
+        with st.container(border=True):
+            st.markdown(f"<div style='text-align:center'>{ss.esma_kart + 1} / {len(ESMA)}</div>", unsafe_allow_html=True)
+            arabic(ar, 4.0, center=True)
+            if ss.esma_acik:
+                st.markdown(f"<h3 style='text-align:center'>{ok}</h3>", unsafe_allow_html=True)
+                st.markdown(f"<div style='text-align:center'>{an}</div>", unsafe_allow_html=True)
+        c1, c2, c3 = st.columns(3)
+        if c1.button("◀ Önceki", use_container_width=True):
+            ss.esma_kart = (ss.esma_kart - 1) % len(ESMA)
+            ss.esma_acik = False
+            st.rerun()
+        if c2.button("Cevabı göster", use_container_width=True):
+            ss.esma_acik = not ss.esma_acik
+            st.rerun()
+        if c3.button("Sonraki ▶", use_container_width=True):
+            ss.esma_kart = (ss.esma_kart + 1) % len(ESMA)
+            ss.esma_acik = False
+            st.rerun()
+
+    with t3:
+        ss = st.session_state
+        if "esma_q" not in ss:
+            ss.esma_q = random.randrange(len(ESMA))
+            ss.esma_n = 0
+            ss.esma_kontrol = False
+            ss.esma_dogru = 0
+            ss.esma_toplam = 0
+        dogru = ESMA[ss.esma_q]
+        rnd = random.Random(ss.esma_q * 1000 + ss.esma_n)
+        yanlis = rnd.sample([e for e in ESMA if e is not dogru], 3)
+        secenek = [e[1] for e in yanlis] + [dogru[1]]
+        rnd.shuffle(secenek)
+        st.metric("Skor", f"{ss.esma_dogru}/{ss.esma_toplam}")
+        arabic(dogru[0], 3.5, center=True)
+        secim = st.radio("Okunuşu hangisi?", secenek, index=None, key=f"esma_r_{ss.esma_q}_{ss.esma_n}")
+        if not ss.esma_kontrol:
+            if st.button("Kontrol et", disabled=secim is None, key="esma_kontrol_btn"):
+                ss.esma_kontrol = True
+                ss.esma_toplam += 1
+                ss.esma_sonuc = secim == dogru[1]
+                ss.esma_dogru += int(ss.esma_sonuc)
+                st.rerun()
+        else:
+            if ss.esma_sonuc:
+                st.success(f"Doğru! {dogru[1]}: {dogru[2]}")
+            else:
+                st.error(f"Yanlış. Doğrusu {dogru[1]}: {dogru[2]}")
+            if st.button("Sonraki soru", key="esma_sonraki"):
+                ss.esma_q = random.randrange(len(ESMA))
+                ss.esma_n += 1
+                ss.esma_kontrol = False
+                st.rerun()
+
+
+# ======================================================================
+# modules/zikir.py
+# ======================================================================
+def _sayaclar() -> dict:
+    return get_prog("zikir", {})
+
+
+def render_zikir():
+    st.title("📿 Günlük Zikir")
+    st.caption("Sayaç her gün sıfırdan başlar. Dünkü sayılarınız geçmişte saklanır.")
+
+    gun = today()
+    veri = _sayaclar()
+    bugun = veri.get(gun, {})
+
+    adlar = [z[0] for z in ZIKIRLER]
+    secim = st.selectbox("Zikir seçin", adlar)
+    ad, ar, ok, an, hedef = ZIKIRLER[adlar.index(secim)]
+
+    with st.container(border=True):
+        arabic(ar, 2.6, center=True)
+        st.markdown(f"<div style='text-align:center'><i>{ok}</i><br>{an}</div>", unsafe_allow_html=True)
+
+    hedef = st.number_input("Hedef", 1, 10000, hedef, step=1, key=f"hedef_{ad}")
+    sayi = bugun.get(ad, 0)
+    st.markdown(
+        f"<div style='text-align:center;font-size:4.5rem;font-weight:800'>{sayi}</div>"
+        f"<div style='text-align:center;color:gray'>hedef {hedef}</div>",
+        unsafe_allow_html=True,
+    )
+    st.progress(min(sayi / hedef, 1.0))
+    if sayi >= hedef:
+        st.success("Hedefe ulaştınız, Allah kabul etsin! 🤲")
+
+    c1, c2, c3 = st.columns([3, 1, 1])
+    if c1.button("＋ 1", use_container_width=True, type="primary"):
+        bugun[ad] = sayi + 1
+        veri[gun] = bugun
+        set_prog("zikir", veri)
+        st.rerun()
+    if c2.button("−1", use_container_width=True) and sayi > 0:
+        bugun[ad] = sayi - 1
+        veri[gun] = bugun
+        set_prog("zikir", veri)
+        st.rerun()
+    if c3.button("Sıfırla", use_container_width=True):
+        bugun[ad] = 0
+        veri[gun] = bugun
+        set_prog("zikir", veri)
+        st.rerun()
+
+    st.divider()
+    st.subheader("Bugünün özeti")
+    if bugun:
+        st.table({"Zikir": list(bugun.keys()), "Sayı": list(bugun.values())})
+    else:
+        st.write("Bugün henüz zikir yapılmadı.")
+    st.info(TESBIHAT)
+
+
+# ======================================================================
+# modules/umre.py
+# ======================================================================
+def render_umre():
+    st.title("🕋 Umre Rehberi")
+    st.caption("Genel bilgilendirme amaçlıdır. Fıkhî ayrıntılar için Diyanet'e ve kafile rehberinize danışın.")
+    t1, t2, t3, t4, t5 = st.tabs(["Adım adım", "Niyet ve Telbiye", "Tavaf Duaları", "Sa'y Duaları", "Hazırlık listesi"])
+
+    with t1:
+        for i, (baslik, metin) in enumerate(d.UMRE_ADIMLAR, 1):
+            with st.container(border=True):
+                st.markdown(f"**{i}. {baslik}**")
+                st.write(metin)
+
+    with t2:
+        dua_block("Umre niyeti", *d.UMRE_NIYET)
+        dua_block("Telbiye", *d.TELBIYE)
+
+    with t3:
+        for baslik, ar, ok, an in d.TAVAF_DUALARI:
+            dua_block(baslik, ar, ok, an)
+        st.info(d.TAVAF_NOT)
+
+    with t4:
+        for baslik, ar, ok, an in d.SAY_DUALARI:
+            dua_block(baslik, ar, ok, an)
+        st.info(d.SAY_NOT)
+
+    with t5:
+        isaretli = set(get_prog("umre_hazirlik", []))
+        yeni = set()
+        for i, madde in enumerate(d.UMRE_KONTROL):
+            if st.checkbox(madde, value=i in isaretli, key=f"umre_k_{i}"):
+                yeni.add(i)
+        if yeni != isaretli:
+            set_prog("umre_hazirlik", sorted(yeni))
+        st.progress(len(yeni) / len(d.UMRE_KONTROL), text=f"{len(yeni)}/{len(d.UMRE_KONTROL)} hazır")
+
+
+# ======================================================================
+# modules/rehber.py
+# ======================================================================
+"""Mekke ve Medine gezi rehberi sayfaları."""
+
+
+
+def _sayfa(baslik: str, yerler: list, adab_anahtar: str):
+    st.title(baslik)
+    st.caption("Harita konumları yaklaşıktır. Ziyaret saatleri ve kurallar değişebilir, gitmeden önce güncel bilgi alın.")
+    t1, t2, t3 = st.tabs(["Gezilecek yerler", "Harita", "Adab ve ipuçları"])
+    with t1:
+        for y in yerler:
+            with st.expander(y["ad"]):
+                st.write(y["not"])
+                st.info(f"İpucu: {y['ipucu']}")
+    with t2:
+        st.map(pd.DataFrame(yerler)[["lat", "lon"]], zoom=11 if adab_anahtar == "mekke" else 11)
+        st.table({"Yer": [y["ad"] for y in yerler]})
+    with t3:
+        for m in ADAB[adab_anahtar]:
+            st.markdown(f"- {m}")
+
+
+def render_mekke():
+    _sayfa("🕋 Mekke Gezi Rehberi", MEKKE, "mekke")
+
+
+def render_medine():
+    _sayfa("🌴 Medine Gezi Rehberi", MEDINE, "medine")
+
+
+# ======================================================================
+# modules/dualar.py
+# ======================================================================
+def render_dualar():
+    st.title("🤲 Günlük Dualar")
+    st.write("Günlük hayatta sık okunan dualar. Arapçasını, okunuşunu ve anlamını birlikte öğrenin.")
+    ara = st.text_input("Ara")
+    for baslik, ar, ok, an in DUALAR:
+        if ara and ara.lower() not in (baslik + ok + an).lower():
+            continue
+        dua_block(baslik, ar, ok, an)
+
+
+# ======================================================================
+# modules/sureler.py
+# ======================================================================
+def render_sureler():
+    st.title("🌙 Kısa Sûreler")
+    st.write("Namazda okunan ve ezberlenen sûreleri meal ve sesle öğrenin. Ayetleri tek tek dinleyip tekrar edin.")
+
+    secenekler = [f"{ad} ({no})" for no, ad in KISA_SURELER.items()]
+    numaralar = list(KISA_SURELER.keys())
+    secim = st.selectbox("Sûre seçin", secenekler)
+    no = numaralar[secenekler.index(secim)]
+
+    ezber = set(get_prog("ezber", []))
+    ezberlendi = st.checkbox("Ezberledim", value=no in ezber, key=f"ezber_{no}")
+    if ezberlendi and no not in ezber:
+        ezber.add(no)
+        set_prog("ezber", sorted(ezber))
+    elif not ezberlendi and no in ezber:
+        ezber.discard(no)
+        set_prog("ezber", sorted(ezber))
+    st.progress(len(ezber) / len(KISA_SURELER), text=f"Ezberlenen sûre: {len(ezber)}/{len(KISA_SURELER)}")
+
+    try:
+        with st.spinner("Sûre yükleniyor..."):
+            veri = api_get(f"/surah/{no}/editions/{EDITIONS}")
+        ar, tr, ses = (v["ayahs"] for v in veri)
+        sure = veri[0]
+    except Exception:
+        st.error("Sûre yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.")
+        return
+
+    # sure bilgisini ayetlere ekle (ortak fonksiyon için)
+    for a in ar:
+        a["surah"] = {"number": sure["number"], "englishName": sure["englishName"]}
+    if no == 36:
+        ar, tr, ses = ar[:12], tr[:12], ses[:12]
+    ayet_listesi(ar, tr, ses, sayfa_boyutu=8, key=f"sure{no}")
+
+
+# ======================================================================
+# modules/kible.py
+# ======================================================================
+KABE = (21.4225, 39.8262)
+
+SEHIRLER = {
+    "İstanbul": (41.0082, 28.9784), "Ankara": (39.9334, 32.8597), "İzmir": (38.4237, 27.1428),
+    "Bursa": (40.1885, 29.0610), "Antalya": (36.8969, 30.7133), "Konya": (37.8746, 32.4932),
+    "Adana": (37.0000, 35.3213), "Gaziantep": (37.0662, 37.3833), "Kayseri": (38.7312, 35.4787),
+    "Trabzon": (41.0027, 39.7168), "Erzurum": (39.9000, 41.2700), "Diyarbakır": (37.9144, 40.2306),
+    "Samsun": (41.2867, 36.3300), "Van": (38.4891, 43.4089), "Edirne": (41.6771, 26.5557),
+    "Mekke": (21.3891, 39.8579), "Medine": (24.4709, 39.6122),
+}
+
+
+def kible_acisi(lat, lon):
+    f1, f2 = radians(lat), radians(KABE[0])
+    dl = radians(KABE[1] - lon)
+    y = sin(dl) * cos(f2)
+    x = cos(f1) * sin(f2) - sin(f1) * cos(f2) * cos(dl)
+    aci = (degrees(atan2(y, x)) + 360) % 360
+    a = sin((f2 - f1) / 2) ** 2 + cos(f1) * cos(f2) * sin(dl / 2) ** 2
+    mesafe = 2 * 6371 * asin(sqrt(a))
+    return aci, mesafe
+
+
+def _yon(aci):
+    adlar = ["Kuzey", "Kuzeydoğu", "Doğu", "Güneydoğu", "Güney", "Güneybatı", "Batı", "Kuzeybatı"]
+    return adlar[int((aci + 22.5) // 45) % 8]
+
+
+def render_kible():
+    st.title("🧭 Kıble Yönü")
+    st.write("Bulunduğunuz yerden Kâbe'ye olan yönü hesaplayın. Telefon pusulanızla birlikte kullanabilirsiniz.")
+    mod = st.radio("Konum", ["Şehir seç", "Koordinat gir"], horizontal=True)
+    if mod == "Şehir seç":
+        sehir = st.selectbox("Şehir", list(SEHIRLER), index=0)
+        lat, lon = SEHIRLER[sehir]
+    else:
+        c1, c2 = st.columns(2)
+        lat = c1.number_input("Enlem", -90.0, 90.0, 41.0082, format="%.4f")
+        lon = c2.number_input("Boylam", -180.0, 180.0, 28.9784, format="%.4f")
+    aci, mesafe = kible_acisi(lat, lon)
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Kıble açısı", f"{aci:.1f}°")
+    c2.metric("Yön", _yon(aci))
+    c3.metric("Kâbe'ye mesafe", f"{mesafe:,.0f} km".replace(",", "."))
+    st.markdown(
+        f"""
+<div style="display:flex;justify-content:center;margin:16px 0">
+  <div style="width:240px;height:240px;border-radius:50%;border:6px solid #1b7f5a;position:relative;display:grid;place-items:center">
+    <span style="position:absolute;top:6px;font-weight:700">K</span>
+    <span style="position:absolute;bottom:6px;font-weight:700">G</span>
+    <span style="position:absolute;left:10px;font-weight:700">B</span>
+    <span style="position:absolute;right:10px;font-weight:700">D</span>
+    <div style="width:0;height:0;transform:rotate({aci}deg);position:relative">
+      <div style="position:absolute;left:-6px;top:-100px;width:12px;height:100px;background:#1b7f5a;border-radius:6px 6px 0 0"></div>
+      <div style="position:absolute;left:-14px;top:-114px;border:14px solid transparent;border-bottom:22px solid #1b7f5a;border-top:0"></div>
+    </div>
+  </div>
+</div>
+<div style="text-align:center">Okun ucu, kuzeyden saat yönünde <b>{aci:.1f}°</b> kıble yönünü gösterir.</div>
+""",
+        unsafe_allow_html=True,
+    )
+    st.caption("Hesap büyük daire yöntemiyle yapılır. Mıknatıslı pusulalarda manyetik sapmayı hesaba katın.")
+
+
+# ======================================================================
+# modules/hatim.py
+# ======================================================================
+def render_hatim():
+    st.title("✅ Hatim Takibi")
+    st.write("Okuduğunuz cüzleri işaretleyin, hatim ilerlemenizi görün.")
+    okunan = set(get_prog("hatim", []))
+    yeni = set()
+    for i in range(0, 30, 6):
+        cols = st.columns(6)
+        for col, (no, ad, _, ay) in zip(cols, CUZLER[i:i + 6]):
+            with col:
+                if st.checkbox(f"{no}. Cüz", value=no in okunan, key=f"hatim_{no}", help=f"{ad} {ay}"):
+                    yeni.add(no)
+    if yeni != okunan:
+        set_prog("hatim", sorted(yeni))
+    st.progress(len(yeni) / 30, text=f"{len(yeni)}/30 cüz okundu")
+    if len(yeni) == 30:
+        st.success("Hatmi tamamladınız, Allah kabul etsin! 🤲")
+        if st.button("Yeni hatim başlat"):
+            set_prog("hatim", [])
+            st.rerun()
+
+
+# ======================================================================
+# modules/home.py
+# ======================================================================
+"""Ana panel, kart menüleri ve sayfa yönlendirme."""
+
+
+CSS = """
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+.ar{font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;direction:rtl;line-height:2;}
+.hero{background:linear-gradient(135deg,#0f5c3f,#1b7f5a);color:#fff;border-radius:18px;padding:22px 26px;margin-bottom:18px}
+.hero h1{margin:0;color:#fff;font-size:1.9rem}
+.hero p{margin:4px 0 0;opacity:.9}
+.card-ic{font-size:2.2rem;line-height:1}
+.card-t{font-weight:800;font-size:1.1rem;margin:6px 0 2px}
+.card-d{opacity:.75;font-size:.9rem;min-height:2.6em}
+</style>
+"""
+
+# anahtar: (simge, başlık, açıklama, işlev adı)
+KARTLAR = {
+    "elifba": ("🔤", "Kur'an Öğreniyorum: Elifba", "Harfler, harekeler ve alıştırmalar", "render_elifba"),
+    "cuzler": ("📖", "Kur'an Cüzler", "30 cüz, meal ve dinleme", "render_cuzler"),
+    "namaz": ("🕌", "Namaz Vakitleri", "81 il için günlük vakitler", "render_namaz"),
+    "esma": ("✨", "Esmâ-ül Hüsnâ", "99 isim, kartlar ve test", "render_esma"),
+    "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
+    "umre": ("🕋", "Umre", "Tavaf ve sa'y duaları, adımlar", "render_umre"),
+    "mekke": ("🌇", "Mekke Gezi Rehberi", "Gezilecek yerler ve harita", "render_mekke"),
+    "medine": ("🌴", "Medine Gezi Rehberi", "Ziyaret yerleri ve harita", "render_medine"),
+    "sureler": ("🌙", "Kısa Sûreler", "Ezber için sûre, meal, ses", "render_sureler"),
+    "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
+    "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
+    "hatim": ("✅", "Hatim Takibi", "Okunan cüzleri işaretle", "render_hatim"),
+}
+
+
+def _git(sayfa):
+    st.session_state.sayfa = sayfa
+
+
+def _ozet():
+    hatim = len(get_prog("hatim", []))
+    esma = len(get_prog("esma_ezber", []))
+    zikir = sum(get_prog("zikir", {}).get(today(), {}).values())
+    sure = len(get_prog("ezber", []))
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric("Hatim", f"{hatim}/30 cüz")
+    c2.metric("Ezber esma", f"{esma}/99")
+    c3.metric("Bugünkü zikir", zikir)
+    c4.metric("Ezber sûre", sure)
+
+
+def ana_sayfa():
+    st.markdown(
+        '<div class="hero"><h1>Kur\'an Öğreniyorum</h1>'
+        "<p>Elifbadan hatme, namaz vakitlerinden umre rehberine tek yerde.</p></div>",
+        unsafe_allow_html=True,
+    )
+    _ozet()
+    st.write("")
+    anahtarlar = list(KARTLAR)
+    for i in range(0, len(anahtarlar), 3):
+        cols = st.columns(3)
+        for col, k in zip(cols, anahtarlar[i:i + 3]):
+            simge, baslik, aciklama, _ = KARTLAR[k]
+            with col, st.container(border=True):
+                st.markdown(
+                    f'<div class="card-ic">{simge}</div><div class="card-t">{baslik}</div><div class="card-d">{aciklama}</div>',
+                    unsafe_allow_html=True,
+                )
+                st.button("Aç", key=f"kart_{k}", on_click=_git, args=(k,), use_container_width=True)
+
+
+def main(islevler: dict):
+    st.set_page_config(page_title="Kur'an Öğreniyorum", page_icon="📖", layout="wide")
+    st.markdown(CSS, unsafe_allow_html=True)
+    st.session_state.setdefault("sayfa", "ana")
+
+    with st.sidebar:
+        st.markdown("### 📖 Kur'an Öğreniyorum")
+        st.button("🏠 Ana Sayfa", on_click=_git, args=("ana",), use_container_width=True)
+        for k, (simge, baslik, _, _) in KARTLAR.items():
+            st.button(
+                f"{simge} {baslik}", key=f"menu_{k}", on_click=_git, args=(k,), use_container_width=True,
+                type="primary" if st.session_state.sayfa == k else "secondary",
+            )
+
+    sayfa = st.session_state.sayfa
+    if sayfa == "ana":
+        ana_sayfa()
+    else:
+        islevler[KARTLAR[sayfa][3]]()
+
+
+
+if __name__ == "__main__" or True:
+    main(globals())
