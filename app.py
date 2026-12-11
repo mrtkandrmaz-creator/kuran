@@ -2,8 +2,12 @@
 
 Çalıştırma:  streamlit run app.py
 """
+import base64
+import copy
 import json
 import random
+import re
+import time
 from datetime import date, datetime, timedelta
 from math import asin, atan2, cos, degrees, radians, sin, sqrt
 from pathlib import Path
@@ -21,33 +25,150 @@ import streamlit as st
 """Ortak yardımcılar: ilerleme kaydı, API çağrıları, Arapça metin gösterimi."""
 
 
-PROGRESS_FILE = Path(__file__).parent / "progress.json"
 API = "https://api.alquran.cloud/v1"
+GH_ARALIK = 15  # sık değişen zikir sayımı için GitHub'a en az bu kadar saniyede bir yaz
 
 
 # ---------- İlerleme kaydı ----------
-def load_progress() -> dict:
-    try:
-        return json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
-    except Exception:
-        return {}
+# Yerel dosya her zaman yazılır. GitHub ayarlıysa (secrets) ilerleme ayrıca depodaki
+# "veri" dalına progress/<profil>.json olarak kaydedilir ve açılışta oradan okunur.
+def _profil() -> str:
+    ad = str(st.session_state.get("profil", "ben")).lower()
+    return re.sub(r"[^a-z0-9_-]", "", ad)[:30] or "ben"
 
 
-def save_progress(data: dict) -> None:
+def _yerel(profil: str) -> Path:
+    return Path(__file__).parent / ("progress.json" if profil == "ben" else f"progress_{profil}.json")
+
+
+def _gh():
     try:
-        PROGRESS_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        c = {"token": st.secrets["GITHUB_TOKEN"], "repo": st.secrets["GITHUB_REPO"]}
     except Exception:
-        st.warning("İlerleme kaydedilemedi (dosya yazma izni yok).")
+        return None
+    try:
+        c["branch"] = st.secrets["GITHUB_BRANCH"]
+    except Exception:
+        c["branch"] = "veri"
+    return c
+
+
+def _gh_url(c, yol=""):
+    return f"https://api.github.com/repos/{c['repo']}" + (f"/{yol}" if yol else "")
+
+
+def _gh_h(c):
+    return {"Authorization": f"Bearer {c['token']}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+
+
+def _gh_dal_hazirla(c):
+    r = requests.get(_gh_url(c, f"git/ref/heads/{c['branch']}"), headers=_gh_h(c), timeout=15)
+    if r.status_code == 200:
+        return
+    if r.status_code != 404:
+        r.raise_for_status()
+    depo = requests.get(_gh_url(c), headers=_gh_h(c), timeout=15)
+    depo.raise_for_status()
+    ana = depo.json()["default_branch"]
+    ref = requests.get(_gh_url(c, f"git/ref/heads/{ana}"), headers=_gh_h(c), timeout=15)
+    ref.raise_for_status()
+    p = requests.post(
+        _gh_url(c, "git/refs"), headers=_gh_h(c), timeout=15,
+        json={"ref": f"refs/heads/{c['branch']}", "sha": ref.json()["object"]["sha"]},
+    )
+    p.raise_for_status()
+
+
+def _gh_oku(c, profil):
+    r = requests.get(_gh_url(c, f"contents/progress/{profil}.json"), headers=_gh_h(c), params={"ref": c["branch"]}, timeout=15)
+    if r.status_code == 404:
+        return {}, None
+    r.raise_for_status()
+    j = r.json()
+    return json.loads(base64.b64decode(j["content"]).decode("utf-8")), j["sha"]
+
+
+def _gh_yaz(c, profil, veri, sha):
+    _gh_dal_hazirla(c)
+    yol = _gh_url(c, f"contents/progress/{profil}.json")
+    govde = {
+        "message": f"ilerleme: {profil}",
+        "content": base64.b64encode(json.dumps(veri, ensure_ascii=False, indent=2).encode("utf-8")).decode(),
+        "branch": c["branch"],
+    }
+    if sha:
+        govde["sha"] = sha
+    r = requests.put(yol, headers=_gh_h(c), json=govde, timeout=20)
+    if r.status_code in (409, 422):  # sha eskimiş: güncelini alıp son yazan kazanır
+        _, yeni_sha = _gh_oku(c, profil)
+        if yeni_sha:
+            govde["sha"] = yeni_sha
+        r = requests.put(yol, headers=_gh_h(c), json=govde, timeout=20)
+    r.raise_for_status()
+    return r.json()["content"]["sha"]
+
+
+def _yukle() -> dict:
+    ss = st.session_state
+    p = _profil()
+    if ss.get("_prog_profil") == p and "_prog" in ss:
+        return ss["_prog"]
+    veri, sha, durum = {}, None, "yerel"
+    c = _gh()
+    if c:
+        try:
+            veri, sha = _gh_oku(c, p)
+            durum = "bulut"
+        except Exception as e:
+            durum = "hata"
+            ss["_prog_hata"] = str(e)[:150]
+    if durum != "bulut":
+        try:
+            veri = json.loads(_yerel(p).read_text(encoding="utf-8"))
+        except Exception:
+            veri = {}
+    ss["_prog"] = veri
+    ss["_prog_profil"] = p
+    ss["_prog_sha"] = sha
+    ss["_prog_durum"] = durum
+    ss["_prog_kirli"] = False
+    ss["_prog_son"] = 0.0
+    return veri
+
+
+def kaydet_bulut() -> bool:
+    """Bekleyen değişiklikleri GitHub'a yazar."""
+    ss = st.session_state
+    c = _gh()
+    if not c or ss.get("_prog_durum") != "bulut" or not ss.get("_prog_kirli"):
+        return False
+    try:
+        ss["_prog_sha"] = _gh_yaz(c, ss["_prog_profil"], ss["_prog"], ss.get("_prog_sha"))
+        ss["_prog_kirli"] = False
+        ss["_prog_son"] = time.time()
+        ss["_prog_yaz_hata"] = ""
+        return True
+    except Exception as e:
+        ss["_prog_yaz_hata"] = str(e)[:150]
+        return False
 
 
 def get_prog(key: str, default=None):
-    return load_progress().get(key, default)
+    return copy.deepcopy(_yukle().get(key, default))
 
 
 def set_prog(key: str, value) -> None:
-    d = load_progress()
-    d[key] = value
-    save_progress(d)
+    ss = st.session_state
+    veri = _yukle()
+    veri[key] = value
+    try:
+        _yerel(ss["_prog_profil"]).write_text(json.dumps(veri, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+    ss["_prog_kirli"] = True
+    if key == "zikir" and time.time() - ss.get("_prog_son", 0) < GH_ARALIK:
+        return
+    kaydet_bulut()
 
 
 def today() -> str:
@@ -525,27 +646,355 @@ KISA_SURELER = {
 """Ayet gösterimi (ortak). Metin ve meal api.alquran.cloud'dan, ses Mişarî Râşid el-Afâsî."""
 
 
+# ----- Okunuş (Arapça -> Türkçe harfli yaklaşık okunuş) -----
+_FATHA, _KASRA, _DAMMA = "\u064E", "\u0650", "\u064F"
+_SUKUN, _SUKUN2, _SHADDA = "\u0652", "\u06E1", "\u0651"
+_TAN_F, _TAN_K, _TAN_D = "\u064B", "\u064D", "\u064C"
+_DAGGER, _SMALL_WAW, _SMALL_YA = "\u0670", "\u06E5", "\u06E6"
+_SILENT = {"\u06DF", "\u06E0"}
+_HAMZALAR = set("ءأإؤئ")
+_CONS = {
+    "ب": "b", "ت": "t", "ث": "s", "ج": "c", "ح": "h", "خ": "h", "د": "d", "ذ": "z", "ر": "r", "ز": "z",
+    "س": "s", "ش": "ş", "ص": "s", "ض": "d", "ط": "t", "ظ": "z", "ع": "'", "غ": "g", "ف": "f", "ق": "k",
+    "ك": "k", "ل": "l", "م": "m", "ن": "n", "ه": "h", "و": "v", "ي": "y", "ة": "t",
+    "ء": "'", "أ": "'", "إ": "'", "ؤ": "'", "ئ": "'",
+}
+_THICK = set("خصضطظغق")
+_SEMI = set("رعح")
+_LETTERS = set(_CONS) | set("اىٱآـ")
+_MARKS = {_FATHA, _KASRA, _DAMMA, _SUKUN, _SUKUN2, _SHADDA, _TAN_F, _TAN_K, _TAN_D, _DAGGER, _SMALL_WAW, _SMALL_YA, "\u0653"} | _SILENT
+_LONG = {"f": "â", "k": "î", "d": "û"}
+
+
+def _parse(word):
+    ent = []
+    for ch in word:
+        if ch in _LETTERS:
+            ent.append([ch, set()])
+        elif ch in _MARKS and ent:
+            ent[-1][1].add(_SUKUN if ch == _SUKUN2 else ch)
+    return ent
+
+
+def _kind(m):
+    if _TAN_F in m:
+        return "tf"
+    if _TAN_K in m:
+        return "tk"
+    if _TAN_D in m:
+        return "td"
+    if _FATHA in m:
+        return "f"
+    if _KASRA in m:
+        return "k"
+    if _DAMMA in m:
+        return "d"
+    return None
+
+
+def _kelime(ent, ayet_basi, ayet_sonu):
+    out, n = [], len(ent)
+    vowpos = None     # son kısa ünlünün out içindeki yeri
+    prev = None       # önceki ünsüzün hareke türü
+    tanpos = None
+    allah_a = False
+    bas = True
+    i = 0
+    while i < n:
+        c, m = ent[i]
+        # --- vasl elifi ---
+        if c == "ٱ":
+            if i + 1 < n and ent[i + 1][0] == "ل" and _SHADDA in ent[i + 1][1]:
+                out.append(("e" if (i == 0 and ayet_basi) else "") + "l-")
+                ent[i + 1][1].discard(_SHADDA)
+                i += 1
+                prev = None
+                continue
+            if i + 1 < n and ent[i + 1][0] == "ل":
+                n3 = ent[i + 2] if i + 2 < n else None
+                if n3 and _SHADDA in n3[1] and n3[0] in "تثدذرزسشصضطظلن":
+                    if n3[0] == "ل" and i + 3 < n and ent[i + 3][0] == "ه":
+                        out.append("A" if (i == 0 and ayet_basi) else "")
+                    else:
+                        out.append(("e" if (i == 0 and ayet_basi) else "") + _CONS[n3[0]] + "-")
+                        n3[1].discard(_SHADDA)
+                else:
+                    out.append("el-" if (i == 0 and ayet_basi) else "l-")
+                i += 2
+                prev = None
+                continue
+            if i == 0 and ayet_basi:
+                nxt = ent[i + 2] if i + 2 < n else None
+                out.append("u" if (nxt and _DAMMA in nxt[1]) else "i")
+            i += 1
+            continue
+        # --- elif ---
+        if c == "ا":
+            if _SILENT & m:
+                pass
+            elif prev == "f" and vowpos is not None:
+                out[vowpos] = "â"
+            elif _kind(m) and i == 0:
+                out.append({"f": "e", "k": "i", "d": "u"}.get(_kind(m), ""))
+            i += 1
+            continue
+        if c == "آ":
+            if prev == "f" and vowpos is not None:
+                out[vowpos] = "â"
+            else:
+                out.append(("" if bas else "'") + "â")
+            prev = None
+            i += 1
+            continue
+        if c == "ـ":
+            if _DAGGER in m:
+                if prev in ("f", "k", "d") and vowpos is not None:
+                    out[vowpos] = _LONG[prev]
+                else:
+                    out.append("â")
+            i += 1
+            continue
+        if c == "ى":
+            if prev in ("f", "k") and vowpos is not None and not (_kind(m) or _SHADDA in m):
+                out[vowpos] = _LONG[prev]
+                i += 1
+                continue
+        # --- uzatma harfleri ---
+        plain = not (m & {_FATHA, _KASRA, _DAMMA, _SUKUN, _SHADDA, _TAN_F, _TAN_K, _TAN_D, _DAGGER})
+        if c == "و" and plain and prev == "d" and vowpos is not None and not (_SMALL_WAW in m):
+            out[vowpos] = "û"
+            i += 1
+            continue
+        if c == "ي" and plain and prev == "k" and vowpos is not None:
+            out[vowpos] = "î"
+            i += 1
+            continue
+        # --- ünsüz ---
+        k = _kind(m)
+        c0 = _CONS.get(c, "y")
+        if c in _HAMZALAR or c == "ع":
+            if bas:
+                c0 = ""
+            elif i == 1 and ent[0][0] in "وف" and _FATHA in ent[0][1] and c in _HAMZALAR:
+                out.append(" ")
+                c0 = ""
+        # Allah: lam + şedde + fetha, ardından he
+        if c == "ل" and i > 0 and ent[i - 1][0] in "لٱ" and _SHADDA in m and (k == "f" or _DAGGER in m) and i + 1 < n and ent[i + 1][0] == "ه":
+            out.append("llâ")
+            bas = False
+            vowpos = None
+            prev = None
+            allah_a = True
+            i += 1
+            continue
+        double = _SHADDA in m and not (i == 0)
+        out.append(c0 * 2 if double else c0)
+        bas = False
+        # sonraki ünsüz kalın mı?
+        nxt_thick = False
+        for j in range(i + 1, n):
+            if ent[j][0] in _CONS:
+                nxt_thick = ent[j][0] in _THICK
+                break
+        base = k[-1] if k else None  # tf -> f
+        vow = None
+        if k in ("f", "tf") or (k is None and _DAGGER in m):
+            if c in _HAMZALAR or c == "ء":
+                vow = "e"
+            elif c == "ه" and allah_a:
+                vow = "a"
+            else:
+                vow = "a" if (c in _THICK or c in _SEMI or nxt_thick) else "e"
+            base = "f"
+        elif k in ("k", "tk"):
+            vow = "ı" if c in _THICK else "i"
+        elif k in ("d", "td"):
+            vow = "u" if (c in _THICK or c in _SEMI or c in _HAMZALAR or (c == "ه" and allah_a)) else "ü"
+        allah_a = False
+        if vow is not None:
+            if k and k.startswith("t"):
+                out.append(vow + "n")
+                tanpos = len(out) - 1
+                vowpos = None
+            else:
+                if _DAGGER in m:
+                    vow = "â"
+                elif _SMALL_WAW in m:
+                    vow = "û"
+                elif _SMALL_YA in m:
+                    vow = "î"
+                out.append(vow)
+                vowpos = len(out) - 1
+            prev = base if not (k and k.startswith("t")) else k
+        else:
+            prev = None
+            vowpos = None
+        i += 1
+    if ayet_sonu:
+        if tanpos is not None and tanpos == len(out) - 1:
+            out.pop()
+        elif vowpos is not None and vowpos == len(out) - 1 and out[vowpos] in ("a", "e", "i", "ı", "u", "ü"):
+            out.pop()
+    return "".join(out)
+
+
+def okunus(text, sure_no=0, ayet_no=0):
+    """Ayetin Arapça metninden Türkçe harflerle yaklaşık okunuş üretir."""
+    if sure_no:
+        text = strip_bismillah(text, sure_no, ayet_no)
+    kelimeler = text.split()
+    parcalar = []
+    for wi, w in enumerate(kelimeler):
+        ent = _parse(w)
+        if not ent:
+            continue
+        s = _kelime(ent, wi == 0, wi == len(kelimeler) - 1)
+        if parcalar and ent[0][0] == "ٱ":
+            parcalar[-1] += "'" + s
+        else:
+            parcalar.append(s)
+    r = " ".join(parcalar).replace("  ", " ").strip()
+    ilk = "İ" if r[:1] == "i" else r[:1].upper()
+    return ilk + r[1:]
+
+
+@st.cache_data(show_spinner=False)
+def okunus_c(text: str, sure_no: int, ayet_no: int) -> str:
+    return okunus(text, sure_no, ayet_no)
+
+
 BESMELE = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
 EDITIONS = "quran-uthmani,tr.diyanet,ar.alafasy"
+KARILER = {
+    "Abdurrahman es-Sudais (Mescid-i Haram imamı)": "ar.abdurrahmaansudais",
+    "Suud eş-Şureym (Mescid-i Haram imamı)": "ar.saoodshuraym",
+    "Mahir el-Muaykılî (Mescid-i Haram imamı)": "ar.mahermuaiqly",
+    "Mişarî Râşid el-Afâsî": "ar.alafasy",
+}
+VARSAYILAN_KARI = "ar.alafasy"
 
 
-def _ayet_karti(ar, tr, audio_url, sure_no, ayet_no, ayet_in_sure):
+def editions(kari: str) -> str:
+    return f"quran-uthmani,tr.diyanet,{kari}"
+
+
+def kari_sec() -> str:
+    adlar = list(KARILER)
+    kayit = get_prog("kari", adlar[0])
+    ix = adlar.index(kayit) if kayit in adlar else 0
+    ad = st.selectbox("Okuyan imam", adlar, index=ix, key="kari_sec")
+    if ad != kayit:
+        set_prog("kari", ad)
+    return KARILER[ad]
+
+
+def ayet_yukle(yol: str, kari: str):
+    """Ayet, meal ve seçilen imamın sesini getirir. İmam sesi yoksa Afâsî'ye döner."""
+    try:
+        return api_get(f"{yol}/editions/{editions(kari)}")
+    except Exception:
+        if kari == VARSAYILAN_KARI:
+            raise
+        st.warning("Seçilen imamın sesi şu an alınamadı, Mişarî Râşid el-Afâsî sesi kullanılıyor.")
+        return api_get(f"{yol}/editions/{editions(VARSAYILAN_KARI)}")
+
+
+_OYNATICI = """
+<style>
+:root{color-scheme:light dark}
+body{margin:0;font-family:system-ui,sans-serif;color:#222;background:transparent}
+@media (prefers-color-scheme:dark){body{color:#eee}}
+.r{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+button,select{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #8886;background:#8881;color:inherit;cursor:pointer}
+#lbl{font-weight:700;margin-bottom:6px}
+audio{width:100%}
+</style>
+<div id="lbl"></div>
+<audio id="a" controls preload="none"></audio>
+<div class="r">
+  <button id="p">◀ Önceki ayet</button>
+  <button id="n">Sonraki ayet ▶</button>
+  <select id="v"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option></select>
+</div>
+<script>
+const D=__DATA__;let i=D.b;const a=document.getElementById('a'),l=document.getElementById('lbl');
+function show(auto){a.src=D.u[i];l.textContent=D.l[i]+'  ('+(i+1)+'/'+D.u.length+')';a.playbackRate=+document.getElementById('v').value;if(auto)a.play().catch(()=>{});}
+a.onended=()=>{if(i<D.u.length-1){i++;show(true);}};
+document.getElementById('p').onclick=()=>{if(i>0){i--;show(true);}};
+document.getElementById('n').onclick=()=>{if(i<D.u.length-1){i++;show(true);}};
+document.getElementById('v').onchange=e=>{a.playbackRate=+e.target.value;};
+a.onplay=()=>{a.playbackRate=+document.getElementById('v').value;};
+show(false);
+</script>
+"""
+
+
+def oynatici(urls, etiketler, bas=0):
+    """Ayet seslerini sırayla çalan basit oynatıcı."""
+    import streamlit.components.v1 as components
+
+    veri = json.dumps({"u": urls, "l": etiketler, "b": bas}, ensure_ascii=False).replace("</", "<\\/")
+    components.html(_OYNATICI.replace("__DATA__", veri), height=170)
+
+
+OKUNUS_NOT = (
+    "Okunuş, Arapça metinden otomatik üretilen yaklaşık bir yazıya çevirisidir. Med, idgam, ihfâ, kalkale gibi "
+    "tecvid kurallarını tam yansıtmaz. Doğru telaffuz için sesi dinleyin ve bir hocadan öğrenin."
+)
+
+
+def _ayet_karti(ar, tr, audio_url, sure_no, ayet_in_sure, sec):
     with st.container(border=True):
         metin = strip_bismillah(ar["text"], sure_no, ayet_in_sure)
         arabic(metin, 2.0)
-        st.markdown(f"**{sure_no}:{ayet_in_sure}** — {tr['text']}")
-        if audio_url:
+        if sec["okunus"]:
+            st.markdown(f"*{okunus_c(ar['text'], sure_no, ayet_in_sure)}*")
+        if sec["meal"]:
+            st.markdown(f"**{sure_no}:{ayet_in_sure}** — {tr['text']}")
+        else:
+            st.caption(f"{sure_no}:{ayet_in_sure}")
+        if sec["ses"] and audio_url:
             st.audio(audio_url)
 
 
 def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay"):
-    """Üç ayet listesini sayfalayarak gösterir."""
+    """Ayetleri sayfalayarak gösterir. Okunuş, meal ve ses açılıp kapatılabilir."""
     toplam = len(ayetler_ar)
+    c1, c2, c3, c4 = st.columns(4)
+    sec = {
+        "okunus": c1.checkbox("Okunuş", value=True, key=f"{key}_o"),
+        "meal": c2.checkbox("Meal", value=True, key=f"{key}_m"),
+        "ses": c3.checkbox("Ses", value=True, key=f"{key}_s"),
+    }
+    akis = c4.checkbox("Akış modu", value=False, key=f"{key}_a", help="Ayetleri kartsız, kesintisiz okuma düzeninde gösterir")
     sayfa_sayisi = max(1, (toplam + sayfa_boyutu - 1) // sayfa_boyutu)
     sayfa = st.number_input("Sayfa", 1, sayfa_sayisi, 1, key=f"{key}_sayfa") if sayfa_sayisi > 1 else 1
     st.caption(f"{toplam} ayet · sayfa {sayfa}/{sayfa_sayisi}")
+    if sec["okunus"]:
+        st.caption(OKUNUS_NOT)
     bas = (sayfa - 1) * sayfa_boyutu
-    for a, t, s in zip(ayetler_ar[bas:bas + sayfa_boyutu], ayetler_tr[bas:bas + sayfa_boyutu], ayetler_ses[bas:bas + sayfa_boyutu]):
+    if sec["ses"]:
+        sesli = [(t_s.get("audio"), f"{a['surah']['englishName']} {a['numberInSurah']}") for a, t_s in zip(ayetler_ar, ayetler_ses) if t_s.get("audio")]
+        if sesli:
+            st.markdown("**Sırayla dinle** (bu sayfadan başlar, sonraki ayetlere kendiliğinden geçer)")
+            oynatici([x[0] for x in sesli], [x[1] for x in sesli], min(bas, len(sesli) - 1))
+    dilim = list(zip(ayetler_ar[bas:bas + sayfa_boyutu], ayetler_tr[bas:bas + sayfa_boyutu], ayetler_ses[bas:bas + sayfa_boyutu]))
+
+    if akis:
+        ar_parca, ok_parca = [], []
+        for a, t, s in dilim:
+            sn, an = a["surah"]["number"], a["numberInSurah"]
+            if an == 1 and sn not in (1, 9):
+                ar_parca.append(f"<b>{a['surah']['englishName']}</b> " + BESMELE)
+                ok_parca.append(f"<b>{a['surah']['englishName']}</b> " + okunus(BESMELE))
+            ar_parca.append(f"{strip_bismillah(a['text'], sn, an)} ﴿{an}﴾")
+            ok_parca.append(f"{okunus_c(a['text'], sn, an)} <sup>({an})</sup>")
+        arabic("<br>".join(ar_parca), 2.0)
+        if sec["okunus"]:
+            st.markdown("<div style='line-height:1.9;font-size:1.05rem'><i>" + " ".join(ok_parca) + "</i></div>", unsafe_allow_html=True)
+        return
+
+    for a, t, s in dilim:
         sure_no = a["surah"]["number"]
         ayet_no = a["numberInSurah"]
         if ayet_no == 1 and sure_no not in (1, 9):
@@ -554,7 +1003,9 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay")
                 unsafe_allow_html=True,
             )
             arabic(BESMELE, 1.8, center=True)
-        _ayet_karti(a, t, s.get("audio"), sure_no, a["number"], ayet_no)
+            if sec["okunus"]:
+                st.markdown(f"<div style='text-align:center'><i>{okunus(BESMELE)}</i></div>", unsafe_allow_html=True)
+        _ayet_karti(a, t, s.get("audio"), sure_no, ayet_no, sec)
 
 
 # ======================================================================
@@ -684,7 +1135,7 @@ def render_cuzler():
     st.title("📖 Kur'an Cüzler")
     okunan = set(get_prog("hatim", []))
 
-    st.write("30 cüzü okuyabilir, ayetleri Diyanet mealiyle ve Mişarî Râşid el-Afâsî sesiyle dinleyebilirsiniz.")
+    st.write("30 cüzü okuyabilir; her ayetin Türkçe okunuşunu, Diyanet mealini görebilir ve Mescid-i Haram imamlarından birinin sesiyle dinleyebilirsiniz.")
     secenekler = [f"{n}. Cüz — {ad} {ay}" for n, ad, _, ay in CUZLER]
     secim = st.selectbox("Cüz seçin", secenekler, index=0)
     no = secenekler.index(secim) + 1
@@ -700,9 +1151,10 @@ def render_cuzler():
         okunan.discard(no)
         set_prog("hatim", sorted(okunan))
 
+    kari = kari_sec()
     try:
         with st.spinner("Cüz yükleniyor..."):
-            veri = api_get(f"/juz/{no}/editions/{EDITIONS}")
+            veri = ayet_yukle(f"/juz/{no}", kari)
         ar, tr, ses = (v["ayahs"] for v in veri)
     except Exception:
         st.error("Cüz yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.")
@@ -1044,9 +1496,10 @@ def render_sureler():
         set_prog("ezber", sorted(ezber))
     st.progress(len(ezber) / len(KISA_SURELER), text=f"Ezberlenen sûre: {len(ezber)}/{len(KISA_SURELER)}")
 
+    kari = kari_sec()
     try:
         with st.spinner("Sûre yükleniyor..."):
-            veri = api_get(f"/surah/{no}/editions/{EDITIONS}")
+            veri = ayet_yukle(f"/surah/{no}", kari)
         ar, tr, ses = (v["ayahs"] for v in veri)
         sure = veri[0]
     except Exception:
@@ -1154,6 +1607,232 @@ def render_hatim():
 
 
 # ======================================================================
+# Tecvid dersleri
+# ======================================================================
+TECVID = [
+    {
+        "id": "med", "baslik": "Med (uzatma)",
+        "ozet": "Med harfleri (ا و ي) sesi uzatır. Uzatma süresi hareke (bir parmağı açıp kapatma süresi) ile ölçülür.",
+        "kurallar": [
+            {"ad": "Medd-i tabiî (asli)", "tanim": "Üstünden sonra elif, esreden sonra sakin ye, ötreden sonra sakin vav gelir ve sonrasında hemze veya sukun yoktur. Süresi 2 harekedir; ne eksik ne fazla.",
+             "ornek": ["قَالَ", "يَقُولُ", "قِيلَ"]},
+            {"ad": "Medd-i muttasıl", "tanim": "Med harfinden sonra aynı kelimede hemze gelir. Okumak vâciptir; 4-5 hareke uzatılır.",
+             "ornek": ["جَآءَ", "ٱلسَّمَآءِ"]},
+            {"ad": "Medd-i munfasıl", "tanim": "Med harfi bir kelimenin sonunda, hemze sonraki kelimenin başındadır. Çoğu okuyuş şeklinde 4-5 hareke uzatılır.",
+             "ornek": ["إِنَّآ أَعْطَيْنَٰكَ", "يَـٰٓأَيُّهَا ٱلنَّاسُ"]},
+            {"ad": "Medd-i lâzım", "tanim": "Med harfinden sonra aynı kelimede sükûnlu veya şeddeli harf gelir. Her zaman 6 hareke uzatılır.",
+             "ornek": ["ٱلضَّآلِّينَ", "ٱلْحَآقَّةُ"]},
+            {"ad": "Medd-i ârız", "tanim": "Med harfinden sonra gelen harf, ayet sonunda durulduğu için sükûn alır. Vakıfta 2, 4 veya 6 hareke uzatılır; geçerken uzatılmaz.",
+             "ornek": ["نَسْتَعِينُ", "ٱلرَّحِيمِ"]},
+            {"ad": "Medd-i lîn", "tanim": "Fetha ile okunan harften sonra sükûnlu vav veya ye gelir ve durulur. Vakıfta 2, 4 veya 6 hareke uzatılır.",
+             "ornek": ["قُرَيْشٍ", "خَوْفٍ"]},
+        ],
+        "not": "Muttasıl ve munfasıl med süreleri okuma ekollerine ve rivayetlere göre 4, 5 hatta 6 hareke arasında değişebilir. Hocanızın öğrettiği şekli esas alın.",
+    },
+    {
+        "id": "nun", "baslik": "Nun-ı sâkin ve tenvin",
+        "ozet": "Sükûnlu nun (نْ) veya tenvinden (ـً ـٍ ـٌ) sonra gelen harfe göre dört şekilde okunur.",
+        "kurallar": [
+            {"ad": "İzhâr (açık okuma)", "harfler": "ء ه ع ح غ خ (altı boğaz harfi)",
+             "tanim": "Nun veya tenvin, sonraki boğaz harfi yüzünden gunnesiz ve net okunur.",
+             "ornek": ["أَنْعَمْتَ", "مَنْ ءَامَنَ", "مِنْ خَيْرٍ", "كُفُوًا أَحَدٌ"]},
+            {"ad": "İdgâm bi-gunne (genizden birleştirme)", "harfler": "ي ن م و (يَنْمُو)",
+             "tanim": "Nun veya tenvin sonraki harfe katılır ve 2 hareke gunne yapılır.",
+             "ornek": ["فَمَن يَعْمَلْ", "مِن مَّآءٍ", "مِن وَالٍ", "يَوْمَئِذٍ يَصْدُرُ"],
+             "ipucu": "Aynı kelimede nun'dan sonra ye veya vav gelirse idgâm olmaz, izhâr yapılır (ٱلدُّنْيَا, بُنْيَٰنٌ gibi)."},
+            {"ad": "İdgâm bilâ-gunne (gunnesiz birleştirme)", "harfler": "ل ر",
+             "tanim": "Nun veya tenvin lâm ya da râ'ya gunnesiz katılır.",
+             "ornek": ["مِّن رَّبِّهِمْ", "هُدًى لِّلْمُتَّقِينَ", "غَفُورٌ رَّحِيمٌ"]},
+            {"ad": "İklâb (çevirme)", "harfler": "ب",
+             "tanim": "Nun veya tenvin mim sesine çevrilir ve dudaklar kapanmadan gunneyle okunur.",
+             "ornek": ["مِنۢ بَعْدِ", "سَمِيعٌۢ بَصِيرٌ", "أَنۢبِئْهُم"]},
+            {"ad": "İhfâ (gizleme)", "harfler": "ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك (15 harf)",
+             "tanim": "Nun veya tenvin izhâr ile idgâm arasında bir hâlde, gunneyle gizlenerek okunur.",
+             "ornek": ["أَنتُمْ", "مِن قَبْلُ", "مَن دَسَّىٰهَا", "مُنذِرٌ", "عَذَابًا شَدِيدًا"],
+             "ipucu": "Ezber beyti: صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا"},
+        ],
+        "not": "Altı izhâr harfi, dört idgâm bi-gunne harfi (yenmû), iki idgâm bilâ-gunne harfi (lâm, râ), bir iklâb harfi (be) ve on beş ihfâ harfi toplam 28 harfi kapsar.",
+    },
+    {
+        "id": "mim", "baslik": "Mim-i sâkin",
+        "ozet": "Sükûnlu mimden (مْ) sonra gelen harfe göre üç şekilde okunur.",
+        "kurallar": [
+            {"ad": "İhfâ-i şefevî", "harfler": "ب",
+             "tanim": "Mim, be harfinden önce gunneyle gizlenerek okunur, dudaklar tam kapanmaz.",
+             "ornek": ["تَرْمِيهِم بِحِجَارَةٍ"]},
+            {"ad": "İdgâm-ı misleyn (şefevî)", "harfler": "م",
+             "tanim": "Mim'den sonra mim gelirse ikisi birleşir, 2 hareke gunne yapılır.",
+             "ornek": ["لَهُم مَّا يَشَآءُونَ"]},
+            {"ad": "İzhâr-ı şefevî", "harfler": "ب ve م dışındaki 26 harf",
+             "tanim": "Mim net okunur. Vav ve fe harflerinden önce mim'i gizlememeye özen gösterilir.",
+             "ornek": ["عَلَيْهِمْ غَيْرِ"]},
+        ],
+    },
+    {
+        "id": "gunne", "baslik": "Gunne ve şedde",
+        "ozet": "Şeddeli nun (نّ) ve şeddeli mim (مّ) her zaman 2 hareke genizden gunneyle okunur.",
+        "kurallar": [
+            {"ad": "Gunne", "tanim": "Nun ve mim şeddeli olduğunda ses geniz yolundan 2 hareke süreyle uzatılır.",
+             "ornek": ["إِنَّ", "ثُمَّ", "ٱلْجِنَّةِ", "ٱلنَّاسِ"]},
+        ],
+    },
+    {
+        "id": "kalkale", "baslik": "Kalkale",
+        "ozet": "Sükûnlu olan ق ط ب ج د harflerinde (قُطْبُ جَدٍّ) sesin hafifçe sekmesi.",
+        "kurallar": [
+            {"ad": "Kalkale harfleri", "harfler": "ق ط ب ج د",
+             "tanim": "Bu harfler sükûnluyken, kelime ortasında da sonunda da, hafifçe zıplatılarak okunur. Vakıfta kalkale daha belirgindir.",
+             "ornek": ["ٱلْفَلَقِ", "أَحَدٌ", "يَقْطَعُونَ", "ٱلْأَبْتَرُ", "يَجْعَلُونَ"]},
+        ],
+    },
+    {
+        "id": "lafza", "baslik": "Lafza-i Celâl ve Râ",
+        "ozet": "Allah lafzındaki lâm ve râ harfi, öncesindeki harekeye göre kalın veya ince okunur.",
+        "kurallar": [
+            {"ad": "Lafza-i Celâl (Allah)", "tanim": "Öncesinde fetha veya ötre varsa lâm kalın okunur. Öncesinde esre varsa ince okunur.",
+             "ornek": ["قُلْ هُوَ ٱللَّهُ", "إِنَّ ٱللَّهَ", "بِسْمِ ٱللَّهِ", "لِلَّهِ"],
+             "ipucu": "Kalın: قُلْ هُوَ ٱللَّهُ, إِنَّ ٱللَّهَ. İnce: بِسْمِ ٱللَّهِ, لِلَّهِ."},
+            {"ad": "Râ harfi", "tanim": "Fetha veya ötreli râ kalın okunur. Esreli râ ince okunur. Sükûnlu râ'dan önce esre varsa ince, fetha veya ötre varsa kalın okunur.",
+             "ornek": ["رَبِّ", "رِجَالٌ", "فِرْعَوْنَ", "قُرْآنٌ"]},
+            {"ad": "Kalın harfler (hurûf-ı müstaliye)", "harfler": "خ ص ض غ ط ق ظ (خُصَّ ضَغْطٍ قِظْ)",
+             "tanim": "Bu yedi harf her zaman kalın okunur."},
+        ],
+    },
+    {
+        "id": "vakf", "baslik": "Vakıf işaretleri",
+        "ozet": "Mushaflardaki küçük işaretler, nerede durulacağını ve nerede durulmayacağını gösterir.",
+        "kurallar": [
+            {"ad": "م  Vakf-ı lâzım", "tanim": "Durulması gereken yer. Geçilirse anlam bozulabilir."},
+            {"ad": "ط  Vakf-ı mutlak", "tanim": "Cümle bitmiştir, durmak güzeldir."},
+            {"ad": "ج  Vakf-ı câiz", "tanim": "Durmak da geçmek de caizdir."},
+            {"ad": "ز  Vakf-ı mücevvez", "tanim": "Durmak caiz, geçmek daha iyidir."},
+            {"ad": "ص  Vakf-ı murahhas", "tanim": "Zorunlu olunca durulabilir, geçmek daha iyidir."},
+            {"ad": "لا  Vakf yapılmaz", "tanim": "Burada durulmaz. Ayet sonunda geliyorsa durulabilir."},
+            {"ad": "∴  Muʿânaka", "tanim": "Üç noktalı iki yerden birinde durulur; ikisinde birden durulmaz."},
+        ],
+        "not": "Bu işaretlerin yazılışı ve bazı anlamları mushaf baskısına göre farklılık gösterebilir (örneğin Medine mushafındaki صلى ve قلى). Kullandığınız mushafın başındaki açıklamaya bakın.",
+    },
+]
+
+# (soru, Arapça metin, doğru, [yanlışlar], açıklama)
+TECVID_SORULAR = [
+    ("Bu kelimedeki med hangisidir?", "قَالَ", "Medd-i tabiî", ["Medd-i muttasıl", "Medd-i lâzım", "Medd-i lîn"], "Elif'ten sonra hemze ya da sükûn yok; 2 hareke uzatılır."),
+    ("Bu kelimedeki med hangisidir?", "جَآءَ", "Medd-i muttasıl", ["Medd-i tabiî", "Medd-i munfasıl", "Medd-i ârız"], "Med harfinden sonra aynı kelimede hemze var."),
+    ("Bu ifadedeki med hangisidir?", "إِنَّآ أَعْطَيْنَٰكَ", "Medd-i munfasıl", ["Medd-i muttasıl", "Medd-i lâzım", "Medd-i tabiî"], "Med harfi bir kelimenin sonunda, hemze sonraki kelimenin başında."),
+    ("Bu kelimedeki med hangisidir?", "ٱلضَّآلِّينَ", "Medd-i lâzım", ["Medd-i tabiî", "Medd-i lîn", "Medd-i munfasıl"], "Med harfinden sonra şeddeli harf var; 6 hareke uzatılır."),
+    ("Bu kelimedeki med hangisidir?", "قُرَيْشٍ", "Medd-i lîn", ["Medd-i tabiî", "Medd-i lâzım", "Medd-i muttasıl"], "Fetha ile okunan harften sonra sükûnlu ye var."),
+    ("Medd-i lâzım kaç hareke uzatılır?", "", "6 hareke", ["2 hareke", "3 hareke", "1 hareke"], "Medd-i lâzım her zaman 6 hareke uzatılır."),
+    ("Medd-i tabiî kaç hareke uzatılır?", "", "2 hareke", ["4 hareke", "6 hareke", "8 hareke"], "Tabiî med 2 hareke, yani kısa ve doğal bir uzatmadır."),
+    ("Bu ifadede hangi kural uygulanır?", "أَنْعَمْتَ", "İzhâr", ["İdgâm", "İklâb", "İhfâ"], "Nun sâkinden sonra boğaz harfi (ع) gelmiş."),
+    ("Bu ifadede hangi kural uygulanır?", "فَمَن يَعْمَلْ", "İdgâm bi-gunne", ["İzhâr", "İdgâm bilâ-gunne", "İklâb"], "Nun'dan sonra ye (ي) gelmiş."),
+    ("Bu ifadede hangi kural uygulanır?", "مِّن رَّبِّهِمْ", "İdgâm bilâ-gunne", ["İdgâm bi-gunne", "İhfâ", "İzhâr"], "Nun'dan sonra râ (ر) gelmiş; gunnesiz birleşir."),
+    ("Bu ifadede hangi kural uygulanır?", "سَمِيعٌۢ بَصِيرٌ", "İklâb", ["İzhâr", "İhfâ", "İdgâm bi-gunne"], "Tenvinden sonra be (ب) gelmiş; mim'e çevrilir."),
+    ("Bu ifadede hangi kural uygulanır?", "أَنتُمْ", "İhfâ", ["İzhâr", "İklâb", "İdgâm bilâ-gunne"], "Nun'dan sonra te (ت) gelmiş."),
+    ("Bu ifadede hangi kural uygulanır?", "مِن قَبْلُ", "İhfâ", ["İzhâr", "İdgâm bi-gunne", "İklâb"], "Nun'dan sonra kaf (ق) gelmiş."),
+    ("Bu ifadede hangi kural uygulanır?", "مِنْ هَادٍ", "İzhâr", ["İhfâ", "İklâb", "İdgâm bilâ-gunne"], "Nun'dan sonra he (ه) gelmiş."),
+    ("Mim-i sâkin için hangisi doğrudur?", "تَرْمِيهِم بِحِجَارَةٍ", "İhfâ-i şefevî", ["İdgâm-ı misleyn", "İzhâr-ı şefevî", "İklâb"], "Mim'den sonra be (ب) gelmiş."),
+    ("Mim-i sâkin için hangisi doğrudur?", "لَهُم مَّا يَشَآءُونَ", "İdgâm-ı misleyn", ["İhfâ-i şefevî", "İzhâr-ı şefevî", "İklâb"], "Mim'den sonra mim gelmiş."),
+    ("Mim-i sâkin için hangisi doğrudur?", "عَلَيْهِمْ غَيْرِ", "İzhâr-ı şefevî", ["İhfâ-i şefevî", "İdgâm-ı misleyn", "İdgâm bi-gunne"], "Mim'den sonra gayn (غ) gelmiş; mim net okunur."),
+    ("Kalkale harfleri hangileridir?", "", "ق ط ب ج د", ["ء ه ع ح غ خ", "ي ن م و", "ل ر"], "Kalkale harfleri: قُطْبُ جَدٍّ."),
+    ("Aşağıdaki hangi harf grubu izhâr harfleridir?", "", "ء ه ع ح غ خ", ["ق ط ب ج د", "ي ن م و", "ت ث ج د ذ"], "Altı boğaz harfi izhâr harfleridir."),
+    ("İdgâm bi-gunne harfleri hangisidir?", "", "ي ن م و", ["ل ر", "ء ه ع", "ق ط ب"], "İdgâm bi-gunne harfleri يَنْمُو kelimesinde toplanır."),
+    ("İhfâ harflerinin sayısı kaçtır?", "", "15", ["6", "4", "10"], "İhfâ harfleri 15 tanedir."),
+    ("Şeddeli nun ve mimde ne yapılır?", "إِنَّ", "2 hareke gunne", ["Kalkale", "İklâb", "Uzatma yapılmaz"], "Şeddeli nun ve mim her zaman gunneyle okunur."),
+    ("Bu ifadedeki Allah lafzı nasıl okunur?", "قُلْ هُوَ ٱللَّهُ", "Kalın (lâm kalın)", ["İnce (lâm ince)", "Gunneli", "Kalkaleli"], "Önceki harf ötreli olduğu için lâm kalın okunur."),
+    ("Bu ifadedeki Allah lafzı nasıl okunur?", "بِسْمِ ٱللَّهِ", "İnce (lâm ince)", ["Kalın (lâm kalın)", "Gunneli", "Kalkaleli"], "Önceki harf esreli olduğu için lâm ince okunur."),
+    ("Bu işaret ne anlama gelir?", "م", "Vakf-ı lâzım (durulmalı)", ["Vakf-ı mutlak", "Vakf yapılmaz", "Vakf-ı câiz"], "م işareti durulması gereken yeri gösterir."),
+    ("Bu işaret ne anlama gelir?", "لا", "Burada durulmaz", ["Durmak şarttır", "Durmak güzeldir", "Sadece uzatma yapılır"], "Lâ işareti, ayet sonu olmadıkça durulmayacağını gösterir."),
+]
+
+
+def _tecvid_ders():
+    ogrenilen = set(get_prog("tecvid_ogrenildi", []))
+    st.progress(len(ogrenilen) / len(TECVID), text=f"Öğrenilen konu: {len(ogrenilen)}/{len(TECVID)}")
+    adlar = [k["baslik"] for k in TECVID]
+    secim = st.selectbox("Konu seçin", adlar)
+    konu = TECVID[adlar.index(secim)]
+    st.write(konu["ozet"])
+    for k in konu["kurallar"]:
+        with st.container(border=True):
+            st.markdown(f"**{k['ad']}**")
+            if k.get("harfler"):
+                st.markdown(f"Harfler: **{k['harfler']}**")
+            st.write(k["tanim"])
+            for ar in k.get("ornek", []):
+                c1, c2 = st.columns([2, 3])
+                with c1:
+                    arabic(ar, 1.8, center=True)
+                with c2:
+                    st.markdown(f"<div style='padding-top:14px;opacity:.8'><i>{okunus(ar)}</i></div>", unsafe_allow_html=True)
+            if k.get("ipucu"):
+                st.info(k["ipucu"])
+    if konu.get("not"):
+        st.caption(konu["not"])
+    if st.checkbox("Bu konuyu öğrendim", value=konu["id"] in ogrenilen, key=f"tecvid_ok_{konu['id']}"):
+        ogrenilen.add(konu["id"])
+    else:
+        ogrenilen.discard(konu["id"])
+    if ogrenilen != set(get_prog("tecvid_ogrenildi", [])):
+        set_prog("tecvid_ogrenildi", sorted(ogrenilen))
+
+
+def _tecvid_test():
+    ss = st.session_state
+    ss.setdefault("tq_dogru", 0)
+    ss.setdefault("tq_toplam", 0)
+    ss.setdefault("tq_n", 0)
+    if "tq_i" not in ss:
+        ss.tq_i = random.randrange(len(TECVID_SORULAR))
+        ss.tq_kontrol = False
+    en_iyi = get_prog("tecvid_en_iyi", 0)
+    c1, c2, c3 = st.columns(3)
+    c1.metric("Doğru", ss.tq_dogru)
+    c2.metric("Toplam", ss.tq_toplam)
+    c3.metric("En iyi doğru sayısı", en_iyi)
+
+    soru, ar, dogru, yanlis, aciklama = TECVID_SORULAR[ss.tq_i]
+    secenek = [dogru] + yanlis
+    random.Random(ss.tq_i * 100 + ss.tq_n).shuffle(secenek)
+    st.markdown(f"**{soru}**")
+    if ar:
+        arabic(ar, 2.6, center=True)
+    secim = st.radio("Cevabınız", secenek, index=None, key=f"tq_r_{ss.tq_i}_{ss.tq_n}", label_visibility="collapsed")
+    if not ss.tq_kontrol:
+        if st.button("Kontrol et", disabled=secim is None, key="tq_k"):
+            ss.tq_kontrol = True
+            ss.tq_toplam += 1
+            ss.tq_sonuc = secim == dogru
+            ss.tq_dogru += int(ss.tq_sonuc)
+            if ss.tq_dogru > en_iyi:
+                set_prog("tecvid_en_iyi", ss.tq_dogru)
+            st.rerun()
+    else:
+        if ss.tq_sonuc:
+            st.success(f"Doğru! {aciklama}")
+        else:
+            st.error(f"Yanlış. Doğru cevap: {dogru}. {aciklama}")
+        if st.button("Sonraki soru", key="tq_s"):
+            ss.tq_i = random.randrange(len(TECVID_SORULAR))
+            ss.tq_n += 1
+            ss.tq_kontrol = False
+            st.rerun()
+    if st.button("Skoru sıfırla", key="tq_sf"):
+        ss.tq_dogru = 0
+        ss.tq_toplam = 0
+        st.rerun()
+
+
+def render_tecvid():
+    st.title("🎓 Tecvid Dersleri")
+    st.caption("Kur'an'ı kurallarına uygun okumak için temel tecvid bilgileri. Ayrıntılar ve doğru telaffuz için bir hocadan ders almanız önerilir.")
+    t1, t2 = st.tabs(["Dersler", "Test"])
+    with t1:
+        _tecvid_ders()
+    with t2:
+        _tecvid_test()
+
+
+# ======================================================================
 # modules/home.py
 # ======================================================================
 """Ana panel, kart menüleri ve sayfa yönlendirme."""
@@ -1182,6 +1861,7 @@ KARTLAR = {
     "umre": ("🕋", "Umre", "Tavaf ve sa'y duaları, adımlar", "render_umre"),
     "mekke": ("🌇", "Mekke Gezi Rehberi", "Gezilecek yerler ve harita", "render_mekke"),
     "medine": ("🌴", "Medine Gezi Rehberi", "Ziyaret yerleri ve harita", "render_medine"),
+    "tecvid": ("🎓", "Tecvid Dersleri", "Med, nun sâkin, kalkale ve test", "render_tecvid"),
     "sureler": ("🌙", "Kısa Sûreler", "Ezber için sûre, meal, ses", "render_sureler"),
     "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
     "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
@@ -1190,6 +1870,7 @@ KARTLAR = {
 
 
 def _git(sayfa):
+    kaydet_bulut()
     st.session_state.sayfa = sayfa
 
 
@@ -1226,6 +1907,27 @@ def ana_sayfa():
                 st.button("Aç", key=f"kart_{k}", on_click=_git, args=(k,), use_container_width=True)
 
 
+def kayit_paneli():
+    ss = st.session_state
+    ss.setdefault("profil", "ben")
+    st.text_input("Profil adı", key="profil", help="Harf, rakam, - ve _ kullanın. Her profilin ilerlemesi ayrı tutulur. Şifre değildir.")
+    _yukle()
+    durum = ss.get("_prog_durum")
+    if durum == "bulut":
+        st.caption("☁️ İlerleme GitHub'a kaydediliyor.")
+        if ss.get("_prog_kirli"):
+            st.button("☁️ Şimdi kaydet", on_click=kaydet_bulut, use_container_width=True)
+        if ss.get("_prog_yaz_hata"):
+            st.warning("GitHub'a yazılamadı: " + ss["_prog_yaz_hata"])
+    elif durum == "hata":
+        st.warning("GitHub'a bağlanılamadı, bu oturumda yalnızca yerel kayıt var. " + ss.get("_prog_hata", ""))
+        if st.button("Yeniden dene", use_container_width=True):
+            ss.pop("_prog_profil", None)
+            st.rerun()
+    else:
+        st.caption("💾 İlerleme yalnızca yerel dosyaya kaydediliyor. Kalıcı kayıt için README'deki GitHub ayarını yapın.")
+
+
 def main(islevler: dict):
     st.set_page_config(page_title="Kur'an Öğreniyorum", page_icon="📖", layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
@@ -1239,6 +1941,10 @@ def main(islevler: dict):
                 f"{simge} {baslik}", key=f"menu_{k}", on_click=_git, args=(k,), use_container_width=True,
                 type="primary" if st.session_state.sayfa == k else "secondary",
             )
+        st.divider()
+        kayit_paneli()
+    if st.session_state.get("_prog_kirli") and time.time() - st.session_state.get("_prog_son", 0) > GH_ARALIK:
+        kaydet_bulut()
 
     sayfa = st.session_state.sayfa
     if sayfa == "ana":
