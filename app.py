@@ -22,7 +22,7 @@ import streamlit as st
 # ======================================================================
 # utils.py
 # ======================================================================
-"""Ortak yardımcılar: ilerleme kaydı, API çağrıları, Arapça metin gösterimi."""
+# Ortak yardımcılar: ilerleme kaydı, API çağrıları, Arapça metin gösterimi.
 
 
 API = "https://api.alquran.cloud/v1"
@@ -219,7 +219,7 @@ def strip_bismillah(text: str, surah_no: int, ayah_in_surah: int) -> str:
 # ======================================================================
 # data/harfler.py
 # ======================================================================
-"""Elifba verileri: (harf, ad, ses, kalın mı, ipucu)"""
+# Elifba verileri: (harf, ad, ses, kalın mı, ipucu)
 
 HARFLER = [
     ("ا", "Elif", "'", False, "Hemze taşıyıcısıdır. Harekeyle birlikte a, i, u gibi okunur."),
@@ -283,7 +283,7 @@ HAREKELER = [
 # ======================================================================
 # data/esma.py
 # ======================================================================
-"""Esmâ-ül Hüsnâ: (Arapça, okunuş, anlam). Sıra numarası liste sırasıdır."""
+# Esmâ-ül Hüsnâ: (Arapça, okunuş, anlam). Sıra numarası liste sırasıdır.
 
 ESMA = [
     ("الله", "Allah", "Bütün güzel isimlerin sahibi, ibadete layık tek ilah"),
@@ -391,7 +391,7 @@ ESMA = [
 # ======================================================================
 # data/ibadet.py
 # ======================================================================
-"""Zikir, dua ve umre içerikleri. (Arapça, okunuş, anlam)"""
+# Zikir, dua ve umre içerikleri. (Arapça, okunuş, anlam)
 
 # ---------- Zikirler ----------
 ZIKIRLER = [
@@ -527,7 +527,7 @@ d = SimpleNamespace(**{k: v for k, v in dict(globals()).items() if k.isupper()})
 # ======================================================================
 # data/rehber.py
 # ======================================================================
-"""Mekke ve Medine gezi rehberi. Koordinatlar yaklaşıktır, harita için kullanılır."""
+# Mekke ve Medine gezi rehberi. Koordinatlar yaklaşıktır, harita için kullanılır.
 
 MEKKE = [
     {"ad": "Mescid-i Haram ve Kâbe", "lat": 21.4225, "lon": 39.8262,
@@ -613,7 +613,7 @@ ADAB = {
 # ======================================================================
 # data/kuran.py
 # ======================================================================
-"""Cüz başlangıçları ve ezber için kısa sureler."""
+# Cüz başlangıçları ve ezber için kısa sureler.
 
 # (cüz no, başlangıç sure adı, sure no, ayet no)
 CUZLER = [
@@ -643,7 +643,7 @@ KISA_SURELER = {
 # ======================================================================
 # modules/ayetler.py
 # ======================================================================
-"""Ayet gösterimi (ortak). Metin ve meal api.alquran.cloud'dan, ses Mişarî Râşid el-Afâsî."""
+# Ayet gösterimi (ortak). Metin ve meal api.alquran.cloud'dan, ses Mişarî Râşid el-Afâsî.
 
 
 # ----- Okunuş (Arapça -> Türkçe harfli yaklaşık okunuş) -----
@@ -1432,7 +1432,7 @@ def render_umre():
 # ======================================================================
 # modules/rehber.py
 # ======================================================================
-"""Mekke ve Medine gezi rehberi sayfaları."""
+# Mekke ve Medine gezi rehberi sayfaları.
 
 
 
@@ -1835,7 +1835,7 @@ def render_tecvid():
 # ======================================================================
 # modules/home.py
 # ======================================================================
-"""Ana panel, kart menüleri ve sayfa yönlendirme."""
+# Ana panel, kart menüleri ve sayfa yönlendirme.
 
 
 CSS = """
@@ -1887,6 +1887,11 @@ def _ozet():
 
 
 def ana_sayfa():
+    st.markdown(
+        '<div class="hero"><h1>Kur\'an Öğreniyorum</h1>'
+        "<p>Elifbadan hatme, namaz vakitlerinden umre rehberine tek yerde.</p></div>",
+        unsafe_allow_html=True,
+    )
     _ozet()
     st.write("")
     anahtarlar = list(KARTLAR)
