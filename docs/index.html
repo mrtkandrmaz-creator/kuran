@@ -165,6 +165,7 @@ var KARTLAR = [
   ["🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "tesbihat()", "#2b70c9"],
   ["📚", "Kıssalar ve Hikâyeler", "Sûre kıssaları, dinî hikâyeler", "kissalar()", "#a0522d"],
   ["💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları ve görselleri", "anliyorum()", "#0e7490"],
+  ["🧭", "Kıble Pusulası", "Canlı pusula ve şehir seçimi", "kible()", "#2b70c9"],
   ["🕋", "Umre", "Tavaf, sa'y şavt şavt, liste", "umre()", "#0f6b4c"]
 ];
 function ana() {
@@ -324,6 +325,16 @@ function zsec(v) { P.zk.i = +v; P.zk.n = 0; kaydet(); zikir(); }
 function zart() { P.zk.n++; kaydet(); zguncelle(); if (navigator.vibrate) { try { navigator.vibrate(P.zk.n % V.zikir[P.zk.i][4] === 0 ? 200 : 15); } catch (e) {} } }
 function zsifir() { P.zk.n = 0; kaydet(); zikir(); }
 
+/* ---------- Kıble ---------- */
+function kibAci(la, lo) { var r = Math.PI / 180, k1 = 21.4225 * r, k2 = 39.8262 * r, p = la * r, dl = k2 - lo * r;
+  return (Math.atan2(Math.sin(dl) * Math.cos(k1), Math.cos(p) * Math.sin(k1) - Math.sin(p) * Math.cos(k1) * Math.cos(dl)) / r + 360) % 360; }
+function kible(i) {
+  bas.textContent = "Kıble Pusulası"; i = i || 0; var c = V.sehirler[i], a = kibAci(c[1], c[2]);
+  var doc = V.kible_html.replace(/__ACI__/g, a.toFixed(2)).replace("__LAT__", c[1]).replace("__LON__", c[2]);
+  el(geri() + '<label class="mut">Şehir</label><select onchange="kible(+this.value)" style="width:100%;padding:12px;border-radius:12px;font:inherit;margin:6px 0">' +
+    V.sehirler.map(function (x, j) { return '<option value="' + j + '"' + (j === i ? " selected" : "") + ">" + esc(x[0]) + "</option>"; }).join("") +
+    '</select><iframe allow="accelerometer; gyroscope; magnetometer; geolocation" style="width:100%;height:470px;border:0" srcdoc="' + doc.replace(/&/g, "&amp;").replace(/"/g, "&quot;") + '"></iframe>');
+}
 /* ---------- Dualar / Umre ---------- */
 function duaListe(l) { return '<div class="mut">' + l.length + " dua</div>" + l.map(function (x) { return '<article class="dua"><div class="dt">' + esc(x[0]) + '</div><div class="ap">' + ar(x[1], 1.8, "c") + '</div><div class="dc"><div class="lb">Okunuşu</div><p>' + esc(x[2]) + '</p><div class="lb">Anlamı</div><p class="mut">' + esc(x[3]) + "</p></div></article>"; }).join(""); }
 function dualar() { bas.textContent = "Günlük dualar"; el(geri() + duaListe(V.dualar)); }

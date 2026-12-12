@@ -2297,9 +2297,63 @@ def _yon(aci):
     return adlar[int((aci + 22.5) // 45) % 8]
 
 
+KIBLE_HTML = """<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--fg:#1d2b26;--mut:#667;--g:#1b7f5a;--ring:#cfd8d4;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--fg:#e8efe9;--mut:#9aa;--ring:#3a4640;--bg:#14181a}}
+body{margin:0;font-family:system-ui,sans-serif;color:var(--fg);background:transparent;text-align:center}
+.w{position:relative;width:min(300px,86vw);aspect-ratio:1;margin:8px auto}
+.d{position:absolute;inset:0;border-radius:50%;border:6px solid var(--g);background:var(--bg);transition:transform .15s linear}
+.d b{position:absolute;font-size:15px}
+.n{top:6px;left:50%;transform:translateX(-50%);color:#c0392b}.s{bottom:6px;left:50%;transform:translateX(-50%)}.e{right:10px;top:50%;transform:translateY(-50%)}.o{left:10px;top:50%;transform:translateY(-50%)}
+.k{position:absolute;inset:0;transition:transform .15s linear}
+.k i{position:absolute;left:50%;top:7%;width:0;height:0;margin-left:-14px;border:14px solid transparent;border-bottom:44px solid var(--g);border-top:0}
+.k u{position:absolute;left:50%;top:7%;margin-left:-5px;width:10px;height:43%;background:var(--g);border-radius:0 0 5px 5px;text-decoration:none}
+.k span{position:absolute;left:50%;top:-2px;transform:translateX(-50%);font-size:22px}
+.c{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--fg)}
+button{font:inherit;font-weight:700;padding:12px 18px;border-radius:12px;border:0;background:var(--g);color:#fff;margin:4px}
+button.a{background:transparent;color:var(--g);border:1px solid var(--g)}
+#dm{font-size:1.05rem;font-weight:700;min-height:1.5em;margin-top:6px}.ok{color:var(--g)}
+.m{color:var(--mut);font-size:.85rem;margin:4px 12px}
+</style></head><body>
+<div class="w"><div class="d" id="d"><b class="n">K</b><b class="s">G</b><b class="e">D</b><b class="o">B</b></div>
+<div class="k" id="k"><span>🕋</span><u></u><i></i></div><div class="c"></div></div>
+<div id="dm"></div>
+<div><button id="bs">🧭 Pusulayı başlat</button><button class="a" id="bk">📍 Konumumu kullan</button></div>
+<div class="m" id="msg">Telefonu düz tutun. Ok kıbleyi gösterir; kıbleye dönünce ok yukarıda durur ve titreşim olur.</div>
+<script>
+var ACI=__ACI__,LAT=__LAT__,LON=__LON__,H=null,ok=false;
+function kib(la,lo){var r=Math.PI/180,k1=21.4225*r,k2=39.8262*r,p=la*r,dl=k2-lo*r;
+ return (Math.atan2(Math.sin(dl)*Math.cos(k1),Math.cos(p)*Math.sin(k1)-Math.sin(p)*Math.cos(k1)*Math.cos(dl))/r+360)%360}
+function ciz(){var k=document.getElementById("k"),d=document.getElementById("d"),dm=document.getElementById("dm");
+ if(H===null){dm.innerHTML="Kıble açısı: "+ACI.toFixed(1)+"°";d.style.transform="rotate(0deg)";k.style.transform="rotate("+ACI+"deg)";return}
+ d.style.transform="rotate("+(-H)+"deg)";k.style.transform="rotate("+(ACI-H)+"deg)";
+ var f=((ACI-H)%360+540)%360-180;
+ if(Math.abs(f)<5){dm.innerHTML='<span class="ok">✓ Kıbleye dönüksünüz</span>';if(!ok){ok=true;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}}
+ else{ok=false;dm.innerHTML="Kıble açısı: "+ACI.toFixed(1)+"° · "+(f>0?"sağa":"sola")+" "+Math.abs(Math.round(f))+"°"}}
+function olay(e){var h=null;
+ if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;
+ else if(e.absolute&&e.alpha!==null)h=(360-e.alpha)%360;
+ else return;
+ var o=(screen.orientation&&screen.orientation.angle)||0;H=(h+o)%360;ciz()}
+var got=false;
+function dinle(){window.addEventListener("deviceorientationabsolute",function(e){got=true;olay(e)},true);window.addEventListener("deviceorientation",function(e){got=true;olay(e)},true);
+ setTimeout(function(){if(!got)document.getElementById("msg").textContent="Pusula sensörü okunamadı. Tarayıcı izni verilmemiş olabilir ya da cihazda sensör yok; sabit açıyı kullanın."},2500)}
+document.getElementById("bs").onclick=function(){
+ var DO=window.DeviceOrientationEvent;
+ if(DO&&typeof DO.requestPermission==="function"){DO.requestPermission().then(function(r){if(r==="granted")dinle();else document.getElementById("msg").textContent="İzin verilmedi."}).catch(function(){document.getElementById("msg").textContent="İzin alınamadı."})}
+ else if(DO){dinle()}else{document.getElementById("msg").textContent="Bu cihaz pusula sensörünü desteklemiyor."}
+ this.textContent="🧭 Pusula açık"};
+document.getElementById("bk").onclick=function(){var m=document.getElementById("msg");
+ if(!navigator.geolocation){m.textContent="Konum desteklenmiyor.";return}
+ m.textContent="Konum alınıyor…";
+ navigator.geolocation.getCurrentPosition(function(p){ACI=kib(p.coords.latitude,p.coords.longitude);m.textContent="Konumunuza göre güncellendi.";ciz()},function(){m.textContent="Konum alınamadı, şehir seçimiyle hesaplanan açı kullanılıyor."},{timeout:10000})};
+ciz();
+</script></body></html>"""
+
 def render_kible():
     st.title("🧭 Kıble Yönü")
-    st.write("Bulunduğunuz yerden Kâbe'ye olan yönü hesaplayın. Telefon pusulanızla birlikte kullanabilirsiniz.")
+    st.write("Bulunduğunuz yerden Kâbe'ye olan yönü hesaplayın. Canlı pusula için “Pusulayı başlat”a dokunun (telefonda çalışır).")
     mod = st.radio("Konum", ["Şehir seç", "Koordinat gir"], horizontal=True)
     if mod == "Şehir seç":
         sehir = st.selectbox("Şehir", list(SEHIRLER), index=0)
@@ -2313,24 +2367,8 @@ def render_kible():
     c1.metric("Kıble açısı", f"{aci:.1f}°")
     c2.metric("Yön", _yon(aci))
     c3.metric("Kâbe'ye mesafe", f"{mesafe:,.0f} km".replace(",", "."))
-    st.markdown(
-        f"""
-<div style="display:flex;justify-content:center;margin:16px 0">
-  <div style="width:240px;height:240px;border-radius:50%;border:6px solid #1b7f5a;position:relative;display:grid;place-items:center">
-    <span style="position:absolute;top:6px;font-weight:700">K</span>
-    <span style="position:absolute;bottom:6px;font-weight:700">G</span>
-    <span style="position:absolute;left:10px;font-weight:700">B</span>
-    <span style="position:absolute;right:10px;font-weight:700">D</span>
-    <div style="width:0;height:0;transform:rotate({aci}deg);position:relative">
-      <div style="position:absolute;left:-6px;top:-100px;width:12px;height:100px;background:#1b7f5a;border-radius:6px 6px 0 0"></div>
-      <div style="position:absolute;left:-14px;top:-114px;border:14px solid transparent;border-bottom:22px solid #1b7f5a;border-top:0"></div>
-    </div>
-  </div>
-</div>
-<div style="text-align:center">Okun ucu, kuzeyden saat yönünde <b>{aci:.1f}°</b> kıble yönünü gösterir.</div>
-""",
-        unsafe_allow_html=True,
-    )
+    import streamlit.components.v1 as components
+    components.html(KIBLE_HTML.replace("__ACI__", f"{aci:.2f}").replace("__LAT__", str(lat)).replace("__LON__", str(lon)), height=470)
     st.caption("Hesap büyük daire yöntemiyle yapılır. Mıknatıslı pusulalarda manyetik sapmayı hesaba katın.")
 
 
