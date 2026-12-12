@@ -428,6 +428,16 @@ ZIKIRLER = [
     ("Hasbünallâh (Âl-i İmrân 173)", "حسبنا الله ونعم الوكيل نعم المولى ونعم النصير", "Hasbünallâhü ve ni'mel-vekîl, ni'mel-mevlâ ve ni'men-nasîr", "Allah bize yeter, O ne güzel vekil, ne güzel dost ve ne güzel yardımcıdır.", 100),
 ]
 
+# Zikir kategorileri: (başlık, simge, renk, zikir adları)
+ZIKIR_KATEGORILER = [
+    ("Tesbih ve hamd", "📿", "#1b7f5a", ["Sübhânallah", "Elhamdülillah", "Allahu Ekber", "Sübhânallahi ve bihamdih", "Sübhânallahi ve bihamdihî", "Sübhânallahil azîm"]),
+    ("Tevhid", "☝️", "#2b70c9", ["Lâ ilâhe illallah", "Lâ ilâhe illallahü vahdehû", "Lâ ilâhe illallâh Muhammedün Resûlullâh", "Lâ ilâhe illallâh (500)", "Âmentü", "İhlâs Sûresi"]),
+    ("İstiğfar", "🌧️", "#7a4fb3", ["Estağfirullah", "Estağfirullâhel azîm", "Seyyidül istiğfar", "Yûnus duası (Lâ ilâhe illâ ente)", "Allâhümme innî es'elüke'l-afve"]),
+    ("Salavat", "🌹", "#c2410c", ["Salavat", "Salât-ı Ibrâhîmiyye", "Allâhümme salli (kısa salavat)"]),
+    ("Dua ve tevekkül", "🤲", "#0e7490", ["Lâ havle", "Hasbünallah", "Hasbünallâh (Âl-i İmrân 173)", "Hasbiyallâhü lâ ilâhe illâ hû", "Rabbenâ âtinâ", "Rabbi zidnî ilmâ", "Allâhümme eînnî alâ zikrik", "Bismillâhillezî lâ yedurru"]),
+    ("Esmâ ile zikir", "✨", "#b8860b", ["Yâ Hayyü yâ Kayyûm", "Yâ Rahmân yâ Rahîm", "Ya Allah"]),
+]
+
 # ---------- Günlük dualar ----------
 DUALAR = [
     ("Uykudan uyanınca", "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور",
@@ -2093,57 +2103,110 @@ def _sayaclar() -> dict:
     return get_prog("zikir", {})
 
 
+def _zikir_kat(ad: str):
+    for k_ad, simge, renk, adlar in ZIKIR_KATEGORILER:
+        if ad in adlar:
+            return k_ad, simge, renk
+    return "Diğer", "📿", "#1b7f5a"
+
+
+def _zikir_ac(i):
+    st.session_state["zk_sec"] = i
+
+
+def _zikir_liste():
+    st.session_state.pop("zk_sec", None)
+
+
+def _zikir_halka(sayi: int, hedef: int, renk: str) -> str:
+    oran = min(sayi / hedef, 1.0) if hedef else 0
+    c = 2 * 3.14159 * 52
+    return (
+        f'<div style="display:grid;place-items:center;margin:8px 0"><svg viewBox="0 0 120 120" style="width:min(260px,70vw);height:auto">'
+        f'<circle cx="60" cy="60" r="52" fill="none" stroke="rgba(128,128,128,.22)" stroke-width="8"/>'
+        f'<circle cx="60" cy="60" r="52" fill="none" stroke="{renk}" stroke-width="8" stroke-linecap="round" '
+        f'stroke-dasharray="{c:.1f}" stroke-dashoffset="{c * (1 - oran):.1f}" transform="rotate(-90 60 60)"/>'
+        f'<text x="60" y="66" text-anchor="middle" font-size="30" font-weight="800" fill="currentColor">{sayi}</text>'
+        f'<text x="60" y="84" text-anchor="middle" font-size="9" fill="gray">hedef {hedef}</text></svg></div>'
+    )
+
+
 def render_zikir():
     st.title("📿 Günlük Zikir")
-    st.caption("Sayaç her gün sıfırdan başlar. Dünkü sayılarınız geçmişte saklanır.")
-
     gun = today()
     veri = _sayaclar()
     bugun = veri.get(gun, {})
+    sec = st.session_state.get("zk_sec")
 
-    adlar = [z[0] for z in ZIKIRLER]
-    secim = st.selectbox("Zikir seçin", adlar)
-    ad, ar, ok, an, hedef = ZIKIRLER[adlar.index(secim)]
+    if sec is None:
+        st.caption("Bir zikir seçin. Sayaç her gün sıfırdan başlar, dünkü sayılarınız geçmişte saklanır.")
+        toplam = sum(bugun.values())
+        st.markdown(
+            f'<div class="eys"><b>{toplam}</b> zikir bugün · <b>{sum(1 for v in bugun.values() if v)}</b> farklı zikir</div>',
+            unsafe_allow_html=True,
+        )
+        kats = ["Tümü"] + [k[0] for k in ZIKIR_KATEGORILER]
+        kat = st.radio("Kategori", kats, horizontal=True, key="zk_kat", label_visibility="collapsed")
+        q = st.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara (ör. Yûnus, salavat)", label_visibility="collapsed").strip().lower()
+        idx = []
+        for i, (ad, ar, ok, an, hedef) in enumerate(ZIKIRLER):
+            k_ad = _zikir_kat(ad)[0]
+            if kat != "Tümü" and k_ad != kat:
+                continue
+            if q and q not in (ad + " " + ok + " " + an).lower():
+                continue
+            idx.append(i)
+        if not idx:
+            st.info("Eşleşen zikir yok.")
+        css = "".join(f".st-key-kart_zk{i}{{--c:{_zikir_kat(ZIKIRLER[i][0])[2]}}}" for i in idx)
+        st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+        for j in range(0, len(idx), 3):
+            cols = st.columns(3)
+            for col, i in zip(cols, idx[j:j + 3]):
+                ad, ar, ok, an, hedef = ZIKIRLER[i]
+                n = bugun.get(ad, 0)
+                durum = f"✓ {n}/{hedef}" if n >= hedef else (f"{n}/{hedef}" if n else f"hedef {hedef}")
+                with col, st.container(key=f"kart_zk{i}"):
+                    st.markdown(
+                        f'<div class="kt"><div class="kt-ic">{_zikir_kat(ad)[1]}</div>'
+                        f'<div class="kt-b"><div class="kt-t">{ad}</div><div class="kt-d">{durum} · {ok[:34] + '…' if len(ok) > 34 else ok}</div></div>'
+                        '<div class="kt-go">›</div></div>',
+                        unsafe_allow_html=True,
+                    )
+                    st.button(ad, key=f"git_zk{i}", on_click=_zikir_ac, args=(i,))
+        if bugun:
+            with st.expander("Bugünün özeti"):
+                st.table({"Zikir": list(bugun.keys()), "Sayı": list(bugun.values())})
+        st.info("Namazdan sonra tesbihat için ana sayfadaki **Namaz Tesbihatı** kartına bakın.")
+        return
 
+    ad, ar, ok, an, hedef0 = ZIKIRLER[sec]
+    k_ad, simge, renk = _zikir_kat(ad)
+    st.button("← Zikir listesi", on_click=_zikir_liste, key="zk_geri")
+    st.markdown(f"### {simge} {ad}")
+    st.caption(k_ad)
     with st.container(border=True):
-        arabic(ar, 2.6, center=True)
+        arabic(ar, 2.4, center=True)
         st.markdown(f"<div style='text-align:center'><i>{ok}</i><br>{an}</div>", unsafe_allow_html=True)
-
-    hedef = st.number_input("Hedef", 1, 10000, hedef, step=1, key=f"hedef_{ad}")
+    hedef = st.number_input("Hedef", 1, 10000, hedef0, step=1, key=f"hedef_{ad}")
     sayi = bugun.get(ad, 0)
-    st.markdown(
-        f"<div style='text-align:center;font-size:4.5rem;font-weight:800'>{sayi}</div>"
-        f"<div style='text-align:center;color:gray'>hedef {hedef}</div>",
-        unsafe_allow_html=True,
-    )
-    st.progress(min(sayi / hedef, 1.0))
+    st.markdown(_zikir_halka(sayi, hedef, renk), unsafe_allow_html=True)
     if sayi >= hedef:
         st.success("Hedefe ulaştınız, Allah kabul etsin! 🤲")
 
-    c1, c2, c3 = st.columns([3, 1, 1])
-    if c1.button("＋ 1", use_container_width=True, type="primary"):
-        bugun[ad] = sayi + 1
+    def degis(delta):
+        yeni = 0 if delta is None else max(0, sayi + delta)
+        bugun[ad] = yeni
         veri[gun] = bugun
         set_prog("zikir", veri)
-        st.rerun()
-    if c2.button("−1", use_container_width=True) and sayi > 0:
-        bugun[ad] = sayi - 1
-        veri[gun] = bugun
-        set_prog("zikir", veri)
-        st.rerun()
-    if c3.button("Sıfırla", use_container_width=True):
-        bugun[ad] = 0
-        veri[gun] = bugun
-        set_prog("zikir", veri)
-        st.rerun()
 
-    st.divider()
-    st.subheader("Bugünün özeti")
-    if bugun:
-        st.table({"Zikir": list(bugun.keys()), "Sayı": list(bugun.values())})
-    else:
-        st.write("Bugün henüz zikir yapılmadı.")
-    st.info("Namazdan sonra tesbihat için ana sayfadaki **Namaz Tesbihatı** kartına bakın.")
+    c1, c2, c3 = st.columns([3, 1, 1])
+    c1.button("＋ 1", key="zk_art", on_click=degis, args=(1,), use_container_width=True, type="primary")
+    c2.button("−1", key="zk_azalt", on_click=degis, args=(-1,), use_container_width=True)
+    c3.button("Sıfırla", key="zk_sifir", on_click=degis, args=(None,), use_container_width=True)
+    c4, c5 = st.columns(2)
+    c4.button("＋ 10", key="zk_art10", on_click=degis, args=(10,), use_container_width=True)
+    c5.button("＋ 33", key="zk_art33", on_click=degis, args=(33,), use_container_width=True)
 
 
 # ======================================================================
