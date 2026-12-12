@@ -182,7 +182,15 @@ function ana() {
 
 /* ---------- Elifba Yolu ---------- */
 var A = V.asamalar, HM = V.harekeler;
-var EP = function () { P.ey = P.ey || { tamam: [] }; return P.ey; };
+var EP = function () {
+  if (!P.ey2) { /* eski 15 aşamalı kaydı yeni 18 aşamalı sıraya taşı */
+    var hr = { 7: 9, 8: 10, 9: 11, 10: 12, 11: 13, 12: 14, 13: 16, 14: 17 }, t = [];
+    ((P.ey && P.ey.tamam) || []).forEach(function (i) { if (i < 7) t.push(i); else if (hr[i] !== undefined) t.push(hr[i]); });
+    P.ey2 = { tamam: t.sort(function (a, b) { return a - b; }) }; kaydet();
+  }
+  return P.ey2;
+};
+function hrfler(s) { return s.replace(/[\u064B-\u065F\u0670]/g, "").split(""); }
 var sec = null, quiz = null;
 function acik(i) { return i === 0 || EP().tamam.indexOf(i - 1) >= 0; }
 function elifba() {
@@ -204,7 +212,7 @@ function elifba() {
   qciz();
 }
 function asama(i) { sec = i; quiz = null; elifba(); }
-function sifirla() { if (!window.confirm("Elifba ilerlemesi silinsin mi?")) return; P.ey = { tamam: [] }; kaydet(); sec = 0; quiz = null; elifba(); }
+function sifirla() { if (!window.confirm("Elifba ilerlemesi silinsin mi?")) return; P.ey2 = { tamam: [] }; kaydet(); sec = 0; quiz = null; elifba(); }
 function heceSatir(hr) {
   var m = HM.map(function (x) { return x[0]; }), kal = hr.kalin;
   var s = kal ? ["a", "ı", "u"] : ["e", "i", "u"], a2, o;
@@ -228,6 +236,17 @@ function ogren(a) {
     h += "</div><p><b>Hece okuma:</b> her harfi üstün, esre ve ötre ile oku.</p>" + G.map(heceSatir).join("");
     if (G.some(function (x) { return x.kalin; })) h += '<div class="msg">Kalın harflerde (خ ص ض ط ظ غ ق) üstün “a”, esre “ı” okunur: ص → sa, sı, su.</div>';
     if (G.some(function (x) { return V.baglanmaz.indexOf(x.h) >= 0; })) h += '<p class="mut">ا د ذ ر ز و harfleri kendinden sonraki harfe bağlanmaz.</p>';
+  } else if (t === "birlesme") {
+    h += "<p>Arapça sağdan sola yazılır ve harfler kelime içinde birbirine bağlanır. Bağlanınca harfin şekli değişir: başta, ortada ve sonda farklı yazılır (harf kartlarında gördün). <b>ا د ذ ر ز و</b> harfleri kendinden sonraki harfe bağlanmaz.</p><p><b>Ayrı harflerden kelime</b></p>";
+    V.kelime.birlesik.slice(0, 6).forEach(function (k) {
+      var l = hrfler(k[0]);
+      h += '<div class="row"><div class="ar">' + esc(l.join(" ")) + '</div><div class="ar">' + esc(l.join("")) + "</div></div><div class=\"mut\">" + esc(l.join(" + ")) + " → <b>" + esc(k[1]) + "</b> (" + esc(k[2]) + ")</div>";
+    });
+    h += '<div class="msg">Kelimeyi okurken sağdan başla: her harfi hareke ile birlikte oku, sonra hepsini birleştir (ke-te-be → ketebe).</div>';
+  } else if (t === "okuma_k") {
+    h += "<p>Birleşik yazılmış, harekeli kelimeleri oku. Önce harfleri ve harekelerini tanı, sonra heceleri birleştir. Bu kelimelerin hepsi üstün, esre ve ötre ile okunur.</p>" + kelimeler(V.kelime.birlesik);
+  } else if (t === "ifade") {
+    h += "<p>Günlük hayatta ve ibadette en çok okunan dua ve zikir ifadelerini oku. Öğrendiğin cezm, şedde, med ve Lafzatullah kurallarını burada birlikte kullanıyorsun.</p>" + kelimeler(V.kelime.ifade);
   } else if (t === "med") {
     h += "<p>Elif, ye ve vav harfleri uygun hareke sonrası geldiğinde sesi uzatır: üstünden sonra elif (â), esreden sonra ye (î), ötreden sonra vav (û).</p>";
     [["بَا", "bâ"], ["بِي", "bî"], ["بُو", "bû"]].forEach(function (x) { h += '<div class="row"><div class="ar">' + x[0] + "</div><b>" + x[1] + "</b></div>"; });
@@ -251,7 +270,7 @@ function ogren(a) {
       h += "<details" + (i === 0 ? " open" : "") + "><summary><b>" + esc(s.ad) + " Sûresi</b> (" + s.ayetler.length + " ayet)</summary>" + s.ayetler.map(function (y, n) { return ar(y.ar, 1.8) + "<div><i>" + (n + 1) + ".</i> " + esc(y.ok) + "</div>"; }).join("") + "</details>";
     });
   } else {
-    h += "<p>Son aşama! Harfler, harekeler, cezm, şedde, tenvin, peygamber isimleri, Lafzatullah ve sûre ayetlerinden karışık 10 soru gelecek. En az 9'unu bilmen gerekiyor.</p>";
+    h += "<p>Son aşama! Harfler, harflerin birleşmesi, harekeler, cezm, şedde, tenvin, peygamber isimleri, Lafzatullah ve sûre ayetlerinden karışık 10 soru gelecek. En az 9'unu bilmen gerekiyor.</p>";
   }
   return h;
 }
