@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kur'an</title>
+<meta name="application-name" content="Kur'an">
+<meta name="apple-mobile-web-app-title" content="Kur'an">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0f6b4c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#f6f7f4;--fg:#1c2421;--mut:#5f6b66;--card:#fff;--line:#dde3df;--g:#0f6b4c;--g2:#e3f2ec;--gold:#e5a500;--bad:#b3261e;--ok:#17794f}
+@media (prefers-color-scheme:dark){:root{--bg:#121816;--fg:#e8eeea;--mut:#9aa8a1;--card:#1b2420;--line:#2c3832;--g:#35b389;--g2:#1d3a2f;--bad:#f2837c;--ok:#5fd1a0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:760px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+header{display:flex;align-items:center;gap:10px;padding:8px 0 12px}
+header h1{font-size:1.25rem;margin:0;flex:1}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600}
+.btn.alt{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+.btn:disabled{opacity:.45;cursor:default}
+.back{background:none;border:0;color:var(--g);font-weight:700;padding:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.kart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;color:var(--fg);display:flex;flex-direction:column;gap:6px}
+.kart b{font-size:1.02rem}.kart span{color:var(--mut);font-size:.88rem}.kart i{font-style:normal;font-size:1.7rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.ar{font-family:"Scheherazade New","Noto Naskh Arabic","Amiri","Traditional Arabic","Geeza Pro",serif;direction:rtl;line-height:1.9}
+.c{text-align:center}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:6px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .ar{font-size:1.9rem;min-width:7rem}
+.mut{color:var(--mut);font-size:.92rem}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--line);border:0;color:var(--fg)}
+.n.open{background:var(--g);color:#fff}.n.done{background:var(--gold);color:#fff}.n.lock{opacity:.5}.n.sel{outline:3px solid #2b70c9;outline-offset:2px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 10px}.bar>div{height:100%;background:var(--g)}
+.opt{display:block;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px;margin:7px 0;color:var(--fg)}
+.opt.sel{border-color:var(--g);background:var(--g2)}.opt.ok{border-color:var(--ok);background:var(--g2)}.opt.bad{border-color:var(--bad)}
+.msg{padding:10px 12px;border-radius:10px;margin:10px 0;background:var(--g2)}.msg.bad{background:rgba(179,38,30,.12)}
+.hf{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.hf .box{margin:0;text-align:center}.hf .ar{font-size:2.8rem;line-height:1.4}
+.zk{font-size:4rem;font-weight:800;text-align:center;margin:8px 0}
+.zbtn{display:block;width:min(260px,70vw);aspect-ratio:1;border-radius:50%;margin:10px auto;font-size:1.3rem;border:0;background:var(--g);color:#fff;font-weight:800}
+select{font:inherit;width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 0}
+.offline{font-size:.82rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap"><header><h1 id="bas">Kur'an</h1><span class="offline" id="durum"></span></header><main id="app"></main></div>
+<script src="data.js"></script>
+<script>
+"use strict";
+var V = window.VERI, app = document.getElementById("app"), bas = document.getElementById("bas");
+var KEY = "kuran_offline_v1";
+var P = {};
+try { P = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { P = {}; }
+function kaydet() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
+function el(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+function ar(t, size, cls) { return '<div class="ar ' + (cls || "") + '" style="font-size:' + (size || 2) + 'rem">' + esc(t) + "</div>"; }
+function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function geri(h) { return '<button class="back" onclick="' + (h || "ana()") + '">← Geri</button>'; }
+
+var KARTLAR = [
+  ["🛤️", "Elifba Yolu", "15 aşamalı öğrenme", "elifba()"],
+  ["✨", "Esma-ül Hüsna", "99 isim", "esma()"],
+  ["📿", "Zikirmatik", "Sayaç ve zikirler", "zikir()"],
+  ["🤲", "Günlük dualar", "Gün içinde okunacaklar", "dualar()"],
+  ["🕋", "Umre", "Tavaf, sa'y, liste", "umre()"]
+];
+function ana() {
+  bas.textContent = "Kur'an";
+  el('<p class="mut">İnternetsiz çalışır. İlerlemen yalnızca bu cihazda saklanır.</p><div class="grid">' + KARTLAR.map(function (k) {
+    return '<button class="kart" onclick="' + k[3] + '"><i>' + k[0] + "</i><b>" + k[1] + "</b><span>" + k[2] + "</span></button>";
+  }).join("") + "</div>");
+}
+
+/* ---------- Elifba Yolu ---------- */
+var A = V.asamalar, HM = V.harekeler;
+var EP = function () { P.ey = P.ey || { tamam: [] }; return P.ey; };
+var sec = null, quiz = null;
+function acik(i) { return i === 0 || EP().tamam.indexOf(i - 1) >= 0; }
+function elifba() {
+  bas.textContent = "Elifba Yolu";
+  var t = EP().tamam;
+  if (sec === null || !acik(sec)) { sec = 0; for (var i = 0; i < A.length; i++) { if (t.indexOf(i) < 0) { sec = i; break; } sec = A.length - 1; } }
+  var h = geri() + '<div class="bar"><div style="width:' + (100 * t.length / A.length) + '%"></div></div><div class="mut">' + t.length + "/" + A.length + " aşama tamamlandı</div>";
+  h += '<div class="strip">' + A.map(function (a) {
+    var c = t.indexOf(a.id) >= 0 ? "done" : acik(a.id) ? "open" : "lock";
+    return '<button class="n ' + c + (a.id === sec ? " sel" : "") + '" ' + (acik(a.id) ? 'onclick="asama(' + a.id + ')"' : "disabled") + ">" + (c === "done" ? "✓" : c === "lock" ? "🔒" : a.id + 1) + "</button>";
+  }).join("") + "</div>";
+  var a = A[sec];
+  h += "<h2>" + (a.id + 1) + ". aşama: " + esc(a.ad) + '</h2><div class="box">' + ogren(a) + '</div><h3>Alıştırma</h3><div id="qz"></div>';
+  if (t.length === A.length) h += '<div class="msg">Elifba\'yı bitirdin, Allah kabul etsin!</div>';
+  if (t.length) h += '<p><button class="btn alt" onclick="sifirla()">İlerlemeyi sıfırla</button></p>';
+  el(h);
+  if (!quiz || quiz.id !== sec) quiz = yeniQuiz(sec);
+  qciz();
+}
+function asama(i) { sec = i; quiz = null; elifba(); }
+function sifirla() { if (!window.confirm("Elifba ilerlemesi silinsin mi?")) return; P.ey = { tamam: [] }; kaydet(); sec = 0; quiz = null; elifba(); }
+function heceSatir(hr) {
+  var m = HM.map(function (x) { return x[0]; }), kal = hr.kalin;
+  var s = kal ? ["a", "ı", "u"] : ["e", "i", "u"], a2, o;
+  if (hr.h === "ا") { a2 = ["أَ", "إِ", "أُ"]; o = ["e", "i", "u"]; } else { a2 = m.map(function (x) { return hr.h + x; }); o = s.map(function (x) { return hr.ses + x; }); }
+  return '<div class="row"><div class="ar">' + a2.join(" &nbsp;") + '</div><div><b>' + hr.ad + "</b> · " + o.join(" · ") + "</div></div>";
+}
+function kelimeler(l) { return l.map(function (k) { return '<div class="row"><div class="ar">' + esc(k[0]) + "</div><div><b>" + esc(k[1]) + "</b> <span class=\"mut\">(" + esc(k[2]) + ")</span></div></div>"; }).join(""); }
+function ornek(l) { return l.map(function (k) { return '<div class="row"><div class="ar">' + esc(k[0]) + "</div><div><b>" + esc(k[1]) + "</b> <span class=\"mut\">(" + esc(k[2]) + ")</span></div></div>"; }).join(""); }
+function ogren(a) {
+  var t = a.tip, h = "";
+  if (t === "harf") {
+    var G = V.gruplar[a.grup].split("").map(function (c) { return V.harfler.filter(function (x) { return x.h === c; })[0]; });
+    if (a.grup === 0) {
+      h += "<p>Kitaptaki gibi ilk grupta harflerle birlikte üç kısa harekeyi de öğreniyoruz. Hareke, harfin hangi sesle okunacağını gösterir.</p>";
+      h += HM.map(function (x) { return '<div class="row"><div class="ar">ب' + x[0] + "</div><div><b>" + esc(x[1]) + "</b> · okunuş: <b>" + esc(x[2]) + "</b>. " + esc(x[3]) + "</div></div>"; }).join("") + "<hr>";
+    }
+    h += "<p>Harfler, birbirine benzeyen şekillere göre gruplandı. Her kartta adını, sesini ve ayrı, başta, ortada, sonda yazılışını gör.</p><div class=\"hf\">";
+    G.forEach(function (x) {
+      h += '<div class="box">' + ar(x.h, 2.8, "c") + "<div><b>" + x.ad + "</b> · <code>" + x.ses + "</code></div>" + ar(x.sek[3] + " " + x.sek[2] + " " + x.sek[1] + " " + x.sek[0], 1.5, "c") + '<div class="mut">sonda · ortada · başta · ayrı</div>' + (x.ipucu ? '<div class="mut">' + esc(x.ipucu) + "</div>" : "") + "</div>";
+    });
+    h += "</div><p><b>Hece okuma:</b> her harfi üstün, esre ve ötre ile oku.</p>" + G.map(heceSatir).join("");
+    if (G.some(function (x) { return x.kalin; })) h += '<div class="msg">Kalın harflerde (خ ص ض ط ظ غ ق) üstün “a”, esre “ı” okunur: ص → sa, sı, su.</div>';
+    if (G.some(function (x) { return V.baglanmaz.indexOf(x.h) >= 0; })) h += '<p class="mut">ا د ذ ر ز و harfleri kendinden sonraki harfe bağlanmaz.</p>';
+  } else if (t === "med") {
+    h += "<p>Elif, ye ve vav harfleri uygun hareke sonrası geldiğinde sesi uzatır: üstünden sonra elif (â), esreden sonra ye (î), ötreden sonra vav (û).</p>";
+    [["بَا", "bâ"], ["بِي", "bî"], ["بُو", "bû"]].forEach(function (x) { h += '<div class="row"><div class="ar">' + x[0] + "</div><b>" + x[1] + "</b></div>"; });
+    h += "<p><b>Kelime okuma</b></p>" + kelimeler(V.kelime.med);
+  } else if (t === "cezm") {
+    h += "<p><b>Cezm</b> (ْ) harfin üstüne konur ve harfi sessiz okutur.</p>" + ornek([["أَبْ", "eb", "be cezmli, sadece “b”"], ["كُتْ", "kut", "te cezmli, sadece “t”"]]) + "<p><b>Kelime okuma</b></p>" + kelimeler(V.kelime.cezm);
+  } else if (t === "sedde") {
+    h += "<p><b>Şedde</b> (ّ) harfin üstüne konur ve harfi iki kez, vurgulu okutur.</p>" + ornek([["بَّ", "bbe", "şeddeli harf iki kez"], ["رَبَّ", "rabbe", "ra + şeddeli be"]]) + "<p><b>Kelime okuma</b></p>" + kelimeler(V.kelime.sedde);
+  } else if (t === "tenvin") {
+    h += "<p><b>Tenvin</b>, kelimenin sonunda çift hareke olarak görünür ve sonuna “n” sesi ekler.</p>";
+    [["بً", "ben"], ["بٍ", "bin"], ["بٌ", "bun"]].forEach(function (x) { h += '<div class="row"><div class="ar">' + x[0] + "</div><b>" + x[1] + "</b></div>"; });
+    h += "<p><b>Kelime okuma</b></p>" + kelimeler(V.kelime.tenvin);
+  } else if (t === "peygamber") {
+    h += "<p>Öğrendiklerini peygamber isimlerini okuyarak pekiştir.</p>" + kelimeler(V.kelime.peygamber);
+  } else if (t === "lafz") {
+    h += "<p><b>Lafzatullah</b> Allah lafzıdır. Lamı, önündeki harfin harekesine göre okunur: önünde <b>üstün veya ötre</b> varsa <b>kalın</b>, <b>esre</b> varsa <b>ince</b>.</p>";
+    h += V.lafz.map(function (x) { return '<div class="row"><div class="ar">' + esc(x[0]) + "</div><div><b>" + x[1] + '</b><br><span class="mut">' + esc(x[2]) + ". " + esc(x[3]) + ".</span></div></div>"; }).join("");
+  } else if (t === "sure") {
+    h += '<p>Okunuşlar yaklaşık gösterimdir. Doğru telaffuzu bir hocadan dinleyerek pekiştir.</p>';
+    V.sureler.forEach(function (s, i) {
+      h += "<details" + (i === 0 ? " open" : "") + "><summary><b>" + esc(s.ad) + " Sûresi</b> (" + s.ayetler.length + " ayet)</summary>" + s.ayetler.map(function (y, n) { return ar(y.ar, 1.8) + "<div><i>" + (n + 1) + ".</i> " + esc(y.ok) + "</div>"; }).join("") + "</details>";
+    });
+  } else {
+    h += "<p>Son aşama! Harfler, harekeler, cezm, şedde, tenvin, peygamber isimleri, Lafzatullah ve sûre ayetlerinden karışık 10 soru gelecek. En az 9'unu bilmen gerekiyor.</p>";
+  }
+  return h;
+}
+function yeniQuiz(i) {
+  var n = A[i].tip === "sinav" ? 10 : A[i].tip === "harf" ? Math.min(8, V.sorular[i].length) : 6;
+  return { id: i, qs: shuf(V.sorular[i]).slice(0, n), i: 0, dogru: 0, secim: null, kontrol: false };
+}
+function qciz() {
+  var q = quiz, box = document.getElementById("qz"), top = q.qs.length, gec = top - 1, h = "";
+  if (q.i >= top) {
+    if (q.dogru >= gec) {
+      h = '<div class="msg">Tebrikler! ' + top + " sorudan " + q.dogru + " tanesini bildin.</div>";
+      var t = EP().tamam;
+      if (t.indexOf(q.id) < 0) h += '<button class="btn" onclick="bitir()">Aşamayı tamamla ve devam et ▶</button>';
+      else if (q.id < A.length - 1) h += '<button class="btn" onclick="asama(' + (q.id + 1) + ')">Sonraki aşamaya geç ▶</button>';
+    } else {
+      h = '<div class="msg bad">' + top + " sorudan " + q.dogru + " tanesini bildin. Geçmek için en az " + gec + " doğru gerekiyor. Konuyu tekrar okuyup yeniden dene.</div>" +
+        '<button class="btn" onclick="quiz=null;elifba()">Tekrar dene</button>';
+    }
+    box.innerHTML = h; return;
+  }
+  var s = q.qs[q.i];
+  h = '<div class="bar"><div style="width:' + (100 * q.i / top) + '%"></div></div><div class="mut">Soru ' + (q.i + 1) + "/" + top + " · geçmek için " + gec + " doğru</div><p><b>" + esc(s.s) + "</b></p>";
+  if (s.a) h += ar(s.a, 3, "c");
+  s.o.forEach(function (o, k) {
+    var c = "opt";
+    if (q.kontrol) { if (o === s.d) c += " ok"; else if (o === q.secim) c += " bad"; } else if (o === q.secim) c += " sel";
+    h += '<button class="' + c + '" ' + (q.kontrol ? "disabled" : 'onclick="sec2(' + k + ')"') + ">" + esc(o) + "</button>";
+  });
+  if (!q.kontrol) h += '<button class="btn" ' + (q.secim === null ? "disabled" : "") + ' onclick="kontrol()">Kontrol et</button>';
+  else h += '<div class="msg' + (q.secim === s.d ? "" : " bad") + '">' + (q.secim === s.d ? "Doğru! " : "Yanlış. Doğru cevap: " + esc(s.d) + ". ") + esc(s.x) + '</div><button class="btn" onclick="sonraki()">Sonraki ▶</button>';
+  box.innerHTML = h;
+}
+function sec2(k) { quiz.secim = quiz.qs[quiz.i].o[k]; qciz(); }
+function kontrol() { var q = quiz; q.kontrol = true; if (q.secim === q.qs[q.i].d) q.dogru++; qciz(); }
+function sonraki() { quiz.i++; quiz.secim = null; quiz.kontrol = false; qciz(); }
+function bitir() { var t = EP().tamam, id = quiz.id; if (t.indexOf(id) < 0) t.push(id); t.sort(function (a, b) { return a - b; }); kaydet(); sec = Math.min(id + 1, A.length - 1); quiz = null; elifba(); }
+
+/* ---------- Esma ---------- */
+function esma() {
+  bas.textContent = "Esma-ül Hüsna";
+  el(geri() + V.esma.map(function (x, i) { return '<div class="box">' + ar(x[0], 2, "c") + "<div><b>" + (i + 1) + ". " + esc(x[1]) + '</b></div><div class="mut">' + esc(x[2]) + "</div></div>"; }).join(""));
+}
+
+/* ---------- Zikir ---------- */
+function zikir() {
+  bas.textContent = "Zikirmatik";
+  P.zk = P.zk || { i: 0, n: 0 };
+  var z = V.zikir, s = z[P.zk.i] || z[0];
+  var h = geri() + '<select id="zs" onchange="zsec(this.value)">' + z.map(function (x, i) { return '<option value="' + i + '"' + (i === P.zk.i ? " selected" : "") + ">" + esc(x[0]) + "</option>"; }).join("") + "</select>";
+  h += '<div class="box c">' + ar(s[1], 2.4, "c") + "<div><b>" + esc(s[2]) + '</b></div><div class="mut">' + esc(s[3]) + '</div><div class="zk" id="zn">' + P.zk.n + '</div><div class="mut">hedef: ' + s[4] + '</div><button class="zbtn" onclick="zart()">Say</button><button class="btn alt" onclick="zsifir()">Sıfırla</button></div>';
+  el(h);
+}
+function zsec(v) { P.zk.i = +v; P.zk.n = 0; kaydet(); zikir(); }
+function zart() { P.zk.n++; kaydet(); document.getElementById("zn").textContent = P.zk.n; if (navigator.vibrate) { try { navigator.vibrate(P.zk.n === V.zikir[P.zk.i][4] ? 200 : 15); } catch (e) {} } }
+function zsifir() { P.zk.n = 0; kaydet(); zikir(); }
+
+/* ---------- Dualar / Umre ---------- */
+function duaListe(l) { return l.map(function (x) { return '<div class="box"><b>' + esc(x[0]) + "</b>" + ar(x[1], 1.7) + "<div><i>Okunuşu:</i> " + esc(x[2]) + '</div><div class="mut">' + esc(x[3]) + "</div></div>"; }).join(""); }
+function dualar() { bas.textContent = "Günlük dualar"; el(geri() + duaListe(V.dualar)); }
+function umre() {
+  bas.textContent = "Umre";
+  el(geri() + '<div class="grid"><button class="kart" onclick="tavaf()"><i>🕋</i><b>Tavaf duaları</b></button><button class="kart" onclick="say()"><i>🚶</i><b>Sa\'y duaları</b></button><button class="kart" onclick="kontrolListe()"><i>🧳</i><b>Hazırlık listesi</b></button></div>');
+}
+function tavaf() { bas.textContent = "Tavaf duaları"; el(geri("umre()") + duaListe(V.tavaf)); }
+function say() { bas.textContent = "Sa'y duaları"; el(geri("umre()") + duaListe(V.say)); }
+function kontrolListe() {
+  bas.textContent = "Hazırlık listesi"; P.kl = P.kl || {};
+  el(geri("umre()") + '<div class="box">' + V.kontrol.map(function (x, i) { return '<label class="chk"><input type="checkbox" ' + (P.kl[i] ? "checked" : "") + ' onchange="P.kl[' + i + ']=this.checked;kaydet()"> ' + esc(x) + "</label>"; }).join("") + "</div>");
+}
+
+/* ---------- başlat ---------- */
+function durum() { document.getElementById("durum").textContent = navigator.onLine ? "" : "çevrimdışı"; }
+window.addEventListener("online", durum); window.addEventListener("offline", durum); durum();
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
+ana();
+</script>
+</body>
+</html>

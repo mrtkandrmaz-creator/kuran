@@ -30,3 +30,11 @@ Notlar:
 - Depoyu özel tutun, ilerleme dosyaları depoda görünür.
 - Profil adı bir şifre değildir. Uygulama bağlantısına sahip herkes bir profil adı yazarak o profilin ilerlemesini görebilir. Bağlantıyı paylaşmayın veya Streamlit'in "Sadece davetliler" erişimini açın.
 - Zikir sayımı en fazla 15 saniyede bir, diğer değişiklikler anında kaydedilir. Sayfa değiştirince bekleyenler de yazılır. Kenar çubuğundaki "Şimdi kaydet" düğmesi de vardır.
+
+## Çevrimdışı sürüm (`docs/` klasörü)
+
+İnternet olmadan çalışan, telefona yüklenebilir ayrı bir sürümdür. İçinde Elifba Yolu (15 aşama), Esma-ül Hüsna, zikirmatik, günlük dualar ve Umre (tavaf, sa'y, hazırlık listesi) vardır. Kur'an cüzleri, namaz vakitleri ve imam sesleri internet gerektirdiği için yalnızca Streamlit sürümündedir.
+
+GitHub Pages'i açmak için: depoda **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, klasör: `/docs`** seçip Save'e basın. Adres `https://<kullanıcı>.github.io/kuran/` olur.
+
+Telefonda bu adresi bir kez internetle açın, sonra tarayıcı menüsünden "Ana ekrana ekle" / "Uygulamayı yükle" deyin. Bundan sonra internetsiz de açılır. İlerleme yalnızca o cihazda saklanır. `docs/data.js` dosyası `app.py` içindeki verilerden üretilmiştir.
