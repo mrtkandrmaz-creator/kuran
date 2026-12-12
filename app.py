@@ -2188,6 +2188,7 @@ def render_zikir():
             f'<div class="eys"><b>{toplam}</b> zikir bugün · <b>{sum(1 for v in bugun.values() if v)}</b> farklı zikir</div>',
             unsafe_allow_html=True,
         )
+        hedefler_l = get_prog("zikir_hedef", {})
         kats = ["Tümü"] + [f"{k[1]} {k[0]}" for k in ZIKIR_TEMALARI]
         c_k, c_q = st.columns([1, 1])
         kat = c_k.selectbox("Tema", kats, key="zk_kat", label_visibility="collapsed") or "Tümü"
@@ -2208,6 +2209,7 @@ def render_zikir():
             cols = st.columns(3)
             for col, i in zip(cols, idx[j:j + 3]):
                 ad, ar, ok, an, hedef = ZIKIRLER[i]
+                hedef = int(hedefler_l.get(ad, hedef))
                 n = bugun.get(ad, 0)
                 durum = f"✓ {n}/{hedef}" if n >= hedef else (f"{n}/{hedef}" if n else f"hedef {hedef}")
                 with col, st.container(key=f"kart_zk{i}"):
@@ -2232,24 +2234,32 @@ def render_zikir():
     with st.container(border=True):
         arabic(ar, 1.7, center=True)
         st.markdown(f"<div style='text-align:center;font-size:.92rem'><i>{ok}</i><br><span style='opacity:.75'>{an}</span></div>", unsafe_allow_html=True)
-    hedef = st.number_input("Hedef", 1, 10000, hedef0, step=1, key=f"hedef_{ad}")
-    sayi = bugun.get(ad, 0)
-    st.markdown(_zikir_halka(sayi, hedef, renk), unsafe_allow_html=True)
-    if sayi >= hedef:
-        st.success("Hedefe ulaştınız, Allah kabul etsin! 🤲")
+    hedefler = get_prog("zikir_hedef", {})
+    hedef = int(hedefler.get(ad, hedef0))
 
+    def hedef_sec(v):
+        hedefler[ad] = v
+        set_prog("zikir_hedef", hedefler)
+
+    st.caption("Hedef seç")
+    hc = st.columns(3)
+    for col, v in zip(hc, (33, 41, 100)):
+        col.button(str(v), key=f"zh_{v}", on_click=hedef_sec, args=(v,), use_container_width=True, type="primary" if hedef == v else "secondary")
+    if hedef not in (33, 41, 100):
+        st.caption(f"Bu zikrin varsayılan hedefi {hedef}.")
+    sayi = bugun.get(ad, 0)
     def degis(delta):
-        yeni = 0 if delta is None else max(0, sayi + delta)
-        bugun[ad] = yeni
+        bugun[ad] = max(0, sayi + delta)
         veri[gun] = bugun
         set_prog("zikir", veri)
 
-    c1, c2, c3, c4, c5 = st.columns([3, 1, 1, 1, 1])
-    c1.button("＋ 1", key="zk_art", on_click=degis, args=(1,), use_container_width=True, type="primary")
-    c2.button("−1", key="zk_azalt", on_click=degis, args=(-1,), use_container_width=True)
-    c3.button("+10", key="zk_art10", on_click=degis, args=(10,), use_container_width=True)
-    c4.button("+33", key="zk_art33", on_click=degis, args=(33,), use_container_width=True)
-    c5.button("↺", key="zk_sifir", on_click=degis, args=(None,), use_container_width=True, help="Sıfırla")
+    with st.container(key="zk_halka"):
+        st.markdown(_zikir_halka(sayi, hedef, renk), unsafe_allow_html=True)
+        st.button("Say", key="zk_art", on_click=degis, args=(1,))
+    st.caption("Saymak için daireye dokunun")
+    if sayi >= hedef:
+        st.success("Hedefe ulaştınız, Allah kabul etsin! 🤲")
+    st.button("↶ Geri al", key="zk_geri_al", on_click=degis, args=(-1,), disabled=sayi == 0, use_container_width=True)
 
 
 # ======================================================================
@@ -2780,6 +2790,11 @@ CSS = """
 .eyh-a{font-size:1.9rem;direction:rtl;min-width:7.5rem}
 .kt-go{margin-left:auto;flex:none;font-size:1.7rem;line-height:1;opacity:.3;transition:transform .14s ease,opacity .14s ease,color .14s ease}
 [class*="st-key-kart_"]:hover .kt-go{opacity:1;color:var(--c);transform:translateX(4px)}
+.st-key-zk_halka{position:relative;width:min(176px,50vw);margin:0 auto}
+.st-key-zk_halka [class*="st-key-zk_art"]{position:absolute;inset:0;margin:0;z-index:5;width:100%;height:100%}
+.st-key-zk_halka [class*="st-key-zk_art"] [data-testid="stButton"],.st-key-zk_halka button{width:100%;height:100%;min-height:0;opacity:0;border-radius:50%;cursor:pointer;touch-action:manipulation}
+.st-key-zk_halka:active svg{transform:scale(.97)}.st-key-zk_halka svg{transition:transform .08s}
+[class*="st-key-zh_"] button{min-height:2.6rem;font-weight:700;border-radius:14px}
 </style>
 """
 
