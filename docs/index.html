@@ -313,7 +313,7 @@ function zikir() {
   if (P.zi != null) return zsayac();
   var b = zBugun(), top = 0, say = 0; for (var k in b) { top += b[k]; if (b[k]) say++; }
   var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div><div class="tb" style="overflow-x:auto;flex-wrap:nowrap">' +
-    ["Tümü"].concat(V.zikir_kat.map(function (c) { return c[0]; })).map(function (c) { return '<button style="white-space:nowrap;flex:none" class="' + (c === zkat ? "on" : "") + '" onclick="zkat=this.textContent;zikir();var o=document.querySelector('.tb .on');o&&o.scrollIntoView({inline:'center',block:'nearest'})">' + esc(c) + "</button>"; }).join("") +
+    ["Tümü"].concat(V.zikir_kat.map(function (c) { return c[0]; })).map(function (c) { return '<button style="white-space:nowrap;flex:none" class="' + (c === zkat ? "on" : "") + '" onclick="zSec(this)">' + esc(c) + "</button>"; }).join("") +
     '</div><input id="zq" type="search" placeholder="🔍 Zikir ara" oninput="zAra(this.value)" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px"><div class="grid" id="zg">';
   V.zikir.forEach(function (x, i) {
     var c = zKat(x[0]); if (zkat !== "Tümü" && c[0] !== zkat) return;
@@ -322,6 +322,7 @@ function zikir() {
   });
   el(h + "</div>");
 }
+function zSec(b) { zkat = b.textContent; zikir(); var o = document.querySelector(".tb .on"); if (o) o.scrollIntoView({ inline: "center", block: "nearest" }); }
 function zAra(q) { q = q.trim().toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll("#zg .kart"), function (k) { k.hidden = q && k.getAttribute("data-q").indexOf(q) < 0; }); }
 function zBas() { P.zi = null; zikir(); }
 function zAc(i) { P.zi = i; kaydet(); zikir(); }
