@@ -42,7 +42,11 @@
   }
   function $(id) { return document.getElementById(id); }
   function durdur() { sirali = false; if (audio) audio.pause(); cur = -1; isaret(); }
-  function isaret() { var l = document.querySelectorAll(".yk"); for (var i = 0; i < l.length; i++) l[i].classList.toggle("yc", i === cur); }
+  function isaret() {
+    var l = document.querySelectorAll(".yk"); for (var i = 0; i < l.length; i++) l[i].classList.toggle("yc", i === cur);
+    var mp = $("mp"); if (!mp) return;
+    if (cur >= 0 && S) { mp.hidden = false; $("mpt").textContent = S.ad + " · " + (cur + 1) + ". ayet"; $("mpp").textContent = audio && audio.paused ? "▶" : "⏸"; } else mp.hidden = true;
+  }
   function bul(no) { return SURELER.filter(function (s) { return s.no === no; })[0]; }
 
   /* ---------- İndirilenler kartı ---------- */
@@ -89,7 +93,7 @@
   window.sureAc = function (no) {
     S = bul(no); bas.textContent = S.ad;
     audio = audio || new Audio(); durdur();
-    el(geri("indirilenler()") + '<div id="ys" class="mut">Yükleniyor…</div>');
+    el(geri("indirilenler()") + '<div id="ys"><span class="mut">Yükleniyor…</span></div>');
     Promise.all([dget(pre(no) + "meta"), dkeys()]).then(function (r) {
       meta = r[0] || null; sesli = sesAnahtarlari(no, r[1] || []);
       meta ? okuyucu() : indirEkrani();
@@ -150,8 +154,8 @@
     for (var i = 0; i < n; i++) {
       var t = meta.ar[i];
       if (i === 0) { var p = t.split(/\s+/).filter(Boolean); if (p.length > 4 && p[0] === "بِسْمِ") t = p.slice(4).join(" "); }
-      h += '<div class="box yk" id="y' + i + '"><div class="mut"><b>' + (i + 1) + '. ayet</b> ' + (sesli[i] ? '<button class="btn alt" style="padding:3px 10px" onclick="sureCal(' + i + ',false)">▶ Dinle</button>' : "· ses yok") + "</div>" +
-        ar(t, 1.9) + '<div class="yo">' + esc(okunus(meta.ar[i], no, i + 1)) + '</div><div class="mut ym">' + esc(meta.tr[i] || "") + "</div></div>";
+      h += '<div class="box yk" id="y' + i + '"><div class="yh"><span class="yn">' + (i + 1) + "</span>" + (sesli[i] ? '<button class="pl" onclick="sureCal(' + i + ',false)" aria-label="Dinle">▶</button>' : '<span class="mut">ses yok</span>') + "</div>" +
+        '<div class="ap">' + ar(t, 1.9, "c") + '</div><div class="yo">' + esc(okunus(meta.ar[i], no, i + 1)) + '</div><div class="mut ym">' + esc(meta.tr[i] || "") + "</div></div>";
     }
     h += '<p><button class="btn alt" onclick="sureSil()">Bu sûreyi sil</button></p>';
     $("ys").innerHTML = h; sureAyar();
@@ -163,6 +167,9 @@
     for (i = 0; i < b.length; i++) b[i].style.display = m.checked ? "" : "none";
   };
   window.sureDur = durdur;
+  window.sureTog = function () { if (!audio || cur < 0) return; if (audio.paused) audio.play(); else audio.pause(); };
+  window.sureOnce = function () { if (cur > 0) window.sureCal(cur - 1, sirali); };
+  window.sureSonra = function () { if (cur >= 0 && cur + 1 < meta.ar.length) window.sureCal(cur + 1, sirali); };
   window.sureCal = function (i, seri) {
     sirali = !!seri;
     if (!sesli[i]) { if (sirali && i + 1 < meta.ar.length) return window.sureCal(i + 1, true); return; }
@@ -171,6 +178,7 @@
       if (curUrl) URL.revokeObjectURL(curUrl);
       curUrl = URL.createObjectURL(b); audio.src = curUrl; cur = i; isaret();
       var e = $("y" + i); if (e && e.scrollIntoView) e.scrollIntoView({ block: "center", behavior: "smooth" });
+      audio.onplay = audio.onpause = function () { isaret(); };
       audio.onended = function () { if (sirali && cur + 1 < meta.ar.length) window.sureCal(cur + 1, true); else { cur = -1; isaret(); } };
       return audio.play();
     }).catch(function () {});
