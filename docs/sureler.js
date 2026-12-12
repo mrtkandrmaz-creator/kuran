@@ -2,7 +2,14 @@
 // Yeni sûre eklemek için SURELER listesine bir satır eklemek yeterlidir.
 "use strict";
 (function () {
-  var SURELER = [{ no: 36, ad: "Yâsîn", ayet: 83 }, { no: 48, ad: "Fetih", ayet: 29 }];
+  var NAMAZ = "Namaz sûreleri", DIGER = "Diğer sûreler";
+  var SURELER = [
+    { no: 1, ad: "Fâtiha", ayet: 7, g: NAMAZ }, { no: 105, ad: "Fîl", ayet: 5, g: NAMAZ }, { no: 106, ad: "Kureyş", ayet: 4, g: NAMAZ },
+    { no: 107, ad: "Mâûn", ayet: 7, g: NAMAZ }, { no: 108, ad: "Kevser", ayet: 3, g: NAMAZ }, { no: 109, ad: "Kâfirûn", ayet: 6, g: NAMAZ },
+    { no: 110, ad: "Nasr", ayet: 3, g: NAMAZ }, { no: 111, ad: "Tebbet", ayet: 5, g: NAMAZ }, { no: 112, ad: "İhlâs", ayet: 4, g: NAMAZ },
+    { no: 113, ad: "Felak", ayet: 5, g: NAMAZ }, { no: 114, ad: "Nâs", ayet: 6, g: NAMAZ },
+    { no: 36, ad: "Yâsîn", ayet: 83, g: DIGER }, { no: 48, ad: "Fetih", ayet: 29, g: DIGER }
+  ];
   var dbp = null, audio = null, cur = -1, sirali = false, curUrl = null, S = null, meta = null, sesli = {};
   // Yâsîn eski sürümde önek olmadan kaydedildi; telefondaki kayıt kaybolmasın diye aynı biçimi koruyoruz.
   function pre(no) { return no === 36 ? "" : no + ":"; }
@@ -39,18 +46,44 @@
   function bul(no) { return SURELER.filter(function (s) { return s.no === no; })[0]; }
 
   /* ---------- İndirilenler kartı ---------- */
+  var tumKeys = [];
+  function durumu(s) { var ok = tumKeys.indexOf(pre(s.no) + "meta") >= 0, n = Object.keys(sesAnahtarlari(s.no, tumKeys)).length; return { ok: ok, n: n }; }
   window.indirilenler = function () {
     bas.textContent = "İndirilenler";
     audio = audio || new Audio(); durdur();
     el(geri() + '<p class="mut">İnternetteyken bir kez indir, sonra internetsiz oku ve dinle. Veriler yalnızca bu telefonda saklanır.</p><div id="ih" class="mut">Yükleniyor…</div>');
     dkeys().then(function (keys) {
-      var h = '<div class="grid">';
-      SURELER.forEach(function (s) {
-        var ok = keys.indexOf(pre(s.no) + "meta") >= 0, n = Object.keys(sesAnahtarlari(s.no, keys)).length;
-        h += '<button class="kart" onclick="sureAc(' + s.no + ')"><i>' + (ok ? "✅" : "⬇️") + "</i><b>" + s.ad + " Sûresi</b><span>" + s.ayet + " ayet · " + (ok ? "indirildi" + (n < s.ayet ? " (eksik ses)" : "") : "indirilmedi") + "</span></button>";
+      tumKeys = keys; var h = "";
+      [NAMAZ, DIGER].forEach(function (g) {
+        var l = SURELER.filter(function (s) { return s.g === g; }), inen = l.filter(function (s) { return durumu(s).ok; }).length;
+        h += "<h3>" + g + ' <span class="mut">(' + inen + "/" + l.length + ")</span></h3>";
+        if (g === NAMAZ) h += '<p class="mut">Fâtiha\'dan Nâs\'a mushaf sırasıyla. Namazda okunan sûreler.</p><button class="btn" id="gb" onclick="grupIndir()"' + (inen === l.length ? " disabled" : "") + ">" + (inen === l.length ? "Hepsi indirildi" : "Hepsini sırayla indir") + '</button><div id="gp"></div>';
+        h += '<div class="grid" style="margin-top:10px">';
+        l.forEach(function (s) {
+          var d = durumu(s);
+          h += '<button class="kart" onclick="sureAc(' + s.no + ')"><i>' + (d.ok ? "✅" : "⬇️") + "</i><b>" + s.ad + "</b><span>" + s.ayet + " ayet · " + (d.ok ? "indirildi" + (d.n < s.ayet ? " (eksik ses)" : "") : "indirilmedi") + "</span></button>";
+        });
+        h += "</div>";
       });
-      $("ih").outerHTML = h + "</div>";
+      $("ih").outerHTML = h;
     }).catch(function () { $("ih").innerHTML = '<div class="msg bad">Bu tarayıcıda yerel depolama kullanılamıyor (gizli sekme olabilir). Normal sekmede aç.</div>'; });
+  };
+  window.grupIndir = function () {
+    var gb = $("gb"); gb.disabled = true;
+    try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+    var l = SURELER.filter(function (s) { return s.g === NAMAZ && !durumu(s).ok; }), toplam = l.length, k = 0, hatalar = [];
+    function sira() {
+      if (!l.length) return Promise.resolve();
+      var s = l.shift(); k++;
+      function yaz(b, t) { if ($("gp")) $("gp").innerHTML = '<div class="bar"><div style="width:' + (100 * ((k - 1 + (t ? b / t : 0)) / toplam)) + '%"></div></div><div class="mut">' + k + "/" + toplam + " · " + s.ad + (t ? " (ses " + b + "/" + t + ")" : "") + "</div>"; }
+      yaz(0, 0);
+      return core(s.no, function (b, t) { yaz(b, t); }).then(function (r) { if (r.hata) hatalar.push(s.ad + " (" + r.hata + " ses eksik)"); })
+        .catch(function (e) { hatalar.push(s.ad); }).then(function () { return dkeys().then(function (kk) { tumKeys = kk; }); }).then(sira);
+    }
+    sira().then(function () {
+      window.indirilenler();
+      setTimeout(function () { if ($("gp") && hatalar.length) $("gp").innerHTML = '<div class="msg bad">Tamamlanamayanlar: ' + esc(hatalar.join(", ")) + ". İnternetini kontrol edip tekrar bas.</div>"; }, 150);
+    });
   };
 
   window.sureAc = function (no) {
@@ -71,33 +104,39 @@
       '<button class="btn" id="yi" onclick="sureIndir()"' + (navigator.onLine ? "" : " disabled") + '>İndir</button><div id="yp"></div></div>';
   }
 
+  function core(no, prog) {
+    var api = "https://api.alquran.cloud/v1/surah/" + no + "/editions/quran-uthmani,tr.diyanet,ar.alafasy", m;
+    return fetch(api).then(function (r) { if (!r.ok) throw new Error("Sunucu yanıt vermedi (" + r.status + ")"); return r.json(); }).then(function (j) {
+      var d = j.data; if (!d || d.length < 3) throw new Error("Beklenmeyen yanıt");
+      m = { ar: d[0].ayahs.map(function (a) { return a.text; }), tr: d[1].ayahs.map(function (a) { return a.text; }), url: d[2].ayahs.map(function (a) { return a.audio; }), tarih: Date.now() };
+      return dput(pre(no) + "meta", m);
+    }).then(function () { return dkeys(); }).then(function (keys) {
+      var var_ = sesAnahtarlari(no, keys), kuyruk = [], toplam = m.url.length, bitti = 0, hata = 0;
+      m.url.forEach(function (u, i) { if (u && !var_[i]) kuyruk.push(i); else bitti++; });
+      prog(bitti, toplam, hata);
+      function is() {
+        if (!kuyruk.length) return Promise.resolve();
+        var i = kuyruk.shift();
+        return fetch(m.url[i]).then(function (r) { if (!r.ok) throw new Error("ses " + r.status); return r.blob(); })
+          .then(function (b) { return dput(pre(no) + "a" + i, b); }).then(function () { bitti++; })
+          .catch(function () { hata++; }).then(function () { prog(bitti, toplam, hata); return is(); });
+      }
+      return Promise.all([is(), is(), is()]).then(function () { return { meta: m, hata: hata }; });
+    });
+  }
+
   window.sureIndir = function () {
     var no = S.no, btn = $("yi"); btn.disabled = true;
     $("yp").innerHTML = '<div class="mut">Metin ve meal indiriliyor…</div>';
     try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
-    var api = "https://api.alquran.cloud/v1/surah/" + no + "/editions/quran-uthmani,tr.diyanet,ar.alafasy";
-    fetch(api).then(function (r) { if (!r.ok) throw new Error("Sunucu yanıt vermedi (" + r.status + ")"); return r.json(); }).then(function (j) {
-      var d = j.data; if (!d || d.length < 3) throw new Error("Beklenmeyen yanıt");
-      var m = { ar: d[0].ayahs.map(function (a) { return a.text; }), tr: d[1].ayahs.map(function (a) { return a.text; }), url: d[2].ayahs.map(function (a) { return a.audio; }), tarih: Date.now() };
-      return dput(pre(no) + "meta", m).then(function () { meta = m; return sesIndir(); });
-    }).then(function () { return dkeys(); }).then(function (k) { sesli = sesAnahtarlari(no, k); okuyucu(); })
-      .catch(function (e) { if (meta) okuyucu(); else indirEkrani("İndirme başarısız: " + (e && e.message ? e.message : e) + ". İnternet bağlantını kontrol edip tekrar dene."); });
+    core(no, function (b, t, h) { if ($("yp")) $("yp").innerHTML = '<div class="bar"><div style="width:' + (100 * b / t) + '%"></div></div><div class="mut">Ses indiriliyor: ' + b + "/" + t + (h ? " · " + h + " hata" : "") + "</div>"; })
+      .then(function (r) {
+        return dkeys().then(function (k) {
+          meta = r.meta; sesli = sesAnahtarlari(no, k); okuyucu();
+          if (r.hata && $("yp")) $("yp").innerHTML = '<div class="msg bad">' + r.hata + " ayetin sesi indirilemedi. Metin ve meal hazır, 'Eksik sesleri indir' ile tekrar dene.</div>";
+        });
+      }).catch(function (e) { if (meta) okuyucu(); else indirEkrani("İndirme başarısız: " + (e && e.message ? e.message : e) + ". İnternet bağlantını kontrol edip tekrar dene."); });
   };
-
-  function sesIndir() {
-    var no = S.no, kuyruk = [], toplam = meta.url.length, bitti = 0, hata = 0;
-    meta.url.forEach(function (u, i) { if (u && !sesli[i]) kuyruk.push(i); else bitti++; });
-    function guncelle() { if ($("yp")) $("yp").innerHTML = '<div class="bar"><div style="width:' + (100 * bitti / toplam) + '%"></div></div><div class="mut">Ses indiriliyor: ' + bitti + "/" + toplam + (hata ? " · " + hata + " hata" : "") + "</div>"; }
-    guncelle();
-    function is() {
-      if (!kuyruk.length) return Promise.resolve();
-      var i = kuyruk.shift();
-      return fetch(meta.url[i]).then(function (r) { if (!r.ok) throw new Error("ses " + r.status); return r.blob(); })
-        .then(function (b) { return dput(pre(no) + "a" + i, b); }).then(function () { sesli[i] = true; bitti++; })
-        .catch(function () { hata++; }).then(function () { guncelle(); return is(); });
-    }
-    return Promise.all([is(), is(), is()]).then(function () { if (hata) throw new Error(hata + " ayetin sesi indirilemedi; metin ve meal hazır, sesi sonra tekrar deneyebilirsin"); });
-  }
 
   function okuyucu() {
     P.ys = P.ys || { o: true, m: true };
@@ -107,7 +146,7 @@
       '<label class="chk"><input type="checkbox" id="ym" ' + (P.ys.m ? "checked" : "") + ' onchange="sureAyar()"> Meal</label></div>' +
       '<button class="btn" onclick="sureCal(0,true)">▶ Baştan sırayla çal</button> <button class="btn alt" onclick="sureDur()">⏹ Durdur</button>' +
       (say < n ? ' <button class="btn alt" id="yi" onclick="sureIndir()">Eksik sesleri indir</button>' : "") + '<div id="yp"></div></div>';
-    h += '<div class="box c">' + ar("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", 1.8, "c") + '<div class="mut yo">' + esc(okunus("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", 1, 1)) + "</div></div>";
+    if (no !== 1) h += '<div class="box c">' + ar("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", 1.8, "c") + '<div class="mut yo">' + esc(okunus("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ", 1, 1)) + "</div></div>";
     for (var i = 0; i < n; i++) {
       var t = meta.ar[i];
       if (i === 0) { var p = t.split(/\s+/).filter(Boolean); if (p.length > 4 && p[0] === "بِسْمِ") t = p.slice(4).join(" "); }
