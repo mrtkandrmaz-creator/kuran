@@ -47,12 +47,14 @@ button{font:inherit;cursor:pointer}
 .zbtn{display:block;width:min(260px,70vw);aspect-ratio:1;border-radius:50%;margin:10px auto;font-size:1.3rem;border:0;background:var(--g);color:#fff;font-weight:800}
 select{font:inherit;width:100%;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--fg)}
 .chk{display:flex;gap:10px;align-items:center;padding:8px 0}
+.yk.yc{border-color:var(--g);background:var(--g2)}
 .offline{font-size:.82rem;color:var(--mut)}
 </style>
 </head>
 <body>
 <div class="wrap"><header><h1 id="bas">Kur'an</h1><span class="offline" id="durum"></span></header><main id="app"></main></div>
 <script src="data.js"></script>
+<script src="okunus.js"></script>
 <script>
 "use strict";
 var V = window.VERI, app = document.getElementById("app"), bas = document.getElementById("bas");
@@ -71,6 +73,7 @@ var KARTLAR = [
   ["✨", "Esma-ül Hüsna", "99 isim", "esma()"],
   ["📿", "Zikirmatik", "Sayaç ve zikirler", "zikir()"],
   ["🤲", "Günlük dualar", "Gün içinde okunacaklar", "dualar()"],
+  ["📖", "Yâsîn", "İndir, internetsiz oku ve dinle", "yasin()"],
   ["🕋", "Umre", "Tavaf, sa'y, liste", "umre()"]
 ];
 function ana() {
@@ -228,5 +231,6 @@ window.addEventListener("online", durum); window.addEventListener("offline", dur
 if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
 ana();
 </script>
+<script src="yasin.js"></script>
 </body>
 </html>

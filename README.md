@@ -38,3 +38,5 @@ Notlar:
 GitHub Pages'i açmak için: depoda **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, klasör: `/docs`** seçip Save'e basın. Adres `https://<kullanıcı>.github.io/kuran/` olur.
 
 Telefonda bu adresi bir kez internetle açın, sonra tarayıcı menüsünden "Ana ekrana ekle" / "Uygulamayı yükle" deyin. Bundan sonra internetsiz de açılır. İlerleme yalnızca o cihazda saklanır. `docs/data.js` dosyası `app.py` içindeki verilerden üretilmiştir.
+
+Yâsîn'i internetsiz kullanmak için uygulamada Yâsîn kartına girip bir kez **İndir**'e basın (Wi-Fi önerilir). Metin, meal ve ses telefonun kendi depolamasına kaydedilir. Tarayıcı verisini temizlerseniz yeniden indirmeniz gerekir.

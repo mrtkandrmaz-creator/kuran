@@ -636,7 +636,7 @@ KISA_SURELER = {
     105: "Fîl", 104: "Hümeze", 103: "Asr", 102: "Tekâsür", 101: "Kâria",
     100: "Âdiyât", 99: "Zilzâl", 98: "Beyyine", 97: "Kadir", 96: "Alak",
     95: "Tîn", 94: "İnşirâh", 93: "Duhâ", 92: "Leyl", 91: "Şems",
-    90: "Beled", 89: "Fecr", 36: "Yâsîn (ilk ayetler)",
+    90: "Beled", 89: "Fecr", 36: "Yâsîn",
 }
 
 
@@ -664,6 +664,8 @@ _SEMI = set("رعح")
 _LETTERS = set(_CONS) | set("اىٱآـ")
 _MARKS = {_FATHA, _KASRA, _DAMMA, _SUKUN, _SUKUN2, _SHADDA, _TAN_F, _TAN_K, _TAN_D, _DAGGER, _SMALL_WAW, _SMALL_YA, "\u0653"} | _SILENT
 _LONG = {"f": "â", "k": "î", "d": "û"}
+# Sûre başındaki harfler (huruf-ı mukattaa) harf adlarıyla okunur
+_MUKATTAA = {"يس": "Yâ-sîn", "الم": "Elif-lâm-mîm", "حم": "Hâ-mîm", "طه": "Tâ-hâ"}
 
 
 def _parse(word):
@@ -842,6 +844,9 @@ def okunus(text, sure_no=0, ayet_no=0):
     """Ayetin Arapça metninden Türkçe harflerle yaklaşık okunuş üretir."""
     if sure_no:
         text = strip_bismillah(text, sure_no, ayet_no)
+    sade = "".join(ch for ch in text.replace("ٱ", "ا") if ch in _LETTERS)
+    if sade in _MUKATTAA:
+        return _MUKATTAA[sade]
     kelimeler = text.split()
     parcalar = []
     for wi, w in enumerate(kelimeler):
@@ -1947,8 +1952,6 @@ def render_sureler():
     # sure bilgisini ayetlere ekle (ortak fonksiyon için)
     for a in ar:
         a["surah"] = {"number": sure["number"], "englishName": sure["englishName"]}
-    if no == 36:
-        ar, tr, ses = ar[:12], tr[:12], ses[:12]
     ayet_listesi(ar, tr, ses, sayfa_boyutu=8, key=f"sure{no}")
 
 
