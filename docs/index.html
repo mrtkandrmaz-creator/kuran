@@ -23,6 +23,7 @@ button{font:inherit;cursor:pointer}
 .btn{background:var(--g);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600}
 .btn.alt{background:transparent;color:var(--g);border:1.5px solid var(--g)}
 .btn:disabled{opacity:.45;cursor:default}
+.nav{display:flex;gap:18px;align-items:center;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:2px 0;margin-bottom:6px;border-bottom:1px solid var(--line)}
 .back{background:none;border:0;color:var(--g);font-weight:700;padding:6px 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
 .kart{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;color:var(--fg);display:flex;flex-direction:column;gap:6px}
@@ -63,10 +64,20 @@ var P = {};
 try { P = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { P = {}; }
 function kaydet() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
-function el(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+var evde = true;
+function el(html) {
+  app.innerHTML = html; window.scrollTo(0, 0);
+  if (!evde && !(history.state && history.state.s)) { try { history.pushState({ s: 1 }, ""); } catch (e) {} }
+}
+// Telefonun geri tuşu: alt sayfadaysan ana sayfaya döner, uygulamadan çıkmaz
+window.addEventListener("popstate", function () { if (!evde) ana(); });
 function ar(t, size, cls) { return '<div class="ar ' + (cls || "") + '" style="font-size:' + (size || 2) + 'rem">' + esc(t) + "</div>"; }
 function shuf(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-function geri(h) { return '<button class="back" onclick="' + (h || "ana()") + '">← Geri</button>'; }
+function geri(h) {
+  evde = false;
+  var anaD = '<button class="back" onclick="ana()">🏠 Ana sayfa</button>';
+  return '<div class="nav">' + (h ? '<button class="back" onclick="' + h + '">← Geri</button>' : "") + anaD + "</div>";
+}
 
 var KARTLAR = [
   ["🛤️", "Elifba Yolu", "15 aşamalı öğrenme", "elifba()"],
@@ -77,6 +88,7 @@ var KARTLAR = [
   ["🕋", "Umre", "Tavaf, sa'y, liste", "umre()"]
 ];
 function ana() {
+  evde = true; if (window.sureDur) window.sureDur();
   bas.textContent = "Kur'an";
   el('<p class="mut">İnternetsiz çalışır. İlerlemen yalnızca bu cihazda saklanır.</p><div class="grid">' + KARTLAR.map(function (k) {
     return '<button class="kart" onclick="' + k[3] + '"><i>' + k[0] + "</i><b>" + k[1] + "</b><span>" + k[2] + "</span></button>";

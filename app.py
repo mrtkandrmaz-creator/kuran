@@ -2355,7 +2355,21 @@ GRUPLAR = [
 
 def _git(sayfa):
     kaydet_bulut()
-    st.session_state.sayfa = sayfa
+    ss = st.session_state
+    if ss.get("sayfa", "ana") != sayfa:
+        ss["onceki"] = ss.get("sayfa", "ana")
+    ss.sayfa = sayfa
+
+
+def _gezinti(anahtar):
+    """Sayfanın üstünde ve altında: Ana sayfa ve önceki sayfaya dön düğmeleri."""
+    onceki = st.session_state.get("onceki", "ana")
+    if onceki not in KARTLAR or onceki == st.session_state.get("sayfa"):
+        onceki = "ana"
+    c1, c2, _ = st.columns([1, 1, 2])
+    if onceki != "ana":
+        c1.button(f"← {KARTLAR[onceki][1]}", key=f"nav_geri_{anahtar}", on_click=_git, args=(onceki,), use_container_width=True, help="Önceki sayfa")
+    c2.button("🏠 Ana sayfa", key=f"nav_ana_{anahtar}", on_click=_git, args=("ana",), use_container_width=True)
 
 
 def _ozet():
@@ -2486,7 +2500,10 @@ def main(islevler: dict):
     if sayfa == "ana":
         ana_sayfa()
     else:
+        _gezinti("ust")
         islevler[KARTLAR[sayfa][3]]()
+        st.divider()
+        _gezinti("alt")
 
 
 
