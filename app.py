@@ -2162,13 +2162,15 @@ def _zikir_liste():
 def _zikir_halka(sayi: int, hedef: int, renk: str) -> str:
     oran = min(sayi / hedef, 1.0) if hedef else 0
     c = 2 * 3.14159 * 52
+    kalan = max(hedef - sayi, 0)
     return (
-        f'<div style="display:grid;place-items:center;margin:8px 0"><svg viewBox="0 0 120 120" style="width:min(260px,70vw);height:auto">'
-        f'<circle cx="60" cy="60" r="52" fill="none" stroke="rgba(128,128,128,.22)" stroke-width="8"/>'
-        f'<circle cx="60" cy="60" r="52" fill="none" stroke="{renk}" stroke-width="8" stroke-linecap="round" '
+        f'<div style="display:grid;place-items:center;margin:2px 0 6px"><svg viewBox="0 0 120 120" style="width:min(168px,48vw);height:auto;filter:drop-shadow(0 6px 14px {renk}33)">'
+        f'<defs><linearGradient id="zg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{renk}"/><stop offset="1" stop-color="{renk}" stop-opacity=".55"/></linearGradient></defs>'
+        f'<circle cx="60" cy="60" r="52" fill="{renk}12" stroke="rgba(128,128,128,.18)" stroke-width="5"/>'
+        f'<circle cx="60" cy="60" r="52" fill="none" stroke="url(#zg)" stroke-width="5" stroke-linecap="round" '
         f'stroke-dasharray="{c:.1f}" stroke-dashoffset="{c * (1 - oran):.1f}" transform="rotate(-90 60 60)"/>'
-        f'<text x="60" y="66" text-anchor="middle" font-size="30" font-weight="800" fill="currentColor">{sayi}</text>'
-        f'<text x="60" y="84" text-anchor="middle" font-size="9" fill="gray">hedef {hedef}</text></svg></div>'
+        f'<text x="60" y="68" text-anchor="middle" font-size="34" font-weight="800" fill="currentColor" font-family="system-ui,sans-serif">{sayi}</text>'
+        f'<text x="60" y="86" text-anchor="middle" font-size="8.5" fill="gray" font-family="system-ui,sans-serif">hedef {hedef} · kalan {kalan}</text></svg></div>'
     )
 
 
@@ -2226,8 +2228,8 @@ def render_zikir():
     st.markdown(f"### {simge} {ad}")
     st.caption("Temalar: " + ", ".join(t[0] for t in ZIKIR_TEMALARI if ad in t[3]))
     with st.container(border=True):
-        arabic(ar, 2.4, center=True)
-        st.markdown(f"<div style='text-align:center'><i>{ok}</i><br>{an}</div>", unsafe_allow_html=True)
+        arabic(ar, 1.7, center=True)
+        st.markdown(f"<div style='text-align:center;font-size:.92rem'><i>{ok}</i><br><span style='opacity:.75'>{an}</span></div>", unsafe_allow_html=True)
     hedef = st.number_input("Hedef", 1, 10000, hedef0, step=1, key=f"hedef_{ad}")
     sayi = bugun.get(ad, 0)
     st.markdown(_zikir_halka(sayi, hedef, renk), unsafe_allow_html=True)
@@ -2240,13 +2242,12 @@ def render_zikir():
         veri[gun] = bugun
         set_prog("zikir", veri)
 
-    c1, c2, c3 = st.columns([3, 1, 1])
+    c1, c2, c3, c4, c5 = st.columns([3, 1, 1, 1, 1])
     c1.button("＋ 1", key="zk_art", on_click=degis, args=(1,), use_container_width=True, type="primary")
     c2.button("−1", key="zk_azalt", on_click=degis, args=(-1,), use_container_width=True)
-    c3.button("Sıfırla", key="zk_sifir", on_click=degis, args=(None,), use_container_width=True)
-    c4, c5 = st.columns(2)
-    c4.button("＋ 10", key="zk_art10", on_click=degis, args=(10,), use_container_width=True)
-    c5.button("＋ 33", key="zk_art33", on_click=degis, args=(33,), use_container_width=True)
+    c3.button("+10", key="zk_art10", on_click=degis, args=(10,), use_container_width=True)
+    c4.button("+33", key="zk_art33", on_click=degis, args=(33,), use_container_width=True)
+    c5.button("↺", key="zk_sifir", on_click=degis, args=(None,), use_container_width=True, help="Sıfırla")
 
 
 # ======================================================================
