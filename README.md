@@ -33,7 +33,7 @@ Notlar:
 
 ## Çevrimdışı sürüm (`docs/` klasörü)
 
-İnternet olmadan çalışan, telefona yüklenebilir ayrı bir sürümdür. İçinde Elifba Yolu (15 aşama), Esma-ül Hüsna, zikirmatik, günlük dualar ve Umre (tavaf, sa'y, hazırlık listesi) vardır. Kur'an cüzleri, namaz vakitleri ve imam sesleri internet gerektirdiği için yalnızca Streamlit sürümündedir.
+İnternet olmadan çalışan, telefona yüklenebilir ayrı bir sürümdür. İçinde Elifba Yolu (15 aşama), Esma-ül Hüsna, zikirmatik, günlük dualar Namaz Tesbihatı, Kıssalar ve Hikâyeler, Kur'an'ı Anlıyorum (30 cüz) ve Umre (şavt şavt tavaf ve sa'y, hazırlık listesi) vardır. Kur'an cüzleri, namaz vakitleri ve imam sesleri internet gerektirdiği için yalnızca Streamlit sürümündedir.
 
 GitHub Pages'i açmak için: depoda **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, klasör: `/docs`** seçip Save'e basın. Adres `https://<kullanıcı>.github.io/kuran/` olur.
 

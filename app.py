@@ -406,11 +406,6 @@ ZIKIRLER = [
     ("Sübhânallahi ve bihamdih", "سبحان الله وبحمده سبحان الله العظيم", "Sübhânallâhi ve bihamdihî, sübhânallâhil azîm", "Allah'ı hamd ile tesbih ederim; yüce Allah eksikliklerden uzaktır.", 100),
 ]
 
-TESBIHAT = (
-    "Namazdan sonra yaygın tesbihat: 33 Sübhânallah, 33 Elhamdülillah, 33 Allahu Ekber; "
-    "ardından 'Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr' ile 100'ü tamamlama."
-)
-
 # ---------- Günlük dualar ----------
 DUALAR = [
     ("Uykudan uyanınca", "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور",
@@ -463,48 +458,344 @@ UMRE_NIYET = (
     "Allah'ım! Umre yapmak istiyorum. Onu bana kolaylaştır ve benden kabul buyur.",
 )
 
+# Tavaf duaları: Diyanet Hac İlmihali'ndeki düzene göre. Kitapta her şavt için ayrı bir dua yoktur;
+# her şavtın başında aynı dua okunur, ayrıca Kâbe kapısı hizasında ve Rükn-i Yemânî ile Hacer-i Esved arasında birer dua vardır.
 TAVAF_DUALARI = [
-    ("Tavafa başlarken (Hacer-i Esved hizasında)", "بسم الله والله أكبر",
-     "Bismillâhi vallâhü ekber.", "Allah'ın adıyla. Allah en büyüktür."),
-    ("Rükn-i Yemânî ile Hacer-i Esved arasında",
-     "ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار",
+    ("Hacer-i Esved'i selamlarken (her şavtın başında)", "بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ",
+     "Bismillâhi vallâhü ekber.", "Allah'ın adıyla. Allah en büyüktür. Kalabalık değilse Hacer-i Esved öpülür, kalabalıksa eliyle işaret edilip eller öpülür."),
+    ("Her şavtın başında okunan dua", "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ. اللَّهُمَّ إِيمَانًا بِكَ وَتَصْدِيقًا بِكِتَابِكَ وَوَفَاءً بِعَهْدِكَ وَاتِّبَاعًا لِسُنَّةِ نَبِيِّكَ مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+     "Sübhânallâhi vel-hamdü lillâhi ve lâ ilâhe illallâhü vallâhü ekber ve lâ havle ve lâ kuvvete illâ billâh. Allâhümme îmânen bike ve tasdîkan bi-kitâbike ve vefâen bi-ahdike ve ittibâen li-sünneti nebiyyike Muhammedin sallallâhü aleyhi ve sellem.",
+     "Allah'ı eksikliklerden uzak tutarım. Hamd Allah'a mahsustur. Allah'tan başka ilah yoktur. Allah en büyüktür. Güç ve kuvvet ancak Allah'ladır. Allah'ım! Sana iman ederek, kitabını doğrulayarak, sana verdiğim sözü yerine getirerek ve peygamberin Muhammed'in sünnetine uyarak (tavaf ediyorum)."),
+    ("Remel yapılan ilk üç şavtta (erkekler)", "اللَّهُمَّ اجْعَلْهَا عُمْرَةً مَبْرُورَةً وَسَعْيًا مَشْكُورًا وَذَنْبًا مَغْفُورًا",
+     "Allâhümmec'alhâ umraten mebrûraten ve sa'yen meşkûran ve zenben mağfûran.",
+     "Allah'ım! Bunu makbul bir umre, şükredilmiş bir çaba ve bağışlanmış bir günah eyle. (Hac tavafında “umraten mebrûraten” yerine “haccen mebrûran” denir.)"),
+    ("Kâbe'nin kapısı hizasında", "اللَّهُمَّ إِنَّ الْبَيْتَ بَيْتُكَ وَالْحَرَمَ حَرَمُكَ وَالْأَمْنَ أَمْنُكَ وَهَذَا مَقَامُ الْعَائِذِ بِكَ مِنَ النَّارِ",
+     "Allâhümme innel-beyte beytüke vel-harame haramüke vel-emne emnüke ve hâzâ mekâmül-âizi bike minen-nâr.",
+     "Allah'ım! Bu ev senin evin, bu harem senin haremin, güvenlik senin güvenliğindir. Burası, ateşten sana sığınanın makamıdır."),
+    ("Rükn-i Yemânî ile Hacer-i Esved arasında (her şavtta)", "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
      "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr.",
-     "Rabbimiz! Bize dünyada da iyilik ver, âhirette de iyilik ver ve bizi ateş azabından koru."),
-    ("Tavaf boyunca yaygın zikir", "سبحان الله والحمد لله ولا إله إلا الله والله أكبر ولا حول ولا قوة إلا بالله",
-     "Sübhânallâhi vel-hamdü lillâhi ve lâ ilâhe illallâhü vallâhü ekber ve lâ havle ve lâ kuvvete illâ billâh.",
-     "Allah eksikliklerden uzaktır, hamd Allah'a aittir, Allah'tan başka ilah yoktur, Allah en büyüktür, güç ve kuvvet ancak Allah'ladır."),
-    ("Salavat", "اللهم صل على سيدنا محمد وعلى آل سيدنا محمد",
-     "Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed.",
-     "Allah'ım, efendimiz Muhammed'e ve ailesine salât eyle."),
-    ("Zemzem içerken", "اللهم إني أسألك علما نافعا ورزقا واسعا وشفاء من كل داء",
+     "Rabbimiz! Bize dünyada da iyilik ver, âhirette de iyilik ver ve bizi ateş azabından koru. (Bakara, 201)"),
+    ("Zemzem içerken", "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا وَاسِعًا وَشِفَاءً مِنْ كُلِّ دَاءٍ",
      "Allâhümme innî es'elüke ilmen nâfi'an ve rızkan vâsi'an ve şifâen min külli dâ'.",
-     "Allah'ım! Senden faydalı ilim, bol rızık ve her derde şifa isterim."),
+     "Allah'ım! Senden faydalı ilim, bol rızık ve her dertten şifa isterim."),
+]
+
+# Her şavtta okunacakların indeksleri (TAVAF_DUALARI). Remel yalnız ilk üç şavtta ve yalnız erkekler için.
+TAVAF_SAVT = [
+    {"savt": n, "ad": f"{n}. şavt", "dualar": [0, 1] + ([2] if n <= 3 else []) + [3, 4],
+     "not": ("Hacer-i Esved hizasından başla. Erkekler omuzlarını açık tutar ve hızlı adımlarla yürür (remel)." if n <= 3 else
+             "Hacer-i Esved hizasından başla. Bu şavttan itibaren herkes normal yürür." if n < 7 else
+             "Son şavt. Hacer-i Esved'i selamlayıp tavafı bitir. Ardından iki rekât tavaf namazı kıl ve zemzem iç.")}
+    for n in range(1, 8)
 ]
 
 TAVAF_NOT = (
-    "Tavafta her şavt için okunması şart olan sabit bir dua yoktur. Kişi bildiği dua, zikir ve "
-    "Kur'an ayetlerini, anladığı dilde kendi duasını okuyabilir. Yukarıdakiler yaygın olanlardır; "
-    "hacı/umre hocanızla ya da Diyanet rehberiyle kontrol etmeniz iyi olur."
+    "Bu düzen Diyanet Hac İlmihali'ne göre hazırlandı. Kitapta tavafın her şavtı için ayrı bir dua yazılmamıştır: "
+    "her şavtın başında aynı dua okunur, kapı hizasında ve Rükn-i Yemânî ile Hacer-i Esved arasında özel dualar vardır. "
+    "Bunların dışında bildiğiniz dua, tekbir, tehlil ya da Kur'an okuyabilirsiniz. Kaynak: Diyanet Hac İlmihali (DİB Yayınları)."
 )
 
 SAY_DUALARI = [
-    ("Safa'ya yaklaşırken (Bakara, 158)", "إن الصفا والمروة من شعائر الله",
+    ("Safa'ya yaklaşırken (Bakara, 158)", "إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ",
      "İnnes-Safâ vel-Mervete min şeâirillâh.", "Safa ile Merve Allah'ın şiarlarındandır."),
-    ("Sa'ye başlarken", "أبدأ بما بدأ الله به",
+    ("Sa'ye başlarken", "أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ",
      "Ebdeü bimâ bede'allâhü bih.", "Allah'ın başladığı yerden (Safa'dan) başlıyorum."),
-    ("Safa ve Merve'de kıbleye dönüp (3 defa)",
-     "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير لا إله إلا الله وحده أنجز وعده ونصر عبده وهزم الأحزاب وحده",
-     "Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr. Lâ ilâhe illallâhü vahdeh, enceze va'dehû ve nasara abdehû ve hezemel-ahzâbe vahdeh.",
-     "Allah'tan başka ilah yoktur; tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır, O her şeye kadirdir. Sözünü yerine getirdi, kuluna yardım etti ve düşman birliklerini tek başına bozguna uğrattı."),
-    ("Yeşil işaretli bölümde yaygın dua", "رب اغفر وارحم إنك أنت الأعز الأكرم",
+    ("Safa ve Merve'de kıbleye dönüp, el kaldırarak (tekbir, tehlil ve dua)",
+     "اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ اللَّهُ أَكْبَرُ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ. لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ أَنْجَزَ وَعْدَهُ وَنَصَرَ عَبْدَهُ وَهَزَمَ الْأَحْزَابَ وَحْدَهُ",
+     "Allâhü ekber, Allâhü ekber, Allâhü ekber. Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr. Lâ ilâhe illallâhü vahdeh, enceze va'dehû ve nasara abdehû ve hezemel-ahzâbe vahdeh.",
+     "Allah en büyüktür (3 defa). Allah'tan başka ilah yoktur; tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır, O her şeye kadirdir. Allah'tan başka ilah yoktur; sözünü yerine getirdi, kuluna yardım etti ve düşman birliklerini tek başına bozguna uğrattı. (Ardından dilediğin duayı et. Bu söz üç kez tekrarlanır.)"),
+    ("Yeşil işaretli bölümde (erkekler hızlı yürür)", "رَبِّ اغْفِرْ وَارْحَمْ إِنَّكَ أَنْتَ الْأَعَزُّ الْأَكْرَمُ",
      "Rabbiğfir verham inneke entel a'azzül ekrem.",
      "Rabbim! Bağışla ve merhamet et. Sen şüphesiz en güçlü ve en cömert olansın."),
 ]
 
+# 7 şavt: tek sayılar Safa'dan Merve'ye, çift sayılar Merve'den Safa'ya. Sa'y Safa'da başlar, Merve'de biter.
+SAY_SAVT = [
+    {"savt": n, "ad": f"{n}. şavt",
+     "yol": "Safa → Merve" if n % 2 else "Merve → Safa",
+     "dualar": [0, 1, 2, 3] if n == 1 else [2, 3],
+     "not": ("Safa'ya çık, Kâbe'ye yönel; niyet et, ardından tekbir, tehlil ve dua et. Sonra Merve'ye yürü; yeşil işaretli yerde erkekler hızlı yürür." if n == 1 else
+             "Merve'de kıbleye dönüp tekbir, tehlil ve dua et. Sonra Safa'ya yürü; yeşil işaretli yerde erkekler hızlı yürür." if n % 2 == 0 and n < 7 else
+             "Safa'da kıbleye dönüp tekbir, tehlil ve dua et. Sonra Merve'ye yürü; yeşil işaretli yerde erkekler hızlı yürür." if n % 2 == 1 and n < 7 else
+             "Son şavt Merve'de biter. Orada kıbleye dönüp tekbir, tehlil ve dua et; ardından tıraş olup ihramdan çık.")}
+    for n in range(1, 8)
+]
+
 SAY_NOT = (
-    "Sa'y 7 şavttır: Safa → Merve 1, Merve → Safa 2. Safa'dan başlar, Merve'de biter. "
-    "Her şavt için sabit bir dua yoktur; dilediğiniz dua ve zikri okuyabilirsiniz."
+    "Sa'y 7 şavttır: Safa → Merve 1, Merve → Safa 2 diye sayılır; Safa'dan başlar, Merve'de biter. "
+    "Diyanet Hac İlmihali'ne göre Safa ve Merve'de kıbleye dönülüp tekbir ve tehlil getirilir, eller kaldırılarak dua edilir. "
+    "Her şavt için ayrı bir dua yazılmamıştır; şavtlarda dilediğiniz dua ve zikri okuyabilirsiniz."
 )
+
+# Farz namazlardan sonra yapılan tesbihat. Her adım: ad, Arapça, okunuş (None ise okunuş motoru üretir), anlam, adet, not.
+TESBIHAT = [
+    {"ad": "Istiğfar", "ar": "أَسْتَغْفِرُ اللَّهَ", "ok": "Estağfirullâh.", "an": "Allah'tan bağışlanma dilerim.", "adet": 3, "not": "Selam verdikten sonra üç defa."},
+    {"ad": "Selam duası", "ar": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+     "ok": "Allâhümme entes-selâm ve minkes-selâm, tebârakte yâ zel-celâli vel-ikrâm.",
+     "an": "Allah'ım! Sen selamsın (her türlü eksiklikten uzaksın), selam sendendir. Ey celal ve ikram sahibi, şanın ne yücedir!", "adet": 1, "not": ""},
+    {"ad": "Âyetü'l-Kürsî (Bakara, 255)",
+     "ar": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+     "ok": "Allâhü lâ ilâhe illâ hüve'l-hayyü'l-kayyûm, lâ te'huzühû sinetün ve lâ nevm, lehû mâ fi's-semâvâti ve mâ fi'l-ard, men zellezî yeşfeu indehû illâ bi-iznih, ya'lemü mâ beyne eydîhim ve mâ halfehüm, ve lâ yuhîtûne bi-şey'in min ilmihî illâ bi-mâ şâe, vesia kürsiyyühü's-semâvâti ve'l-ard, ve lâ yeûduhû hıfzuhümâ, ve hüve'l-aliyyü'l-azîm.",
+     "an": "Allah, kendisinden başka ilah olmayandır. O, diridir, her şeyi ayakta tutandır. O'nu ne uyuklama tutar ne de uyku. Göklerde ve yerde ne varsa O'nundur. İzni olmadan O'nun katında şefaat edecek kimdir? O, kullarının önlerindekini ve arkalarındakini bilir. Onlar, O'nun dilediği kadarının dışında ilminden hiçbir şeyi kavrayamazlar. O'nun kürsüsü gökleri ve yeri kaplamıştır; onları korumak O'na ağır gelmez. O, yücedir, büyüktür.",
+     "adet": 1, "not": ""},
+    {"ad": "Sübhânallâh", "ar": "سُبْحَانَ اللَّهِ", "ok": "Sübhânallâh.", "an": "Allah, her türlü eksiklikten uzaktır.", "adet": 33, "not": "Otuz üç defa."},
+    {"ad": "Elhamdülillâh", "ar": "الْحَمْدُ لِلَّهِ", "ok": "Elhamdülillâh.", "an": "Hamd (övgü ve şükür) Allah'adır.", "adet": 33, "not": "Otuz üç defa."},
+    {"ad": "Allâhü ekber", "ar": "اللَّهُ أَكْبَرُ", "ok": "Allâhü ekber.", "an": "Allah en büyüktür.", "adet": 33, "not": "Otuz üç defa."},
+    {"ad": "Tevhid (yüzü tamamlamak için)", "ar": "لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+     "ok": "Lâ ilâhe illallâhü vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr.",
+     "an": "Allah'tan başka ilah yoktur; tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır, O her şeye kadirdir.", "adet": 1, "not": "Üç tesbihle 99 olur; bu söz yüzü tamamlar."},
+    {"ad": "İhlâs, Felak ve Nâs", "ar": "", "ok": "", "an": "", "adet": 1,
+     "not": "İhlâs, Felak ve Nâs sûrelerini birer kez oku (sabah ve akşam namazlarından sonra üçer kez okunması tavsiye edilir). Metinleri Kısa Sûreler bölümünde var."},
+    {"ad": "Dua", "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+     "ok": "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr.",
+     "an": "Rabbimiz! Bize dünyada da iyilik ver, âhirette de iyilik ver ve bizi ateş azabından koru. (Bakara, 201)", "adet": 1,
+     "not": "Eller açılarak dilediğin gibi dua edilir, sonunda “Âmin” denir ve eller yüze sürülür."},
+]
+TESBIHAT_NOT = (
+    "Tesbihatın ayrıntıları yöreye ve mezhebe göre küçük farklar gösterebilir. Burada Türkiye'de yaygın olan sıra verildi. "
+    "Yüzlük tesbihat 33 + 33 + 33 ve tevhidden oluşur. Sorularınız için Diyanet'e veya imamınıza danışabilirsiniz."
+)
+
+# Kıssalar ve hikâyeler. "sure": Kur'an'da anlatılanlar. "dini": hadis ve siyer kaynaklı olaylar.
+# Metinler özet ve kendi ifademizdir; ayrıntı için ilgili sûre ve ayetlere bakınız.
+KISSALAR = [
+    {"id": "yusuf", "tur": "sure", "emoji": "🌟", "ad": "Hz. Yûsuf'un Hikâyesi", "kaynak": "Yûsuf sûresi, 4-101",
+     "ozet": [
+         "Yûsuf, rüyasında on bir yıldızın, güneşin ve ayın kendisine secde ettiğini görür. Babası Hz. Yâkub rüyayı kardeşlerine anlatmamasını söyler, çünkü kıskanacaklarını bilir.",
+         "Kardeşleri onu kıskanır, birlikte gezmeye götürüp kuyuya atar ve babalarına “Onu kurt yedi” derler. Yoldan geçen bir kervan Yûsuf'u kuyudan çıkarır ve Mısır'da satar.",
+         "Yûsuf, Mısır'da Aziz'in evinde büyür. Aziz'in eşinin kendisini kötülüğe çağırmasını reddeder, iffetini korur. İftiraya uğrar ve yıllarca zindanda kalır. Orada insanların rüyalarını yorumlar.",
+         "Kralın rüyasını yorumlayınca yedi bolluk ve yedi kıtlık yılı geleceğini bildirir. Mısır'ın hazinelerinin başına geçer ve ülkeyi kıtlığa hazırlar. Kıtlıkta yardım istemeye gelen kardeşleri onu tanımaz. Yûsuf kendini tanıtır, onları affeder. Babası Yâkub'un gözleri Yûsuf'un gömleğiyle açılır, aile Mısır'da bir araya gelir ve çocukluk rüyası gerçek olur.",
+     ],
+     "dersler": ["Güzel sabır: şikâyet etmeden Allah'a güvenmek.", "Kötülüğe karşı af ve iyilik.", "İffeti ve dürüstlüğü korumak, zorluk da olsa yoldan sapmamak."]},
+    {"id": "adem", "tur": "sure", "emoji": "🌍", "ad": "Hz. Âdem'in Yaratılışı", "kaynak": "Bakara, 30-39; A'râf, 11-25",
+     "ozet": [
+         "Allah meleklere yeryüzünde bir halife yaratacağını bildirir. Âdem'e isimlerin bilgisini öğretir ve meleklere secde etmelerini emreder. İblis kibirlenerek secde etmez.",
+         "Âdem ve eşi cennette yaşar; belirli bir ağaçtan yememeleri istenir. Şeytan onları aldatır, yasağı çiğnerler. Pişman olup Allah'tan af dilerler, Allah tevbelerini kabul eder.",
+         "Ardından yeryüzüne indirilirler. İnsanlık için yeryüzünde yeni bir hayat başlar ve hidayet vadedilir.",
+     ],
+     "dersler": ["Kibir, insanı hak yoldan alıkoyar.", "Hata yapmak insanidir, tevbe kapısı daima açıktır.", "Şeytan insanın açık düşmanıdır."]},
+    {"id": "nuh", "tur": "sure", "emoji": "🚢", "ad": "Hz. Nûh ve Tufan", "kaynak": "Hûd, 25-48; Nûh sûresi",
+     "ozet": [
+         "Hz. Nûh, kavmini uzun yıllar boyunca (Kur'an'a göre elli yıl eksik bin yıl) tek Allah'a çağırır. Kavminin ileri gelenleri onu yalanlar, alay eder. Sadece az sayıda kişi iman eder.",
+         "Allah Nûh'a bir gemi yapmasını bildirir. Nûh geminin yapımına başlar, kavmi onunla alay eder. Sonunda tufan başlar; Nûh, inananları ve her canlıdan birer çifti gemiye bindirir.",
+         "Nûh'un oğlu iman etmeyi reddeder, “Bir dağa sığınırım” der ve boğulur. Su çekilince gemi Cûdî dağına oturur. İnananlar kurtulur.",
+     ],
+     "dersler": ["Hak yolda sabır ve devamlılık.", "Akrabalık, imanın yerini tutmaz.", "Allah'ın emrine uyanlar için kurtuluş vardır."]},
+    {"id": "ibrahim", "tur": "sure", "emoji": "🔥", "ad": "Hz. İbrâhîm'in İmtihanları", "kaynak": "Enbiyâ, 51-70; Sâffât, 83-113; Bakara, 124-129",
+     "ozet": [
+         "İbrâhîm, babasına ve kavmine putlara tapmanın boşluğunu anlatır. Kavmi bir şenliğe gittiği sırada putları kırar, yalnız büyük olanı bırakır. Kavmi onu ateşe atmaya karar verir. Allah ateşe “İbrâhîm'e karşı serin ve selamet ol!” der (Enbiyâ, 69).",
+         "Yıllar sonra rüyasında oğlunu kurban etmesi emredilir. İbrâhîm ve oğlu Allah'ın emrine teslim olurlar; tam o anda Allah onu bir kurbanlıkla kurtarır. Bu olay kurban ibadetinin kaynağıdır. İslâm âlimlerinin çoğuna göre kurban edilmek istenen oğul İsmâîl'dir.",
+         "İbrâhîm ve İsmâîl birlikte Kâbe'nin temellerini yükseltirler ve “Rabbimiz, bizden kabul buyur” diye dua ederler.",
+     ],
+     "dersler": ["Allah'a tam teslimiyet.", "Hakkı söylemekten çekinmemek.", "Güvenin, imtihanı rahmete çevirmesi."]},
+    {"id": "musa", "tur": "sure", "emoji": "🌊", "ad": "Hz. Mûsâ ve Firavun", "kaynak": "Kasas, 3-43; Tâhâ, 9-98; Şuarâ, 10-68",
+     "ozet": [
+         "Firavun, İsrâiloğulları'nın erkek çocuklarını öldürtürdü. Mûsâ'nın annesine, bebeğini sandığa koyup nehre bırakması vahyedilir. Sandık Firavun'un sarayına ulaşır ve Mûsâ orada büyür.",
+         "Genç Mûsâ, bir kavgada istemeden birinin ölümüne yol açar ve Medyen'e kaçar. Orada evlenir, yıllar geçirir. Dönüş yolunda Tûr'da Allah ona peygamberlik verir; asası ve eli mucize olur.",
+         "Mûsâ Firavun'a gidip İsrâiloğulları'nı serbest bırakmasını ister. Firavun inkâr eder, sihirbazları çağırır; sihirbazlar yenilir ve iman eder. Mûsâ, kavmiyle gece yola çıkar. Denizin yarılmasıyla kurtulurlar, arkalarından gelen Firavun boğulur.",
+     ],
+     "dersler": ["Zalimin gücü ne kadar büyük olursa olsun Allah'ın takdiri üstündür.", "Allah'a tevekkül.", "Hakkı kabul eden, hataya düşmüş olsa bile kurtuluşa erebilir."]},
+    {"id": "yunus", "tur": "sure", "emoji": "🐋", "ad": "Hz. Yûnus ve Balık", "kaynak": "Sâffât, 139-148; Enbiyâ, 87-88",
+     "ozet": [
+         "Yûnus kavmine uzun süre tebliğ eder; iman etmeyince kızgın bir şekilde kavmini bırakıp ayrılır. İzin gelmeden ayrılması bir imtihan olur. Bir gemiye biner, kura sonucu denize atılır ve büyük bir balık onu yutar.",
+         "Balığın karnında karanlıkların içinde şöyle dua eder: “Senden başka ilah yoktur. Seni tenzih ederim. Ben gerçekten zalimlerden oldum.” (Enbiyâ, 87). Allah duasını kabul eder, onu kıyıya bırakır ve iyileştirir.",
+         "Bu arada kavmi pişman olmuş, topluca iman etmiştir ve azaptan kurtulmuştur.",
+     ],
+     "dersler": ["Sıkıntıdayken en güzel çıkış yolu tevbe ve duadır.", "Sabırsızlık yerine Allah'ın hükmünü beklemek.", "Pişmanlık ve dönüş her zaman kabul görür."]},
+    {"id": "eyyub", "tur": "sure", "emoji": "🌿", "ad": "Hz. Eyyûb ve Sabır", "kaynak": "Enbiyâ, 83-84; Sâd, 41-44",
+     "ozet": [
+         "Eyyûb, uzun süre ağır bir hastalıkla ve kayıplarla imtihan edilir. Bütün bu zamanda şikâyet etmez, Allah'a bağlılığını sürdürür.",
+         "Sonunda “Başıma bu zarar dokundu. Sen merhametlilerin en merhametlisisin” diye dua eder (Enbiyâ, 83). Allah ona şifa verir, ailesini ve nimetlerini kat kat geri verir. Kur'an onu “sabreden bir kul” diye över.",
+     ],
+     "dersler": ["Sabır, şikâyetsizlik değil Allah'a yönelmektir.", "Şifa ve rahmet Allah'tan gelir.", "Her zorluğun ardından kolaylık vardır."]},
+    {"id": "suleyman", "tur": "sure", "emoji": "🐜", "ad": "Hz. Süleymân, Karınca ve Belkıs", "kaynak": "Neml, 15-44",
+     "ozet": [
+         "Allah Süleymân'a ve babası Dâvûd'a ilim verir. Süleymân'a kuşların ve karıncaların dilini bilmek, cinleri ve rüzgârı emrine vermek gibi imkânlar verilir. Bir gün ordusuyla giderken bir karınca arkadaşlarına “Evlerinize girin, Süleymân ve ordusu sizi ezmesin” der; Süleymân gülümseyerek şükreder.",
+         "Hüdhüd kuşu, Sebe ülkesinin Güneş'e tapan bir kraliçesi (Kur'an'da adı geçmez, rivayette Belkıs) tarafından yönetildiğini haber verir. Süleymân mektup yazar; kraliçe danışır, hediye gönderir, sonunda Süleymân'ı görmeye gelir. Gördüğü büyük mucize ve ilim karşısında “Âlemlerin Rabbi Allah'a teslim oldum” der.",
+     ],
+     "dersler": ["Güç ve imkân, şükür ile anlamlıdır.", "En küçük canlıya bile değer vermek.", "Akıl ve istişare ile hakkı kabul etmek."]},
+    {"id": "kehf", "tur": "sure", "emoji": "⛰️", "ad": "Ashâb-ı Kehf (Mağara Arkadaşları)", "kaynak": "Kehf, 9-26",
+     "ozet": [
+         "Putperest bir toplumda, tek Allah'a inanan bir grup genç, inançlarını korumak için şehirden ayrılıp bir mağaraya sığınırlar ve Allah'tan rahmet dilerler.",
+         "Allah onları mağarada derin bir uykuya yatırır. Kur'an'a göre mağarada üç yüz dokuz yıl kalırlar. Uyandıklarında bir gün ya da günün bir kısmı kaldıklarını sanırlar. İçlerinden biri şehre yiyecek almaya gider; eski para onların kim olduğunu ortaya çıkarır.",
+         "Bu olay, ölümden sonra dirilişin de mümkün olduğuna bir delil olur.",
+     ],
+     "dersler": ["İmanı korumak için gerekirse çevreden ayrılmak.", "Allah'a sığınan kimseye rahmet ulaşır.", "Diriliş hakikattir."]},
+    {"id": "hizir", "tur": "sure", "emoji": "🧭", "ad": "Hz. Mûsâ ve Hızır", "kaynak": "Kehf, 60-82",
+     "ozet": [
+         "Mûsâ, kendisinden daha bilgili birinin olduğunu öğrenince o kuldan ilim almak için yola çıkar. İki denizin birleştiği yerde Allah'ın ilim verdiği bir kulla (Hızır) buluşur ve onunla gitmek ister. Kul, “Sen benimle sabredemezsin” der; Mûsâ sabredeceğine söz verir.",
+         "Yolda üç olay yaşanır: Hızır bir gemiyi deler, bir çocuğu öldürür, bir duvarı onarır. Mûsâ her seferinde itiraz eder. Ayrılırken Hızır sebeplerini açıklar: gemi, zalim bir kralın elinden kurtulsun diye; çocuk, anne babasını azdıracağı için; duvar ise iki yetimin altınları korunsun diye.",
+     ],
+     "dersler": ["Gördüğümüz olayların ardında bilmediğimiz hikmetler olabilir.", "İlim yolunda sabır ve tevazu.", "Her şeyin gerçek yüzünü yalnız Allah bilir."]},
+    {"id": "zulkarneyn", "tur": "sure", "emoji": "🧱", "ad": "Zülkarneyn", "kaynak": "Kehf, 83-98",
+     "ozet": [
+         "Zülkarneyn, Allah'ın yeryüzünde güç ve imkân verdiği adil bir hükümdardır. Doğuya ve batıya yolculuk eder. Zulmedenleri cezalandırır, iman edip iyilik edenlere iyi davranır.",
+         "Bir yerde, “Yecüc ve Mecüc bize zarar veriyor” diyen bir topluma rastlar. Bunlar karşılığında vergi vermek isteyince reddeder; “Rabbimin bana verdiği imkân daha hayırlıdır” der. İnsanların gücüyle demirden ve erimiş bakırdan güçlü bir set yapar ve “Bu, Rabbimin bir rahmetidir” der.",
+     ],
+     "dersler": ["Güç, adaletle birlikte olunca hayır getirir.", "Yardım karşılığında dünya malı beklememek.", "Her başarı Allah'ın rahmetidir."]},
+    {"id": "meryem", "tur": "sure", "emoji": "🌴", "ad": "Hz. Meryem ve Hz. Îsâ", "kaynak": "Âl-i İmrân, 35-59; Meryem, 16-35",
+     "ozet": [
+         "İmrân'ın eşi, doğacak çocuğunu Allah yoluna adar ve kızı Meryem dünyaya gelir. Meryem, Zekeriyyâ'nın himayesinde mihrapta ibadetle büyür; ona oraya Allah'tan rızık gelir.",
+         "Bir gün Cebrâil, ona Allah'tan bir çocuk müjdeler. Meryem şaşırır, “Bana bir insan dokunmadı” der. Allah dilediğini yaratır. Doğum sancısıyla bir hurma ağacının dibine sığınır; ağaçtan rızık ve yakınında bir su akar. Bebeğiyle kavmine geldiğinde, Îsâ beşikte konuşur: “Ben Allah'ın kuluyum. Bana kitap verdi ve beni peygamber yaptı.” (Meryem, 30)",
+     ],
+     "dersler": ["Allah'a tevekkül eden yalnız kalmaz.", "İffet ve teslimiyet.", "Allah'ın kudreti sebeplere bağlı değildir."]},
+    {"id": "fil", "tur": "sure", "emoji": "🐘", "ad": "Fil Olayı", "kaynak": "Fîl sûresi",
+     "ozet": [
+         "Yemen'i yöneten Ebrehe, Kâbe'ye karşı kendi yaptırdığı kiliseyi öne çıkarmak ve Kâbe'yi yıkmak için fillerle Mekke'ye yürür. Mekke halkı, Kâbe'nin sahibinin Allah olduğunu söyleyerek dağlara çekilir.",
+         "Allah, ordunun üzerine sürüler halinde kuşlar (ebâbil) gönderir. Kuşların attığı küçük taşlar, orduyu yenmiş ekin yaprağı gibi parçalar. Bu olayın yaşandığı yıla “Fil Yılı” denir. Hz. Peygamber de aynı yıl dünyaya gelmiştir.",
+     ],
+     "dersler": ["Zulüm ve kibir sonunda yenilir.", "Kâbe'nin koruyucusu Allah'tır.", "Güç, haksızlık için kullanıldığında boşa gider."]},
+    {"id": "kabil", "tur": "sure", "emoji": "🐦", "ad": "Kâbil ile Hâbil", "kaynak": "Mâide, 27-31",
+     "ozet": [
+         "Âdem'in iki oğlu birer kurban sunarlar. Birininki kabul edilir, ötekininki edilmez. Kabul edilmeyen kardeşini “Seni öldüreceğim” diye tehdit eder. Diğeri “Allah ancak takvâ sahiplerinden kabul eder. Sen elini bana uzatsan da ben sana elimi uzatmam” der.",
+         "Sonunda kardeşini öldürür ve ne yapacağını bilemez. Allah bir karga gönderir; karga yeri eşeleyip ölü bir kargayı gömer. Bunu görünce pişmanlıkla “Yazıklar olsun bana!” der. Böylece cenaze gömme geleneği öğrenilir.",
+     ],
+     "dersler": ["Kıskançlık insanı felakete sürükler.", "Haksız yere bir can almak, bütün insanlığı öldürmek gibidir (Mâide, 32).", "Pişmanlığın ilk adımı, hatayı görmektir."]},
+    {"id": "lokman", "tur": "sure", "emoji": "💡", "ad": "Lokmân'ın Oğluna Öğütleri", "kaynak": "Lokmân, 12-19",
+     "ozet": [
+         "Allah Lokmân'a hikmet verir. O, oğluna şöyle öğüt verir: Allah'a ortak koşma, çünkü şirk büyük bir zulümdür. Anne babaya iyi davran. Her şeyi bilen Allah'tan korkarak yaşa; hardal tanesi kadar da olsa her şey hesaba çekilecektir.",
+         "Namazı dosdoğru kıl, iyiliği emret, kötülükten sakındır, başına gelene sabret. İnsanlara kibirle yüz çevirme, yeryüzünde böbürlenerek yürüme; yürüyüşünde ölçülü ol, sesini alçalt. Çünkü seslerin en çirkini eşeklerin sesidir.",
+     ],
+     "dersler": ["Hikmet, öğütte nezaket ve sevgidir.", "Tevhid ve ahlak birlikte öğretilir.", "Tevazu en güzel davranıştır."]},
+    {"id": "karun", "tur": "sure", "emoji": "💰", "ad": "Kârûn'un Kibri", "kaynak": "Kasas, 76-82",
+     "ozet": [
+         "Kârûn, Mûsâ'nın kavminden olup çok büyük bir servete sahiptir. Kavmi ona “Şımarma, Allah şımaranları sevmez. Allah'ın verdiğiyle âhireti ara” der. Kârûn “Bu mal bana bilgimle verildi” diyerek kibirlenir.",
+         "Bir gün bütün gösterişiyle halkın karşısına çıkar; dünya sevenler “Keşke bizim de Kârûn gibi malımız olsa” der. İlim sahipleri ise “Allah'ın sevabı daha hayırlıdır” der. Allah Kârûn'u ve evini yere batırır.",
+     ],
+     "dersler": ["Servet bir imtihandır, başarı değil.", "Kibir, nimetin sonudur.", "Gerçek kazanç âhirettedir."]},
+
+    {"id": "hira", "tur": "dini", "emoji": "🌙", "ad": "Hira'da İlk Vahiy", "kaynak": "Alak sûresi, 1-5; Buhârî, Bed'ü'l-vahy 3",
+     "ozet": [
+         "Hz. Muhammed (s.a.v.) kırk yaşına yaklaşırken Mekke yakınlarındaki Hira Mağarası'nda yalnız kalıp tefekkür ederdi. Ramazan ayında bir gece Cebrâil geldi ve “Oku!” dedi. Peygamberimiz “Ben okuma bilmem” diye cevap verdi. Cebrâil bunu üç kez tekrarladı ve “Yaratan Rabbinin adıyla oku” diye başlayan ilk ayetleri okudu.",
+         "Titreyerek evine döndü ve eşi Hz. Hatice'ye “Beni örtün” dedi. Hz. Hatice, “Allah seni asla utandırmaz; sen akrabanı gözetir, yoksula yardım eder, misafiri ağırlar, hak sahibine yardımcı olursun” diyerek ona teselli ve güven verdi.",
+     ],
+     "dersler": ["Kur'an, “oku” emriyle başladı.", "Eşin ve yakınların desteği önemlidir.", "İyilik yapanın Allah yanında değeri büyüktür."]},
+    {"id": "hicret", "tur": "dini", "emoji": "🏜️", "ad": "Hicret ve Sevr Mağarası", "kaynak": "Tevbe, 40; Buhârî, Menâkıbü'l-Ensâr",
+     "ozet": [
+         "Mekke'li müşrikler Hz. Peygamber'i öldürmeye karar verince, Allah ona Medine'ye hicret izni verdi. Peygamberimiz, Hz. Ebû Bekir ile geceyle yola çıktı ve üç gün Sevr Mağarası'nda saklandı. Müşrikler iz sürüp mağaranın ağzına kadar geldi.",
+         "Hz. Ebû Bekir korkuyla, “Bunlardan biri ayaklarına baksa bizi görür” dedi. Peygamberimiz “Üzülme, Allah bizimle beraberdir” diye cevap verdi (Tevbe, 40). Birkaç gün sonra yola devam ederek Medine'ye ulaştılar ve coşkuyla karşılandılar.",
+     ],
+     "dersler": ["Tedbir alınır, sonuç Allah'a bırakılır.", "Hakiki dostluk zor anda belli olur.", "Allah'a güven korkuyu yener."]},
+    {"id": "magara", "tur": "dini", "emoji": "🪨", "ad": "Mağarada Mahsur Kalan Üç Kişi", "kaynak": "Buhârî, Müslim (hadis)",
+     "ozet": [
+         "Peygamberimiz, önceki ümmetlerden üç kişinin yolculukta bir mağaraya sığındığını anlattı. Dağdan yuvarlanan koca bir kaya mağaranın ağzını kapattı. Kendi güçleriyle çıkamayacaklarını anlayınca, yalnız Allah rızası için yaptıkları iyi işleri hatırlayıp dua ettiler.",
+         "Birincisi anne babasına süt ikram etmeden önce kimseye vermediği için gece boyu başlarında beklemesini; ikincisi haram bir fırsat varken Allah korkusuyla vazgeçmesini; üçüncüsü bir işçinin unuttuğu ücretini yıllarca bereketlendirip tamamını ona teslim etmesini anlattı. Her duada kaya biraz aralandı, sonunda mağaradan çıktılar.",
+     ],
+     "dersler": ["Gizlice yapılan salih amel, zor günde vesile olur.", "Anne babaya iyilik, iffet ve emanete riayet büyük değer taşır.", "Samimi dua kabul görür."]},
+    {"id": "bilal", "tur": "dini", "emoji": "📣", "ad": "Hz. Bilâl-i Habeşî", "kaynak": "Siyer ve hadis kaynakları",
+     "ozet": [
+         "Bilâl, Mekke'de bir kölenin oğlu olarak yaşıyordu. İslâm'ı kabul edince sahibi Ümeyye b. Halef onu sıcak kumda göğsüne taş koyarak işkenceye uğrattı. Bilâl, her şeye rağmen “Ahad, Ahad” (Allah birdir) diyerek imanından vazgeçmedi.",
+         "Hz. Ebû Bekir onu satın alıp özgürlüğüne kavuşturdu. Medine'de ezanın ilk müezzini oldu. Mekke'nin fethinde Kâbe'nin üstünde ezan okudu. Bu olay, İslâm'da üstünlüğün renk ve soyla değil takvâ ile ölçüldüğünün güzel bir örneğidir.",
+     ],
+     "dersler": ["İman, işkenceye rağmen korunur.", "Üstünlük ancak takvâ iledir.", "Özgürlük ve eşitlik İslâm'ın temel ilkelerindendir."]},
+    {"id": "taif", "tur": "dini", "emoji": "⛰️", "ad": "Tâif Yolculuğu", "kaynak": "Buhârî, Bed'ü'l-halk 7; siyer",
+     "ozet": [
+         "Mekke'de baskılar ağırlaşınca Peygamberimiz, destek bulmak ümidiyle Tâif'e gitti. Tâif ileri gelenleri onu hakaretle karşıladı; çocukları ve beğenmeyenleri peşinden taşlayıp ayaklarını kanattılar.",
+         "Üzgün halde bir bağa sığındığında Allah'a şöyle dua etti: “Allah'ım! Gücümün zayıflığını, çaresizliğimi ve insanlar yanında değersizliğimi sana şikâyet ederim. Sen merhametlilerin en merhametlisisin... Yeter ki sen bana gazap etmemiş ol.” Dağlar meleği gelip “İstersen Mekke'nin iki yanındaki dağları üzerlerine kapatırım” dediğinde, “Hayır, umarım Allah onların neslinden yalnız Allah'a ibadet edenler çıkarır” dedi.",
+     ],
+     "dersler": ["Kötülüğe iyilikle karşılık vermek.", "Zorluğu Allah'a arz etmek.", "İntikam yerine hidayet ümidi taşımak."]},
+    {"id": "kardeslik", "tur": "dini", "emoji": "🤝", "ad": "Muhacir ve Ensâr Kardeşliği", "kaynak": "Buhârî, Menâkıbü'l-Ensâr 3",
+     "ozet": [
+         "Hicretten sonra Mekke'den her şeylerini bırakıp gelen muhacirlerle, onları evlerinde ağırlayan Medineli ensâr arasında Peygamberimiz kardeşlik bağı kurdu. Abdurrahman b. Avf, kardeşi seçilen Sa'd b. Rebî'in “Malımın yarısını sana vereyim, iki eşimden birini boşayayım, sen evlen” teklifini kibarca geri çevirdi: “Allah malında ve ailende sana bereket versin. Bana çarşının yolunu göster.”",
+         "Çarşıya gitti, bir süre sonra ticaretle kazanıp evlendi. Böylece hem yardımlaşma hem onurlu çalışma örneği ortaya çıktı.",
+     ],
+     "dersler": ["Paylaşmak ve ikram imanın gereğidir.", "Yardım alırken de onuru korumak, çalışmak.", "Kardeşlik, çıkara değil inanca dayanır."]},
+]
+
+# Kur'an'ı Anlıyorum: 30 cüzün konu özeti. (cüz, kapsam, başlık, emoji, konular, ana mesaj, öne çıkan ayet, düşün)
+# Kapsamlar yaygın mushaf cüz bölümlerine göredir; özetler genel çerçevedir, ayrıntı için meale bakınız.
+ANLIYORUM = [
+    (1, "Fâtiha ve Bakara 1-141", "Hidayet kitabı", "📖🕋🌍",
+     ["Kur'an'ın müttakîlere yol gösterdiği", "İnananlar, inkâr edenler ve münafıklar", "Âdem'in yaratılışı, meleklerin secdesi, İblis", "İsrâiloğulları'na verilen nimetler ve hatırlatmalar", "İbrâhîm ve İsmâîl'in Kâbe'yi yükseltmesi"],
+     "Fâtiha ile doğru yol istenir, Bakara ile bu yolun ana hatları çizilir.", "Bakara, 2: Bu kitap, kendisinde şüphe yoktur; müttakîler için yol göstericidir.", "Hidayeti Allah'tan istemek, kendi hayatında nasıl bir değişiklik gerektirir?"),
+    (2, "Bakara 142-252", "Kıble ve sabır", "🧭⏳🌙",
+     ["Kıblenin Kâbe'ye çevrilmesi", "Sabır ve namazla yardım dilemek", "Safa ile Merve, hac ve umre", "Ramazan orucu ve duanın kabulü", "Cihad, infak ve Tâlût ile Câlût kıssası"],
+     "Ümmet, ortak bir yöne ve ortak bir değer sistemine sahip olmalıdır.", "Bakara, 186: Kullarım sana beni sorarsa, ben çok yakınım.", "Zorlukta sabır ve namaz sana nasıl güç verdi?"),
+    (3, "Bakara 253 - Âl-i İmrân 92", "Âyetü'l-Kürsî ve infak", "👑💰📜",
+     ["Âyetü'l-Kürsî (2:255)", "Dirilişe örnek: İbrâhîm ve kuşlar", "İnfak, faizin haram kılınması, borçların yazılması", "Bakara'nın son iki ayeti (iman ve dua)", "Âl-i İmrân başı: Meryem, Zekeriyyâ ve Îsâ"],
+     "Mal, Allah yolunda harcandıkça bereketlenir; adalet ekonomide de esastır.", "Bakara, 255: Allah, kendisinden başka ilah olmayandır; diridir, her şeyi ayakta tutandır.", "Kazancının ne kadarı başkalarına dokunuyor?"),
+    (4, "Âl-i İmrân 93 - Nisâ 23", "Kardeşlik ve aile", "🤝🕌👨‍👩‍👧",
+     ["Sevdiğin şeyden harcamadıkça iyiliğe ermek", "Kâbe, yeryüzünün ilk ibadet evi", "Allah'ın ipine topluca sarılmak", "Uhud savaşı ve alınan dersler", "Nisâ başı: yetimler, miras ve evlenilmesi haram olanlar"],
+     "Birlik, Allah'ın ipine sarılmakla mümkündür; aile hukuku adaletle kurulur.", "Âl-i İmrân, 103: Hep birlikte Allah'ın ipine sarılın, ayrılmayın.", "Birliği bozan hangi alışkanlıklardan vazgeçebilirsin?"),
+    (5, "Nisâ 24-147", "Adalet ve emanet", "⚖️👩🏻🛡️",
+     ["Evlilik, mehir ve kadın hakları", "Emanetleri ehline vermek, adaletle hükmetmek", "Anlaşmazlıkta Allah'a ve Resûlü'ne dönmek", "Namaz, hicret ve korku namazı", "Münafıkların halleri"],
+     "Güç ve yetki bir emanettir; adalet kimin aleyhine olursa olsun uygulanır.", "Nisâ, 58: Emanetleri ehline verin; insanlar arasında hükmederken adaletle hükmedin.", "Elinde emanet olarak bulunan neler var?"),
+    (6, "Nisâ 148 - Mâide 81", "Ahitler ve helal-haram", "📝🍽️⚖️",
+     ["Peygamberlere iman, Îsâ'nın gerçek konumu", "Miras (kelâle) hükmü", "Mâide başı: akitlere bağlılık", "Abdest ve teyemmüm", "Kâbil-Hâbil, hırsızlık ve cezalar"],
+     "Verilen söz ve yapılan sözleşmeler, imanın gereğidir.", "Mâide, 1: Ey iman edenler! Akitlerinizi yerine getirin.", "Verip de tutmadığın söz var mı?"),
+    (7, "Mâide 82 - En'âm 110", "Tevhid ve tefekkür", "⭐🌌🍞",
+     ["Müminlere en yakın olanların özelliği", "İçki ve kumar yasağı", "Havârîlerin istediği sofra (mâide)", "İbrâhîm'in yıldız, ay ve güneş üzerinden tevhide ulaşması", "Allah'ın yaratma delilleri"],
+     "Evrene bakmak, yaratıcıyı tanımanın yoludur.", "En'âm, 79: Ben yüzümü göklerin ve yerin yaratıcısına çevirdim.", "Bu hafta evrene dikkatle baktığın bir an oldu mu?"),
+    (8, "En'âm 111 - A'râf 87", "Ölçü ve uyarı", "🚫🍃🐪",
+     ["Haram kılınanlar ve Allah'ın on öğüdü (6:151-153)", "Âdem ve İblis'in karşılaşması, edep ve sitre", "Cennet ve cehennem ehlinin konuşmaları", "Nûh, Hûd, Sâlih, Lût ve Şuayb kıssalarının başlangıcı"],
+     "Allah'ın koyduğu sınırlar, insanı korumak içindir.", "En'âm, 151: Anne babaya iyilik edin; yoksulluk korkusuyla çocuklarınızı öldürmeyin.", "Hangi sınırları kendini korumak için koyuyorsun?"),
+    (9, "A'râf 88 - Enfâl 40", "Mûsâ ve Bedir", "🌊⚔️📜",
+     ["Şuayb kavminin sonu", "Mûsâ, Firavun ve sihirbazlar", "Buzağıya tapılması ve Tevrat levhaları", "Resûlullah'ın tevrat ve incildeki vasıfları", "Enfâl başı: Bedir ve yardım"],
+     "Zafer, sayı ve araçla değil Allah'ın yardımıyla gelir.", "A'râf, 156: Rahmetim her şeyi kuşatmıştır.", "Çaresiz hissettiğinde nereye sığınıyorsun?"),
+    (10, "Enfâl 41 - Tevbe 92", "Savaş, barış ve sadakat", "🕊️🤲🏜️",
+     ["Ganimet ve savaş ahlakı", "Barış varsa barışa yönelmek", "Antlaşmalara bağlılık", "Hz. Ebû Bekir'in Sevr Mağarası'ndaki durumu (9:40)", "Tebük seferi ve zekâtın verileceği yerler"],
+     "Barış esastır; sözleşmeler ve zekât toplum düzeninin temelidir.", "Tevbe, 40: Üzülme, Allah bizimle beraberdir.", "Zekât ve sadaka hayatında hangi yeri tutuyor?"),
+    (11, "Tevbe 93 - Hûd 5", "Tevbe ve Yûnus", "🌱🐋🤲",
+     ["Sefere katılmayanların mazereti ve Kâ'b b. Mâlik'in tevbesi", "Müminlerin özellikleri", "Resûlullah'a hitap eden son ayetler (9:128-129)", "Yûnus sûresi: kâinat ve vahiy", "Yûnus'un kavminin iman etmesi"],
+     "Tevbe samimi olursa kapıları açar; Peygamber ümmetine şefkatlidir.", "Tevbe, 128: Size içinizden öyle bir peygamber geldi ki sıkıntıya düşmeniz ona ağır gelir.", "En son ne zaman gönülden tevbe ettin?"),
+    (12, "Hûd 6 - Yûsuf 52", "Peygamberlerin mücadelesi", "🚢🌾⭐",
+     ["Rızkı veren Allah'tır (11:6)", "Nûh, Hûd, Sâlih, İbrâhîm, Lût, Şuayb kıssaları", "“Emrolunduğun gibi dosdoğru ol” (11:112)", "Yûsuf sûresi başı: rüya, kuyu ve zindan"],
+     "Yol uzun olsa da dosdoğru olmak ve Allah'a tevekkül etmek esastır.", "Hûd, 112: Emrolunduğun gibi dosdoğru ol.", "Dosdoğru olmanın en zor yeri hayatında neresi?"),
+    (13, "Yûsuf 53 - İbrâhîm 52", "Sabrın sonu ve huzur", "👑⚡🌳",
+     ["Yûsuf'un yükselişi ve kardeşleriyle buluşması", "Ra'd: gök gürültüsü ve melekler", "Kalpler ancak Allah'ı anmakla huzur bulur (13:28)", "İbrâhîm sûresi: şükür nimeti artırır (14:7)", "İbrâhîm'in Mekke için duası"],
+     "Şükür nimeti çoğaltır; huzur, Allah'ı anmakta bulunur.", "Ra'd, 28: Dikkat edin! Kalpler ancak Allah'ı anmakla huzur bulur.", "Bugün hangi nimetler için şükredebilirsin?"),
+    (14, "Hicr 1 - Nahl 128", "Kur'an'ın korunması ve nimetler", "🛡️🐝🍯",
+     ["Kur'an'ı Allah'ın koruyacağı (15:9)", "Âdem ve İblis'in karşılaşması", "Allah'ın nimetleri: yağmur, hayvanlar, arı", "Adalet, iyilik ve akrabaya yardım (16:90)", "Hikmetle ve güzel öğütle davet (16:125)"],
+     "İslam'ı anlatmanın yolu hikmet ve güzel sözdür.", "Nahl, 125: Rabbinin yoluna hikmetle ve güzel öğütle çağır.", "İnsanlarla konuşurken sözün ne kadar güzel?"),
+    (15, "İsrâ 1 - Kehf 74", "Mi'râc ve ahlak", "🌙🕌👨‍👩‍👦",
+     ["İsrâ ve Mi'râc olayı (17:1)", "Anne babaya iyilik, israf ve cimrilik yasağı", "Kur'an şifadır ve rahmettir", "Kehf: Ashâb-ı Kehf ve bahçe sahibinin örneği", "Mûsâ ile Hızır yolculuğunun başlangıcı"],
+     "Ahlak kuralları, bir toplumun ayakta kalmasını sağlayan temellerdir.", "İsrâ, 23: Yalnız O'na kulluk edin; anne babaya iyilik edin.", "Anne babana bu hafta hangi iyiliği yapabilirsin?"),
+    (16, "Kehf 75 - Tâhâ 135", "İlim, sabır ve Mûsâ", "🧭🏔️🔥",
+     ["Mûsâ ve Hızır'ın yolculuğunun sonu", "Zülkarneyn ve Yecüc-Mecüc seddi", "Meryem sûresi: Zekeriyyâ, Meryem, Îsâ, İbrâhîm, İdrîs", "Tâhâ: Mûsâ'nın peygamberlikle görevlendirilmesi", "Âdem'in unutması ve tevbesi"],
+     "Her şeyin hikmetini bilmesek de Allah'ın takdirine güvenmek gerekir.", "Tâhâ, 14: Ben Allah'ım, benden başka ilah yoktur. Bana kulluk et, beni anmak için namaz kıl.", "Anlamadığın bir olay karşısında nasıl davranıyorsun?"),
+    (17, "Enbiyâ 1 - Hac 78", "Peygamberler ve hac", "🕋🧑‍🤝‍🧑📣",
+     ["Enbiyâ: İbrâhîm, Lût, Nûh, Dâvûd, Süleymân, Eyyûb, Yûnus, Zekeriyyâ, Meryem", "Yunus'un “Lâ ilâhe illâ ente” duası", "Hac sûresi: kıyamet sarsıntısı", "Haccın ilan edilmesi (22:27)", "Kurban ve şükür"],
+     "Bütün peygamberler aynı hakikati, tevhidi getirmiştir.", "Enbiyâ, 87: Senden başka ilah yoktur, seni tenzih ederim; ben zalimlerden oldum.", "Zorluktayken yaptığın dualar nelerdir?"),
+    (18, "Mü'minûn 1 - Furkân 20", "Müminin vasıfları ve edep", "💫🕯️👗",
+     ["Kurtuluşa eren müminlerin özellikleri (23:1-11)", "İnsanın yaratılış evreleri", "Nûr sûresi: iftira olayı (ifk) ve edep kuralları", "Hz. Âişe'nin aklanması", "Nûr âyeti (24:35)"],
+     "Mümin; namazında huşu sahibi, boş sözden uzak, emanet ve sözüne sadık olandır.", "Mü'minûn, 1-2: Gerçekten müminler kurtuluşa erdi; onlar namazlarında huşu içindedir.", "Hangi boş işlerden kendini uzak tutuyorsun?"),
+    (19, "Furkân 21 - Neml 55", "Rahmân'ın kulları", "🌿🗣️🦅",
+     ["Rahmân'ın kullarının özellikleri (25:63-77)", "Şuarâ: Mûsâ, İbrâhîm, Nûh, Hûd, Sâlih, Lût ve Şuayb", "Peygamberlerin ortak çağrısı: “Allah'tan korkun”", "Neml: Süleymân, karınca ve Hüdhüd", "Sebe kraliçesinin teslimi"],
+     "Rahmân'ın kulları, yeryüzünde tevazuyla yürür, cahiller laf atınca “selâm” der.", "Furkân, 63: Rahmân'ın kulları yeryüzünde alçak gönüllü yürüyenlerdir.", "Birisi seni kızdırdığında nasıl karşılık veriyorsun?"),
+    (20, "Neml 56 - Ankebût 45", "Kasas ve imtihan", "🌊🧳💎",
+     ["Lût kavminin helakı", "Allah'ın yaratma delilleri üzerine sorular (27:60-64)", "Kasas: Mûsâ'nın doğumu, Medyen ve peygamberlik", "Kârûn'un kibri", "Ankebût: iman imtihandan geçer, İbrâhîm ve Lût"],
+     "İman, sadece söylemek değil imtihanlarla sınanmaktır.", "Ankebût, 2: İnsanlar, “İman ettik” demekle bırakılacaklarını mı sandılar?", "Hangi imtihan seni imanında güçlendirdi?"),
+    (21, "Ankebût 46 - Ahzâb 30", "Rûm, Lokmân ve Hendek", "🛡️🌦️🧠",
+     ["Ehli kitapla güzel yolla tartışmak", "Rûm sûresi: Bizans'ın yenilgisi ve zaferi haberi", "Lokmân'ın hikmet dolu öğütleri", "Secde sûresi: yaratılış ve ahiret", "Ahzâb: Hendek savaşı ve “Resûlullah güzel örnektir”"],
+     "Zor zamanda sabır, güven ve birlik; en güzel örnek Hz. Peygamber'dir.", "Ahzâb, 21: Sizin için Allah'ın Resûlü'nde güzel bir örnek vardır.", "Peygamberimizin hangi davranışını bu hafta örnek alabilirsin?"),
+    (22, "Ahzâb 31 - Yâsîn 27", "Salavat ve şükür", "🌹🏰🌾",
+     ["Hz. Peygamber'in hanımları ve ev edebi", "Allah ve melekleri Peygamber'e salât eder (33:56)", "Sebe: Dâvûd, Süleymân ve Sebe halkı", "Fâtır: göklerin ve yerin yaratıcısı", "Yâsîn başı: uyarı ve elçilerin getirdiği haber"],
+     "Peygamber'e salavat getirmek, sevgi ve saygının ifadesidir.", "Ahzâb, 56: Allah ve melekleri Peygamber'e salât eder; ey müminler siz de salât ve selam getirin.", "Günde kaç kez salavat getiriyorsun?"),
+    (23, "Yâsîn 28 - Zümer 31", "Diriliş ve teslimiyet", "💫🔥⚖️",
+     ["Yâsîn: dirilişin delilleri (36:78-83)", "Sâffât: İbrâhîm'in oğlu ile imtihanı", "Sâd: Dâvûd, Süleymân ve Eyyûb", "Zümer başı: ihlâs ve samimi kulluk", "Ölüm ve diriliş sahneleri"],
+     "Allah'ın bir şeye “Ol!” demesi yeter; ihlâs kulluğun özüdür.", "Yâsîn, 82: Bir şeyi dilediğinde O'nun emri “Ol” demesidir; o da oluverir.", "Yaptığın ibadetlerde samimiyetini nasıl korursun?"),
+    (24, "Zümer 32 - Fussılet 46", "Rahmetten ümit kesmeyin", "🌅🕊️🤲",
+     ["Kıyamet sahneleri, cennet ve cehennem gruplarının yolculuğu", "“Rahmetimden ümit kesmeyin” (39:53)", "Mü'min (Gâfir): Firavun ailesinden gizli mümin", "Duanın önemi: “Bana dua edin, kabul edeyim” (40:60)", "Fussılet başı: Kur'an'ın Arapça indirilişi"],
+     "Günahın ne kadar büyük olursa olsun Allah'ın rahmeti ondan geniştir.", "Zümer, 53: Ey kendilerine zulmeden kullarım! Allah'ın rahmetinden ümit kesmeyin.", "Kendini bağışlanmaya layık görmediğin bir günah var mı?"),
+    (25, "Fussılet 47 - Câsiye 37", "Güzel söz ve danışma", "💬🗣️🌍",
+     ["Fussılet: kötülüğü en güzel olanla savmak (41:34)", "Şûrâ: işlerini danışarak yapanlar (42:38)", "Zuhruf: Kur'an hikmet dolu bir kitaptır", "Duhân ve Câsiye: ahiret ve hesap", "Göklerde ve yerde Allah'ın delilleri"],
+     "Kötülüğe iyilikle cevap vermek, düşmanı dosta çevirebilir.", "Fussılet, 34: İyilikle kötülük bir olmaz. Sen kötülüğü en güzel olanla sav.", "Seni üzen birine en güzel şekilde nasıl karşılık verebilirsin?"),
+    (26, "Ahkâf 1 - Zâriyât 30", "Edep ve kardeşlik", "🕊️🤝🌙",
+     ["Ahkâf: anne babaya iyilik ve cinlerin Kur'an'ı dinlemesi", "Muhammed ve Fetih sûreleri: Hudeybiye ve zafer müjdesi", "Hucurât: haber teyidi, gıybet, kardeşlik, üstünlük takvâdadır", "Kâf sûresi: insanın kayıt altında oluşu", "Zâriyât başı"],
+     "Müminler kardeştir; üstünlük soyda değil takvâdadır.", "Hucurât, 13: Allah katında en değerliniz en çok takvâ sahibi olanınızdır.", "Dil ile verdiğin zararları düşün; kimden özür dilemeli?"),
+    (27, "Zâriyât 31 - Hadîd 29", "Nimetler ve hesap", "🌹🌊⚙️",
+     ["İnsan ve cinler yalnız Allah'a kulluk için yaratıldı (51:56)", "Tûr, Necm ve Kamer sûreleri", "Rahmân: “Rabbinizin hangi nimetini yalanlarsınız?”", "Vâkıa: ahirette üç grup", "Hadîd: demir, adalet ve infak"],
+     "Allah'ın nimetleri sayılamayacak kadar çoktur; şükür kulluğun gereğidir.", "Zâriyât, 56: Cinleri ve insanları ancak bana kulluk etsinler diye yarattım.", "Bu gün hangi nimeti fark etmeden yaşadın?"),
+    (28, "Mücâdele 1 - Tahrîm 12", "Toplum ve aile ahlakı", "🏘️📿🗓️",
+     ["Mücâdele: Havle'nin şikâyeti ve Allah'ın duyması", "Haşr: Medine'de yahudi kabilesi ve sûrenin son üç ayeti", "Mümtehine ve Saff: sözle eylem uyumu", "Cum'a ve Münâfikûn: cuma namazı ve ikiyüzlülük", "Talâk ve Tahrîm: aile hukuku"],
+     "Sözünün arkasında durmak; cuma namazı, birlik ve ahlak müminin ölçüsüdür.", "Saff, 2: Ey iman edenler! Yapmayacağınız şeyi niçin söylüyorsunuz?", "Söyleyip yapmadığın bir şey var mı?"),
+    (29, "Mülk 1 - Mürselât 50", "Hayat bir imtihan", "🌙🌌🕋",
+     ["Mülk: ölüm ve hayat bir imtihandır", "Kalem, Hâkka, Meâric: kıyamet ve hesap", "Nûh sûresi: Hz. Nûh'un çağrısı", "Cin sûresi: cinlerin Kur'an'la karşılaşması", "Müzzemmil ve Müddessir: gece namazı ve tebliğ"],
+     "Ölüm ve hayat, en güzel amel kimdedir diye sınanmak içindir.", "Mülk, 2: O, hanginizin daha güzel amel edeceğini sınamak için ölümü ve hayatı yarattı.", "En güzel amel nedir, bu hafta hangisini yapabilirsin?"),
+    (30, "Nebe' - Nâs (Amme cüzü)", "Namazda okunanlar", "🌅📿🤍",
+     ["Nebe', Nâziât, Abese: kıyamet haberi", "Tekvîr, İnfitâr, Mutaffifîn: hesap ve ölçüde adalet", "Âlâ, Gâşiye, Fecr, Beled, Şems, Leyl, Duhâ, İnşirâh: Mekke döneminin teselli sûreleri", "Alak, Kadir, Zilzâl, Kâria: ilk vahiy ve kadir gecesi", "Fîl, Kureyş, Mâûn, Kevser, Kâfirûn, Nasr, Tebbet, İhlâs, Felak, Nâs"],
+     "Kısa sûreler, namazlarda okunan ve en çok ezberlenenlerdir; tevhid ve ahlak özetidir.", "İnşirâh, 5-6: Elbette zorlukla beraber bir kolaylık vardır.", "Ezberlediğin sûreleri namazda anlayarak okumaya çalış."),
+]
 
 UMRE_KONTROL = [
     "Pasaport ve vize, uçak bileti",
@@ -1830,7 +2121,7 @@ def render_zikir():
         st.table({"Zikir": list(bugun.keys()), "Sayı": list(bugun.values())})
     else:
         st.write("Bugün henüz zikir yapılmadı.")
-    st.info(TESBIHAT)
+    st.info("Namazdan sonra tesbihat için ana sayfadaki **Namaz Tesbihatı** kartına bakın.")
 
 
 # ======================================================================
@@ -1852,14 +2143,12 @@ def render_umre():
         dua_block("Telbiye", *d.TELBIYE)
 
     with t3:
-        for baslik, ar, ok, an in d.TAVAF_DUALARI:
-            dua_block(baslik, ar, ok, an)
         st.info(d.TAVAF_NOT)
+        _savt_paneli("tavaf", d.TAVAF_SAVT, d.TAVAF_DUALARI, False)
 
     with t4:
-        for baslik, ar, ok, an in d.SAY_DUALARI:
-            dua_block(baslik, ar, ok, an)
         st.info(d.SAY_NOT)
+        _savt_paneli("say", d.SAY_SAVT, d.SAY_DUALARI, True)
 
     with t5:
         isaretli = set(get_prog("umre_hazirlik", []))
@@ -2328,27 +2617,173 @@ CSS = """
 </style>
 """
 
+# ======================================================================
+# Tavaf / Sa'y şavt takibi, Namaz Tesbihatı, Kıssalar, Kur'an'ı Anlıyorum
+# ======================================================================
+def anliyorum_gorsel(n: int, emojiler: str, baslik: str) -> str:
+    """Cüz için SVG afiş: cüz rengi, sekiz köşeli yıldız deseni, büyük numara, simgeler."""
+    h = ((n - 1) * 12 + 150) % 360
+    yildiz = "".join(
+        f'<g transform="translate({x},{y})"><rect x="-22" y="-22" width="44" height="44" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>'
+        f'<rect x="-22" y="-22" width="44" height="44" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2" transform="rotate(45)"/></g>'
+        for x in (40, 130, 220, 310, 400, 490) for y in (30, 120)
+    )
+    return (
+        f'<svg viewBox="0 0 540 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{n}. cüz görseli" style="width:100%;height:auto;border-radius:16px;display:block">'
+        f'<defs><linearGradient id="g{n}" x1="0" y1="0" x2="1" y2="1">'
+        f'<stop offset="0" stop-color="hsl({h},55%,30%)"/><stop offset="1" stop-color="hsl({(h + 35) % 360},62%,46%)"/></linearGradient></defs>'
+        f'<rect width="540" height="150" fill="url(#g{n})"/>{yildiz}'
+        f'<text x="24" y="104" font-size="92" font-weight="800" fill="#fff" fill-opacity=".92" font-family="system-ui,sans-serif">{n}</text>'
+        f'<text x="{24 + 56 * len(str(n)) + 14}" y="70" font-size="22" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">CÜZ</text>'
+        f'<text x="{24 + 56 * len(str(n)) + 14}" y="98" font-size="16" fill="#fff" fill-opacity=".9" font-family="system-ui,sans-serif">{baslik}</text>'
+        f'<text x="516" y="130" font-size="30" text-anchor="end">{emojiler}</text></svg>'
+    )
+
+
+def _savt_paneli(anahtar: str, savtlar: list, dualar: list, yol: bool):
+    tamam = int(get_prog(f"umre_{anahtar}_savt", 0) or 0)
+    st.progress(tamam / 7, text=f"{tamam}/7 şavt tamamlandı")
+    kutu = f"savt_sec_{anahtar}"
+    st.session_state.setdefault(kutu, min(tamam + 1, 7))
+    secim = st.radio("Şavt seçin", list(range(1, 8)), horizontal=True, key=kutu, format_func=lambda i: f"{i}. şavt")
+    s = savtlar[secim - 1]
+    st.markdown(f"#### {s['ad']}" + (f" · {s['yol']}" if yol else ""))
+    st.info(s["not"])
+    for i in s["dualar"]:
+        dua_block(*dualar[i])
+
+    def bitir():
+        set_prog(f"umre_{anahtar}_savt", max(tamam, secim))
+        st.session_state[kutu] = min(secim + 1, 7)
+
+    def sifirla():
+        set_prog(f"umre_{anahtar}_savt", 0)
+        st.session_state[kutu] = 1
+
+    c1, c2 = st.columns([3, 1])
+    c1.button(f"✓ {secim}. şavtı tamamladım", key=f"savt_bitir_{anahtar}", on_click=bitir, type="primary", use_container_width=True)
+    c2.button("Sıfırla", key=f"savt_sifirla_{anahtar}", on_click=sifirla, use_container_width=True)
+
+
+def render_tesbihat():
+    st.title("🧎 Namaz Tesbihatı")
+    st.caption("Farz namazlardan sonra yaygın olarak okunan sıra. Okunuşlar yaklaşıktır.")
+    st.info(d.TESBIHAT_NOT)
+    yapilan = 0
+    for i, a in enumerate(d.TESBIHAT):
+        with st.container(border=True):
+            adet = f" · {a['adet']} defa" if a["adet"] > 1 else ""
+            st.markdown(f"**{i + 1}. {a['ad']}**{adet}")
+            if a["ar"]:
+                arabic(a["ar"], 1.7)
+                ok = a["ok"]
+                st.markdown(f"*Okunuşu:* {ok}")
+                st.markdown(f"*Anlamı:* {a['an']}")
+            if a["not"]:
+                st.caption(a["not"])
+            if st.checkbox("Okudum", key=f"tesb_{i}"):
+                yapilan += 1
+    st.progress(yapilan / len(d.TESBIHAT), text=f"{yapilan}/{len(d.TESBIHAT)} adım")
+    st.caption("Sayaç için Günlük Zikir bölümündeki zikirmatiği kullanabilirsiniz.")
+
+
+def render_kissalar():
+    st.title("📚 Kıssalar ve Hikâyeler")
+    st.caption("Kısa özetlerdir. Ayrıntılar için sûrenin kendisini ve güvenilir tefsir ve siyer kitaplarını okuyun.")
+    t1, t2 = st.tabs(["Sûrelerin kıssaları", "Dinî hikâyeler"])
+    for tab, tur in ((t1, "sure"), (t2, "dini")):
+        with tab:
+            for k in d.KISSALAR:
+                if k["tur"] != tur:
+                    continue
+                with st.expander(f"{k['emoji']} {k['ad']}"):
+                    st.caption(k["kaynak"])
+                    for p in k["ozet"]:
+                        st.write(p)
+                    st.markdown("**Dersler**")
+                    for ders in k["dersler"]:
+                        st.markdown(f"- {ders}")
+
+
+def _anl_ac(n: int):
+    st.session_state["anl_cuz"] = n
+
+
+def render_anliyorum():
+    st.title("💡 Kur'an'ı Anlıyorum")
+    anladim = set(get_prog("anliyorum", []))
+    n = st.session_state.get("anl_cuz")
+
+    if not n:
+        st.caption("30 cüzün ana konuları. Bir cüzü seçin, görseli ve özetiyle anlayın.")
+        st.progress(len(anladim) / 30, text=f"{len(anladim)}/30 cüz anlaşıldı")
+        css = "".join(
+            f".st-key-kart_cz{c[0]}{{--c:hsl({((c[0] - 1) * 12 + 150) % 360},55%,38%)}}" for c in d.ANLIYORUM
+        )
+        st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+        for i in range(0, 30, 3):
+            cols = st.columns(3)
+            for col, c in zip(cols, d.ANLIYORUM[i:i + 3]):
+                no, _, baslik, emo = c[0], c[1], c[2], c[3]
+                tik = " ✓" if no in anladim else ""
+                with col, st.container(key=f"kart_cz{no}"):
+                    st.markdown(
+                        f'<div class="kt"><div class="kt-ic">{no}</div>'
+                        f'<div class="kt-b"><div class="kt-t">{no}. Cüz{tik}</div><div class="kt-d">{baslik}</div></div>'
+                        '<div class="kt-go">›</div></div>',
+                        unsafe_allow_html=True,
+                    )
+                    st.button(f"{no}. Cüz", key=f"git_cz{no}", on_click=_anl_ac, args=(no,))
+        return
+
+    no, kapsam, baslik, emo, konular, mesaj, ayet, dusun = d.ANLIYORUM[n - 1]
+    _, sure_ad, _, ayet_no = CUZLER[n - 1]
+    st.markdown(anliyorum_gorsel(n, emo, baslik), unsafe_allow_html=True)
+    st.markdown(f"### {n}. Cüz · {baslik}")
+    st.caption(f"Kapsam: {kapsam} · {n}. cüz {sure_ad} sûresi {ayet_no}. ayetle başlar.")
+    st.success(mesaj)
+    st.markdown("**Bu cüzde neler var?**")
+    for k in konular:
+        st.markdown(f"- {k}")
+    st.markdown("**Öne çıkan ayet**")
+    st.markdown(f"> {ayet}")
+    st.info(f"🤔 Düşün: {dusun}")
+
+    isaretli = st.checkbox("Bu cüzü anladım", value=n in anladim, key=f"anl_ok_{n}")
+    if isaretli != (n in anladim):
+        (anladim.add if isaretli else anladim.discard)(n)
+        set_prog("anliyorum", sorted(anladim))
+        st.rerun()
+    c1, c2, c3 = st.columns(3)
+    c1.button("← Önceki cüz", on_click=_anl_ac, args=(n - 1,), disabled=n == 1, key="anl_onc", use_container_width=True)
+    c2.button("Cüz listesi", on_click=lambda: st.session_state.pop("anl_cuz", None), key="anl_liste", use_container_width=True)
+    c3.button("Sonraki cüz →", on_click=_anl_ac, args=(n + 1,), disabled=n == 30, key="anl_snr", use_container_width=True)
+
+
 # anahtar: (simge, başlık, açıklama, işlev adı). Sıra, kenar çubuğu menüsünün de sırasıdır.
 KARTLAR = {
     "elifba": ("🔤", "Elifba", "Aşama aşama harflerden kelimelere", "render_elifba"),
     "cuzler": ("📖", "Kur'an Cüzler", "30 cüz, okunuş, meal ve dinleme", "render_cuzler"),
     "tecvid": ("🎓", "Tecvid Dersleri", "Med, nun sâkin, kalkale ve test", "render_tecvid"),
+    "anliyorum": ("💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları, görsel ve özet", "render_anliyorum"),
+    "kissalar": ("📚", "Kıssalar ve Hikâyeler", "Sûre kıssaları, dinî hikâyeler", "render_kissalar"),
     "sureler": ("🌙", "Kısa Sûreler", "Ezber için sûre, meal ve ses", "render_sureler"),
     "hatim": ("✅", "Hatim Takibi", "Okunan cüzleri işaretle", "render_hatim"),
     "namaz": ("🕌", "Namaz Vakitleri", "81 il için günlük vakitler", "render_namaz"),
+    "tesbihat": ("🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "render_tesbihat"),
     "esma": ("✨", "Esmâ-ül Hüsnâ", "99 isim, kartlar ve test", "render_esma"),
     "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
     "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
     "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
-    "umre": ("🕋", "Umre", "Tavaf ve sa'y duaları, adımlar", "render_umre"),
+    "umre": ("🕋", "Umre", "Tavaf ve sa'y, şavt şavt dualar", "render_umre"),
     "mekke": ("🌇", "Mekke Gezi Rehberi", "Gezilecek yerler ve harita", "render_mekke"),
     "medine": ("🌴", "Medine Gezi Rehberi", "Ziyaret yerleri ve harita", "render_medine"),
 }
 
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
-    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "tecvid", "sureler", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["namaz", "esma", "zikir", "dualar", "kible"]),
+    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "tecvid", "sureler", "hatim"]),
+    ("Günlük ibadet", "#2b70c9", ["namaz", "tesbihat", "esma", "zikir", "dualar", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre", "mekke", "medine"]),
 ]
 

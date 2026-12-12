@@ -110,6 +110,13 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .toast[hidden]{display:none}
 .chk{padding:10px 0;font-size:1.02rem}.chk input{width:22px;height:22px;accent-color:var(--g)}
 .chk.done span{text-decoration:line-through;opacity:.6}
+.sv{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.sv button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:700}
+.sv button.on{background:var(--g);color:#fff;border-color:var(--g)}.sv button.dn:not(.on){background:var(--g2);color:var(--g)}
+.tb{display:flex;gap:8px;margin:10px 0}.tb button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:700}.tb button.on{background:var(--g);color:#fff}
+.nt2{background:var(--tint);border-radius:12px;padding:10px 12px;margin:8px 0}
+.ks{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--card)}.ks summary{padding:12px 14px;font-weight:700;cursor:pointer}.ks .kb{padding:0 14px 12px}.ks p{margin:.5em 0}
+.bn svg{width:100%;height:auto;border-radius:16px;display:block}
+.cz{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.cz .kart{border-top:4px solid var(--c)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -155,7 +162,10 @@ var KARTLAR = [
   ["📿", "Zikirmatik", "Sayaç ve zikirler", "zikir()", "#7a4fb3"],
   ["🤲", "Günlük dualar", "Gün içinde okunacaklar", "dualar()", "#2b70c9"],
   ["⬇️", "İndirilenler", "Namaz sûreleri, Yâsîn, Fetih", "indirilenler()", "#c2410c"],
-  ["🕋", "Umre", "Tavaf, sa'y, liste", "umre()", "#0f6b4c"]
+  ["🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "tesbihat()", "#2b70c9"],
+  ["📚", "Kıssalar ve Hikâyeler", "Sûre kıssaları, dinî hikâyeler", "kissalar()", "#a0522d"],
+  ["💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları ve görselleri", "anliyorum()", "#0e7490"],
+  ["🕋", "Umre", "Tavaf, sa'y şavt şavt, liste", "umre()", "#0f6b4c"]
 ];
 function ana() {
   evde = true; if (window.sureDur) window.sureDur();
@@ -321,8 +331,66 @@ function umre() {
   bas.textContent = "Umre";
   el(geri() + '<div class="grid"><button class="kart" onclick="tavaf()"><i>🕋</i><b>Tavaf duaları</b></button><button class="kart" onclick="say()"><i>🚶</i><b>Sa\'y duaları</b></button><button class="kart" onclick="kontrolListe()"><i>🧳</i><b>Hazırlık listesi</b></button></div>');
 }
-function tavaf() { bas.textContent = "Tavaf duaları"; el(geri("umre()") + duaListe(V.tavaf)); }
-function say() { bas.textContent = "Sa'y duaları"; el(geri("umre()") + duaListe(V.say)); }
+function duaKart(x) { return '<article class="dua"><div class="dt">' + esc(x[0]) + '</div><div class="ap">' + ar(x[1], 1.8, "c") + '</div><div class="dc"><div class="lb">Okunuşu</div>' + esc(x[2]) + '</div><div class="dc"><div class="lb">Anlamı</div>' + esc(x[3]) + "</div></article>"; }
+function savt(ad) {
+  var T = ad === "tavaf", sv = T ? V.tavaf_savt : V.say_savt, du = T ? V.tavaf : V.say;
+  P.sv = P.sv || {}; var tam = P.sv[ad] || 0, s = (P.svSec && P.svSec[ad]) || Math.min(tam + 1, 7);
+  var x = sv[s - 1];
+  bas.textContent = T ? "Tavaf duaları" : "Sa'y duaları";
+  var h = geri("umre()") + '<div class="nt2">' + esc(T ? V.tavaf_not : V.say_not) + '</div><div class="bar"><div style="width:' + (100 * tam / 7) + '%"></div></div><div class="mut">' + tam + "/7 şavt tamamlandı</div><div class=\"sv\">";
+  for (var i = 1; i <= 7; i++) h += '<button class="' + (i === s ? "on " : "") + (i <= tam ? "dn" : "") + '" onclick="savtSec(\'' + ad + "'," + i + ')">' + i + "</button>";
+  h += "</div><h3>" + esc(x.ad) + (x.yol ? " · " + esc(x.yol) : "") + '</h3><div class="nt2">' + esc(x.not) + "</div>" + x.dualar.map(function (i) { return duaKart(du[i]); }).join("") +
+    '<button class="btn" onclick="savtBitir(\'' + ad + "'," + s + ')">✓ ' + s + '. şavtı tamamladım</button> <button class="btn alt" onclick="savtSifir(\'' + ad + '\')">Sıfırla</button>';
+  el(h);
+}
+function savtSec(a, i) { P.svSec = P.svSec || {}; P.svSec[a] = i; kaydet(); savt(a); }
+function savtBitir(a, s) { P.sv = P.sv || {}; P.sv[a] = Math.max(P.sv[a] || 0, s); P.svSec = P.svSec || {}; P.svSec[a] = Math.min(s + 1, 7); kaydet(); savt(a); }
+function savtSifir(a) { P.sv[a] = 0; P.svSec = P.svSec || {}; P.svSec[a] = 1; kaydet(); savt(a); }
+function tavaf() { savt("tavaf"); }
+function say() { savt("say"); }
+/* ---------- Tesbihat / Kıssalar / Anlıyorum ---------- */
+function tesbihat() {
+  bas.textContent = "Namaz Tesbihatı"; P.tb = P.tb || {};
+  var h = geri() + '<div class="nt2">' + esc(V.tesbihat_not) + "</div>";
+  V.tesbihat.forEach(function (a, i) {
+    h += '<article class="dua"><div class="dt">' + (i + 1) + ". " + esc(a.ad) + (a.adet > 1 ? " · " + a.adet + " defa" : "") + "</div>" +
+      (a.ar ? '<div class="ap">' + ar(a.ar, 1.7, "c") + '</div><div class="dc"><div class="lb">Okunuşu</div>' + esc(a.ok) + '</div><div class="dc"><div class="lb">Anlamı</div>' + esc(a.an) + "</div>" : "") +
+      (a.not ? '<div class="dc mut">' + esc(a.not) + "</div>" : "") +
+      '<label class="chk' + (P.tb[i] ? " done" : "") + '"><input type="checkbox" ' + (P.tb[i] ? "checked" : "") + ' onchange="tbDeg(' + i + ',this)"><span>Okudum</span></label></article>';
+  });
+  el(h);
+}
+function tbDeg(i, e) { P.tb[i] = e.checked; kaydet(); e.parentNode.classList.toggle("done", e.checked); }
+var kTab = "sure";
+function kissalar() {
+  bas.textContent = "Kıssalar ve Hikâyeler";
+  var h = geri() + '<div class="tb"><button class="' + (kTab === "sure" ? "on" : "") + '" onclick="kTab=\'sure\';kissalar()">Sûrelerin kıssaları</button><button class="' + (kTab === "dini" ? "on" : "") + '" onclick="kTab=\'dini\';kissalar()">Dinî hikâyeler</button></div>' +
+    '<div class="mut">Kısa özetlerdir; ayrıntı için sûreyi ve güvenilir tefsir ve siyer kitaplarını okuyun.</div>';
+  V.kissalar.filter(function (k) { return k.tur === kTab; }).forEach(function (k) {
+    h += '<details class="ks"><summary>' + k.emoji + " " + esc(k.ad) + '</summary><div class="kb"><div class="mut">' + esc(k.kaynak) + "</div>" + k.ozet.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+      "<b>Dersler</b><ul>" + k.dersler.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul></div></details>";
+  });
+  el(h);
+}
+function cuzRenk(n) { return "hsl(" + (((n - 1) * 12 + 150) % 360) + ",55%,38%)"; }
+function anliyorum() {
+  bas.textContent = "Kur'an'ı Anlıyorum"; P.an = P.an || [];
+  var h = geri() + '<div class="bar"><div style="width:' + (100 * P.an.length / 30) + '%"></div></div><div class="mut">' + P.an.length + '/30 cüz anlaşıldı</div><div class="cz">';
+  V.anliyorum.forEach(function (c) {
+    h += '<button class="kart" style="--c:' + cuzRenk(c.no) + '" onclick="anCuz(' + c.no + ')"><i>' + c.emo.slice(0, 2) + "</i><b>" + c.no + ". Cüz" + (P.an.indexOf(c.no) >= 0 ? " ✓" : "") + "</b><span>" + esc(c.baslik) + "</span></button>";
+  });
+  el(h + "</div>");
+}
+function anCuz(n) {
+  var c = V.anliyorum[n - 1]; bas.textContent = n + ". Cüz";
+  var h = geri("anliyorum()") + '<div class="bn">' + c.svg + "</div><h3>" + esc(c.baslik) + '</h3><div class="mut">Kapsam: ' + esc(c.kapsam) + " · " + esc(c.bas) + " ile başlar</div>" +
+    '<div class="nt2"><b>' + esc(c.mesaj) + "</b></div><b>Bu cüzde neler var?</b><ul>" + c.konular.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul>" +
+    "<b>Öne çıkan ayet</b><blockquote>" + esc(c.ayet) + '</blockquote><div class="nt2">🤔 Düşün: ' + esc(c.dusun) + "</div>" +
+    '<label class="chk' + (P.an.indexOf(n) >= 0 ? " done" : "") + '"><input type="checkbox" ' + (P.an.indexOf(n) >= 0 ? "checked" : "") + ' onchange="anDeg(' + n + ',this)"><span>Bu cüzü anladım</span></label>' +
+    '<div class="tb"><button ' + (n === 1 ? "disabled" : "") + ' onclick="anCuz(' + (n - 1) + ')">← Önceki</button><button onclick="anliyorum()">Liste</button><button ' + (n === 30 ? "disabled" : "") + ' onclick="anCuz(' + (n + 1) + ')">Sonraki →</button></div>';
+  el(h);
+}
+function anDeg(n, e) { var i = P.an.indexOf(n); if (e.checked && i < 0) P.an.push(n); if (!e.checked && i >= 0) P.an.splice(i, 1); kaydet(); e.parentNode.classList.toggle("done", e.checked); }
 function kontrolListe() {
   bas.textContent = "Hazırlık listesi"; P.kl = P.kl || {};
   el(geri("umre()") + '<div class="box"><div class="bar"><div id="klb"></div></div><div class="mut" id="kln"></div>' + V.kontrol.map(function (x, i) { return '<label class="chk' + (P.kl[i] ? " done" : "") + '"><input type="checkbox" ' + (P.kl[i] ? "checked" : "") + ' onchange="klDeg(' + i + ',this)"> <span>' + esc(x) + "</span></label>"; }).join("") + "</div>");
