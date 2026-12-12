@@ -24,5 +24,11 @@
   "zikir_hedef": {
     "Sübhânallah": 100,
     "Lâ ilâhe illallah": 33
+  },
+  "elifba_kitap2": {
+    "tamam": [
+      0,
+      1
+    ]
   }
 }
