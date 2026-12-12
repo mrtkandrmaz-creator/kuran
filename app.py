@@ -416,7 +416,7 @@ ZIKIRLER = [
     ("Rabbi zidnî ilmâ", "رب زدني علما", "Rabbi zidnî ılmâ", "Rabbim! İlmimi artır. (Tâhâ, 114)", 33),
     ("Yâ Hayyü yâ Kayyûm", "يا حي يا قيوم برحمتك أستغيث", "Yâ Hayyü yâ Kayyûm, bi-rahmetike estegîs", "Ey diri, ey her şeyi ayakta tutan! Rahmetinle yardım dilerim.", 100),
     ("Yâ Rahmân yâ Rahîm", "يا رحمن يا رحيم", "Yâ Rahmân yâ Rahîm", "Ey Rahmân, ey Rahîm! (Allah'ın rahmet isimleri)", 100),
-    ("Allâhümme innî es'elüke'l-afve", "اللهم إنك عفو تحب العفو فاعف عني", "Allâhümme inneke afüvvün tühıbbül-afve fa'fü annî", "Allah'ım! Sen affedicisin, affı seversin; beni affet.", 33),
+    ("Afv duası (Allâhümme inneke afüvvün)", "اللهم إنك عفو تحب العفو فاعف عني", "Allâhümme inneke afüvvün tühıbbül-afve fa'fü annî", "Allah'ım! Sen affedicisin, affı seversin; beni affet.", 33),
     ("Allâhümme eînnî alâ zikrik", "اللهم أعني على ذكرك وشكرك وحسن عبادتك", "Allâhümme eînnî alâ zikrike ve şükrike ve hüsni ibâdetik", "Allah'ım! Seni anmamda, sana şükretmemde ve güzel ibadet etmemde bana yardım et.", 33),
     ("Bismillâhillezî lâ yedurru", "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم", "Bismillâhillezî lâ yedurru mea ismihî şey'ün fil-ardı ve lâ fis-semâ'i ve hüves-semîul-alîm", "Adıyla birlikte yerde ve gökte hiçbir şeyin zarar veremediği Allah'ın adıyla. O işitir ve bilir. (Sabah akşam 3 defa)", 3),
     ("Ya Allah", "يا الله", "Yâ Allah", "Ey Allah!", 100),
@@ -426,16 +426,57 @@ ZIKIRLER = [
     ("Lâ ilâhe illallâh (500)", "لا إله إلا الله", "Lâ ilâhe illallâh", "Allah'tan başka ilah yoktur. En faziletli zikirlerdendir.", 500),
     ("Allâhümme salli (kısa salavat)", "صلى الله عليه وسلم", "Sallallâhü aleyhi ve sellem", "Allah ona salât ve selam etsin.", 100),
     ("Hasbünallâh (Âl-i İmrân 173)", "حسبنا الله ونعم الوكيل نعم المولى ونعم النصير", "Hasbünallâhü ve ni'mel-vekîl, ni'mel-mevlâ ve ni'men-nasîr", "Allah bize yeter, O ne güzel vekil, ne güzel dost ve ne güzel yardımcıdır.", 100),
+    ("Rabbiğfir lî ve tüb aleyye", "رب اغفر لي وتب علي إنك أنت التواب الرحيم", "Rabbiğfir lî ve tüb aleyye inneke entet-tevvâbür-rahîm", "Rabbim! Beni bağışla, tevbemi kabul et. Sen tevbeleri çok kabul eden, çok merhametlisin. (Hadiste bir mecliste 100 defa söylendiği bildirilir.)", 100),
+    ("Estağfirullâhellezî lâ ilâhe illâ hüvel hayyel kayyûm", "أستغفر الله الذي لا إله إلا هو الحي القيوم وأتوب إليه", "Estağfirullâhellezî lâ ilâhe illâ hüvel hayyel kayyûme ve etûbü ileyh", "Kendisinden başka ilah olmayan, diri ve her şeyi ayakta tutan Allah'tan bağışlanma diler, O'na tevbe ederim.", 33),
+    ("Rabbenâ zalemnâ enfüsenâ", "ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين", "Rabbenâ zalemnâ enfüsenâ ve in lem tağfir lenâ ve terhamnâ le nekûnenne minel hâsirîn", "Rabbimiz! Kendimize zulmettik. Bizi bağışlamaz ve bize merhamet etmezsen mutlaka ziyana uğrayanlardan oluruz. (A'râf, 23)", 33),
+    ("Rabbenâğfir lî ve li-vâlideyye", "ربنا اغفر لي ولوالدي وللمؤمنين يوم يقوم الحساب", "Rabbenâğfir lî ve li-vâlideyye ve lil-mü'minîne yevme yekûmül hisâb", "Rabbimiz! Hesap gününde beni, annemi babamı ve bütün müminleri bağışla. (İbrâhîm, 41)", 33),
+    ("Yâ Rezzâk", "يا رزاق", "Yâ Rezzâk", "Ey rızık veren! (Allah'ın rızık veren ismi)", 100),
+    ("Yâ Fettâh", "يا فتاح", "Yâ Fettâh", "Ey her türlü kapıyı açan! (Allah'ın isimlerinden)", 100),
+    ("Allâhümmekfinî bi helâlik", "اللهم اكفني بحلالك عن حرامك وأغنني بفضلك عمن سواك", "Allâhümmekfinî bi helâlike an harâmik, ve ağninî bi fadlike amman sivâk", "Allah'ım! Helalinle beni haramından müstağni kıl, lütfunla beni senden başkasına muhtaç etme. (Tirmizî)", 33),
+    ("Rızık, ilim ve amel duası", "اللهم إني أسألك رزقا طيبا وعلما نافعا وعملا متقبلا", "Allâhümme innî es'elüke rızkan tayyiben ve ilmen nâfi'an ve amelen mütekabbelâ", "Allah'ım! Senden helal rızık, faydalı ilim ve kabul edilen amel isterim. (İbn Mâce, sabah okunur)", 11),
+    ("Rabbi innî limâ enzelte", "رب إني لما أنزلت إلي من خير فقير", "Rabbi innî limâ enzelte ileyye min hayrin fakîr", "Rabbim! Bana indireceğin her hayra muhtacım. (Kasas, 24)", 33),
+    ("Hüdâ, takvâ, iffet ve gınâ duası", "اللهم إني أسألك الهدى والتقى والعفاف والغنى", "Allâhümme innî es'elüke'l-hüdâ vet-tukâ vel-afâfe vel-ğınâ", "Allah'ım! Senden hidayet, takvâ, iffet ve gönül zenginliği isterim. (Müslim)", 33),
+    ("Yâ Şâfî", "يا شافي", "Yâ Şâfî", "Ey şifa veren! (Allah'ın isimlerinden)", 100),
+    ("Şifa duası (Allâhümme rabben-nâs)", "اللهم رب الناس أذهب البأس اشف أنت الشافي لا شفاء إلا شفاؤك شفاء لا يغادر سقما", "Allâhümme rabben-nâs, ezhibil be's, işfi entel Şâfî lâ şifâe illâ şifâük, şifâen lâ yüğâdirü sekamâ", "Ey insanların Rabbi Allah'ım! Sıkıntıyı gider, şifa ver. Şifa veren sensin; senin şifandan başka şifa yoktur, hastalık bırakmayan bir şifa ver. (Buhârî, Müslim)", 7),
+    ("Eyyûb duası", "ربي أني مسني الضر وأنت أرحم الراحمين", "Rabbî ennî messeniyed-durru ve ente erhamür-râhimîn", "Rabbim! Bana zarar dokundu, sen merhametlilerin en merhametlisisin. (Enbiyâ, 83)", 33),
+    ("Ağrı için dua", "أعوذ بعزة الله وقدرته من شر ما أجد وأحاذر", "Eûzü bi izzetillâhi ve kudretihî min şerri mâ ecidü ve uhâzir", "Hissettiğim ve çekindiğim şeyin şerrinden Allah'ın izzetine ve kudretine sığınırım. (Müslim; ağrıyan yere elle 7 defa)", 7),
+    ("Kerb duası (Lâ ilâhe illallâhül azîmül halîm)", "لا إله إلا الله العظيم الحليم لا إله إلا الله رب العرش العظيم لا إله إلا الله رب السماوات ورب الأرض ورب العرش الكريم", "Lâ ilâhe illallâhül azîmül halîm, lâ ilâhe illallâhü rabbül arşil azîm, lâ ilâhe illallâhü rabbüs-semâvâti ve rabbül ardı ve rabbül arşil kerîm", "Yüce ve halîm olan Allah'tan başka ilah yoktur. Yüce arşın Rabbi Allah'tan başka ilah yoktur. Göklerin, yerin ve kerim arşın Rabbi Allah'tan başka ilah yoktur. (Buhârî, Müslim; sıkıntı duası)", 7),
+    ("Allâhümme rahmeteke ercû", "اللهم رحمتك أرجو فلا تكلني إلى نفسي طرفة عين وأصلح لي شأني كله لا إله إلا أنت", "Allâhümme rahmeteke ercû fe lâ tekilnî ilâ nefsî tarfete aynin ve aslih lî şe'nî küllehû lâ ilâhe illâ ent", "Allah'ım! Rahmetini umarım. Beni göz açıp kapayıncaya kadar bile kendi başıma bırakma, bütün işimi düzelt. Senden başka ilah yoktur. (Ebû Dâvûd)", 33),
+    ("Hemm ve hüzün duası", "اللهم إني أعوذ بك من الهم والحزن والعجز والكسل", "Allâhümme innî eûzü bike minel hemmi vel hazeni vel aczi vel keselî", "Allah'ım! Tasadan, üzüntüden, acizlikten ve tembellikten sana sığınırım. (Buhârî)", 11),
+    ("Yâ Selâm", "يا سلام", "Yâ Selâm", "Ey selamet veren, her eksiklikten uzak olan! (Allah'ın isimlerinden)", 100),
+    ("Eûzü kelimâtillâhit-tâmmât", "أعوذ بكلمات الله التامات من شر ما خلق", "Eûzü bi kelimâtillâhit-tâmmâti min şerri mâ halak", "Yarattığı şeylerin şerrinden Allah'ın eksiksiz kelimelerine sığınırım. (Müslim)", 3),
+    ("Eûzü billâhi mineş-şeytânir racîm", "أعوذ بالله من الشيطان الرجيم", "Eûzü billâhi mineş-şeytânir-racîm", "Kovulmuş şeytandan Allah'a sığınırım.", 33),
+    ("Felak Sûresi", "قل أعوذ برب الفلق من شر ما خلق", "Kul eûzü bi rabbil felak, min şerri mâ halak", "De ki: Yarattığı şeylerin şerrinden sabahın Rabbine sığınırım. (Felak, 1-2)", 3),
+    ("Nâs Sûresi", "قل أعوذ برب الناس ملك الناس إله الناس", "Kul eûzü bi rabbin-nâs, melikin-nâs, ilâhin-nâs", "De ki: İnsanların Rabbine, insanların melikine, insanların ilahına sığınırım. (Nâs, 1-3)", 3),
+    ("Şükür duası (Allâhümme mâ asbaha bî)", "اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك فلك الحمد ولك الشكر", "Allâhümme mâ asbaha bî min ni'metin ev bi ehadin min halkıke fe minke vahdeke lâ şerîke leke, fe lekel hamdü ve lekeş-şükr", "Allah'ım! Bende ya da yarattıklarından birinde sabaha çıkan her nimet yalnız sendendir, ortağın yoktur. Hamd de şükür de sanadır. (Ebû Dâvûd)", 3),
+    ("Elhamdülillâhi alâ külli hâl", "الحمد لله على كل حال", "Elhamdülillâhi alâ külli hâl", "Her hâlde hamd Allah'adır.", 100),
+    ("Elhamdülillâhi rabbil âlemîn", "الحمد لله رب العالمين", "Elhamdülillâhi rabbil âlemîn", "Hamd, âlemlerin Rabbi Allah'a mahsustur. (Fâtiha, 2)", 100),
+    ("Rabbişrah lî sadrî", "رب اشرح لي صدري ويسر لي أمري", "Rabbişrah lî sadrî ve yessir lî emrî", "Rabbim! Göğsümü genişlet, işimi kolaylaştır. (Tâhâ, 25-26)", 33),
+    ("Rabbenâ lâ tüziğ kulûbenâ", "ربنا لا تزغ قلوبنا بعد إذ هديتنا وهب لنا من لدنك رحمة إنك أنت الوهاب", "Rabbenâ lâ tüziğ kulûbenâ ba'de iz hedeytenâ ve heb lenâ min ledünke rahmeh, inneke entel Vehhâb", "Rabbimiz! Bizi doğru yola ilettikten sonra kalplerimizi kaydırma, bize katından rahmet ver. Sen çok bağışlayansın. (Âl-i İmrân, 8)", 33),
+    ("Yâ Kalbe'l-mukallibe", "يا مقلب القلوب ثبت قلبي على دينك", "Yâ mukallibel kulûb, sebbit kalbî alâ dînik", "Ey kalpleri çeviren! Kalbimi dininde sabit kıl. (Tirmizî)", 33),
+    ("Furkân 74 (aile duası)", "ربنا هب لنا من أزواجنا وذرياتنا قرة أعين واجعلنا للمتقين إماما", "Rabbenâ heb lenâ min ezvâcinâ ve zürriyyâtinâ kurrate a'yunin vec'alnâ lil müttekîne imâmâ", "Rabbimiz! Bize eşlerimizden ve çocuklarımızdan göz aydınlığı ver, bizi takvâ sahiplerine önder kıl. (Furkân, 74)", 33),
+    ("Hayırlı evlat duası", "رب هب لي من لدنك ذرية طيبة إنك سميع الدعاء", "Rabbi heb lî min ledünke zürriyyeten tayyibeh, inneke semî'ud-duâ", "Rabbim! Bana katından hayırlı bir nesil ver. Sen duayı işitensin. (Âl-i İmrân, 38)", 33),
+    ("Anne baba için dua", "رب ارحمهما كما ربياني صغيرا", "Rabbirhamhümâ kemâ rabbeyânî sağîrâ", "Rabbim! Onlar beni küçükken terbiye ettikleri gibi sen de onlara merhamet et. (İsrâ, 24)", 33),
+    ("Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)", "لا إله إلا الله الحليم الكريم سبحان الله رب العرش العظيم الحمد لله رب العالمين", "Lâ ilâhe illallâhül halîmül kerîm, sübhânallâhi rabbil arşil azîm, elhamdülillâhi rabbil âlemîn", "Halîm ve kerîm olan Allah'tan başka ilah yoktur. Yüce arşın Rabbi Allah'ı tenzih ederim. Hamd âlemlerin Rabbi Allah'a mahsustur. (Tirmizî, İbn Mâce)", 11),
+    ("Hüsn-i hâtime duası", "اللهم أحسن عاقبتنا في الأمور كلها وأجرنا من خزي الدنيا وعذاب الآخرة", "Allâhümme ahsin âkıbetenâ fil ümûri küllihâ ve ecirnâ min hızyid-dünyâ ve azâbil âhira", "Allah'ım! Bütün işlerimizin sonunu güzel kıl, bizi dünya rezilliğinden ve âhiret azabından koru.", 33),
+    ("Kelime-i şehâdet", "أشهد أن لا إله إلا الله وأشهد أن محمدا عبده ورسوله", "Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abdühû ve resûlüh", "Allah'tan başka ilah olmadığına ve Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederim.", 33),
 ]
 
-# Zikir kategorileri: (başlık, simge, renk, zikir adları)
-ZIKIR_KATEGORILER = [
-    ("Tesbih ve hamd", "📿", "#1b7f5a", ["Sübhânallah", "Elhamdülillah", "Allahu Ekber", "Sübhânallahi ve bihamdih", "Sübhânallahi ve bihamdihî", "Sübhânallahil azîm"]),
-    ("Tevhid", "☝️", "#2b70c9", ["Lâ ilâhe illallah", "Lâ ilâhe illallahü vahdehû", "Lâ ilâhe illallâh Muhammedün Resûlullâh", "Lâ ilâhe illallâh (500)", "Âmentü", "İhlâs Sûresi"]),
-    ("İstiğfar", "🌧️", "#7a4fb3", ["Estağfirullah", "Estağfirullâhel azîm", "Seyyidül istiğfar", "Yûnus duası (Lâ ilâhe illâ ente)", "Allâhümme innî es'elüke'l-afve"]),
+# Zikir temaları (niyete göre): (başlık, simge, renk, zikir adları). Bir zikir birden çok temada olabilir.
+ZIKIR_TEMALARI = [
+    ("Mağfiret", "🌧️", "#7a4fb3", ["Estağfirullah", "Estağfirullâhel azîm", "Seyyidül istiğfar", "Yûnus duası (Lâ ilâhe illâ ente)", "Afv duası (Allâhümme inneke afüvvün)", "Rabbiğfir lî ve tüb aleyye", "Estağfirullâhellezî lâ ilâhe illâ hüvel hayyel kayyûm", "Rabbenâ zalemnâ enfüsenâ", "Rabbenâğfir lî ve li-vâlideyye"]),
+    ("Bolluk ve rızık", "💰", "#b8860b", ["Yâ Rezzâk", "Yâ Fettâh", "Allâhümmekfinî bi helâlik", "Rızık, ilim ve amel duası", "Rabbi innî limâ enzelte", "Hüdâ, takvâ, iffet ve gınâ duası", "Estağfirullah", "Lâ havle", "Hasbünallah"]),
+    ("Şifa", "🩺", "#c0392b", ["Yâ Şâfî", "Şifa duası (Allâhümme rabben-nâs)", "Eyyûb duası", "Ağrı için dua", "Felak Sûresi", "Nâs Sûresi", "İhlâs Sûresi"]),
+    ("Sıkıntıdan kurtuluş", "🕊️", "#2b70c9", ["Yûnus duası (Lâ ilâhe illâ ente)", "Kerb duası (Lâ ilâhe illallâhül azîmül halîm)", "Allâhümme rahmeteke ercû", "Hasbiyallâhü lâ ilâhe illâ hû", "Hasbünallâh (Âl-i İmrân 173)", "Hasbünallah", "Lâ havle", "Yâ Hayyü yâ Kayyûm", "Hemm ve hüzün duası"]),
+    ("Huzur ve sükûnet", "🌿", "#1b7f5a", ["Lâ ilâhe illallah", "Yâ Selâm", "Yâ Rahmân yâ Rahîm", "Hemm ve hüzün duası", "Rabbişrah lî sadrî", "Sübhânallah", "Allahu Ekber"]),
+    ("Koruma", "🛡️", "#0e7490", ["Bismillâhillezî lâ yedurru", "Eûzü kelimâtillâhit-tâmmât", "Eûzü billâhi mineş-şeytânir racîm", "Felak Sûresi", "Nâs Sûresi", "İhlâs Sûresi", "Lâ havle"]),
+    ("Şükür ve hamd", "🤍", "#d97706", ["Elhamdülillah", "Elhamdülillâhi alâ külli hâl", "Elhamdülillâhi rabbil âlemîn", "Şükür duası (Allâhümme mâ asbaha bî)", "Sübhânallahi ve bihamdih", "Sübhânallahi ve bihamdihî", "Sübhânallahil azîm", "Sübhânallah", "Allahu Ekber", "Allâhümme eînnî alâ zikrik"]),
+    ("İlim ve hidayet", "📖", "#0f766e", ["Rabbi zidnî ilmâ", "Rabbişrah lî sadrî", "Rabbenâ lâ tüziğ kulûbenâ", "Yâ Kalbe'l-mukallibe", "Hüdâ, takvâ, iffet ve gınâ duası", "Rızık, ilim ve amel duası"]),
+    ("Aile ve evlat", "👨‍👩‍👧", "#be185d", ["Furkân 74 (aile duası)", "Hayırlı evlat duası", "Anne baba için dua", "Rabbenâğfir lî ve li-vâlideyye"]),
     ("Salavat", "🌹", "#c2410c", ["Salavat", "Salât-ı Ibrâhîmiyye", "Allâhümme salli (kısa salavat)"]),
-    ("Dua ve tevekkül", "🤲", "#0e7490", ["Lâ havle", "Hasbünallah", "Hasbünallâh (Âl-i İmrân 173)", "Hasbiyallâhü lâ ilâhe illâ hû", "Rabbenâ âtinâ", "Rabbi zidnî ilmâ", "Allâhümme eînnî alâ zikrik", "Bismillâhillezî lâ yedurru"]),
-    ("Esmâ ile zikir", "✨", "#b8860b", ["Yâ Hayyü yâ Kayyûm", "Yâ Rahmân yâ Rahîm", "Ya Allah"]),
+    ("Hacet", "🤲", "#4f46e5", ["Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)", "Yâ Fettâh", "Rabbi innî limâ enzelte", "Rabbenâ âtinâ", "Ya Allah"]),
+    ("Tevhid ve iman", "☝️", "#1d4ed8", ["Lâ ilâhe illallah", "Lâ ilâhe illallahü vahdehû", "Lâ ilâhe illallâh Muhammedün Resûlullâh", "Lâ ilâhe illallâh (500)", "Kelime-i şehâdet", "Âmentü"]),
+    ("Âhiret ve hüsn-i hâtime", "🌅", "#475569", ["Hüsn-i hâtime duası", "Rabbenâ âtinâ", "Rabbenâğfir lî ve li-vâlideyye", "Kelime-i şehâdet"]),
 ]
 
 # ---------- Günlük dualar ----------
@@ -2104,7 +2145,7 @@ def _sayaclar() -> dict:
 
 
 def _zikir_kat(ad: str):
-    for k_ad, simge, renk, adlar in ZIKIR_KATEGORILER:
+    for k_ad, simge, renk, adlar in ZIKIR_TEMALARI:
         if ad in adlar:
             return k_ad, simge, renk
     return "Diğer", "📿", "#1b7f5a"
@@ -2145,13 +2186,12 @@ def render_zikir():
             f'<div class="eys"><b>{toplam}</b> zikir bugün · <b>{sum(1 for v in bugun.values() if v)}</b> farklı zikir</div>',
             unsafe_allow_html=True,
         )
-        kats = ["Tümü"] + [k[0] for k in ZIKIR_KATEGORILER]
-        kat = st.radio("Kategori", kats, horizontal=True, key="zk_kat", label_visibility="collapsed")
+        kats = ["Tümü"] + [f"{k[1]} {k[0]}" for k in ZIKIR_TEMALARI]
+        kat = st.radio("Tema", kats, horizontal=True, key="zk_kat", label_visibility="collapsed")
         q = st.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara (ör. Yûnus, salavat)", label_visibility="collapsed").strip().lower()
         idx = []
         for i, (ad, ar, ok, an, hedef) in enumerate(ZIKIRLER):
-            k_ad = _zikir_kat(ad)[0]
-            if kat != "Tümü" and k_ad != kat:
+            if kat != "Tümü" and not any(f"{t[1]} {t[0]}" == kat and ad in t[3] for t in ZIKIR_TEMALARI):
                 continue
             if q and q not in (ad + " " + ok + " " + an).lower():
                 continue
@@ -2184,7 +2224,7 @@ def render_zikir():
     k_ad, simge, renk = _zikir_kat(ad)
     st.button("← Zikir listesi", on_click=_zikir_liste, key="zk_geri")
     st.markdown(f"### {simge} {ad}")
-    st.caption(k_ad)
+    st.caption("Temalar: " + ", ".join(t[0] for t in ZIKIR_TEMALARI if ad in t[3]))
     with st.container(border=True):
         arabic(ar, 2.4, center=True)
         st.markdown(f"<div style='text-align:center'><i>{ok}</i><br>{an}</div>", unsafe_allow_html=True)

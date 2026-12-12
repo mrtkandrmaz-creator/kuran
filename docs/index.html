@@ -307,16 +307,17 @@ var RC = 2 * Math.PI * 52;
 function bugunStr() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
 function zBugun() { P.zc = P.zc || {}; var g = bugunStr(); P.zc[g] = P.zc[g] || {}; return P.zc[g]; }
 function zKat(ad) { for (var i = 0; i < V.zikir_kat.length; i++) if (V.zikir_kat[i][3].indexOf(ad) >= 0) return V.zikir_kat[i]; return ["Diğer", "📿", "#1b7f5a", []]; }
+function zTemalar(ad) { return V.zikir_kat.filter(function (t) { return t[3].indexOf(ad) >= 0; }).map(function (t) { return t[0]; }).join(", "); }
 var zkat = "Tümü";
 function zikir() {
   bas.textContent = "Zikirmatik";
   if (P.zi != null) return zsayac();
   var b = zBugun(), top = 0, say = 0; for (var k in b) { top += b[k]; if (b[k]) say++; }
   var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div><div class="tb" style="overflow-x:auto;flex-wrap:nowrap">' +
-    ["Tümü"].concat(V.zikir_kat.map(function (c) { return c[0]; })).map(function (c) { return '<button style="white-space:nowrap;flex:none" class="' + (c === zkat ? "on" : "") + '" onclick="zSec(this)">' + esc(c) + "</button>"; }).join("") +
+    ["Tümü"].concat(V.zikir_kat.map(function (c) { return c[1] + " " + c[0]; })).map(function (c) { return '<button style="white-space:nowrap;flex:none" class="' + (c === zkat ? "on" : "") + '" onclick="zSec(this)">' + esc(c) + "</button>"; }).join("") +
     '</div><input id="zq" type="search" placeholder="🔍 Zikir ara" oninput="zAra(this.value)" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px"><div class="grid" id="zg">';
   V.zikir.forEach(function (x, i) {
-    var c = zKat(x[0]); if (zkat !== "Tümü" && c[0] !== zkat) return;
+    var c = zKat(x[0]); if (zkat !== "Tümü" && !V.zikir_kat.some(function (t) { return t[1] + " " + t[0] === zkat && t[3].indexOf(x[0]) >= 0; })) return;
     var n = b[x[0]] || 0, d = n >= x[4] ? "✓ " + n + "/" + x[4] : (n ? n + "/" + x[4] : "hedef " + x[4]);
     h += '<button class="kart" data-q="' + esc((x[0] + " " + x[2] + " " + x[3]).toLowerCase()) + '" style="--c:' + c[2] + ';border-top:4px solid ' + c[2] + '" onclick="zAc(' + i + ')"><i>' + c[1] + "</i><b>" + esc(x[0]) + "</b><span>" + d + " · " + esc(x[2].length > 34 ? x[2].slice(0, 34) + "…" : x[2]) + "</span></button>";
   });
@@ -329,7 +330,7 @@ function zAc(i) { P.zi = i; kaydet(); zikir(); }
 function zListe() { P.zi = null; kaydet(); zikir(); }
 function zsayac() {
   var s = V.zikir[P.zi], c = zKat(s[0]);
-  el(geri("zListe()") + "<h3>" + c[1] + " " + esc(s[0]) + '</h3><div class="mut">' + esc(c[0]) + '</div><div class="box c">' + ar(s[1], 2.4, "c") + "<div><b>" + esc(s[2]) + '</b></div><div class="mut">' + esc(s[3]) + "</div>" +
+  el(geri("zListe()") + "<h3>" + c[1] + " " + esc(s[0]) + '</h3><div class="mut">Temalar: ' + esc(zTemalar(s[0])) + '</div><div class="box c">' + ar(s[1], 2.4, "c") + "<div><b>" + esc(s[2]) + '</b></div><div class="mut">' + esc(s[3]) + "</div>" +
     '<button class="ring" onclick="zart()" aria-label="Say"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="zr" style="stroke:' + c[2] + '" cx="60" cy="60" r="52" stroke-dasharray="' + RC.toFixed(1) + '" stroke-dashoffset="' + RC.toFixed(1) + '"/></svg>' +
     '<div class="rc"><div class="zk" id="zn">0</div><div class="mut" id="zh"></div></div></button>' +
     '<button class="btn alt" onclick="zekle(-1)">−1</button> <button class="btn alt" onclick="zekle(10)">+10</button> <button class="btn alt" onclick="zekle(33)">+33</button> <button class="btn alt" onclick="zsifir()">Sıfırla</button></div>');
