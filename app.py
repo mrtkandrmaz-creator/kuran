@@ -479,6 +479,32 @@ ZIKIR_TEMALARI = [
     ("Âhiret ve hüsn-i hâtime", "🌅", "#475569", ["Hüsn-i hâtime duası", "Rabbenâ âtinâ", "Rabbenâğfir lî ve li-vâlideyye", "Kelime-i şehâdet"]),
 ]
 
+# ---------- 10 Günde Kur'an: Elifba Yolu aşamalarını 10 güne böler ----------
+ONGUN = [
+    {"baslik": "İlk harfler ve harekeler", "asamalar": [0, 1], "hedef": "İlk 7 harfi (ا ب ت ث ج ح خ) ve üstün, esre, ötreyi tanımak.",
+     "gorevler": ["Her harfin adını ve sesini yüksek sesle söyle.", "Harf kartlarında ayrı, başta, ortada ve sonda yazılışlarına bak.", "Gün sonunda harfleri hecelerle tekrar oku (ba, bi, bu)."]},
+    {"baslik": "Yeni harfler, kalın ve ince sesler", "asamalar": [2, 3], "hedef": "8 harf daha: د ذ ر ز س ش ص ض. Kalın harflerde “a” ve “ı” sesine dikkat.",
+     "gorevler": ["Dünkü 7 harfi kartlara bakmadan tekrar et.", "ص ve ض harflerinin kalın okunduğunu yüksek sesle dene."]},
+    {"baslik": "Alfabenin tamamı", "asamalar": [4, 5, 6], "hedef": "Kalan 13 harf. Gün sonunda 28 harfin hepsini tanımak.",
+     "gorevler": ["28 harfi sırayla, adıyla say.", "Bağlanmayan harfleri (ا د ذ ر ز و) say."]},
+    {"baslik": "Harfleri birleştirmek", "asamalar": [7, 8], "hedef": "Harflerin kelime içinde bağlanması ve ilk birleşik kelimeleri okumak.",
+     "gorevler": ["Üç kelimeyi harf harf ayırıp tekrar birleştirerek oku.", "Bir kelimeyi deftere yazmayı dene."]},
+    {"baslik": "Med ve cezm", "asamalar": [9, 10], "hedef": "Sesi uzatan med harfleri ve harfi sessiz okutan cezm.",
+     "gorevler": ["Âmin, kâle, nûr gibi kelimelerde uzatmayı fark et.", "Cezmli harfi önceki harfe bağlayarak oku."]},
+    {"baslik": "Şedde ve tenvin", "asamalar": [11, 12], "hedef": "İki kez okunan şeddeli harf ve sonda “n” sesi veren tenvin.",
+     "gorevler": ["Rabbe, hakk gibi kelimelerde şeddeyi vurgula.", "Tenvinli kelimelerin sonundaki “n” sesini söyle."]},
+    {"baslik": "Peygamber isimleri ve Lafzatullah", "asamalar": [13, 14], "hedef": "Okuduklarını pekiştirmek ve Allah lafzının kalın ya da ince okunuşunu ayırmak.",
+     "gorevler": ["10 peygamber ismini sesli oku.", "Allah lafzının önündeki harekeye bakıp lamın kalın ya da ince olduğunu söyle."]},
+    {"baslik": "Dua ve zikir ifadeleri", "asamalar": [15], "hedef": "Günlük hayatta ve namazda en çok okunan ifadeleri okuyabilmek.",
+     "gorevler": ["Namaz Tesbihatı kartındaki ifadeleri harekelerine bakarak oku.", "Bir zikri Günlük Zikir bölümünde 33 kez çek."]},
+    {"baslik": "İlk sûreleri okumak", "asamalar": [16], "hedef": "Fâtiha, Kevser, Asr ve İhlâs sûrelerini kendin okumak.",
+     "gorevler": ["Her ayeti önce kendin oku, sonra okunuşuyla karşılaştır.", "Bu sûreleri Kur'an'ı Anlıyorum bölümündeki konulara bağla (örnek: 30. cüz)."]},
+    {"baslik": "Sınav ve devam", "asamalar": [17], "hedef": "Elifba sınavını geçmek ve okumaya devam planı yapmak.",
+     "gorevler": ["Hatim Takibi'nde 1. cüzü okumaya başla.", "Kısa Sûreler bölümünden bir sûre seçip ezberlemeye başla."]},
+]
+ONGUN_NOT = ("10 günlük plan, Kur'an okumaya giriş içindir: harfleri tanıma, harekeleri ve birleşik kelimeleri okuma. "
+             "Akıcı okuma ve tecvid için bir hocadan düzenli ders almak ve her gün tekrar etmek gerekir.")
+
 # ---------- Günlük dualar ----------
 DUALAR = [
     ("Uykudan uyanınca", "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور",
@@ -3065,9 +3091,58 @@ def render_anliyorum():
     c3.button("Sonraki cüz →", on_click=_anl_ac, args=(n + 1,), disabled=n == 30, key="anl_snr", use_container_width=True)
 
 
+def _ongun_git(asama: int):
+    st.session_state["ey_sec"] = asama
+    st.session_state["ey_quiz"] = None
+    _git("elifba")
+
+
+def _ongun_isaret(anahtar: str):
+    kayit = set(get_prog("ongun_gorev", []))
+    if st.session_state.get(f"og_{anahtar}"):
+        kayit.add(anahtar)
+    else:
+        kayit.discard(anahtar)
+    set_prog("ongun_gorev", sorted(kayit))
+
+
+def render_ongun():
+    st.title("🗓️ 10 Günde Kur'an")
+    st.caption(ONGUN_NOT)
+    tamam = set(_ey_prog().get("tamam", []))
+    kayit = set(get_prog("ongun_gorev", []))
+    bitti = [all(a in tamam for a in g["asamalar"]) for g in ONGUN]
+    simdi = next((i for i, b in enumerate(bitti) if not b), None)
+    st.progress(sum(bitti) / len(ONGUN), text=f"{sum(bitti)}/{len(ONGUN)} gün tamamlandı")
+    if simdi is None:
+        st.success("Elifba'yı bitirdin, Allah kabul etsin! Şimdi Kur'an Cüzler ve Kısa Sûreler bölümleriyle devam edebilirsin.")
+    else:
+        st.info(f"Bugünkü hedef: **{simdi + 1}. gün**. Günün aşamalarını bitirince gün tamamlanır.")
+    for i, g in enumerate(ONGUN):
+        isaret = "✓" if bitti[i] else ("▶" if i == simdi else "○")
+        with st.expander(f"{isaret} {i + 1}. Gün · {g['baslik']}", expanded=i == simdi):
+            st.write(g["hedef"])
+            st.markdown("**Aşamalar**")
+            ilk_acik = None
+            for a in g["asamalar"]:
+                ad = EY_ASAMALAR[a]["ad"]
+                st.markdown(f"{'✅' if a in tamam else '⬜'} {a + 1}. {ad}")
+                if a not in tamam and ilk_acik is None:
+                    ilk_acik = a
+            if ilk_acik is not None and (ilk_acik == 0 or (ilk_acik - 1) in tamam):
+                st.button(f"Aşamaya git ▶ ({ilk_acik + 1}. {EY_ASAMALAR[ilk_acik]['ad']})", key=f"og_git_{i}", on_click=_ongun_git, args=(ilk_acik,), type="primary")
+            elif ilk_acik is not None:
+                st.caption("Önceki günlerin aşamalarını bitirince açılır.")
+            st.markdown("**Günün görevleri**")
+            for j, gorev in enumerate(g["gorevler"]):
+                k = f"{i}_{j}"
+                st.checkbox(gorev, value=k in kayit, key=f"og_{k}", on_change=_ongun_isaret, args=(k,))
+
+
 # anahtar: (simge, başlık, açıklama, işlev adı). Sıra, kenar çubuğu menüsünün de sırasıdır.
 KARTLAR = {
     "elifba": ("🔤", "Elifba", "Aşama aşama harflerden kelimelere", "render_elifba"),
+    "ongun": ("🗓️", "10 Günde Kur'an", "Günlük plan: harften okumaya", "render_ongun"),
     "cuzler": ("📖", "Kur'an Cüzler", "30 cüz, okunuş, meal ve dinleme", "render_cuzler"),
     "tecvid": ("🎓", "Tecvid Dersleri", "Med, nun sâkin, kalkale ve test", "render_tecvid"),
     "anliyorum": ("💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları, görsel ve özet", "render_anliyorum"),
@@ -3087,7 +3162,7 @@ KARTLAR = {
 
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
-    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "tecvid", "sureler", "hatim"]),
+    ("Kur'an öğren", "#1b7f5a", ["elifba", "ongun", "cuzler", "anliyorum", "kissalar", "tecvid", "sureler", "hatim"]),
     ("Günlük ibadet", "#2b70c9", ["namaz", "tesbihat", "esma", "zikir", "dualar", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre", "mekke", "medine"]),
 ]
