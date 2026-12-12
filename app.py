@@ -2174,6 +2174,41 @@ def _zikir_halka(sayi: int, hedef: int, renk: str) -> str:
     )
 
 
+@st.fragment
+def _zikir_sayac(sec: int, renk: str):
+    """Sayaç bölümü: dokunuşlarda yalnızca bu parça yeniden çalışır, bu yüzden hızlıdır."""
+    ad, ar, ok, an, hedef0 = ZIKIRLER[sec]
+    gun = today()
+    veri = _sayaclar()
+    bugun = veri.get(gun, {})
+    hedefler = get_prog("zikir_hedef", {})
+    hedef = int(hedefler.get(ad, hedef0))
+
+    def hedef_sec(v):
+        hedefler[ad] = v
+        set_prog("zikir_hedef", hedefler)
+
+    st.caption("Hedef seç")
+    hc = st.columns(3)
+    for col, v in zip(hc, (33, 41, 100)):
+        col.button(str(v), key=f"zh_{v}", on_click=hedef_sec, args=(v,), use_container_width=True, type="primary" if hedef == v else "secondary")
+    if hedef not in (33, 41, 100):
+        st.caption(f"Bu zikrin varsayılan hedefi {hedef}.")
+    sayi = bugun.get(ad, 0)
+    def degis(delta):
+        bugun[ad] = max(0, sayi + delta)
+        veri[gun] = bugun
+        set_prog("zikir", veri)
+
+    with st.container(key="zk_halka"):
+        st.markdown(_zikir_halka(sayi, hedef, renk), unsafe_allow_html=True)
+        st.button("Say", key="zk_art", on_click=degis, args=(1,))
+    st.caption("Saymak için daireye dokunun")
+    if sayi >= hedef:
+        st.success("Hedefe ulaştınız, Allah kabul etsin! 🤲")
+    st.button("↶ Geri al", key="zk_geri_al", on_click=degis, args=(-1,), disabled=sayi == 0, use_container_width=True)
+
+
 def render_zikir():
     st.title("📿 Günlük Zikir")
     gun = today()
@@ -2234,32 +2269,7 @@ def render_zikir():
     with st.container(border=True):
         arabic(ar, 1.7, center=True)
         st.markdown(f"<div style='text-align:center;font-size:.92rem'><i>{ok}</i><br><span style='opacity:.75'>{an}</span></div>", unsafe_allow_html=True)
-    hedefler = get_prog("zikir_hedef", {})
-    hedef = int(hedefler.get(ad, hedef0))
-
-    def hedef_sec(v):
-        hedefler[ad] = v
-        set_prog("zikir_hedef", hedefler)
-
-    st.caption("Hedef seç")
-    hc = st.columns(3)
-    for col, v in zip(hc, (33, 41, 100)):
-        col.button(str(v), key=f"zh_{v}", on_click=hedef_sec, args=(v,), use_container_width=True, type="primary" if hedef == v else "secondary")
-    if hedef not in (33, 41, 100):
-        st.caption(f"Bu zikrin varsayılan hedefi {hedef}.")
-    sayi = bugun.get(ad, 0)
-    def degis(delta):
-        bugun[ad] = max(0, sayi + delta)
-        veri[gun] = bugun
-        set_prog("zikir", veri)
-
-    with st.container(key="zk_halka"):
-        st.markdown(_zikir_halka(sayi, hedef, renk), unsafe_allow_html=True)
-        st.button("Say", key="zk_art", on_click=degis, args=(1,))
-    st.caption("Saymak için daireye dokunun")
-    if sayi >= hedef:
-        st.success("Hedefe ulaştınız, Allah kabul etsin! 🤲")
-    st.button("↶ Geri al", key="zk_geri_al", on_click=degis, args=(-1,), disabled=sayi == 0, use_container_width=True)
+    _zikir_sayac(sec, renk)
 
 
 # ======================================================================
