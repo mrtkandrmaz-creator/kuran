@@ -2189,8 +2189,10 @@ def render_zikir():
             unsafe_allow_html=True,
         )
         kats = ["Tümü"] + [f"{k[1]} {k[0]}" for k in ZIKIR_TEMALARI]
-        kat = st.radio("Tema", kats, horizontal=True, key="zk_kat", label_visibility="collapsed")
-        q = st.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara (ör. Yûnus, salavat)", label_visibility="collapsed").strip().lower()
+        c_k, c_q = st.columns([1, 1])
+        kat = c_k.selectbox("Tema", kats, key="zk_kat", label_visibility="collapsed") or "Tümü"
+        q = c_q.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara", label_visibility="collapsed") or ""
+        q = q.strip().lower()
         idx = []
         for i, (ad, ar, ok, an, hedef) in enumerate(ZIKIRLER):
             if kat != "Tümü" and not any(f"{t[1]} {t[0]}" == kat and ad in t[3] for t in ZIKIR_TEMALARI):

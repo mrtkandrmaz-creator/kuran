@@ -111,6 +111,7 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .chk{padding:10px 0;font-size:1.02rem}.chk input{width:22px;height:22px;accent-color:var(--g)}
 .chk.done span{text-decoration:line-through;opacity:.6}
 .kart[hidden]{display:none}
+.chp button{padding:6px 12px!important;border-radius:99px!important;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--fg)}.chp button.on{background:var(--g);color:#fff;border-color:var(--g)}.chp{margin:6px 0!important;scrollbar-width:none}.chp::-webkit-scrollbar{display:none}
 .sv{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.sv button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:700}
 .sv button.on{background:var(--g);color:#fff;border-color:var(--g)}.sv button.dn:not(.on){background:var(--g2);color:var(--g)}
 .tb{display:flex;gap:8px;margin:10px 0}.tb button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:700}.tb button.on{background:var(--g);color:#fff}
@@ -313,9 +314,9 @@ function zikir() {
   bas.textContent = "Zikirmatik";
   if (P.zi != null) return zsayac();
   var b = zBugun(), top = 0, say = 0; for (var k in b) { top += b[k]; if (b[k]) say++; }
-  var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div><div class="tb" style="overflow-x:auto;flex-wrap:nowrap">' +
-    ["Tümü"].concat(V.zikir_kat.map(function (c) { return c[1] + " " + c[0]; })).map(function (c) { return '<button style="white-space:nowrap;flex:none" class="' + (c === zkat ? "on" : "") + '" onclick="zSec(this)">' + esc(c) + "</button>"; }).join("") +
-    '</div><input id="zq" type="search" placeholder="🔍 Zikir ara" oninput="zAra(this.value)" style="width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px"><div class="grid" id="zg">';
+  var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div><div class="tb chp" style="overflow-x:auto;flex-wrap:nowrap">' +
+    ["Tümü"].concat(V.zikir_kat.map(function (c) { return c[1] + " " + c[0]; })).map(function (c) { return '<button style="white-space:nowrap;flex:none;min-height:0" class="' + (c === zkat ? "on" : "") + '" onclick="zSec(this)">' + esc(c) + "</button>"; }).join("") +
+    '</div><input id="zq" type="search" placeholder="🔍 Zikir ara" oninput="zAra(this.value)" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px"><div class="grid" id="zg">';
   V.zikir.forEach(function (x, i) {
     var c = zKat(x[0]); if (zkat !== "Tümü" && !V.zikir_kat.some(function (t) { return t[1] + " " + t[0] === zkat && t[3].indexOf(x[0]) >= 0; })) return;
     var n = b[x[0]] || 0, d = n >= x[4] ? "✓ " + n + "/" + x[4] : (n ? n + "/" + x[4] : "hedef " + x[4]);
