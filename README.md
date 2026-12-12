@@ -39,4 +39,4 @@ GitHub Pages'i açmak için: depoda **Settings → Pages → Build and deploymen
 
 Telefonda bu adresi bir kez internetle açın, sonra tarayıcı menüsünden "Ana ekrana ekle" / "Uygulamayı yükle" deyin. Bundan sonra internetsiz de açılır. İlerleme yalnızca o cihazda saklanır. `docs/data.js` dosyası `app.py` içindeki verilerden üretilmiştir.
 
-Yâsîn'i internetsiz kullanmak için uygulamada Yâsîn kartına girip bir kez **İndir**'e basın (Wi-Fi önerilir). Metin, meal ve ses telefonun kendi depolamasına kaydedilir. Tarayıcı verisini temizlerseniz yeniden indirmeniz gerekir.
+Sûreleri internetsiz kullanmak için uygulamada İndirilenler kartına girip sûreyi seçin ve bir kez **İndir**'e basın (Wi-Fi önerilir). Metin, meal ve ses telefonun kendi depolamasına kaydedilir. Tarayıcı verisini temizlerseniz yeniden indirmeniz gerekir.

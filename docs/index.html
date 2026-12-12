@@ -73,7 +73,7 @@ var KARTLAR = [
   ["✨", "Esma-ül Hüsna", "99 isim", "esma()"],
   ["📿", "Zikirmatik", "Sayaç ve zikirler", "zikir()"],
   ["🤲", "Günlük dualar", "Gün içinde okunacaklar", "dualar()"],
-  ["📖", "Yâsîn", "İndir, internetsiz oku ve dinle", "yasin()"],
+  ["⬇️", "İndirilenler", "Yâsîn, Fetih: internetsiz oku ve dinle", "indirilenler()"],
   ["🕋", "Umre", "Tavaf, sa'y, liste", "umre()"]
 ];
 function ana() {
@@ -231,6 +231,6 @@ window.addEventListener("online", durum); window.addEventListener("offline", dur
 if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
 ana();
 </script>
-<script src="yasin.js"></script>
+<script src="sureler.js"></script>
 </body>
 </html>
