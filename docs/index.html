@@ -386,20 +386,23 @@ function esmaAra(q) {
 var RC = 2 * Math.PI * 52;
 function bugunStr() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
 function zBugun() { P.zc = P.zc || {}; var g = bugunStr(); P.zc[g] = P.zc[g] || {}; return P.zc[g]; }
-function zKat(ad) { if (zkat !== "Tümü") { for (var j = 0; j < V.zikir_kat.length; j++) if (V.zikir_kat[j][1] + " " + V.zikir_kat[j][0] === zkat && V.zikir_kat[j][3].indexOf(ad) >= 0) return V.zikir_kat[j]; } for (var i = 0; i < V.zikir_kat.length; i++) if (V.zikir_kat[i][3].indexOf(ad) >= 0) return V.zikir_kat[i]; return ["Diğer", "📿", "#1b7f5a", []]; }
+function zKat(ad) { if (zkat !== zTumu()) { for (var j = 0; j < V.zikir_kat.length; j++) if (zLab(V.zikir_kat[j]) === zkat && V.zikir_kat[j][3].indexOf(ad) >= 0) return V.zikir_kat[j]; } for (var i = 0; i < V.zikir_kat.length; i++) if (V.zikir_kat[i][3].indexOf(ad) >= 0) return V.zikir_kat[i]; return ["Diğer", "📿", "#1b7f5a", []]; }
 function zTemalar(ad) { return V.zikir_kat.filter(function (t) { return t[3].indexOf(ad) >= 0; }).map(function (t) { return t[0]; }).join(", "); }
-var zkat = P.zk || "Tümü";
+function zLab(t) { return t[1] + " " + t[0] + " · " + t[3].length; }
+function zTumu() { return "Tümü · " + V.zikir.length; }
+var zkat = P.zk || "";
 function zHedef(x) { P.zh = P.zh || {}; return P.zh[x[0]] || x[4]; }
 function zHedefSec(v) { P.zh = P.zh || {}; P.zh[V.zikir[P.zi][0]] = v; kaydet(); zsayac(); }
 function zikir() {
   bas.textContent = "Zikirmatik";
+  if (zkat !== zTumu() && !V.zikir_kat.some(function (t) { return zLab(t) === zkat; })) zkat = zTumu();
   if (P.zi != null) return zsayac();
   var b = zBugun(), top = 0, say = 0; for (var k in b) { top += b[k]; if (b[k]) say++; }
   var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div><div class="tb chp" style="overflow-x:auto;flex-wrap:nowrap">' +
-    ["Tümü"].concat(V.zikir_kat.map(function (c) { return c[1] + " " + c[0]; })).map(function (c) { return '<button style="white-space:nowrap;flex:none;min-height:0" class="' + (c === zkat ? "on" : "") + '" onclick="zSec(this)">' + esc(c) + "</button>"; }).join("") +
+    [zTumu()].concat(V.zikir_kat.map(zLab)).map(function (c) { return '<button style="white-space:nowrap;flex:none;min-height:0" class="' + (c === zkat ? "on" : "") + '" onclick="zSec(this)">' + esc(c) + "</button>"; }).join("") +
     '</div><input id="zq" type="search" placeholder="🔍 Zikir ara" oninput="zAra(this.value)" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px"><div class="eg" id="zg">';
   V.zikir.forEach(function (x, i) {
-    var c = zKat(x[0]); if (zkat !== "Tümü" && !V.zikir_kat.some(function (t) { return t[1] + " " + t[0] === zkat && t[3].indexOf(x[0]) >= 0; })) return;
+    var c = zKat(x[0]); if (zkat !== zTumu() && !V.zikir_kat.some(function (t) { return zLab(t) === zkat && t[3].indexOf(x[0]) >= 0; })) return;
     var hh = zHedef(x), n = b[x[0]] || 0, d = n >= hh ? "✓ " + n + "/" + hh : (n ? n + "/" + hh : "hedef " + hh);
     h += '<button class="kart kz' + (n >= hh ? " kz-ok" : "") + '" data-q="' + esc((x[0] + " " + x[2] + " " + x[3]).toLowerCase()) + '" style="--c:' + c[2] + '" onclick="zAc(' + i + ')"><i>' + c[1] + "</i><b>" + esc(x[0]) + '</b><span class="kz-o">' + esc(x[2]) + '</span><div class="kz-bar"><u style="width:' + Math.min(100, Math.round(100 * n / hh)) + '%"></u></div><em>' + d + "</em></button>";
   });

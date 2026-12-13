@@ -549,6 +549,176 @@ ZIKIR_TEMALARI = [
     ("Âhiret ve hüsn-i hâtime", "🌅", "#475569", ["Hüsn-i hâtime duası", "Rabbenâ âtinâ", "Rabbenâğfir lî ve li-vâlideyye", "Kelime-i şehâdet"]),
 ]
 
+# (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
+ZIKIR_YENI = [
+    ("Rabbenâğfir lenâ zünûbenâ (Âl-i İmrân 193)", "رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ",
+     "Rabbenâ fağfir lenâ zünûbenâ ve keffir annâ seyyiâtinâ ve teveffenâ me'al ebrâr.",
+     "Rabbimiz! Günahlarımızı bağışla, kötülüklerimizi ört ve canımızı iyilerle beraber al.", 33,
+     ("Âl-i İmrân sûresi 193. ayette akıl sahiplerinin yaptığı dua olarak geçer.", "Gün sonunda, gece namazından sonra.", "Günahların bağışlanmasını ve iyilerle birlikte olmayı birlikte iste."), ["Mağfiret", "Âhiret ve hüsn-i hâtime"]),
+    ("Rabbenâ lâ tüâhiznâ (Bakara 286)", "رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا",
+     "Rabbenâ lâ tüâhiznâ in nesînâ ev ahta'nâ.",
+     "Rabbimiz! Unutur veya yanılırsak bizi sorumlu tutma.", 33,
+     ("Bakara sûresinin son ayetlerinden olan dua.", "Gece, hata ve unutkanlıktan sonra.", "İnsan olarak kusurlarımızı ve Allah'ın affını düşün."), ["Mağfiret", "Âhiret ve hüsn-i hâtime"]),
+    ("Mâide duası (Rabbenâ enzil aleynâ)", "رَبَّنَا أَنزِلْ عَلَيْنَا مَائِدَةً مِنَ السَّمَاءِ تَكُونُ لَنَا عِيدًا لِأَوَّلِنَا وَآخِرِنَا وَارْزُقْنَا وَأَنتَ خَيْرُ الرَّازِقِينَ",
+     "Rabbenâ enzil aleynâ mâ'ideten mines-semâi tekûnü lenâ îden li-evvelinâ ve âhirinâ verzuknâ ve ente hayrur-râzikîn.",
+     "Rabbimiz! Bize gökten bir sofra indir, ilkimiz ve sonumuz için bayram olsun. Bizi rızıklandır, sen rızık verenlerin en hayırlısısın.", 33,
+     ("Mâide sûresi 114. ayette Hz. Îsâ'nın duasıdır.", "Rızık dilerken, sofra başında.", "Rızkın verenin yalnız Allah olduğunu düşün."), ["Bolluk ve rızık"]),
+    ("Hayırlı konak duası (Mü'minûn 29)", "رَبِّ أَنزِلْنِي مُنزَلًا مُبَارَكًا وَأَنتَ خَيْرُ الْمُنزِلِينَ",
+     "Rabbi enzilnî münzelen mübâreken ve ente hayrul münzilîn.",
+     "Rabbim! Beni bereketli bir yere indir. Sen indirenlerin en hayırlısısın.", 33,
+     ("Mü'minûn sûresi 29. ayette Hz. Nûh'un gemiden inerken yaptığı dua.", "Yolculuktan sonra, yeni eve veya yeni bir yere girerken.", "Yeni yerin hayır ve bereket getirmesi için dua et."), ["Bolluk ve rızık", "Hacet"]),
+    ("Es'elullâhel azîm (hasta için)", "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ",
+     "Es'elullâhel azîme rabbel arşil azîmi en yeşfiyek.",
+     "Büyük Allah'tan, büyük arşın Rabbinden sana şifa vermesini dilerim.", 7,
+     ("Hadislerde hasta ziyaretinde yedi kez okunması bildirilen duadır.", "Hasta ziyaretinde, hasta için.", "Şifa için Allah'a dua edip tedaviyi de ihmal etme."), ["Şifa"]),
+    ("Lâ be's tahûrun", "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
+     "Lâ be'se tahûrun inşâallâh.",
+     "Korkulacak bir şey yok, inşallah (bu hastalık günahlara) arınmadır.", 7,
+     ("Hz. Peygamber'in hasta ziyaretinde söylediği bildirilen sözdür.", "Hasta ziyaretinde.", "Hastalığın sabırla karşılanırsa sevap olduğunu hatırla."), ["Şifa"]),
+    ("Allâhümme âfinî fî bedenî", "اللَّهُمَّ عَافِنِي فِي بَدَنِي اللَّهُمَّ عَافِنِي فِي سَمْعِي اللَّهُمَّ عَافِنِي فِي بَصَرِي لَا إِلَٰهَ إِلَّا أَنْتَ",
+     "Allâhümme âfinî fî bedenî. Allâhümme âfinî fî sem'î. Allâhümme âfinî fî basarî. Lâ ilâhe illâ ente.",
+     "Allahım! Bedenime, kulağıma ve gözüme sağlık ver. Senden başka ilâh yoktur.", 3,
+     ("Hadislerde sabah-akşam üçer kez okunması bildirilen sağlık duasıdır.", "Sabah ve akşam.", "Sağlığın büyük bir nimet olduğunu düşün."), ["Şifa"]),
+    ("Afiyet duası (Allâhümme innî es'elüke'l-afve vel âfiye)", "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
+     "Allâhümme innî es'elüke'l-afve vel âfiyete fid-dünyâ vel âhire.",
+     "Allahım! Dünyada ve âhirette senden af ve afiyet dilerim.", 33,
+     ("Hadislerde sabah-akşam okunması bildirilen duadır.", "Sabah ve akşam.", "Af ve afiyetin birlikte istendiğini fark et."), ["Şifa", "Huzur ve sükûnet"]),
+    ("Kalp huzuru (Ra'd 28)", "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+     "Elâ bi zikrillâhi tatmainnül kulûb.",
+     "Bilin ki kalpler ancak Allah'ı anmakla huzur bulur.", 33,
+     ("Ra'd sûresi 28. ayettir.", "Kaygılı ve huzursuz olduğunda.", "Huzurun zikirle bulunduğunu hatırla."), ["Huzur ve sükûnet"]),
+    ("Sabır ve sebat duası (Bakara 250)", "رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا",
+     "Rabbenâ efrığ aleynâ sabran ve sebbit akdâmenâ.",
+     "Rabbimiz! Üzerimize sabır yağdır ve ayaklarımızı sabit kıl.", 33,
+     ("Bakara sûresi 250. ayette Tâlût'un askerlerinin duasıdır.", "Zorlukta ve sınanırken.", "Sabrın da Allah'tan istenen bir nimet olduğunu düşün."), ["Huzur ve sükûnet", "Sıkıntıdan kurtuluş"]),
+    ("Allâhümme innî eûzü bike min zevâli ni'metik", "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ وَتَحَوُّلِ عَافِيَتِكَ وَفُجَاءَةِ نِقْمَتِكَ وَجَمِيعِ سَخَطِكَ",
+     "Allâhümme innî eûzü bike min zevâli ni'metik ve tehavvüli âfiyetik ve fücâeti nikmetik ve cemîi sehatik.",
+     "Allahım! Nimetinin yok olmasından, afiyetinin değişmesinden, ansızın gelecek azabından ve her türlü gazabından sana sığınırım.", 3,
+     ("Hadislerde Peygamberimizin yaptığı dua olarak bildirilir.", "Sabah ve akşam.", "Nimetlerin korunmasını Allah'tan iste."), ["Koruma"]),
+    ("Eûzü bi izzetillâhi ve kudretihî", "أَعُوذُ بِعِزَّةِ اللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+     "Eûzü bi izzetillâhi ve kudretihî min şerri mâ ecidü ve uhâzir.",
+     "Hissettiğim ve çekindiğim şeyin şerrinden Allah'ın izzetine ve kudretine sığınırım.", 7,
+     ("Hadislerde acı duyulan yere elini koyup okunması bildirilen dua.", "Ağrı ve korku anında.", "Korunmanın Allah'ın gücüne sığınmakla olduğunu düşün."), ["Koruma", "Şifa"]),
+    ("Şeytanın vesvesesinden sığınma (Mü'minûn 97-98)", "رَبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ وَأَعُوذُ بِكَ رَبِّ أَنْ يَحْضُرُونِ",
+     "Rabbi eûzü bike min hemezâtiş-şeyâtîn ve eûzü bike rabbi en yahdurûn.",
+     "Rabbim! Şeytanların kışkırtmalarından sana sığınırım. Rabbim! Yanımda bulunmalarından da sana sığınırım.", 7,
+     ("Mü'minûn sûresi 97 ve 98. ayetlerdeki sığınma duası.", "Vesvese ve öfke anında.", "Öfke ve vesvesede Allah'a sığınmayı hatırla."), ["Koruma"]),
+    ("Allâhümme'nfa'nî bimâ allemtenî", "اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي وَزِدْنِي عِلْمًا",
+     "Allâhümme'nfa'nî bimâ allemtenî ve allimnî mâ yenfeunî ve zidnî ilmâ.",
+     "Allahım! Bana öğrettiğinle beni faydalandır, bana faydalı olanı öğret ve ilmimi artır.", 33,
+     ("Hadislerde ilim isteyen için öğretilen duadır.", "Ders çalışırken, okumaya başlarken.", "İlmin amelle kıymet bulduğunu düşün."), ["İlim ve hidayet"]),
+    ("Kehf 10 (Rabbenâ âtinâ min ledünke rahmeten)", "رَبَّنَا آتِنَا مِنْ لَدُنْكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",
+     "Rabbenâ âtinâ min ledünke rahmeten ve heyyi' lenâ min emrinâ raşedâ.",
+     "Rabbimiz! Bize katından bir rahmet ver ve işimizde bize doğruyu kolaylaştır.", 33,
+     ("Kehf sûresi 10. ayette mağara arkadaşlarının duasıdır.", "Karar verirken, zor bir durumda.", "Doğru yolun ve rahmetin Allah'tan geldiğini düşün."), ["İlim ve hidayet", "Hacet"]),
+    ("Fâtiha 6 (İhdinâs-sırâtal müstakîm)", "اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",
+     "İhdinâs-sırâtal müstakîm.",
+     "Bizi doğru yola ilet.", 33,
+     ("Fâtiha sûresinin 6. ayetidir. Namazın her rekâtında okunur.", "Her zaman.", "Doğru yolda sebat için hidayet iste."), ["İlim ve hidayet"]),
+    ("Şuarâ 83 (Rabbi heb lî hukmen)", "رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ",
+     "Rabbi heb lî hukmen ve elhıknî bis-sâlihîn.",
+     "Rabbim! Bana hikmet ver ve beni salihlere kat.", 33,
+     ("Şuarâ sûresi 83. ayette Hz. İbrâhîm'in duasıdır.", "İlim ve hikmet isterken.", "Salihlerle birlikte olmayı iste."), ["İlim ve hidayet"]),
+    ("Şükür ve salih amel duası (Neml 19)", "رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ الَّتِي أَنْعَمْتَ عَلَيَّ وَعَلَىٰ وَالِدَيَّ وَأَنْ أَعْمَلَ صَالِحًا تَرْضَاهُ",
+     "Rabbi evzi'nî en eşkure ni'metekelletî en'amte aleyye ve alâ vâlideyye ve en a'mele sâlihan terdâh.",
+     "Rabbim! Bana ve anne babama verdiğin nimete şükretmemi ve razı olacağın salih amel işlememi bana ilham et.", 33,
+     ("Neml sûresi 19. ayette Hz. Süleyman'ın duasıdır.", "Nimet geldiğinde.", "Anne babaya verilen nimetlere de şükretmeyi düşün."), ["Aile ve evlat"]),
+    ("Salih evlat duası (Sâffât 100)", "رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ",
+     "Rabbi heb lî mines-sâlihîn.",
+     "Rabbim! Bana salihlerden (bir evlat) ver.", 33,
+     ("Sâffât sûresi 100. ayette Hz. İbrâhîm'in duasıdır.", "Evlat isterken.", "Çocuğun hayırlı olmasını Allah'tan iste."), ["Aile ve evlat"]),
+    ("Yalnız bırakma duası (Enbiyâ 89)", "رَبِّ لَا تَذَرْنِي فَرْدًا وَأَنتَ خَيْرُ الْوَارِثِينَ",
+     "Rabbi lâ tezernî ferden ve ente hayrul vârisîn.",
+     "Rabbim! Beni tek başıma bırakma. Sen vârislerin en hayırlısısın.", 33,
+     ("Enbiyâ sûresi 89. ayette Hz. Zekeriyyâ'nın duasıdır.", "Evlat ve yardım isterken.", "Hz. Zekeriyyâ'nın ümidini düşün."), ["Aile ve evlat"]),
+    ("Namaz ve zürriyet duası (İbrâhîm 40)", "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِنْ ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ",
+     "Rabbic'alnî mukîmas-salâti ve min zürriyyetî rabbenâ ve tekabbel duâ.",
+     "Rabbim! Beni ve soyumdan gelenleri namazı dosdoğru kılanlardan eyle. Rabbimiz! Duamı kabul et.", 33,
+     ("İbrâhîm sûresi 40. ayette Hz. İbrâhîm'in duasıdır.", "Çocuklar için, namaz sonrası.", "Aileyle ibadeti birlikte yaşamayı düşün."), ["Aile ve evlat"]),
+    ("Müslüman nesil duası (Bakara 128)", "رَبَّنَا وَاجْعَلْنَا مُسْلِمَيْنِ لَكَ وَمِنْ ذُرِّيَّتِنَا أُمَّةً مُسْلِمَةً لَكَ",
+     "Rabbenâ vec'alnâ müslimeyni leke ve min zürriyyetinâ ümmeten müslimeten leke.",
+     "Rabbimiz! Bizi sana teslim olanlar kıl. Soyumuzdan da sana teslim olan bir ümmet çıkar.", 33,
+     ("Bakara sûresi 128. ayette Hz. İbrâhîm ve İsmâîl'in duasıdır.", "Aile ve çocuklar için.", "Gelecek nesillerin imanını da düşün."), ["Aile ve evlat"]),
+    ("Güvenli yurt duası (İbrâhîm 35)", "رَبِّ اجْعَلْ هَٰذَا الْبَلَدَ آمِنًا وَاجْنُبْنِي وَبَنِيَّ أَنْ نَعْبُدَ الْأَصْنَامَ",
+     "Rabbic'al hâzel beleden âminen vecnubnî ve beniyye en na'budel esnâm.",
+     "Rabbim! Bu beldeyi güvenli kıl. Beni ve çocuklarımı putlara tapmaktan uzak tut.", 33,
+     ("İbrâhîm sûresi 35. ayette Hz. İbrâhîm'in duasıdır.", "Aile ve yurt için dua ederken.", "Evladının imanını korumayı düşün."), ["Aile ve evlat"]),
+    ("Âmennâ duası (Âl-i İmrân 53)", "رَبَّنَا آمَنَّا بِمَا أَنزَلْتَ وَاتَّبَعْنَا الرَّسُولَ فَاكْتُبْنَا مَعَ الشَّاهِدِينَ",
+     "Rabbenâ âmennâ bimâ enzelte vettebe'nar-resûle fektübnâ me'aş-şâhidîn.",
+     "Rabbimiz! İndirdiğine iman ettik ve peygamberine uyduk. Bizi şahitlerle beraber yaz.", 33,
+     ("Âl-i İmrân sûresi 53. ayette Hz. Îsâ'nın havârilerinin duasıdır.", "İmanı tazelerken.", "İmanın ittibâ ile tamamlandığını düşün."), ["Tevhid ve iman"]),
+    ("Radîtü billâhi rabben", "رَضِيتُ بِاللَّهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا",
+     "Radîtü billâhi rabben ve bil-İslâmi dînen ve bi-Muhammedin nebiyyâ.",
+     "Rab olarak Allah'tan, din olarak İslâm'dan, peygamber olarak Muhammed'den razı oldum.", 3,
+     ("Hadislerde sabah ve akşam üçer kez okunması bildirilen sözdür.", "Sabah ve akşam.", "Rabbine, dinine ve peygamberine razılığını yenile."), ["Tevhid ve iman"]),
+    ("Bâkiyât-ı sâlihât", "سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ",
+     "Sübhânallâhi velhamdülillâhi ve lâ ilâhe illallâhü vallâhü ekber.",
+     "Allah'ı her eksiklikten uzak tutarım, hamd Allah'ındır, Allah'tan başka ilâh yoktur, Allah en büyüktür.", 33,
+     ("Kalıcı güzel işler anlamında anılan zikirlerdir.", "Namaz sonrası ve gün içinde.", "Dört ifadenin her birinin anlamını düşün."), ["Tevhid ve iman"]),
+    ("Yûsuf 101 (Teveffenî müslimen)", "تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ",
+     "Teveffenî müslimen ve elhıknî bis-sâlihîn.",
+     "Rabbim! Canımı Müslüman olarak al ve beni salihlere kat.", 33,
+     ("Yûsuf sûresi 101. ayette Hz. Yûsuf'un duasıdır.", "Gün sonunda.", "Son nefesin imanla olmasını iste."), ["Âhiret ve hüsn-i hâtime"]),
+    ("Kolay hesap duası", "اللَّهُمَّ حَاسِبْنِي حِسَابًا يَسِيرًا",
+     "Allâhümme hâsibnî hisâben yesîrâ.",
+     "Allahım! Beni kolay bir hesapla hesaba çek.", 33,
+     ("Hadislerde Peygamberimizin namazda yaptığı dua olarak bildirilir.", "Namazlarda ve gün sonunda.", "Hesap gününü hatırlayıp hazırlık yap."), ["Âhiret ve hüsn-i hâtime"]),
+    ("Cennet ve cehennemden sığınma duası", "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ",
+     "Allâhümme innî es'elükel cennete ve eûzü bike minen nâr.",
+     "Allahım! Senden cenneti isterim ve cehennemden sana sığınırım.", 33,
+     ("Hadislerde Peygamberimizin öğrettiği dua olarak bildirilir.", "Namaz sonrası ve her zaman.", "Âhiret hedefini gündeme taşı."), ["Âhiret ve hüsn-i hâtime"]),
+    ("Âl-i İmrân 191 (Rabbenâ mâ halakte)", "رَبَّنَا مَا خَلَقْتَ هَٰذَا بَاطِلًا سُبْحَانَكَ فَقِنَا عَذَابَ النَّارِ",
+     "Rabbenâ mâ halakte hâzâ bâtılan sübhâneke fekınâ azâben nâr.",
+     "Rabbimiz! Bunu boşuna yaratmadın. Seni tenzih ederiz. Bizi ateşin azabından koru.", 33,
+     ("Âl-i İmrân sûresi 191. ayettir.", "Gece, kâinat üzerine düşünürken.", "Yaratılışın hikmetini ve âhireti düşün."), ["Âhiret ve hüsn-i hâtime", "Koruma"]),
+    ("Salât-ı Ümmiyye", "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ النَّبِيِّ الْأُمِّيِّ وَعَلَى آلِهِ وَسَلِّمْ",
+     "Allâhümme salli alâ Muhammedinin-nebiyyil ümmiyyi ve alâ âlihî ve sellim.",
+     "Allahım! Ümmî peygamber Muhammed'e ve ailesine salât ve selâm eyle.", 100,
+     ("Salavatın yaygın bir biçimidir.", "Cuma günü, dua öncesi ve sonrası.", "Peygamberimize olan sevgi ve saygıyı düşün."), ["Salavat"]),
+    ("Salavat (Muhammed ve âli)", "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+     "Allâhümme salli alâ Muhammedin ve alâ âli Muhammed.",
+     "Allahım! Muhammed'e ve Muhammed'in âline salât eyle.", 100,
+     ("Salavatın kısa ve yaygın biçimidir.", "Her zaman.", "Kısa da olsa içten salavat getir."), ["Salavat"]),
+    ("Sallallâhü aleyhi ve sellem", "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ",
+     "Sallallâhü aleyhi ve sellem.",
+     "Allah ona salât ve selâm eylesin.", 100,
+     ("Peygamberimizin adı anıldığında söylenen salavattır.", "Peygamberimizin adı anıldığında.", "Her anışta sevgiyle söyle."), ["Salavat"]),
+    ("Es-salâtü ves-selâmü aleyke yâ Resûlallâh", "الصَّلَاةُ وَالسَّلَامُ عَلَيْكَ يَا رَسُولَ اللَّهِ",
+     "Es-salâtü ves-selâmü aleyke yâ Resûlallâh.",
+     "Ey Allah'ın elçisi! Sana salât ve selâm olsun.", 100,
+     ("Peygamberimize yöneltilen yaygın bir selâm ve salavattır.", "Her zaman, Medine ziyaretinde.", "Peygamberimizi huzurunda gibi saygıyla anmayı düşün."), ["Salavat"]),
+    ("Allâhümme bârik alâ Muhammed", "اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",
+     "Allâhümme bârik alâ Muhammedin ve alâ âli Muhammed.",
+     "Allahım! Muhammed'e ve Muhammed'in âline bereket ver.", 100,
+     ("Salât-ı İbrâhîmiyye'nin bereket dileyen bölümüdür.", "Her zaman.", "Bereketin Peygamber'in izinde olduğunu düşün."), ["Salavat"]),
+    ("Aleyhisselâtü ves-selâm", "عَلَيْهِ الصَّلَاةُ وَالسَّلَامُ",
+     "Aleyhis-salâtü ves-selâm.",
+     "Ona salât ve selâm olsun.", 100,
+     ("Peygamberlerin adı anıldığında söylenen kısa salavattır.", "Peygamber adı anıldığında.", "Peygamberlere saygıyı sürdür."), ["Salavat"]),
+    ("Es-salâtü ves-selâmü aleyke yâ Habîballâh", "الصَّلَاةُ وَالسَّلَامُ عَلَيْكَ يَا حَبِيبَ اللَّهِ",
+     "Es-salâtü ves-selâmü aleyke yâ Habîballâh.",
+     "Ey Allah'ın sevgilisi! Sana salât ve selâm olsun.", 100,
+     ("Peygamberimize yöneltilen yaygın bir salavattır.", "Her zaman.", "Peygamberimizin Allah katındaki değerini düşün."), ["Salavat"]),
+]
+# mevcut zikirlerin ek temaları
+ZIKIR_EK_TEMA = {
+    "Huzur ve sükûnet": ["Hasbiyallâhü lâ ilâhe illâ hû", "Yâ Hayyü yâ Kayyûm"],
+    "Hacet": ["Hasbünallah", "Rabbişrah lî sadrî", "Yâ Rezzâk"],
+    "Tevhid ve iman": ["İhlâs Sûresi"],
+}
+
+
+for _y in ZIKIR_YENI:
+    ZIKIRLER.append(_y[:5])
+    ZIKIR_BILGI[_y[0]] = _y[5]
+    for _t in ZIKIR_TEMALARI:
+        if _t[0] in _y[6]:
+            _t[3].append(_y[0])
+for _t, _adlar in ZIKIR_EK_TEMA.items():
+    for _k in ZIKIR_TEMALARI:
+        if _k[0] == _t:
+            _k[3].extend(x for x in _adlar if x not in _k[3])
+
 # ---------- 10 Günde Kur'an: Elifba Yolu aşamalarını 10 güne böler ----------
 ONGUN = [
     {"baslik": "İlk harfler ve harekeler", "asamalar": [0, 1], "hedef": "İlk 7 harfi (ا ب ت ث ج ح خ) ve üstün, esre, ötreyi tanımak.",
@@ -2571,9 +2741,9 @@ def _sayaclar() -> dict:
 
 def _zikir_kat(ad: str, tercih: str = ""):
     """Zikrin temasını verir. tercih (örn. '🤲 Mağfiret') seçiliyse ve zikir o temadaysa o tema kullanılır."""
-    if tercih and tercih != "Tümü":
+    if tercih and not tercih.startswith("Tümü"):
         for k_ad, simge, renk, adlar in ZIKIR_TEMALARI:
-            if f"{simge} {k_ad}" == tercih and ad in adlar:
+            if tercih.startswith(f"{simge} {k_ad} ·") and ad in adlar:
                 return k_ad, simge, renk
     for k_ad, simge, renk, adlar in ZIKIR_TEMALARI:
         if ad in adlar:
@@ -2654,20 +2824,20 @@ def render_zikir():
             unsafe_allow_html=True,
         )
         hedefler_l = get_prog("zikir_hedef", {})
-        kats = ["Tümü"] + [f"{k[1]} {k[0]}" for k in ZIKIR_TEMALARI]
+        kats = [f"Tümü · {len(ZIKIRLER)}"] + [f"{k[1]} {k[0]} · {len(k[3])}" for k in ZIKIR_TEMALARI]
         ss0 = st.session_state
         if "zk_kat" not in ss0:  # sayaçtan dönünce seçilen tema korunur
-            ss0["zk_kat"] = ss0.get("zk_kat_s", "Tümü") if ss0.get("zk_kat_s") in kats else "Tümü"
+            ss0["zk_kat"] = ss0.get("zk_kat_s", kats[0]) if ss0.get("zk_kat_s") in kats else kats[0]
         if "zk_ara" not in ss0:
             ss0["zk_ara"] = ss0.get("zk_ara_s", "")
-        kat = st.radio("Tema", kats, key="zk_kat", horizontal=True, label_visibility="collapsed") or "Tümü"
+        kat = st.radio("Tema", kats, key="zk_kat", horizontal=True, label_visibility="collapsed") or kats[0]
         q = st.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara", label_visibility="collapsed") or ""
         ss0["zk_kat_s"] = kat
         ss0["zk_ara_s"] = q
         q = q.strip().lower()
         idx = []
         for i, (ad, ar, ok, an, hedef) in enumerate(ZIKIRLER):
-            if kat != "Tümü" and not any(f"{t[1]} {t[0]}" == kat and ad in t[3] for t in ZIKIR_TEMALARI):
+            if not kat.startswith("Tümü") and not any(kat.startswith(f"{t[1]} {t[0]} ·") and ad in t[3] for t in ZIKIR_TEMALARI):
                 continue
             if q and q not in (ad + " " + ok + " " + an).lower():
                 continue
