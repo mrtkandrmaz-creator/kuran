@@ -2213,9 +2213,17 @@ def _elifba_yolu():
             st.button("Elifba yolunu baştan başlat", on_click=_ey_sifirla, key="ey_sifirla")
 
 
+EB_ATLA = set(range(7))  # harf grupları alıştırması akıştan çıkarıldı, harfler kitabın ilk sayfasında
+EB_ASAMALAR = [a for a in EY_ASAMALAR if a["id"] not in EB_ATLA]
+
+
+def _eb_sayi(tamam):
+    return len([a for a in EB_ASAMALAR if a["id"] in tamam])
+
+
 # Elifba akışı: kitap sayfaları ve alıştırma aşamaları tek sırada ilerler.
 # ("k", n) = kitap sayfası n, ("a", n) = n. aşamanın anlatımı ve alıştırması
-EB_SIRA = ([("k", 0)] + [("a", i) for i in range(7)]
+EB_SIRA = ([("k", 0)]
            + [("k", 1), ("k", 2), ("k", 3), ("k", 4), ("a", 7), ("k", 5), ("k", 6), ("k", 7), ("a", 8)]
            + [("k", 8), ("k", 9), ("k", 10), ("a", 10), ("k", 11), ("k", 12), ("k", 13), ("a", 11)]
            + [("k", 14), ("k", 15), ("k", 16), ("a", 9), ("k", 17), ("k", 18), ("a", 12)]
@@ -2252,7 +2260,7 @@ def render_elifba():
     ss["eb_poz"] = min(max(ss.get("eb_poz", 0), 0), n - 1)
     poz = ss["eb_poz"]
     tamam = set(_ey_prog().get("tamam", []))
-    st.progress(len(tamam) / len(EY_ASAMALAR), text=f"{len(tamam)}/{len(EY_ASAMALAR)} alıştırma aşaması tamamlandı")
+    st.progress(_eb_sayi(tamam) / len(EB_ASAMALAR), text=f"{_eb_sayi(tamam)}/{len(EB_ASAMALAR)} alıştırma aşaması tamamlandı")
     with st.expander("🗓️ 10 günlük plan"):
         _ongun_icerik()
     _eb_gezgin(sayfalar, poz, "ust")
@@ -2267,7 +2275,7 @@ def render_elifba():
             _ey_ogren(a)
         st.markdown("#### Alıştırma")
         _ey_quiz(a, tamam)
-        if len(tamam) == len(EY_ASAMALAR):
+        if _eb_sayi(tamam) == len(EB_ASAMALAR):
             st.balloons()
             st.success("Elifba'yı bitirdin, Allah kabul etsin! Şimdi Kur'an Cüzler bölümünde ayetleri okuyabilirsin.")
             st.button("Kur'an Cüzler'e geç ▶", type="primary", on_click=_git, args=("cuzler",), key="ey_cuz")
@@ -3310,20 +3318,32 @@ def _ongun_icerik():
     st.caption(ONGUN_NOT)
     tamam = set(_ey_prog().get("tamam", []))
     kayit = set(get_prog("ongun_gorev", []))
-    bitti = [all(a in tamam for a in g["asamalar"]) for g in ONGUN]
+    def _gun_asama(g):
+        return [a for a in g["asamalar"] if a not in EB_ATLA]
+
+    def _gun_bitti(i, g):
+        as_ = _gun_asama(g)
+        if as_:
+            return all(a in tamam for a in as_)
+        return all(f"{i}_{j}" in kayit for j in range(len(g["gorevler"])))
+
+    bitti = [_gun_bitti(i, g) for i, g in enumerate(ONGUN)]
     simdi = next((i for i, b in enumerate(bitti) if not b), None)
     st.progress(sum(bitti) / len(ONGUN), text=f"{sum(bitti)}/{len(ONGUN)} gün tamamlandı")
     if simdi is None:
         st.success("Elifba'yı bitirdin, Allah kabul etsin! Şimdi Kur'an Cüzler ve Kısa Sûreler bölümleriyle devam edebilirsin.")
     else:
-        st.info(f"Bugünkü hedef: **{simdi + 1}. gün**. Günün aşamalarını bitirince gün tamamlanır.")
+        st.info(f"Bugünkü hedef: **{simdi + 1}. gün**. Günün aşamalarını (veya görevlerini) bitirince gün tamamlanır.")
     for i, g in enumerate(ONGUN):
         isaret = "✓" if bitti[i] else ("▶" if i == simdi else "○")
         with st.expander(f"{isaret} {i + 1}. Gün · {g['baslik']}", expanded=i == simdi):
             st.write(g["hedef"])
-            st.markdown("**Aşamalar**")
+            if _gun_asama(g):
+                st.markdown("**Aşamalar**")
+            else:
+                st.info("Bu gün kitabın ilk sayfalarıyla (harfler ve yazılışlar) çalışılır. Görevleri işaretleyince gün tamamlanır.")
             ilk_acik = None
-            for a in g["asamalar"]:
+            for a in _gun_asama(g):
                 ad = EY_ASAMALAR[a]["ad"]
                 st.markdown(f"{'✅' if a in tamam else '⬜'} {a + 1}. {ad}")
                 if a not in tamam and ilk_acik is None:
