@@ -548,6 +548,18 @@ KITAP_ALISTIRMA3 = [
     ("مَرَّ", "merre"), ("بَرَّ", "berre"), ("جَنَّةُ", "cennetu"), ("ثُمَّ", "summe"),
     ("إِنَّ", "inne"), ("أَنَّ", "enne"), ("لَعَلَّ", "lealle"), ("كَذَّبَ", "kezzebe"),
 ]
+KITAP_YAZILIS_OK = {
+    "ا": ("ism", "kâtib", "duâ"), "ب": ("beyt", "kebîr", "zeheb"), "ت": ("temr", "feth", "vakt"),
+    "ث": ("semer", "keser", "be's"), "ج": ("cebel", "racul", "harac"), "ح": ("hamd", "sahar", "subh"),
+    "خ": ("haber", "şahs", "nesh"), "د": ("dehal", "nedem", "veled"), "ذ": ("zikr", "kezeb", "nebz"),
+    "ر": ("rahm", "kerem", "bahr"), "ز": ("zer'", "azm", "hubz"), "س": ("sem'", "mescid", "nefs"),
+    "ش": ("şürb", "aşr", "arş"), "ص": ("sabr", "hasal", "naks"), "ض": ("darb", "hadar", "maraz"),
+    "ط": ("talab", "batn", "vasat"), "ظ": ("zulm", "nazar", "va'z"), "ع": ("ilm", "ba'd", "cem'"),
+    "غ": ("gafr", "bugz", "belag"), "ف": ("fehm", "küfr", "sarf"), "ق": ("kalb", "fakr", "sidk"),
+    "ك": ("ketebe", "sekene", "meleke"), "ل": ("leben", "kalb", "cemel"), "م": ("matar", "nemr", "alem"),
+    "ن": ("nasr", "men'", "hasen"), "ه": ("helek", "cehl", "vech"), "و": ("va'd", "sevr", "aduvv"),
+    "ي": ("yevm", "beyt", "ali"),
+}
 KITAP_SURE_NO = {"Fâtiha": 1, "Kevser": 108, "Asr": 103, "İhlâs": 112}
 KITAP_ALISTIRMA1B = [
     ("رَزَقَ", "razaka"), ("رَجَعَ", "raceâ"), ("قَرَأَ", "kara'a"), ("ضَرَبَ", "darabe"),
@@ -3292,10 +3304,10 @@ KITAP_CSS = """
 .ktp-o{font-size:.7rem;opacity:.75;direction:ltr;line-height:1.2}
 .ktp-ad{font-size:.7rem;opacity:.7;direction:ltr;line-height:1.1}
 .ktp-r{color:#d1432f}
-.ktp-s{display:flex;align-items:center;justify-content:center;gap:.4rem;direction:rtl;flex-wrap:wrap;margin:.2rem 0 .5rem}
-.ktp-x{min-width:0;border:1.5px solid #cbb27a;border-radius:20px;padding:.1rem .7rem;background:rgba(203,178,122,.07)}
+.ktp-s{display:flex;align-items:center;justify-content:center;gap:.25rem;direction:rtl;flex-wrap:wrap;font-size:.8rem;margin:.2rem 0 .5rem}
+.ktp-x{min-width:0;border:1.5px solid #cbb27a;border-radius:20px;padding:.05rem .45rem;background:rgba(203,178,122,.07)}
 .ktp-x.on{background:#b8963e;color:#fff}
-.ktp-x .ar{font-size:calc(var(--az,1) * 1.5rem);line-height:1.6}
+.ktp-x .ar{font-size:calc(var(--az,1) * 1.2rem);line-height:1.6}
 .ktp-n{font-size:.72rem;opacity:.75;margin-top:.5rem;font-style:italic}
 """
 
@@ -3353,27 +3365,42 @@ def kitap_sayfalari():
         hc = [f'<div class="ktp-c ktp-hd">{t}</div>' for t in ("Harfler", "Başta", "Ortada", "Sonda")]
         for h in grup:
             b, o, s = KITAP_YAZILIS[h]
-            hc += [_kt_hucre(h), _kt_hucre(_kt_vurgu(b, 0)), _kt_hucre(_kt_vurgu(o, 1 + o[1:-1].index(h))), _kt_hucre(_kt_vurgu(s, len(s) - 1))]
+            ob, oo, os_ = KITAP_YAZILIS_OK[h]
+            hc += [_kt_hucre(h, ad[h]), _kt_hucre(_kt_vurgu(b, 0), ob), _kt_hucre(_kt_vurgu(o, 1 + o[1:-1].index(h)), oo), _kt_hucre(_kt_vurgu(s, len(s) - 1), os_)]
         ekle(f"2. Konu: Yazılışlar ({i + 1}/3)", "2. KONU:<br>HARFLERİN KELİME İÇİNDE YAZILIŞLARI", _kt_izgara(hc, 4, "1.7rem"), giris if i == 0 else "")
     # 3. Konu: harekeler
-    hc = [_kt_hucre(" ".join(h + x for x in _KT_HRK), "", h in KITAP_KALIN) for h in KITAP_SIRA]
+    def _sesler(h):
+        c = "" if h == "ا" else harf_ses[h]
+        v = ("a", "ı", "u") if kalin[h] else ("e", "i", "u")
+        return v, c
+
+    hc = []
+    for h in KITAP_SIRA:
+        v, c = _sesler(h)
+        hc.append(_kt_hucre(" ".join(h + x for x in _KT_HRK), " ".join(c + x for x in v), h in KITAP_KALIN))
     ekle("3. Konu: Harekeler", "3. KONU:<br>HAREKELER", _kt_izgara(hc, 4, "1.25rem"),
          "Harflerin okunmasını sağlayan işaretlere hareke denir. Bunlar <b>fetha (üstün)</b>, <b>kesra (esre)</b> ve <b>damme (ötre)</b> olarak isimlendirilir.")
     kelime_sayfalari("Alıştırmalar (harekeli kelimeler)", KITAP_ALISTIRMA1 + KITAP_ALISTIRMA1B)
     ekle("Alıştırmalar (hece birleştirme)", "ALIŞTIRMALAR", _kt_izgara([_kt_hucre(a, o) for a, _, o in KITAP_HECE], 4, "1.7rem"),
          "Harekeli iki harfi yan yana okuyarak birleştir.")
     # 4. Konu: cezm
-    hc = [_kt_hucre(" ".join("ا" + x + h + "ْ" for x in _KT_HRK), "", h in KITAP_KALIN) for h in KITAP_SIRA[1:]]
+    hc = []
+    for h in KITAP_SIRA[1:]:
+        v, c = _sesler(h)
+        hc.append(_kt_hucre(" ".join("ا" + x + h + "ْ" for x in _KT_HRK), " ".join(x + c for x in v), h in KITAP_KALIN))
     hc.append('<div class="ktp-c"><span class="ar" style="--f:1.6rem">✦</span></div>')
     ekle("4. Konu: Cezm", "4. KONU:<br>CEZM", _kt_izgara(hc, 4, "1.15rem"),
          "<b>Cezm</b> (sükûn), üzerinde bulunduğu harfi kendinden önceki harfin harekesiyle birleştirir. Cezimli harf okunurken hareke sesi vermemeye dikkat edilir.")
     kelime_sayfalari("Alıştırmalar (cezm)", KITAP_ALISTIRMA2 + KITAP_ALISTIRMA2B)
     # 5. Konu: şedde
     sema = ('<div class="ktp-s"><span class="ktp-x"><span class="ar">اِنْ</span></span>→<span class="ktp-x"><span class="ar">نَ</span></span>→<span class="ktp-x on"><span class="ar">اِنَّ</span></span>'
-            '<span style="width:.8rem"></span><span class="ktp-x"><span class="ar">ثُمْ</span></span>→<span class="ktp-x"><span class="ar">مَ</span></span>→<span class="ktp-x on"><span class="ar">ثُمَّ</span></span></div>')
-    hc = [_kt_hucre(" ".join("ا" + x + h + "ّ" + x for x in _KT_HRK), "", h in KITAP_KALIN) for h in KITAP_SIRA[1:]]
+            '<span style="width:.2rem"></span><span class="ktp-x"><span class="ar">ثُمْ</span></span>→<span class="ktp-x"><span class="ar">مَ</span></span>→<span class="ktp-x on"><span class="ar">ثُمَّ</span></span></div>')
+    hc = []
+    for h in KITAP_SIRA[1:]:
+        v, c = _sesler(h)
+        hc.append(_kt_hucre(" ".join("ا" + x + h + "ّ" + x for x in _KT_HRK), " ".join(a + c + c + a for a in v), h in KITAP_KALIN))
     hc.append('<div class="ktp-c"><span class="ar" style="--f:1.6rem">✦</span></div>')
-    ekle("5. Konu: Şedde", "5. KONU:<br>ŞEDDE", sema + _kt_izgara(hc, 4, "1.15rem"),
+    ekle("5. Konu: Şedde", "5. KONU:<br>ŞEDDE", sema + _kt_izgara(hc, 4, "0.95rem"),
          "<b>Şedde</b>, üzerinde bulunduğu harfi bir önceki harfle birleştirir ve harekesiyle tekrar okutur (harf iki kez okunur gibi olur).")
     kelime_sayfalari("Alıştırmalar (şedde)", KITAP_ALISTIRMA3 + KITAP_ALISTIRMA3B)
     # 6. Konu: med harfleri
