@@ -2499,7 +2499,12 @@ def _sayaclar() -> dict:
     return get_prog("zikir", {})
 
 
-def _zikir_kat(ad: str):
+def _zikir_kat(ad: str, tercih: str = ""):
+    """Zikrin temasını verir. tercih (örn. '🤲 Mağfiret') seçiliyse ve zikir o temadaysa o tema kullanılır."""
+    if tercih and tercih != "Tümü":
+        for k_ad, simge, renk, adlar in ZIKIR_TEMALARI:
+            if f"{simge} {k_ad}" == tercih and ad in adlar:
+                return k_ad, simge, renk
     for k_ad, simge, renk, adlar in ZIKIR_TEMALARI:
         if ad in adlar:
             return k_ad, simge, renk
@@ -2580,9 +2585,16 @@ def render_zikir():
         )
         hedefler_l = get_prog("zikir_hedef", {})
         kats = ["Tümü"] + [f"{k[1]} {k[0]}" for k in ZIKIR_TEMALARI]
+        ss0 = st.session_state
+        if "zk_kat" not in ss0:  # sayaçtan dönünce seçilen tema korunur
+            ss0["zk_kat"] = ss0.get("zk_kat_s", "Tümü") if ss0.get("zk_kat_s") in kats else "Tümü"
+        if "zk_ara" not in ss0:
+            ss0["zk_ara"] = ss0.get("zk_ara_s", "")
         c_k, c_q = st.columns([1, 1])
         kat = c_k.selectbox("Tema", kats, key="zk_kat", label_visibility="collapsed") or "Tümü"
         q = c_q.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara", label_visibility="collapsed") or ""
+        ss0["zk_kat_s"] = kat
+        ss0["zk_ara_s"] = q
         q = q.strip().lower()
         idx = []
         for i, (ad, ar, ok, an, hedef) in enumerate(ZIKIRLER):
@@ -2593,20 +2605,21 @@ def render_zikir():
             idx.append(i)
         if not idx:
             st.info("Eşleşen zikir yok.")
-        css = "".join(f".st-key-kart_zk{i}{{--c:{_zikir_kat(ZIKIRLER[i][0])[2]}}}" for i in idx)
+        css = "".join(f".st-key-kart_zk{i}{{--c:{_zikir_kat(ZIKIRLER[i][0], kat)[2]}}}" for i in idx)
         st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
-        for j in range(0, len(idx), 3):
-            cols = st.columns(3)
-            for col, i in zip(cols, idx[j:j + 3]):
+        for j in range(0, len(idx), 2):
+            cols = st.columns(2)
+            for col, i in zip(cols, idx[j:j + 2]):
                 ad, ar, ok, an, hedef = ZIKIRLER[i]
                 hedef = int(hedefler_l.get(ad, hedef))
                 n = bugun.get(ad, 0)
                 durum = f"✓ {n}/{hedef}" if n >= hedef else (f"{n}/{hedef}" if n else f"hedef {hedef}")
+                yuzde = min(100, int(100 * n / hedef)) if hedef else 0
                 with col, st.container(key=f"kart_zk{i}"):
                     st.markdown(
-                        f'<div class="kt"><div class="kt-ic">{_zikir_kat(ad)[1]}</div>'
-                        f'<div class="kt-b"><div class="kt-t">{ad}</div><div class="kt-d">{durum} · {ok[:34] + '…' if len(ok) > 34 else ok}</div></div>'
-                        '<div class="kt-go">›</div></div>',
+                        f'<div class="kz{" kz-ok" if n >= hedef else ""}"><div class="kz-ic">{_zikir_kat(ad, kat)[1]}</div>'
+                        f'<div class="kz-t">{ad}</div><div class="kz-o">{ok}</div>'
+                        f'<div class="kz-bar"><i style="width:{yuzde}%"></i></div><div class="kz-d">{durum}</div></div>',
                         unsafe_allow_html=True,
                     )
                     st.button(ad, key=f"git_zk{i}", on_click=_zikir_ac, args=(i,))
@@ -2617,7 +2630,7 @@ def render_zikir():
         return
 
     ad, ar, ok, an, hedef0 = ZIKIRLER[sec]
-    k_ad, simge, renk = _zikir_kat(ad)
+    k_ad, simge, renk = _zikir_kat(ad, st.session_state.get("zk_kat_s", ""))
     st.button("← Zikir listesi", on_click=_zikir_liste, key="zk_geri")
     st.markdown(f"### {simge} {ad}")
     st.caption("Temalar: " + ", ".join(t[0] for t in ZIKIR_TEMALARI if ad in t[3]))
@@ -3159,6 +3172,16 @@ CSS = """
 .st-key-zk_halka [class*="st-key-zk_art"]{position:absolute;inset:0;margin:0;z-index:5;width:100%;height:100%}
 .st-key-zk_halka [class*="st-key-zk_art"] [data-testid="stButton"],.st-key-zk_halka button{width:100%;height:100%;min-height:0;opacity:0;border-radius:50%;cursor:pointer;touch-action:manipulation}
 .st-key-zk_halka:active svg{transform:scale(.97)}.st-key-zk_halka svg{transition:transform .08s}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_zk"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_zk"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_zk"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+[class*="st-key-kart_zk"]{padding:12px 10px!important;border-top:4px solid var(--c)!important;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 10%,transparent),rgba(128,128,128,.05))!important}
+.kz{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:9.2rem}
+.kz-ic{width:46px;height:46px;display:grid;place-items:center;font-size:1.6rem;border-radius:14px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.kz-t{font-weight:800;font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}
+.kz-o{opacity:.7;font-size:.74rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.kz-bar{width:100%;height:5px;border-radius:9px;background:rgba(128,128,128,.22);margin-top:auto;overflow:hidden}
+.kz-bar i{display:block;height:100%;background:var(--c);border-radius:9px}
+.kz-d{font-size:.78rem;font-weight:700;color:var(--c)}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-esk_"]{background:linear-gradient(165deg,rgba(27,127,90,.10),rgba(184,150,62,.12));border:1px solid rgba(184,150,62,.45);border-radius:18px;padding:.7rem .5rem .35rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:.35rem}
