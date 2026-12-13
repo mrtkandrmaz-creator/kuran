@@ -412,12 +412,16 @@ function zAc(i) { P.zi = i; kaydet(); zikir(); }
 function zListe() { P.zi = null; kaydet(); zikir(); }
 function zsayac() {
   var s = V.zikir[P.zi], c = zKat(s[0]), hd = zHedef(s);
-  el(geri("zListe()") + "<h3>" + c[1] + " " + esc(s[0]) + '</h3><div class="mut">Temalar: ' + esc(zTemalar(s[0])) + '</div><div class="box c">' + ar(s[1], 1.7, "c") + "<div><b>" + esc(s[2]) + '</b></div><div class="mut">' + esc(s[3]) + "</div>" +
+  el(geri("zListe()") + "<h3>" + c[1] + " " + esc(s[0]) + '</h3><div class="mut">Temalar: ' + esc(zTemalar(s[0])) + '</div><div class="box c">' + ar(s[1], 1.7, "c") + "<div><b>" + esc(s[2]) + '</b></div><div class="mut">' + esc(s[3]) + "</div></div>" + zBilgi(s[0]) + '<div class="box c">' +
     '<button class="ring" id="zring" onpointerdown="zart(event)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();zart()}" aria-label="Say"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="zr" style="stroke:' + c[2] + '" cx="60" cy="60" r="52" stroke-dasharray="' + RC.toFixed(1) + '" stroke-dashoffset="' + RC.toFixed(1) + '"/></svg>' +
     '<div class="rc"><div class="zk" id="zn">0</div><div class="mut" id="zh"></div></div></button><div class="mut" style="text-align:center">Saymak için daireye dokun</div>' +
     '<div class="mut" style="margin-top:10px">Hedef seç</div><div class="hd">' + [33, 41, 100].map(function (v) { return '<button class="' + (hd === v ? "on" : "") + '" onclick="zHedefSec(' + v + ')">' + v + "</button>"; }).join("") + '</div>' +
     '<button class="btn alt" style="width:100%;margin-top:10px" onclick="zekle(-1)">↶ Geri al</button></div>');
   zguncelle();
+}
+function zBilgi(ad) {
+  var b = V.zikir_bilgi[ad]; if (!b) return "";
+  return '<div class="box" style="text-align:left;margin-top:10px"><b>📖 Hakkında</b><div class="mut">' + esc(b[0]) + '</div><b style="display:block;margin-top:8px">🕰️ Ne zaman okunur</b><div class="mut">' + esc(b[1]) + '</div><b style="display:block;margin-top:8px">💭 Okurken düşün</b><div class="mut">' + esc(b[2]) + "</div></div>";
 }
 function zguncelle() {
   var s = V.zikir[P.zi], hd = zHedef(s), n = zBugun()[s[0]] || 0, tur = Math.floor(n / hd), kalan = n % hd;

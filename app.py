@@ -463,6 +463,76 @@ ZIKIRLER = [
 ]
 
 # Zikir temaları (niyete göre): (başlık, simge, renk, zikir adları). Bir zikir birden çok temada olabilir.
+# Zikir ayrıntıları: ad -> (kaynak / açıklama, ne zaman okunur, düşünmek için)
+ZIKIR_BILGI = {
+    "Sübhânallah": ("Tesbihin temel ifadesidir. Namazdan sonraki tesbihatta 33 kez okunur.", "Namazlardan sonra, yürürken, beklerken, gün içinde fırsat buldukça.", "Allah'ı her eksiklikten uzak tutmayı ve yarattıklarındaki düzeni düşün."),
+    "Elhamdülillah": ("Hamd ve şükür ifadesidir. Namazdan sonraki tesbihatta 33 kez okunur.", "Namazlardan sonra, bir nimet gördüğünde, günün başında ve sonunda.", "Sahip olduğun nimetleri tek tek hatırla."),
+    "Allahu Ekber": ("Tekbirdir. Ezanda, namazda ve namaz sonrası tesbihatta geçer.", "Namazlardan sonra, bayramlarda, zorluk karşısında.", "Allah'ın her şeyden büyük olduğunu hatırla, kaygılarını O'na bırak."),
+    "Lâ ilâhe illallah": ("Tevhid cümlesidir, imanın temelini ifade eder.", "Her zaman. Özellikle sabah, akşam ve sıkıntıda.", "Kalbinde Allah'tan başka hiçbir şeye ilâh gibi bağlanmadığına niyet et."),
+    "Estağfirullah": ("Allah'tan bağışlanma dilemektir.", "Namazlardan sonra, günün sonunda, hata yaptığını fark ettiğinde, seher vaktinde.", "Pişmanlıkla oku ve aynı hataya dönmemeye niyet et."),
+    "Salavat": ("Peygamberimize salât ve selâm getirmektir. Ahzâb sûresi 56. ayetteki emre uyar.", "Cuma günü, dua öncesi ve sonrası, adı anıldığında.", "Onun örnek ahlâkını ve sünnetini düşün."),
+    "Lâ havle": ("Hadislerde cennet hazinelerinden bir hazine olarak anılır.", "Zorlandığında, bir işe başlarken, gücünün yetmediği yerde.", "Güç ve kuvvetin yalnız Allah'tan olduğunu hatırla."),
+    "Hasbünallah": ("Allah bize yeter anlamında bir tevekkül zikridir.", "Endişe ve sıkıntıda, bir işe girişirken.", "Elinden geleni yaptıktan sonra sonucu Allah'a bırak."),
+    "Sübhânallahi ve bihamdih": ("Tesbih ile hamdi birleştirir. Hadislerde fazileti anlatılan zikirlerdendir.", "Sabah ve akşam, gün içinde.", "Hem eksiklikten uzak tutmayı hem şükrü birlikte düşün."),
+    "Yûnus duası (Lâ ilâhe illâ ente)": ("Enbiyâ sûresi 87. ayette Hz. Yûnus'un balığın karnında yaptığı duadır.", "Darlık ve sıkıntı anında, hata sonrası tevbe ederken.", "Hz. Yûnus'un karanlıkta tevhid, tesbih ve itiraf ile Allah'a yönelişini düşün."),
+    "Sübhânallahi ve bihamdihî": ("Tesbih ve hamdi birleştiren kısa bir zikirdir.", "Sabah-akşam ve gün içinde.", "Anlamını bilerek, acele etmeden tekrar et."),
+    "Sübhânallahil azîm": ("Allah'ı büyüklüğüyle anarak her eksiklikten uzak tutmaktır. Rükûda da okunur.", "Namazda rükûda, namaz sonrası ve gün içinde.", "Allah'ın azametini ve kendi acizliğini düşün."),
+    "Lâ ilâhe illallahü vahdehû": ("Tevhid ve hamd içeren, hadislerde namaz sonrası ve sabah-akşam zikri olarak geçen uzun bir zikirdir.", "Namazlardan sonra, sabah ve akşam.", "Mülkün, hamdin ve gücün Allah'a ait olduğunu düşün."),
+    "Estağfirullâhel azîm": ("Büyük olan Allah'tan bağışlanma dilemektir.", "Namaz sonrası, gün sonunda, seher vaktinde.", "Dilini ve kalbini aynı pişmanlıkta buluştur."),
+    "Seyyidül istiğfar": ("Hadis kaynaklarında istiğfarın en güzel biçimi olarak bildirilir.", "Sabah ve akşam. Anlamını bilerek okumak gerekir.", "Nimeti de kusuru da itiraf edip bağışlanmayı yalnız Allah'tan dile."),
+    "Salât-ı Ibrâhîmiyye": ("Namazın son oturuşunda okunan salavattır.", "Namazların son oturuşunda ve dua öncesinde.", "Peygamberlerin ve ümmetin birliğini düşün."),
+    "Hasbiyallâhü lâ ilâhe illâ hû": ("Tevbe sûresi 129. ayette geçen tevekkül ifadesidir.", "Sabah ve akşam, korku ve endişe anında.", "Yalnız Allah'a dayanmanın huzurunu hisset."),
+    "Rabbenâ âtinâ": ("Bakara sûresi 201. ayette geçen, dünya ve âhiret iyiliği isteyen duadır.", "Namaz sonrası, tavaf ve her türlü duada.", "Dünya ve âhiret iyiliğini birlikte istemeyi düşün."),
+    "Rabbi zidnî ilmâ": ("Tâhâ sûresi 114. ayette ilim artışı için öğretilen duadır.", "Ders çalışmadan önce, okumaya başlarken.", "İlmin amel ve edeple güzelleştiğini hatırla."),
+    "Yâ Hayyü yâ Kayyûm": ("Allah'ın Hayy ve Kayyûm isimleriyle yapılan yakarıştır.", "Sıkıntıda ve dua ederken.", "Her şeyi ayakta tutanın Allah olduğunu düşün."),
+    "Yâ Rahmân yâ Rahîm": ("Allah'ın rahmet isimleriyle yapılan yakarıştır.", "Her zaman, özellikle merhamet ve af dilerken.", "Rahmetinin her şeyi kuşattığını hatırla."),
+    "Afv duası (Allâhümme inneke afüvvün)": ("Hz. Âişe'ye öğretildiği bildirilen, af isteyen duadır.", "Özellikle Kadir gecesi ve Ramazan'ın son günlerinde.", "Affı seven Allah'tan affını istemeyi düşün."),
+    "Allâhümme eînnî alâ zikrik": ("Namazdan sonra okunması öğretilen, zikir, şükür ve güzel ibadet için yardım isteyen duadır.", "Namaz sonrası.", "İbadet gücünün Allah'ın yardımıyla olduğunu hatırla."),
+    "Bismillâhillezî lâ yedurru": ("Sabah ve akşam okunması hadislerde bildirilen korunma zikridir.", "Sabah ve akşam, üçer kez.", "Zararın da yardımın da Allah'ın izniyle olduğunu düşün."),
+    "Ya Allah": ("Allah lafzıyla yapılan en kısa yöneliş ve çağrıdır.", "Her zaman.", "Kalbini yalnız Allah'a çevirmeyi düşün."),
+    "Lâ ilâhe illallâh Muhammedün Resûlullâh": ("Kelime-i tevhiddir. İslâm'ın temel sözüdür.", "Her zaman. Özellikle sabah-akşam.", "Allah'ı bir bilip Peygamber'in yolunu izlemeye niyet et."),
+    "Âmentü": ("İslâm'ın iman esaslarını toplu olarak ifade eden metindir.", "Öğrenirken, namaz sonrası ve iman tazelemek isteyince.", "Altı esası tek tek düşünüp anlamını kavra."),
+    "İhlâs Sûresi": ("Kur'an'ın 112. sûresidir. Allah'ın birliğini bildirir.", "Namazlarda, sabah-akşam ve yatmadan önce.", "Allah'ın doğurmadığını, doğmadığını ve dengi olmadığını düşün."),
+    "Lâ ilâhe illallâh (500)": ("Tevhid zikrinin daha uzun çekilen hâlidir.", "Yoğun zikir için ayrılan vakitlerde.", "Sayıdan çok kalbin hazır olmasına dikkat et."),
+    "Allâhümme salli (kısa salavat)": ("Peygamberimize kısa salavat getirmektir.", "Her zaman, özellikle cuma günü.", "Salavatın bir sevgi ve bağlılık ifadesi olduğunu düşün."),
+    "Hasbünallâh (Âl-i İmrân 173)": ("Âl-i İmrân sûresi 173. ayette zorluk anında müminlerin söylediği sözdür.", "Korku ve sıkıntıda.", "Allah'ın en güzel vekil olduğunu hatırla."),
+    "Rabbiğfir lî ve tüb aleyye": ("Bağışlanma ve tevbenin kabulü için okunan bir duadır.", "Namazlarda, gün sonunda.", "Tevbenin kapısının açık olduğunu düşün."),
+    "Estağfirullâhellezî lâ ilâhe illâ hüvel hayyel kayyûm": ("Hadislerde bağışlanma için öğretilen uzun istiğfar biçimidir.", "Gün sonunda ve namaz sonrası.", "Hayy ve Kayyûm olan Allah'tan af dilemeyi düşün."),
+    "Rabbenâ zalemnâ enfüsenâ": ("A'râf sûresi 23. ayette Hz. Âdem ve Havvâ'nın tevbe duasıdır.", "Hata sonrası, tevbe ederken.", "İlk insanların hatasını kabul edişini ve af dileyişini düşün."),
+    "Rabbenâğfir lî ve li-vâlideyye": ("İbrâhîm sûresi 41. ayetteki dua.", "Namaz sonrası, anne babayı anarken.", "Anne babana şükranını ve borcunu hatırla."),
+    "Yâ Rezzâk": ("Rızık veren anlamındaki Allah'ın ismiyle yapılan yakarıştır.", "Rızık ve bereket isterken.", "Rızkın sebeplere sarılıp Allah'a güvenmekle geldiğini hatırla."),
+    "Yâ Fettâh": ("Her türlü kapıyı açan anlamındaki Allah'ın ismiyle yakarıştır.", "Kapalı görünen işlerde, iş başlarken.", "Zorlukların da O'nun izniyle açılacağını düşün."),
+    "Allâhümmekfinî bi helâlik": ("Hadislerde borç ve rızık için öğretilen duadır.", "Rızık ve borç sıkıntısında.", "Helâlle yetinmeyi ve haramdan uzak durmayı düşün."),
+    "Rızık, ilim ve amel duası": ("Sabah okunması hadislerde bildirilen faydalı ilim, helâl rızık ve kabul olunan amel duasıdır.", "Sabah namazından sonra.", "Günün niyetini ilim, helâl kazanç ve makbul amel olarak belirle."),
+    "Rabbi innî limâ enzelte": ("Kasas sûresi 24. ayette Hz. Mûsâ'nın dua ettiği ifadedir.", "Rızık ve ihtiyaç duyduğunda.", "Hz. Mûsâ'nın ihtiyacını Allah'a arz edişini düşün."),
+    "Hüdâ, takvâ, iffet ve gınâ duası": ("Hadislerde Peygamberimizin okuduğu bildirilen duadır.", "Sabah ve akşam, namaz sonrası.", "Doğru yolu, takvayı, iffeti ve gönül zenginliğini iste."),
+    "Yâ Şâfî": ("Şifa veren anlamındaki Allah'ın ismiyle yakarıştır.", "Hastalıkta ve şifa dilerken.", "Tedaviye başvurmanın da tevekkülle çelişmediğini hatırla."),
+    "Şifa duası (Allâhümme rabben-nâs)": ("Hastaya okunan, Peygamberimizden bildirilen şifa duasıdır.", "Hasta ziyaretinde ve hastalıkta.", "Şifanın yalnız Allah'tan olduğunu düşün."),
+    "Eyyûb duası": ("Enbiyâ sûresi 83. ayette Hz. Eyyûb'un sıkıntıda yaptığı duadır.", "Hastalık ve sıkıntıda.", "Hz. Eyyûb'un sabrını düşün."),
+    "Ağrı için dua": ("Hadiste ağrıyan yere elini koyup okunması bildirilen duadır.", "Ağrı duyulan yere elini koyarak.", "Sabırla dua edip tedaviyi ihmal etme."),
+    "Kerb duası (Lâ ilâhe illallâhül azîmül halîm)": ("Hadislerde sıkıntı anı duası olarak bildirilir.", "Sıkıntı ve kaygı anlarında.", "Allah'ın yüceliğini ve hilmini düşünerek rahatla."),
+    "Allâhümme rahmeteke ercû": ("Hadislerde sıkıntıdayken okunan, Allah'ın rahmetini uman duadır.", "Sıkıntı anlarında.", "Yalnız Allah'ın rahmetine sığındığını düşün."),
+    "Hemm ve hüzün duası": ("Hadislerde keder ve üzüntü giderme duası olarak bildirilir.", "Üzüntü ve kaygıda.", "Üzüntülerini Allah'a arz et."),
+    "Yâ Selâm": ("Esenlik veren anlamındaki Allah'ın ismiyle yakarıştır.", "Huzur isterken, korku ve gerginlikte.", "Gönlünün huzurunun Allah'ı anmakla bulunacağını hatırla."),
+    "Eûzü kelimâtillâhit-tâmmât": ("Hadislerde korunma için bildirilen dua.", "Sabah, akşam ve yolculukta, bir yere inince.", "Her şeyin Allah'ın koruması altında olduğunu düşün."),
+    "Eûzü billâhi mineş-şeytânir racîm": ("İstiâze, Allah'a sığınma ifadesidir. Kur'an okumadan önce söylenir.", "Kur'an okumadan önce, öfkelenince.", "Allah'ın korumasına sığınmanın değerini düşün."),
+    "Felak Sûresi": ("Kur'an'ın 113. sûresidir. Sığınma sûresidir.", "Sabah-akşam, yatmadan önce.", "Her türlü kötülükten Allah'a sığınmayı düşün."),
+    "Nâs Sûresi": ("Kur'an'ın 114. sûresidir. Sığınma sûresidir.", "Sabah-akşam, yatmadan önce.", "Vesveseden Allah'a sığınmayı düşün."),
+    "Şükür duası (Allâhümme mâ asbaha bî)": ("Hadiste sabah okunduğunda günlük şükrün yerine geçtiği bildirilen duadır.", "Sabahları ve akşamları.", "Her nimetin Allah'tan olduğunu düşün."),
+    "Elhamdülillâhi alâ külli hâl": ("Her hâlde hamd etmek anlamındadır.", "Güçlükte ve kolaylıkta.", "Şükrün yalnız nimette değil, sabırla da olduğunu düşün."),
+    "Elhamdülillâhi rabbil âlemîn": ("Fâtiha sûresinin ilk ayetidir.", "Her zaman, yemekten sonra, bir iş bitince.", "Âlemlerin Rabbine hamdi düşün."),
+    "Rabbişrah lî sadrî": ("Tâhâ sûresi 25-28. ayetlerde Hz. Mûsâ'nın duasıdır.", "Sınav, konuşma ve zor bir göreve başlarken.", "Göğsün açılması, işin kolaylaşması ve sözün anlaşılması için dua et."),
+    "Rabbenâ lâ tüziğ kulûbenâ": ("Âl-i İmrân sûresi 8. ayette geçen hidayette sebat duasıdır.", "Namaz sonrası, geceleri.", "Kalbin Allah'ın elinde olduğunu ve hidayette sebat dilemeyi düşün."),
+    "Yâ Kalbe'l-mukallibe": ("Hadislerde Peygamberimizin sıkça yaptığı, kalbin dinde sabit kalması duasıdır.", "Gün içinde, sık sık.", "Kalplerin değişken olduğunu ve sebat dilemeyi düşün."),
+    "Furkân 74 (aile duası)": ("Furkân sûresi 74. ayette eşler ve çocuklar için yapılan duadır.", "Aile için dua ederken.", "Evini huzur ve takvâ yuvası yapmaya niyet et."),
+    "Hayırlı evlat duası": ("Âl-i İmrân sûresi 38. ayette Hz. Zekeriyyâ'nın hayırlı evlat için yaptığı duadır.", "Evlat istenirken ve çocuklar için.", "Evladın Allah'ın bir emaneti olduğunu düşün."),
+    "Anne baba için dua": ("İsrâ sûresi 24. ayette anne baba için öğretilen duadır.", "Anne baba için dua ederken.", "Küçükken sana gösterdikleri şefkati hatırla."),
+    "Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)": ("Hadislerde hacet sahibine öğretilen dua olarak bildirilir.", "Bir ihtiyaç ve dilek anında.", "Dileğini sakin ve güvenle Allah'a arz et."),
+    "Hüsn-i hâtime duası": ("İyi bir son isteğiyle yapılan duadır.", "Gün sonunda, namaz sonrası.", "Son nefesin imanla olmasını iste."),
+    "Kelime-i şehâdet": ("İslâm'a girişin ve imanın şartıdır.", "Her zaman. Özellikle ölüm hatırlandığında.", "Allah'ın birliğine ve Peygamber'in elçiliğine şahitlik et."),
+}
+
+
 ZIKIR_TEMALARI = [
     ("Mağfiret", "🌧️", "#7a4fb3", ["Estağfirullah", "Estağfirullâhel azîm", "Seyyidül istiğfar", "Yûnus duası (Lâ ilâhe illâ ente)", "Afv duası (Allâhümme inneke afüvvün)", "Rabbiğfir lî ve tüb aleyye", "Estağfirullâhellezî lâ ilâhe illâ hüvel hayyel kayyûm", "Rabbenâ zalemnâ enfüsenâ", "Rabbenâğfir lî ve li-vâlideyye"]),
     ("Bolluk ve rızık", "💰", "#b8860b", ["Yâ Rezzâk", "Yâ Fettâh", "Allâhümmekfinî bi helâlik", "Rızık, ilim ve amel duası", "Rabbi innî limâ enzelte", "Hüdâ, takvâ, iffet ve gınâ duası", "Estağfirullah", "Lâ havle", "Hasbünallah"]),
@@ -2636,6 +2706,12 @@ def render_zikir():
     with st.container(border=True):
         arabic(ar, 1.7, center=True)
         st.markdown(f"<div style='text-align:center;font-size:.92rem'><i>{ok}</i><br><span style='opacity:.75'>{an}</span></div>", unsafe_allow_html=True)
+    bilgi = ZIKIR_BILGI.get(ad)
+    if bilgi:
+        with st.container(border=True):
+            st.markdown(f"**📖 Hakkında**  \n{bilgi[0]}")
+            st.markdown(f"**🕰️ Ne zaman okunur**  \n{bilgi[1]}")
+            st.markdown(f"**💭 Okurken düşün**  \n{bilgi[2]}")
     _zikir_sayac(sec, renk)
 
 
