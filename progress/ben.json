@@ -1,6 +1,8 @@
 {
   "sehir": "Adıyaman",
-  "hatim": [],
+  "hatim": [
+    1
+  ],
   "elifba_en_iyi": 5,
   "kari": "Abdurrahman es-Sudais (Mescid-i Haram imamı)",
   "elifba_yol": {
