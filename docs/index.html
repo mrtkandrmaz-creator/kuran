@@ -320,26 +320,10 @@ var ksay = 0;
 function kitap(n) {
   if (typeof n === "number") ksay = n;
   bas.textContent = "Elif-Ba Kitabı";
-  var S = V.kitap_s, N = S.length, hf = V.harfler, h = geri() + '<div class="pg"><button ' + (ksay === 0 ? "disabled" : "") + ' onclick="kitap(' + (ksay - 1) + ')">← Önceki</button><b>Sayfa ' + (ksay + 1) + " / " + N + '</b><button ' + (ksay === N - 1 ? "disabled" : "") + ' onclick="kitap(' + (ksay + 1) + ')">Sonraki →</button></div><h3>' + esc(S[ksay][0]) + '</h3><div class="mut">' + esc(S[ksay][1]) + "</div>";
-  var m = HM.map(function (x) { return x[0]; });
-  if (ksay === 0) {
-    h += '<div class="kb-grid" dir="rtl">' + hf.map(function (x) { return '<div class="kb-h"><div class="ar">' + x.h + '</div><div class="kb-a">' + x.ad + "</div></div>"; }).join("") + "</div>";
-  } else if (ksay === 1) {
-    h += '<table class="kb-t" dir="rtl"><thead><tr><th>Harf</th><th>Ayrı</th><th>Başta</th><th>Ortada</th><th>Sonda</th></tr></thead><tbody>' + hf.map(function (x) { return '<tr><td class="kb-a">' + x.ad + '</td><td class="ar">' + x.sek[0] + '</td><td class="ar">' + x.sek[1] + '</td><td class="ar">' + x.sek[2] + '</td><td class="ar">' + x.sek[3] + "</td></tr>"; }).join("") + "</tbody></table>";
-  } else if (ksay === 2) {
-    h += '<table class="kb-t" dir="rtl"><thead><tr><th>Harf</th><th>Üstün</th><th>Esre</th><th>Ötre</th></tr></thead><tbody>' + hf.map(function (x) {
-      var c = x.h === "ا" ? [["أَ", "e"], ["إِ", "i"], ["أُ", "u"]] : (x.kalin ? ["a", "ı", "u"] : ["e", "i", "u"]).map(function (v, i) { return [x.h + m[i], x.ses + v]; });
-      return '<tr><td class="kb-a">' + x.ad + "</td>" + [0, 1, 2].map(function (i) { return '<td><span class="ar">' + c[i][0] + '</span><br><span class="kb-a">' + c[i][1] + "</span></td>"; }).join("") + "</tr>";
-    }).join("") + "</tbody></table>";
-  } else if (ksay === 3) {
-    h += V.kitap_hece.map(function (x) { return '<div class="row"><div class="ar">' + esc(x[0]) + "</div><div>" + esc(x[1]) + " → <b>" + esc(x[2]) + "</b></div></div>"; }).join("");
-  } else if (ksay === 4) {
-    h += V.kelime.birlesik.map(function (k) { var l = hrfler(k[0]); return '<div class="row"><div class="ar">' + esc(l.join(" ")) + '</div><div class="ar">' + esc(l.join("")) + '</div></div><div class="mut">' + esc(l.join(" + ")) + " → <b>" + esc(k[1]) + "</b> (" + esc(k[2]) + ")</div>"; }).join("");
-  } else if (ksay === 5) {
-    h += kelimeler(V.kelime.birlesik);
-  } else {
-    h += kelimeler(V.kelime.ifade);
-  }
+  var S = V.kitap_html, N = S.length;
+  ksay = Math.min(Math.max(ksay, 0), N - 1);
+  var h = geri() + '<style>' + V.kitap_css + '</style><div class="pg"><button ' + (ksay === 0 ? "disabled" : "") + ' onclick="kitap(' + (ksay - 1) + ')">← Önceki</button><b>Sayfa ' + (ksay + 1) + " / " + N + '</b><button ' + (ksay === N - 1 ? "disabled" : "") + ' onclick="kitap(' + (ksay + 1) + ')">Sonraki →</button></div><div class="mut" style="text-align:center">' + esc(S[ksay][0]) + "</div>" + S[ksay][1];
+  h += '<div class="pg"><button ' + (ksay === 0 ? "disabled" : "") + ' onclick="kitap(' + (ksay - 1) + '); scrollTo(0,0)">← Önceki</button><button ' + (ksay === N - 1 ? "disabled" : "") + ' onclick="kitap(' + (ksay + 1) + '); scrollTo(0,0)">Sonraki →</button></div>';
   el(h);
 }
 /* ---------- 10 Günde Kur'an ---------- */
