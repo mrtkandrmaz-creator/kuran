@@ -2590,9 +2590,8 @@ def render_zikir():
             ss0["zk_kat"] = ss0.get("zk_kat_s", "Tümü") if ss0.get("zk_kat_s") in kats else "Tümü"
         if "zk_ara" not in ss0:
             ss0["zk_ara"] = ss0.get("zk_ara_s", "")
-        c_k, c_q = st.columns([1, 1])
-        kat = c_k.selectbox("Tema", kats, key="zk_kat", label_visibility="collapsed") or "Tümü"
-        q = c_q.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara", label_visibility="collapsed") or ""
+        kat = st.radio("Tema", kats, key="zk_kat", horizontal=True, label_visibility="collapsed") or "Tümü"
+        q = st.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara", label_visibility="collapsed") or ""
         ss0["zk_kat_s"] = kat
         ss0["zk_ara_s"] = q
         q = q.strip().lower()
@@ -3182,6 +3181,13 @@ CSS = """
 .kz-bar{width:100%;height:5px;border-radius:9px;background:rgba(128,128,128,.22);margin-top:auto;overflow:hidden}
 .kz-bar i{display:block;height:100%;background:var(--c);border-radius:9px}
 .kz-d{font-size:.78rem;font-weight:700;color:var(--c)}
+[class*="st-key-zk_kat"] [role="radiogroup"]{flex-wrap:nowrap!important;overflow-x:auto;gap:.4rem!important;padding-bottom:.35rem;scrollbar-width:none}
+[class*="st-key-zk_kat"] [role="radiogroup"]::-webkit-scrollbar{display:none}
+[class*="st-key-zk_kat"] label{flex:none;white-space:nowrap;border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:.3rem .75rem!important;margin:0!important;background:rgba(128,128,128,.07);cursor:pointer}
+[class*="st-key-zk_kat"] label>div:first-child{display:none!important}
+[class*="st-key-zk_kat"] label:has(input:checked){background:#1b7f5a;border-color:#1b7f5a}
+[class*="st-key-zk_kat"] label:has(input:checked) p{color:#fff!important}
+[class*="st-key-zk_kat"] label p{font-size:.85rem;font-weight:600;margin:0}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-esk_"]{background:linear-gradient(165deg,rgba(27,127,90,.10),rgba(184,150,62,.12));border:1px solid rgba(184,150,62,.45);border-radius:18px;padding:.7rem .5rem .35rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:.35rem}
