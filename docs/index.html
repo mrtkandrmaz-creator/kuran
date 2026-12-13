@@ -165,9 +165,7 @@ function yazi() { P.az = ((P.az || 0) + 1) % AZ.length; kaydet(); toast("Arapça
 azUygula();
 
 var KARTLAR = [
-  ["🛤️", "Elifba Yolu", "15 aşamalı öğrenme", "elifba()", "#1b7f5a"],
-  ["📘", "Elif-Ba Kitabı", "Sayfa sayfa harfler ve alıştırmalar", "kitap()", "#0f766e"],
-  ["🗓️", "10 Günde Kur'an", "Günlük plan: harften okumaya", "ongun()", "#1b7f5a"],
+  ["🔤", "Elifba", "Elif-Ba kitabı, aşamalar ve 10 günlük plan", "elifba()", "#1b7f5a"],
   ["✨", "Esma-ül Hüsna", "99 isim", "esma()", "#b8860b"],
   ["📿", "Zikirmatik", "Sayaç ve zikirler", "zBas()", "#7a4fb3"],
   ["🤲", "Günlük dualar", "Gün içinde okunacaklar", "dualar()", "#2b70c9"],
@@ -199,11 +197,14 @@ var EP = function () {
 function hrfler(s) { return s.replace(/[\u064B-\u065F\u0670]/g, "").split(""); }
 var sec = null, quiz = null;
 function acik(i) { return i === 0 || EP().tamam.indexOf(i - 1) >= 0; }
+function ebTab(a) {
+  return '<div class="chp" style="display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap">' + [["🛤️ Aşamalar", "elifba()"], ["📘 Kitap", "kitap()"], ["🗓️ 10 Gün", "ongun()"]].map(function (x, i) { return '<button class="' + (i === a ? "on" : "") + '" onclick="' + x[1] + '">' + x[0] + "</button>"; }).join("") + "</div>";
+}
 function elifba() {
-  bas.textContent = "Elifba Yolu";
+  bas.textContent = "Elifba";
   var t = EP().tamam;
   if (sec === null || !acik(sec)) { sec = 0; for (var i = 0; i < A.length; i++) { if (t.indexOf(i) < 0) { sec = i; break; } sec = A.length - 1; } }
-  var h = geri() + '<div class="bar"><div style="width:' + (100 * t.length / A.length) + '%"></div></div><div class="mut">' + t.length + "/" + A.length + " aşama tamamlandı</div>";
+  var h = geri() + ebTab(0) + '<div class="bar"><div style="width:' + (100 * t.length / A.length) + '%"></div></div><div class="mut">' + t.length + "/" + A.length + " aşama tamamlandı</div>";
   h += '<div class="strip">' + A.map(function (a) {
     var c = t.indexOf(a.id) >= 0 ? "done" : acik(a.id) ? "open" : "lock";
     return '<button class="n ' + c + (a.id === sec ? " sel" : "") + '" ' + (acik(a.id) ? 'onclick="asama(' + a.id + ')"' : "disabled") + ">" + (c === "done" ? "✓" : c === "lock" ? "🔒" : a.id + 1) + "</button>";
@@ -319,20 +320,20 @@ function bitir() { var t = EP().tamam, id = quiz.id; if (t.indexOf(id) < 0) t.pu
 var ksay = 0;
 function kitap(n) {
   if (typeof n === "number") ksay = n;
-  bas.textContent = "Elif-Ba Kitabı";
+  bas.textContent = "Elifba";
   var S = V.kitap_html, N = S.length;
   ksay = Math.min(Math.max(ksay, 0), N - 1);
-  var h = geri() + '<style>' + V.kitap_css + '</style><div class="pg"><button ' + (ksay === 0 ? "disabled" : "") + ' onclick="kitap(' + (ksay - 1) + ')">← Önceki</button><b>Sayfa ' + (ksay + 1) + " / " + N + '</b><button ' + (ksay === N - 1 ? "disabled" : "") + ' onclick="kitap(' + (ksay + 1) + ')">Sonraki →</button></div><div class="mut" style="text-align:center">' + esc(S[ksay][0]) + "</div>" + S[ksay][1];
+  var h = geri() + ebTab(1) + '<style>' + V.kitap_css + '</style><div class="pg"><button ' + (ksay === 0 ? "disabled" : "") + ' onclick="kitap(' + (ksay - 1) + ')">← Önceki</button><b>Sayfa ' + (ksay + 1) + " / " + N + '</b><button ' + (ksay === N - 1 ? "disabled" : "") + ' onclick="kitap(' + (ksay + 1) + ')">Sonraki →</button></div><div class="mut" style="text-align:center">' + esc(S[ksay][0]) + "</div>" + S[ksay][1];
   h += '<div class="pg"><button ' + (ksay === 0 ? "disabled" : "") + ' onclick="kitap(' + (ksay - 1) + '); scrollTo(0,0)">← Önceki</button><button ' + (ksay === N - 1 ? "disabled" : "") + ' onclick="kitap(' + (ksay + 1) + '); scrollTo(0,0)">Sonraki →</button></div>';
   el(h);
 }
 /* ---------- 10 Günde Kur'an ---------- */
 function ongun() {
-  bas.textContent = "10 Günde Kur'an"; P.og = P.og || {};
+  bas.textContent = "Elifba"; P.og = P.og || {};
   var t = EP().tamam, G = V.ongun;
   var bitti = G.map(function (g) { return g.asamalar.every(function (a) { return t.indexOf(a) >= 0; }); });
   var simdi = bitti.indexOf(false), n = bitti.filter(Boolean).length;
-  var h = geri() + '<div class="nt2">' + esc(V.ongun_not) + '</div><div class="bar"><div style="width:' + (100 * n / G.length) + '%"></div></div><div class="mut">' + n + "/" + G.length + " gün tamamlandı</div>";
+  var h = geri() + ebTab(2) + '<div class="nt2">' + esc(V.ongun_not) + '</div><div class="bar"><div style="width:' + (100 * n / G.length) + '%"></div></div><div class="mut">' + n + "/" + G.length + " gün tamamlandı</div>";
   h += simdi < 0 ? '<div class="msg">Elifba\'yı bitirdin, Allah kabul etsin! Şimdi cüzler ve kısa sûrelerle devam edebilirsin.</div>' : '<div class="nt2">Bugünkü hedef: <b>' + (simdi + 1) + ". gün</b>. Günün aşamalarını bitirince gün tamamlanır.</div>";
   G.forEach(function (g, i) {
     var ilk = null;

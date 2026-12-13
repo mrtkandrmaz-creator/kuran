@@ -549,6 +549,78 @@ KITAP_ALISTIRMA3 = [
     ("إِنَّ", "inne"), ("أَنَّ", "enne"), ("لَعَلَّ", "lealle"), ("كَذَّبَ", "kezzebe"),
 ]
 KITAP_SURE_NO = {"Fâtiha": 1, "Kevser": 108, "Asr": 103, "İhlâs": 112}
+KITAP_ALISTIRMA1B = [
+    ("رَزَقَ", "razaka"), ("رَجَعَ", "raceâ"), ("قَرَأَ", "kara'a"), ("ضَرَبَ", "darabe"),
+    ("ظَهَرَ", "zahera"), ("رَفَعَ", "rafea"), ("خَلَقَ", "halaka"), ("كَتَبَ", "ketebe"),
+    ("عَلِمَ", "alime"), ("فَتَحَ", "fetaha"), ("قَتَلَ", "katele"), ("دَخَلَ", "dehale"),
+    ("خَرَجَ", "harace"), ("سَكَنَ", "sekene"), ("عَبَدَ", "abede"), ("ذَهَبَ", "zehebe"),
+    ("نَزَلَ", "nezele"), ("خَسِرَ", "hasire"), ("لَبِسَ", "lebise"), ("شَرِبَ", "şeribe"),
+    ("رَحِمَ", "rahime"), ("طَهُرَ", "tahüre"), ("قَرُبَ", "karube"), ("كَرُمَ", "kerume"),
+]
+KITAP_ALISTIRMA2B = [
+    ("مُسْلِمُ", "müslimu"), ("أَصْلُ", "aslu"), ("أَهْلُ", "ehlu"), ("جَهْلُ", "cehlu"),
+    ("خَلْقُ", "halku"), ("خَيْرُ", "hayru"), ("سَعْيُ", "sa'yu"), ("ضَرْبُ", "darbu"),
+    ("طِفْلُ", "tıflu"), ("ظُلْمُ", "zulmu"), ("عَقْلُ", "aklu"), ("غَيْبُ", "gaybu"),
+    ("فَضْلُ", "fadlu"), ("قَوْلُ", "kavlu"), ("كَيْفَ", "keyfe"), ("لَيْتَ", "leyte"),
+    ("عِنْدَ", "inde"), ("كُنْتُ", "küntü"), ("أَنْتُمْ", "entüm"), ("نَحْنُ", "nahnu"),
+    ("يَعْلَمُ", "ya'lemu"), ("يَكْتُبُ", "yektübu"), ("تَعْبُدُ", "ta'budu"), ("مُؤْمِنُ", "mü'minu"),
+]
+KITAP_ALISTIRMA3B = [
+    ("رَبَّنَا", "rabbenâ"), ("إِنَّا", "innâ"), ("مُحَمَّدُ", "muhammedu"), ("مُعَلِّمُ", "muallimu"),
+    ("يُعَلِّمُ", "yuallimu"), ("يُحَرِّمُ", "yuharrimu"), ("صَلَّى", "sallâ"), ("سَمَّى", "semmâ"),
+    ("حَتَّى", "hattâ"), ("أَمَّا", "emmâ"), ("إِمَّا", "immâ"), ("ضَالِّينَ", "dâllîn"),
+    ("جَنَّاتُ", "cennâtu"), ("مَسَّ", "messe"), ("ظَلَّ", "zalle"), ("خَفَّ", "haffe"),
+    ("شَقَّ", "şakka"), ("صَدَّقَ", "saddaka"), ("كَسَّرَ", "kesser"), ("ضَلَّ", "dalle"),
+    ("نَجَّى", "neccâ"), ("زَكَّى", "zekkâ"), ("وَلَّى", "vellâ"), ("عَمَّ", "amme"),
+]
+KITAP_MED = [
+    ("بَابُ", "bâbu"), ("كِتَابُ", "kitâbu"), ("نُورُ", "nûru"), ("قَالَ", "kâle"),
+    ("قِيلَ", "kîle"), ("يَقُولُ", "yekûlu"), ("جَاءَ", "câe"), ("دِينُ", "dînu"),
+    ("مَالُ", "mâlu"), ("نَاسُ", "nâsu"), ("طَالِبُ", "tâlibu"), ("حَامِدُ", "hâmidu"),
+    ("ظَالِمُ", "zâlimu"), ("كَاتِبُ", "kâtibu"), ("رَحِيمُ", "rahîmu"), ("كَرِيمُ", "kerîmu"),
+    ("عَظِيمُ", "azîmu"), ("عَلِيمُ", "alîmu"), ("قَدِيرُ", "kadîru"), ("خَبِيرُ", "habîru"),
+    ("غَفُورُ", "gafûru"), ("شَكُورُ", "şekûru"), ("صَبُورُ", "sabûru"), ("سَمِيعُ", "semîu"),
+]
+KITAP_HANCER = [
+    ("هَٰذَا", "hâzâ"), ("ذَٰلِكَ", "zâlike"), ("ٱلرَّحْمَٰنِ", "er-rahmâni"), ("ٱلْعَٰلَمِينَ", "el-âlemîn"),
+    ("صِرَٰطَ", "sırâta"), ("مَٰلِكِ", "mâliki"), ("لَٰكِنْ", "lâkin"), ("إِلَٰهُ", "ilâhu"),
+]
+KITAP_TENVIN = [
+    ("كِتَابٌ", "kitâbun"), ("رَجُلٌ", "raculun"), ("بَيْتٌ", "beytun"), ("عِلْمٌ", "ilmun"),
+    ("نُورٌ", "nûrun"), ("أَمْرٌ", "emrun"), ("قَلْبٌ", "kalbun"), ("يَوْمٌ", "yevmun"),
+    ("مَالٌ", "mâlun"), ("ظُلْمٌ", "zulmun"), ("رَحْمَةٌ", "rahmetun"), ("جَنَّةٌ", "cennetun"),
+    ("بَيْتٍ", "beytin"), ("رَجُلٍ", "raculin"), ("عِلْمٍ", "ilmin"), ("يَوْمٍ", "yevmin"),
+    ("نُورٍ", "nûrin"), ("قَلْبٍ", "kalbin"), ("كِتَابًا", "kitâben"), ("رَجُلًا", "raculen"),
+    ("عِلْمًا", "ilmen"), ("شَيْئًا", "şey'en"), ("أَمْرًا", "emren"), ("نُورًا", "nûren"),
+]
+KITAP_KAMERI = [
+    ("الْأَمْرُ", "el-emru"), ("الْبَابُ", "el-bâbu"), ("الْجَبَلُ", "el-cebelu"), ("الْحَمْدُ", "el-hamdu"),
+    ("الْخَبَرُ", "el-haberu"), ("الْعِلْمُ", "el-ilmu"), ("الْغَفُورُ", "el-gafûru"), ("الْفَتْحُ", "el-fethu"),
+    ("الْقَمَرُ", "el-kameru"), ("الْكِتَابُ", "el-kitâbu"), ("الْمَالُ", "el-mâlu"), ("الْهُدَى", "el-hüdâ"),
+    ("الْوَقْتُ", "el-vaktu"), ("الْيَوْمُ", "el-yevmu"),
+]
+KITAP_SEMSI = [
+    ("التَّمْرُ", "et-temru"), ("الثَّمَرُ", "es-semeru"), ("الدِّينُ", "ed-dînu"), ("الذِّكْرُ", "ez-zikru"),
+    ("الرَّبُّ", "er-rabbu"), ("الزَّمَنُ", "ez-zemenu"), ("السَّمَاءُ", "es-semâu"), ("الشَّمْسُ", "eş-şemsu"),
+    ("الصَّبْرُ", "es-sabru"), ("الضُّحَى", "ed-duhâ"), ("الطَّلَبُ", "et-talebu"), ("الظُّلْمُ", "ez-zulmu"),
+    ("اللَّيْلُ", "el-leylu"), ("النُّورُ", "en-nûru"),
+]
+KITAP_HEMZE = [
+    ("أَمَرَ", "emere"), ("إِنَّ", "inne"), ("أُمَّ", "umme"), ("سَأَلَ", "se'ele"),
+    ("مُؤْمِنُ", "mü'minu"), ("سُئِلَ", "süile"), ("جُزْءُ", "cüz'ü"), ("شَيْءُ", "şey'u"),
+]
+KITAP_TA = [
+    ("رَحْمَةُ", "rahmetu (durunca rahmeh)"), ("جَنَّةُ", "cennetu (durunca cenneh)"),
+    ("صَلَاةُ", "salâtu (durunca salâh)"), ("زَكَاةُ", "zekâtu (durunca zekâh)"),
+    ("كَلِمَةُ", "kelimetu (durunca kelimeh)"), ("سُورَةُ", "sûretu (durunca sûreh)"),
+]
+# (okuyarak devam, durunca, okunuş durunca)
+KITAP_VAKIF = [
+    ("كِتَابٌ", "كِتَابْ", "kitâb"), ("رَجُلٌ", "رَجُلْ", "racul"), ("عِلْمٍ", "عِلْمْ", "ilm"),
+    ("بَيْتٍ", "بَيْتْ", "beyt"), ("كِتَابًا", "كِتَابَا", "kitâbâ"), ("نُورًا", "نُورَا", "nûrâ"),
+    ("رَحْمَةٌ", "رَحْمَهْ", "rahmeh"), ("جَنَّةٌ", "جَنَّهْ", "cenneh"), ("ٱلْعَٰلَمِينَ", "ٱلْعَٰلَمِينْ", "el-âlemîn"),
+    ("ٱلرَّحِيمُ", "ٱلرَّحِيمْ", "er-rahîm"), ("نَسْتَعِينُ", "نَسْتَعِينْ", "nestaîn"), ("أَحَدٌ", "أَحَدْ", "ehad"),
+]
 
 
 def _kitap_hece(h, v):
@@ -2129,9 +2201,13 @@ def _elifba_yolu():
 
 def render_elifba():
     st.title("🔤 Elifba")
-    t0, t1, t2, t3 = st.tabs(["🛤️ Elifba Yolu", "Harfler", "Harekeler", "Serbest alıştırma"])
+    t0, tk, tg, t1, t2, t3 = st.tabs(["🛤️ Elifba Yolu", "📘 Kitap", "🗓️ 10 Gün", "Harfler", "Harekeler", "Serbest alıştırma"])
     with t0:
         _elifba_yolu()
+    with tk:
+        _kitap_icerik()
+    with tg:
+        _ongun_icerik()
     with t1:
         _harfler()
     with t2:
@@ -3173,8 +3249,7 @@ def _ongun_isaret(anahtar: str):
     set_prog("ongun_gorev", sorted(kayit))
 
 
-def render_ongun():
-    st.title("🗓️ 10 Günde Kur'an")
+def _ongun_icerik():
     st.caption(ONGUN_NOT)
     tamam = set(_ey_prog().get("tamam", []))
     kayit = set(get_prog("ongun_gorev", []))
@@ -3254,70 +3329,107 @@ def _kt_izgara(hucreler, sutun=4, boy="1.6rem") -> str:
 def kitap_sayfalari():
     """Elif-Ba Kitabı sayfaları: [(başlık, hazır HTML)]. Çevrimiçi ve çevrimdışı sürüm aynı HTML'yi kullanır."""
     ad = {h[0]: h[1] for h in HARFLER}
-    ad["ي"] = ad.get("ي", "Ye")
+    kalin = {h[0]: h[3] for h in HARFLER}
+    harf_ses = {h[0]: h[2] for h in HARFLER}
     sayfalar = []
+
+    def ekle(baslik, banner, govde, giris="", not_=""):
+        sayfalar.append((baslik, _kt_sayfa(banner, govde, giris, not_)))
+
+    def kelime_sayfalari(baslik, liste, boy="1.5rem", giris=""):
+        for i in range(0, len(liste), 24):
+            parca = liste[i:i + 24]
+            sayi = f" ({i // 24 + 1}/{(len(liste) + 23) // 24})" if len(liste) > 24 else ""
+            ekle(baslik + sayi, "ALIŞTIRMALAR", _kt_izgara([_kt_hucre(a, o) for a, o in parca], 4, boy), giris if i == 0 else "")
+
     # 1. Konu: harfler
-    hc = [_kt_hucre(h, ad[h], h in KITAP_KALIN) .replace("</div></div>", "</div></div>") for h in KITAP_SIRA]
     hc = [f'<div class="ktp-c"><span class="ar{" ktp-r" if h in KITAP_KALIN else ""}">{h}</span><div class="ktp-ad">{ad[h]}</div></div>' for h in KITAP_SIRA]
-    sayfalar.append(("1. Konu: Harfler", _kt_sayfa("1. KONU:<br>HARFLER", _kt_izgara(hc, 4, "2.2rem"),
-        not_="Not: Lâm (ل) ve elif (ا) harflerinden oluşan lâm-elif (لا) müstakil bir harf olmadığı için harfler içinde kullanılmamıştır. Kırmızı harfler kalın (kalın okunan) harflerdir.")))
+    ekle("1. Konu: Harfler", "1. KONU:<br>HARFLER", _kt_izgara(hc, 4, "2.2rem"),
+         not_="Not: Lâm (ل) ve elif (ا) harflerinden oluşan lâm-elif (لا) müstakil bir harf olmadığı için harfler içinde kullanılmamıştır. Kırmızı harfler kalın (kalın okunan) harflerdir.")
     # 2. Konu: başta, ortada, sonda (3 sayfa)
-    giris = ("Tablonun sağ ilk sütununda harflerin şekilleri, diğer sütunlarda harflerin kelime içinde yazılışları yer alır. "
-             "Harfin kelime içinde başta, ortada ve sonda yazılışı kelime üzerinde ve öğreticinin rehberliğinde çalışılmalıdır.")
-    parcalar = [KITAP_SIRA[0:10], KITAP_SIRA[10:19], KITAP_SIRA[19:28]]
-    for i, grup in enumerate(parcalar):
+    giris = ("Tablonun sağ ilk sütununda harflerin şekilleri, diğer sütunlarda harflerin kelime içindeki yazılışları yer alır. "
+             "Harfin başta, ortada ve sonda yazılışı kelime üzerinde ve öğreticinin rehberliğinde çalışılmalıdır.")
+    for i, grup in enumerate([KITAP_SIRA[0:10], KITAP_SIRA[10:19], KITAP_SIRA[19:28]]):
         hc = [f'<div class="ktp-c ktp-hd">{t}</div>' for t in ("Harfler", "Başta", "Ortada", "Sonda")]
         for h in grup:
             b, o, s = KITAP_YAZILIS[h]
-            hc.append(_kt_hucre(h))
-            hc.append(_kt_hucre(_kt_vurgu(b, 0)))
-            hc.append(_kt_hucre(_kt_vurgu(o, 1 + o[1:-1].index(h))))
-            hc.append(_kt_hucre(_kt_vurgu(s, len(s) - 1)))
-        sayfalar.append((f"2. Konu: Yazılışlar ({i + 1}/3)", _kt_sayfa("2. KONU:<br>HARFLERİN KELİME İÇİNDE YAZILIŞLARI", _kt_izgara(hc, 4, "1.7rem"), giris if i == 0 else "")))
+            hc += [_kt_hucre(h), _kt_hucre(_kt_vurgu(b, 0)), _kt_hucre(_kt_vurgu(o, 1 + o[1:-1].index(h))), _kt_hucre(_kt_vurgu(s, len(s) - 1))]
+        ekle(f"2. Konu: Yazılışlar ({i + 1}/3)", "2. KONU:<br>HARFLERİN KELİME İÇİNDE YAZILIŞLARI", _kt_izgara(hc, 4, "1.7rem"), giris if i == 0 else "")
     # 3. Konu: harekeler
-    hc = []
-    for h in KITAP_SIRA:
-        hc.append(_kt_hucre(" ".join(h + x for x in _KT_HRK), "", h in KITAP_KALIN))
-    sayfalar.append(("3. Konu: Harekeler", _kt_sayfa("3. KONU:<br>HAREKELER", _kt_izgara(hc, 4, "1.25rem"),
-        "Harflerin okunmasını sağlayan işaretlere hareke denir. Bunlar <b>fetha (üstün)</b>, <b>kesra (esre)</b> ve <b>damme (ötre)</b> olarak isimlendirilir.")))
-    # Alıştırma 1 ve hece birleştirme
-    sayfalar.append(("Alıştırmalar (harekeli kelimeler)", _kt_sayfa("ALIŞTIRMALAR", _kt_izgara([_kt_hucre(a, o) for a, o in KITAP_ALISTIRMA1], 4, "1.5rem"))))
-    sayfalar.append(("Alıştırmalar (hece birleştirme)", _kt_sayfa("ALIŞTIRMALAR", _kt_izgara([_kt_hucre(a, o) for a, _, o in KITAP_HECE], 4, "1.7rem"),
-        "Harekeli iki harfi yan yana okuyarak birleştir.")))
+    hc = [_kt_hucre(" ".join(h + x for x in _KT_HRK), "", h in KITAP_KALIN) for h in KITAP_SIRA]
+    ekle("3. Konu: Harekeler", "3. KONU:<br>HAREKELER", _kt_izgara(hc, 4, "1.25rem"),
+         "Harflerin okunmasını sağlayan işaretlere hareke denir. Bunlar <b>fetha (üstün)</b>, <b>kesra (esre)</b> ve <b>damme (ötre)</b> olarak isimlendirilir.")
+    kelime_sayfalari("Alıştırmalar (harekeli kelimeler)", KITAP_ALISTIRMA1 + KITAP_ALISTIRMA1B)
+    ekle("Alıştırmalar (hece birleştirme)", "ALIŞTIRMALAR", _kt_izgara([_kt_hucre(a, o) for a, _, o in KITAP_HECE], 4, "1.7rem"),
+         "Harekeli iki harfi yan yana okuyarak birleştir.")
     # 4. Konu: cezm
-    hc = [_kt_hucre(" ".join("ا" + x + h + "ْ" for x in _KT_HRK).replace("اَ", "اَ"), "", h in KITAP_KALIN) for h in KITAP_SIRA[1:]]
+    hc = [_kt_hucre(" ".join("ا" + x + h + "ْ" for x in _KT_HRK), "", h in KITAP_KALIN) for h in KITAP_SIRA[1:]]
     hc.append('<div class="ktp-c"><span class="ar" style="--f:1.6rem">✦</span></div>')
-    sayfalar.append(("4. Konu: Cezm", _kt_sayfa("4. KONU:<br>CEZM", _kt_izgara(hc, 4, "1.15rem"),
-        "<b>Cezm</b> (sükûn), üzerinde bulunduğu harfi kendinden önceki harfin harekesiyle birleştirir. Cezimli harf okunurken hareke sesi vermemeye dikkat edilir.")))
-    sayfalar.append(("Alıştırmalar (cezm)", _kt_sayfa("ALIŞTIRMALAR", _kt_izgara([_kt_hucre(a, o) for a, o in KITAP_ALISTIRMA2], 4, "1.5rem"))))
+    ekle("4. Konu: Cezm", "4. KONU:<br>CEZM", _kt_izgara(hc, 4, "1.15rem"),
+         "<b>Cezm</b> (sükûn), üzerinde bulunduğu harfi kendinden önceki harfin harekesiyle birleştirir. Cezimli harf okunurken hareke sesi vermemeye dikkat edilir.")
+    kelime_sayfalari("Alıştırmalar (cezm)", KITAP_ALISTIRMA2 + KITAP_ALISTIRMA2B)
     # 5. Konu: şedde
     sema = ('<div class="ktp-s"><span class="ktp-x"><span class="ar">اِنْ</span></span>→<span class="ktp-x"><span class="ar">نَ</span></span>→<span class="ktp-x on"><span class="ar">اِنَّ</span></span>'
             '<span style="width:.8rem"></span><span class="ktp-x"><span class="ar">ثُمْ</span></span>→<span class="ktp-x"><span class="ar">مَ</span></span>→<span class="ktp-x on"><span class="ar">ثُمَّ</span></span></div>')
     hc = [_kt_hucre(" ".join("ا" + x + h + "ّ" + x for x in _KT_HRK), "", h in KITAP_KALIN) for h in KITAP_SIRA[1:]]
     hc.append('<div class="ktp-c"><span class="ar" style="--f:1.6rem">✦</span></div>')
-    sayfalar.append(("5. Konu: Şedde", _kt_sayfa("5. KONU:<br>ŞEDDE", sema + _kt_izgara(hc, 4, "1.15rem"),
-        "<b>Şedde</b>, üzerinde bulunduğu harfi bir önceki harfle birleştirir ve harekesiyle tekrar okutur (iki harf gibi okunur).")))
-    sayfalar.append(("Alıştırmalar (şedde)", _kt_sayfa("ALIŞTIRMALAR", _kt_izgara([_kt_hucre(a, o) for a, o in KITAP_ALISTIRMA3], 4, "1.5rem"))))
+    ekle("5. Konu: Şedde", "5. KONU:<br>ŞEDDE", sema + _kt_izgara(hc, 4, "1.15rem"),
+         "<b>Şedde</b>, üzerinde bulunduğu harfi bir önceki harfle birleştirir ve harekesiyle tekrar okutur (harf iki kez okunur gibi olur).")
+    kelime_sayfalari("Alıştırmalar (şedde)", KITAP_ALISTIRMA3 + KITAP_ALISTIRMA3B)
+    # 6. Konu: med harfleri
+    hc = []
+    for h in KITAP_SIRA[1:]:
+        c = harf_ses[h]
+        hc.append(_kt_hucre(" ".join(h + x + m for x, m in zip(_KT_HRK, "ايو")), f"{c}â {c}î {c}û", h in KITAP_KALIN))
+    ekle("6. Konu: Med harfleri", "6. KONU:<br>MED HARFLERİ", _kt_izgara(hc, 3, "1.3rem"),
+         "Üstünden sonra sakin <b>elif</b> (ـَا), esreden sonra sakin <b>ye</b> (ـِي) ve ötreden sonra sakin <b>vav</b> (ـُو) gelirse ses uzatılır. Bu harflere med harfleri denir. Uzatma yaklaşık iki elif (iki hece) süresi kadardır.")
+    kelime_sayfalari("Alıştırmalar (med)", KITAP_MED)
+    ekle("Alıştırmalar (hançer elif)", "ALIŞTIRMALAR", _kt_izgara([_kt_hucre(a, o) for a, o in KITAP_HANCER], 4, "1.5rem"),
+         "Harfin üstündeki küçük dik çizgi (ٰ) <b>hançer elif</b> (mini elif) denir ve o harfi elif gibi uzatır.")
+    # 7. Konu: tenvin
+    hc = []
+    for h in KITAP_SIRA[1:]:
+        c = harf_ses[h]
+        a = "a" if kalin[h] else "e"
+        i = "ı" if kalin[h] else "i"
+        hc.append(_kt_hucre(" ".join(h + x for x in ("ً", "ٍ", "ٌ")), f"{c}{a}n {c}{i}n {c}un", h in KITAP_KALIN))
+    ekle("7. Konu: Tenvin", "7. KONU:<br>TENVİN", _kt_izgara(hc, 3, "1.3rem"),
+         "Kelimenin sonunda çift üstün (ـً), çift esre (ـٍ) ve çift ötre (ـٌ) bulunursa harf sonuna \"n\" sesi eklenerek okunur. Bunlara <b>tenvin</b> denir.")
+    kelime_sayfalari("Alıştırmalar (tenvin)", KITAP_TENVIN)
+    # 8. Konu: elif-lâm
+    ekle("8. Konu: Elif-lâm (kamerî)", "8. KONU:<br>ELİF-LÂM (KAMERÎ HARFLER)", _kt_izgara([_kt_hucre(a, o) for a, o in KITAP_KAMERI], 4, "1.4rem"),
+         "Kelimenin başındaki <b>ال</b> (elif-lâm) belirlilik takısıdır. Ardından şu 14 harften biri (ا ب ج ح خ ع غ ف ق ك م ه و ي) gelirse lâm <b>okunur</b>. Bunlara <b>kamerî</b> (ay) harfleri denir.")
+    ekle("8. Konu: Elif-lâm (şemsî)", "8. KONU:<br>ELİF-LÂM (ŞEMSÎ HARFLER)", _kt_izgara([_kt_hucre(a, o) for a, o in KITAP_SEMSI], 4, "1.4rem"),
+         "Ardından şu 14 harften biri (ت ث د ذ ر ز س ش ص ض ط ظ ل ن) gelirse lâm <b>okunmaz</b>, o harf şeddeli okunur. Bunlara <b>şemsî</b> (güneş) harfleri denir.")
+    # 9. Konu: hemze ve tâ-i merbûta
+    hc = [_kt_hucre(a, o) for a, o in KITAP_HEMZE + KITAP_TA]
+    ekle("9. Konu: Hemze ve tâ-i merbûta", "9. KONU:<br>HEMZE VE TÂ-İ MERBÛTA", _kt_izgara(hc, 2, "1.6rem"),
+         "<b>Hemze</b> (ء) kısa bir kesme sesidir; elif (أ إ), vav (ؤ), ye (ئ) üzerinde veya satır üzerinde yazılabilir. Kelime sonundaki yuvarlak <b>tâ</b> (ة) okuyarak devam edilirken \"t\", durunca \"h\" okunur.")
+    # 10. Konu: vakıf
+    hc = []
+    for vasl, vakif, ok in KITAP_VAKIF:
+        hc.append(f'<div class="ktp-c"><span class="ar" style="font-size:calc(var(--az,1) * 1rem);opacity:.65">{vasl}</span><span class="ar">{vakif}</span><div class="ktp-o">{ok}</div></div>')
+    ekle("10. Konu: Vakıf (durma)", "10. KONU:<br>VAKIF (DURMA)", _kt_izgara(hc, 2, "1.7rem"),
+         "Kelimede durulduğunda son harekeler okunmaz, kelime sakin biter. Ötre ve esre tenvin hareke gibi düşer, <b>üstün tenvin</b> ise uzatılarak (â) okunur, yuvarlak tâ (ة) \"h\" olur. Üstte okuyarak devam hâli, altta durma hâli.")
     # Harfleri birleştirme
     hc = []
     for ar, ok, an in EY_KELIME["birlesik"]:
         h = _ey_harfleri(ar)
         hc.append(f'<div class="ktp-c"><span class="ar" style="font-size:calc(var(--az,1) * 1.1rem);opacity:.7">{" ".join(h)}</span>'
                   f'<span class="ar">{"".join(h)}</span><div class="ktp-o">{ok}</div></div>')
-    sayfalar.append(("Alıştırmalar (harfleri birleştirme)", _kt_sayfa("ALIŞTIRMALAR", _kt_izgara(hc, 2, "1.8rem"),
-        "Ayrı yazılmış harfler yan yana gelince kelime olur. Üstte ayrı harfler, altta birleşmiş hâli var.")))
+    ekle("Alıştırmalar (harfleri birleştirme)", "ALIŞTIRMALAR", _kt_izgara(hc, 2, "1.8rem"),
+         "Ayrı yazılmış harfler yan yana gelince kelime olur. Üstte ayrı harfler, altta birleşmiş hâli var.")
     # Örnek ayetler
     hc = []
     for sad, satirlar in EY_SURELER:
         for i, ar in enumerate(satirlar):
             hc.append(f'<div class="ktp-c"><span class="ar">{ar}</span><div class="ktp-o">{okunus_c(ar, KITAP_SURE_NO[sad], i + 1)}</div><div class="ktp-ad">{sad}</div></div>')
-    sayfalar.append(("Örnek ayetler", _kt_sayfa("ÖRNEK AYETLER SAYFASI", _kt_izgara(hc, 2, "1.5rem"),
-        "Öğrendiklerinle kısa sûrelerden örnekleri oku. Okunuşlar yardımcıdır, asıl okuma Arapçadan yapılmalıdır.")))
+    ekle("Örnek ayetler", "ÖRNEK AYETLER SAYFASI", _kt_izgara(hc, 2, "1.5rem"),
+         "Öğrendiklerinle kısa sûrelerden örnekleri oku. Okunuşlar yardımcıdır, asıl okuma Arapçadan yapılmalıdır.")
     return sayfalar
 
 
-def render_kitap():
-    st.title("📘 Elif-Ba Kitabı")
+def _kitap_icerik():
     st.caption("Sayfa sayfa ilerle: harfler, yazılışlar, harekeler, cezm, şedde ve alıştırmalar. Düzen Diyanet Elif-Ba kitabının konu sırasını izler; kelimeler bu uygulama için hazırlanmıştır.")
     sayfalar = kitap_sayfalari()
     n = len(sayfalar)
@@ -3335,9 +3447,7 @@ def render_kitap():
 
 # anahtar: (simge, başlık, açıklama, işlev adı). Sıra, kenar çubuğu menüsünün de sırasıdır.
 KARTLAR = {
-    "elifba": ("🔤", "Elifba", "Aşama aşama harflerden kelimelere", "render_elifba"),
-    "kitap": ("📘", "Elif-Ba Kitabı", "Sayfa sayfa harfler ve alıştırmalar", "render_kitap"),
-    "ongun": ("🗓️", "10 Günde Kur'an", "Günlük plan: harften okumaya", "render_ongun"),
+    "elifba": ("🔤", "Elifba", "Elif-Ba kitabı, aşamalar ve 10 günlük plan", "render_elifba"),
     "cuzler": ("📖", "Kur'an Cüzler", "30 cüz, okunuş, meal ve dinleme", "render_cuzler"),
     "tecvid": ("🎓", "Tecvid Dersleri", "Med, nun sâkin, kalkale ve test", "render_tecvid"),
     "anliyorum": ("💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları, görsel ve özet", "render_anliyorum"),
@@ -3357,7 +3467,7 @@ KARTLAR = {
 
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
-    ("Kur'an öğren", "#1b7f5a", ["elifba", "kitap", "ongun", "cuzler", "anliyorum", "kissalar", "tecvid", "sureler", "hatim"]),
+    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "tecvid", "sureler", "hatim"]),
     ("Günlük ibadet", "#2b70c9", ["namaz", "tesbihat", "esma", "zikir", "dualar", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre", "mekke", "medine"]),
 ]
