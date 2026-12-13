@@ -2413,20 +2413,23 @@ def render_esma():
 
     with t1:
         ara = st.text_input("Ara (okunuş veya anlam)")
-        for i, (ar, ok, an) in enumerate(ESMA, 1):
-            if ara and ara.lower() not in (ok + an).lower():
-                continue
-            with st.container(border=True):
-                a, b = st.columns([1, 3])
-                with a:
-                    arabic(ar, 2.0, center=True)
-                with b:
-                    st.markdown(f"**{i}. {ok}**")
-                    st.write(an)
-                if st.checkbox("Ezberledim", value=i in ezber, key=f"esma_e_{i}"):
-                    ezber.add(i)
-                else:
-                    ezber.discard(i)
+        onceki = set(ezber)
+        liste = [(i, ar, ok, an) for i, (ar, ok, an) in enumerate(ESMA, 1) if not ara or ara.lower() in (ok + an).lower()]
+        for r in range(0, len(liste), 2):
+            with st.container(key=f"esrow_{r}"):
+                kolonlar = st.columns(2)
+                for kol, (i, ar, ok, an) in zip(kolonlar, liste[r:r + 2]):
+                    with kol:
+                        with st.container(key=f"esk_{i}"):
+                            durum = " es-ok" if i in onceki else ""
+                            st.markdown(
+                                f'<div class="es-kart{durum}"><span class="es-no">{i}</span>'
+                                f'<div class="ar es-ar">{ar}</div><div class="es-ok-ad">{ok}</div><div class="es-an">{an}</div></div>',
+                                unsafe_allow_html=True)
+                            if st.checkbox("Ezberledim", value=i in ezber, key=f"esma_e_{i}"):
+                                ezber.add(i)
+                            else:
+                                ezber.discard(i)
         if ezber != set(get_prog("esma_ezber", [])):
             set_prog("esma_ezber", sorted(ezber))
 
@@ -3156,6 +3159,16 @@ CSS = """
 .st-key-zk_halka [class*="st-key-zk_art"]{position:absolute;inset:0;margin:0;z-index:5;width:100%;height:100%}
 .st-key-zk_halka [class*="st-key-zk_art"] [data-testid="stButton"],.st-key-zk_halka button{width:100%;height:100%;min-height:0;opacity:0;border-radius:50%;cursor:pointer;touch-action:manipulation}
 .st-key-zk_halka:active svg{transform:scale(.97)}.st-key-zk_halka svg{transition:transform .08s}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+[class*="st-key-esk_"]{background:linear-gradient(165deg,rgba(27,127,90,.10),rgba(184,150,62,.12));border:1px solid rgba(184,150,62,.45);border-radius:18px;padding:.7rem .5rem .35rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:.35rem}
+.es-kart{position:relative;text-align:center;padding-top:.2rem}
+.es-no{position:absolute;top:0;left:.2rem;font-size:.7rem;font-weight:800;color:#1b7f5a;background:rgba(27,127,90,.14);border-radius:99px;padding:1px 8px}
+.es-ar{font-size:2.1rem!important;line-height:1.7;text-align:center!important;margin-top:.9rem}
+.es-ok-ad{font-weight:800;font-size:1rem;color:#1b7f5a}
+.es-an{font-size:.78rem;opacity:.8;line-height:1.3;min-height:2rem;margin-bottom:.2rem}
+.es-ok .es-no{background:#1b7f5a;color:#fff}
+[class*="st-key-esk_"] label p{font-size:.8rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-zh_"] button{min-height:2.6rem;font-weight:700;border-radius:14px}
