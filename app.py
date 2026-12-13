@@ -3183,6 +3183,10 @@ CSS = """
 .kz-d{font-size:.78rem;font-weight:700;color:var(--c)}
 html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stMainBlockContainer"]{overflow-x:hidden!important;max-width:100vw}
 [class*="st-key-zk_kat"],[class*="st-key-zk_kat"] [data-testid="stRadio"]{max-width:100%!important;min-width:0!important;overflow:hidden}
+[class*="st-key-zk_kat"] label{position:relative;overflow:hidden}
+[class*="st-key-zk_kat"] label input{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;opacity:0}
+[class*="st-key-zk_kat"] [role="radiogroup"]{width:100%;margin:0!important;padding-right:0!important;touch-action:pan-x}
+[class*="st-key-zk_kat"] [role="radiogroup"]>label:last-child{margin-right:0!important}
 [class*="st-key-zk_kat"] [role="radiogroup"]{max-width:100%;overscroll-behavior-x:contain}
 [class*="st-key-zk_kat"] [role="radiogroup"]{flex-wrap:nowrap!important;overflow-x:auto;gap:.4rem!important;padding-bottom:.35rem;scrollbar-width:none}
 [class*="st-key-zk_kat"] [role="radiogroup"]::-webkit-scrollbar{display:none}
