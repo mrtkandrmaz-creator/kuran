@@ -3442,7 +3442,9 @@ def _kitap_icerik():
     c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Sayfa {s + 1} / {n}</b><br><small>{sayfalar[s][0]}</small></div>", unsafe_allow_html=True)
     c3.button("Sonraki →", key="kitap_snr", on_click=lambda: ss.update(kitap_s=ss["kitap_s"] + 1), disabled=s == n - 1, use_container_width=True)
     st.markdown(sayfalar[s][1], unsafe_allow_html=True)
-    st.select_slider("Sayfaya git", options=list(range(1, n + 1)), value=s + 1, key="kitap_git", on_change=lambda: ss.update(kitap_s=ss["kitap_git"] - 1))
+    d1, d2 = st.columns(2)
+    d1.button("← Önceki sayfa", key="kitap_onc2", on_click=lambda: ss.update(kitap_s=ss["kitap_s"] - 1), disabled=s == 0, use_container_width=True)
+    d2.button("Sonraki sayfa →", key="kitap_snr2", on_click=lambda: ss.update(kitap_s=ss["kitap_s"] + 1), disabled=s == n - 1, use_container_width=True)
 
 
 # anahtar: (simge, başlık, açıklama, işlev adı). Sıra, kenar çubuğu menüsünün de sırasıdır.
