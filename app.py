@@ -2102,6 +2102,7 @@ def _ey_tamamla(asama_id):
     set_prog(EY_KEY, d)
     ss["ey_sec"] = min(asama_id + 1, len(EY_ASAMALAR) - 1)
     ss["ey_quiz"] = None
+    ss["eb_poz"] = ss.get("eb_poz", 0) + 1
 
 
 def _ey_yeniden():
@@ -2110,6 +2111,7 @@ def _ey_yeniden():
 
 def _ey_sifirla():
     set_prog(EY_KEY, {"tamam": []})
+    st.session_state["eb_poz"] = 0
     st.session_state["ey_sec"] = 0
     st.session_state["ey_quiz"] = None
 
@@ -2129,7 +2131,7 @@ def _ey_quiz(a, tamam):
             if a["id"] not in tamam:
                 st.button("Aşamayı tamamla ve devam et ▶", type="primary", on_click=_ey_tamamla, args=(a["id"],), key=f"ey_ok_{q['n']}")
             elif a["id"] < len(EY_ASAMALAR) - 1:
-                st.button("Sonraki aşamaya geç ▶", on_click=lambda i=a["id"]: ss.update(ey_sec=i + 1, ey_quiz=None), key=f"ey_nx_{q['n']}")
+                st.button("Sonraki aşamaya geç ▶", on_click=lambda i=a["id"]: ss.update(ey_sec=i + 1, ey_quiz=None, eb_poz=ss.get("eb_poz", 0) + 1), key=f"ey_nx_{q['n']}")
         else:
             st.warning(f"{toplam} sorudan {q['dogru']} tanesini bildin. Geçmek için en az {gecme} doğru gerekiyor. Konuyu tekrar okuyup yeniden dene.")
             st.button("Tekrar dene", on_click=_ey_yeniden, key=f"ey_tr_{q['n']}")
@@ -2211,21 +2213,70 @@ def _elifba_yolu():
             st.button("Elifba yolunu baştan başlat", on_click=_ey_sifirla, key="ey_sifirla")
 
 
+# Elifba akışı: kitap sayfaları ve alıştırma aşamaları tek sırada ilerler.
+# ("k", n) = kitap sayfası n, ("a", n) = n. aşamanın anlatımı ve alıştırması
+EB_SIRA = ([("k", 0)] + [("a", i) for i in range(7)]
+           + [("k", 1), ("k", 2), ("k", 3), ("k", 4), ("a", 7), ("k", 5), ("k", 6), ("k", 7), ("a", 8)]
+           + [("k", 8), ("k", 9), ("k", 10), ("a", 10), ("k", 11), ("k", 12), ("k", 13), ("a", 11)]
+           + [("k", 14), ("k", 15), ("k", 16), ("a", 9), ("k", 17), ("k", 18), ("a", 12)]
+           + [("k", 19), ("k", 20), ("k", 21), ("k", 22), ("k", 23), ("a", 13), ("a", 14), ("a", 15), ("k", 24), ("a", 16), ("a", 17)])
+
+
+def _ongun_git(asama: int):
+    st.session_state["ey_sec"] = asama
+    st.session_state["ey_quiz"] = None
+    st.session_state["eb_poz"] = EB_SIRA.index(("a", asama))
+    _git("elifba")
+
+
+def _eb_git(fark: int):
+    ss = st.session_state
+    ss["eb_poz"] = min(max(ss.get("eb_poz", 0) + fark, 0), len(EB_SIRA) - 1)
+
+
+def _eb_gezgin(sayfalar, poz, anahtar):
+    n = len(EB_SIRA)
+    tur, i = EB_SIRA[poz]
+    baslik = sayfalar[i][0] if tur == "k" else f"Alıştırma: {EY_ASAMALAR[i]['ad']}"
+    c1, c2, c3 = st.columns([1, 2, 1])
+    c1.button("← Önceki", key=f"eb_onc_{anahtar}", on_click=_eb_git, args=(-1,), disabled=poz == 0, use_container_width=True)
+    c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Sayfa {poz + 1} / {n}</b><br><small>{baslik}</small></div>", unsafe_allow_html=True)
+    c3.button("Sonraki →", key=f"eb_snr_{anahtar}", on_click=_eb_git, args=(1,), disabled=poz == n - 1, use_container_width=True)
+
+
 def render_elifba():
     st.title("🔤 Elifba")
-    t0, tk, tg, t1, t2, t3 = st.tabs(["🛤️ Elifba Yolu", "📘 Kitap", "🗓️ 10 Gün", "Harfler", "Harekeler", "Serbest alıştırma"])
-    with t0:
-        _elifba_yolu()
-    with tk:
-        _kitap_icerik()
-    with tg:
+    ss = st.session_state
+    sayfalar = kitap_sayfalari()
+    n = len(EB_SIRA)
+    ss["eb_poz"] = min(max(ss.get("eb_poz", 0), 0), n - 1)
+    poz = ss["eb_poz"]
+    tamam = set(_ey_prog().get("tamam", []))
+    st.progress(len(tamam) / len(EY_ASAMALAR), text=f"{len(tamam)}/{len(EY_ASAMALAR)} alıştırma aşaması tamamlandı")
+    with st.expander("🗓️ 10 günlük plan"):
         _ongun_icerik()
-    with t1:
-        _harfler()
-    with t2:
-        _harekeler()
-    with t3:
+    _eb_gezgin(sayfalar, poz, "ust")
+    tur, i = EB_SIRA[poz]
+    if tur == "k":
+        st.markdown(sayfalar[i][1], unsafe_allow_html=True)
+    else:
+        a = EY_ASAMALAR[i]
+        ss["ey_sec"] = i
+        st.subheader(f"{a['id'] + 1}. aşama: {a['ad']}")
+        with st.container(border=True):
+            _ey_ogren(a)
+        st.markdown("#### Alıştırma")
+        _ey_quiz(a, tamam)
+        if len(tamam) == len(EY_ASAMALAR):
+            st.balloons()
+            st.success("Elifba'yı bitirdin, Allah kabul etsin! Şimdi Kur'an Cüzler bölümünde ayetleri okuyabilirsin.")
+            st.button("Kur'an Cüzler'e geç ▶", type="primary", on_click=_git, args=("cuzler",), key="ey_cuz")
+    _eb_gezgin(sayfalar, poz, "alt")
+    with st.expander("Serbest alıştırma"):
         _alistirma()
+    if tamam:
+        with st.expander("İlerlemeyi sıfırla"):
+            st.button("Elifba ilerlemesini baştan başlat", on_click=_ey_sifirla, key="ey_sifirla")
 
 
 # ======================================================================
@@ -3246,12 +3297,6 @@ def render_anliyorum():
     c3.button("Sonraki cüz →", on_click=_anl_ac, args=(n + 1,), disabled=n == 30, key="anl_snr", use_container_width=True)
 
 
-def _ongun_git(asama: int):
-    st.session_state["ey_sec"] = asama
-    st.session_state["ey_quiz"] = None
-    _git("elifba")
-
-
 def _ongun_isaret(anahtar: str):
     kayit = set(get_prog("ongun_gorev", []))
     if st.session_state.get(f"og_{anahtar}"):
@@ -3283,10 +3328,8 @@ def _ongun_icerik():
                 st.markdown(f"{'✅' if a in tamam else '⬜'} {a + 1}. {ad}")
                 if a not in tamam and ilk_acik is None:
                     ilk_acik = a
-            if ilk_acik is not None and (ilk_acik == 0 or (ilk_acik - 1) in tamam):
+            if ilk_acik is not None:
                 st.button(f"Aşamaya git ▶ ({ilk_acik + 1}. {EY_ASAMALAR[ilk_acik]['ad']})", key=f"og_git_{i}", on_click=_ongun_git, args=(ilk_acik,), type="primary")
-            elif ilk_acik is not None:
-                st.caption("Önceki günlerin aşamalarını bitirince açılır.")
             st.markdown("**Günün görevleri**")
             for j, gorev in enumerate(g["gorevler"]):
                 k = f"{i}_{j}"
@@ -3456,27 +3499,9 @@ def kitap_sayfalari():
     return sayfalar
 
 
-def _kitap_icerik():
-    st.caption("Sayfa sayfa ilerle: harfler, yazılışlar, harekeler, cezm, şedde ve alıştırmalar. Düzen Diyanet Elif-Ba kitabının konu sırasını izler; kelimeler bu uygulama için hazırlanmıştır.")
-    sayfalar = kitap_sayfalari()
-    n = len(sayfalar)
-    ss = st.session_state
-    ss.setdefault("kitap_s", 0)
-    ss["kitap_s"] = min(max(ss["kitap_s"], 0), n - 1)
-    s = ss["kitap_s"]
-    c1, c2, c3 = st.columns([1, 2, 1])
-    c1.button("← Önceki", key="kitap_onc", on_click=lambda: ss.update(kitap_s=ss["kitap_s"] - 1), disabled=s == 0, use_container_width=True)
-    c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Sayfa {s + 1} / {n}</b><br><small>{sayfalar[s][0]}</small></div>", unsafe_allow_html=True)
-    c3.button("Sonraki →", key="kitap_snr", on_click=lambda: ss.update(kitap_s=ss["kitap_s"] + 1), disabled=s == n - 1, use_container_width=True)
-    st.markdown(sayfalar[s][1], unsafe_allow_html=True)
-    d1, d2 = st.columns(2)
-    d1.button("← Önceki sayfa", key="kitap_onc2", on_click=lambda: ss.update(kitap_s=ss["kitap_s"] - 1), disabled=s == 0, use_container_width=True)
-    d2.button("Sonraki sayfa →", key="kitap_snr2", on_click=lambda: ss.update(kitap_s=ss["kitap_s"] + 1), disabled=s == n - 1, use_container_width=True)
-
-
 # anahtar: (simge, başlık, açıklama, işlev adı). Sıra, kenar çubuğu menüsünün de sırasıdır.
 KARTLAR = {
-    "elifba": ("🔤", "Elifba", "Elif-Ba kitabı, aşamalar ve 10 günlük plan", "render_elifba"),
+    "elifba": ("🔤", "Elifba", "Kitap, alıştırmalar ve 10 günlük plan", "render_elifba"),
     "cuzler": ("📖", "Kur'an Cüzler", "30 cüz, okunuş, meal ve dinleme", "render_cuzler"),
     "tecvid": ("🎓", "Tecvid Dersleri", "Med, nun sâkin, kalkale ve test", "render_tecvid"),
     "anliyorum": ("💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları, görsel ve özet", "render_anliyorum"),
