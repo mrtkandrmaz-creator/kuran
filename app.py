@@ -2680,6 +2680,16 @@ def render_namaz():
 # ======================================================================
 # modules/esma.py
 # ======================================================================
+def _esma_ac():
+    st.session_state["esma_acik"] = not st.session_state.get("esma_acik", False)
+
+
+def _esma_git(d):
+    ss = st.session_state
+    ss["esma_kart"] = (ss.get("esma_kart", 0) + d) % len(ESMA)
+    ss["esma_acik"] = False
+
+
 def render_esma():
     st.title("✨ Esmâ-ül Hüsnâ")
     st.write("Allah'ın 99 güzel ismini öğrenin, ezberleyin ve kendinizi test edin.")
@@ -2715,24 +2725,13 @@ def render_esma():
         ss.setdefault("esma_kart", 0)
         ss.setdefault("esma_acik", False)
         ar, ok, an = ESMA[ss.esma_kart]
-        with st.container(border=True):
-            st.markdown(f"<div style='text-align:center'>{ss.esma_kart + 1} / {len(ESMA)}</div>", unsafe_allow_html=True)
-            arabic(ar, 4.0, center=True)
-            if ss.esma_acik:
-                st.markdown(f"<h3 style='text-align:center'>{ok}</h3>", unsafe_allow_html=True)
-                st.markdown(f"<div style='text-align:center'>{an}</div>", unsafe_allow_html=True)
-        c1, c2, c3 = st.columns(3)
-        if c1.button("◀ Önceki", use_container_width=True):
-            ss.esma_kart = (ss.esma_kart - 1) % len(ESMA)
-            ss.esma_acik = False
-            st.rerun()
-        if c2.button("Cevabı göster", use_container_width=True):
-            ss.esma_acik = not ss.esma_acik
-            st.rerun()
-        if c3.button("Sonraki ▶", use_container_width=True):
-            ss.esma_kart = (ss.esma_kart + 1) % len(ESMA)
-            ss.esma_acik = False
-            st.rerun()
+        ic = (f'<div class="esk-ok">{ok}</div><div class="esk-an">{an}</div>' if ss.esma_acik else '<div class="esk-ip">👆</div>')
+        with st.container(key="kart_esk"):
+            st.markdown(f'<div class="esk-k"><div class="esk-no">{ss.esma_kart + 1} / {len(ESMA)}</div><div class="ar esk-ar">{ar}</div>{ic}</div>', unsafe_allow_html=True)
+            st.button("Aç / kapat", key="git_esk", on_click=_esma_ac)
+        c1, c2 = st.columns(2)
+        c1.button("◀ Önceki", key="esn_onc", on_click=_esma_git, args=(-1,), use_container_width=True)
+        c2.button("Sonraki ▶", key="esn_snr", on_click=_esma_git, args=(1,), use_container_width=True)
 
     with t3:
         ss = st.session_state
@@ -3478,6 +3477,16 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 [class*="st-key-zk_kat"] label:has(input:checked){background:#1b7f5a;border-color:#1b7f5a}
 [class*="st-key-zk_kat"] label:has(input:checked) p{color:#fff!important}
 [class*="st-key-zk_kat"] label p{font-size:.85rem;font-weight:600;margin:0}
+.st-key-kart_esk{--c:#1b7f5a;min-height:15rem;display:flex;align-items:center;justify-content:center;padding:1.2rem 1rem!important;border-top:4px solid var(--c)!important;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 10%,transparent),rgba(184,150,62,.10))!important;margin-bottom:.6rem}
+.esk-k{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.35rem;width:100%}
+.esk-no{font-size:.75rem;font-weight:800;color:var(--c);opacity:.85}
+.esk-ar{font-size:4.2rem!important;line-height:1.5;text-align:center!important}
+.esk-ok{font-weight:800;font-size:1.25rem;color:var(--c)}
+.esk-an{opacity:.85;font-size:.95rem;line-height:1.4;max-width:26rem}
+.esk-ip{opacity:.35;font-size:1.3rem}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-esn_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-esn_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-esn_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+.st-key-kart_esk [class*="st-key-git_esk"]{position:absolute;inset:0;margin:0;width:100%;height:100%;z-index:5}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-esk_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-esk_"]{background:linear-gradient(165deg,rgba(27,127,90,.10),rgba(184,150,62,.12));border:1px solid rgba(184,150,62,.45);border-radius:18px;padding:.7rem .5rem .35rem;box-shadow:0 2px 8px rgba(0,0,0,.06);margin-bottom:.35rem}
