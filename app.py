@@ -2993,14 +2993,36 @@ def render_medine():
 # ======================================================================
 # modules/dualar.py
 # ======================================================================
+def _dua_ac(i):
+    st.session_state["dua_ac"] = i
+
+
 def render_dualar():
     st.title("🤲 Günlük Dualar")
-    st.write("Günlük hayatta sık okunan dualar. Arapçasını, okunuşunu ve anlamını birlikte öğrenin.")
+    ss = st.session_state
+    ac = ss.get("dua_ac")
+    if ac is not None and 0 <= ac < len(DUALAR):
+        st.button("◀ Tüm dualar", key="dua_geri", on_click=_dua_ac, args=(None,))
+        dua_block(*DUALAR[ac])
+        c1, c2 = st.columns(2)
+        c1.button("◀ Önceki", key="duan_onc", on_click=_dua_ac, args=((ac - 1) % len(DUALAR),), use_container_width=True)
+        c2.button("Sonraki ▶", key="duan_snr", on_click=_dua_ac, args=((ac + 1) % len(DUALAR),), use_container_width=True)
+        return
+    st.write("Günlük hayatta sık okunan dualar. Kartlara dokunarak okunuşunu ve anlamını açın.")
     ara = st.text_input("Ara")
-    for baslik, ar, ok, an in DUALAR:
-        if ara and ara.lower() not in (baslik + ok + an).lower():
-            continue
-        dua_block(baslik, ar, ok, an)
+    liste = [(i, d) for i, d in enumerate(DUALAR) if not ara or ara.lower() in (d[0] + d[2] + d[3]).lower()]
+    if not liste:
+        st.info("Sonuç bulunamadı.")
+    for r in range(0, len(liste), 2):
+        with st.container(key=f"dkrow_{r}"):
+            for kol, (i, (baslik, ar, ok, an)) in zip(st.columns(2), liste[r:r + 2]):
+                with kol:
+                    with st.container(key=f"kart_dk{i}"):
+                        st.markdown(
+                            f'<div class="dk-k"><span class="es-no">{i + 1}</span>'
+                            f'<div class="ar dk-ar">{ar}</div><div class="es-ok-ad">{baslik}</div></div>',
+                            unsafe_allow_html=True)
+                        st.button("Aç", key=f"git_dk{i}", on_click=_dua_ac, args=(i,))
 
 
 # ======================================================================
@@ -3497,6 +3519,13 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 .es-an{font-size:.78rem;opacity:.8;line-height:1.3;min-height:2rem;margin-bottom:.2rem}
 .es-ok .es-no{background:#1b7f5a;color:#fff}
 [class*="st-key-esk_"] label p{font-size:.8rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_dk"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_dk"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_dk"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+[class*="st-key-kart_dk"]{--c:#b8963e;padding:.7rem .5rem!important;border:1px solid rgba(184,150,62,.45)!important;border-radius:18px!important;background:linear-gradient(165deg,rgba(27,127,90,.10),rgba(184,150,62,.12))!important;margin-bottom:.35rem}
+.dk-k{position:relative;text-align:center;padding-top:.2rem}
+.dk-ar{font-size:1.45rem!important;line-height:1.8;text-align:center!important;margin-top:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:5.2rem}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-duan_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-duan_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-duan_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-zh_"] button{min-height:2.6rem;font-weight:700;border-radius:14px}

@@ -97,6 +97,7 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .ec{position:relative;background:linear-gradient(165deg,var(--g2),var(--card));border:1px solid rgba(184,150,62,.5);border-radius:18px;padding:14px 8px 12px;text-align:center;box-shadow:var(--sh);min-width:0}
 .ec b{color:var(--g);font-size:1.02rem}
 .ec .mut{font-size:.78rem;line-height:1.3;margin-top:2px}
+.ec.dk{font:inherit;color:inherit;cursor:pointer;width:100%}.dk .ar{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:4.2rem}
 .eno{position:absolute;top:8px;left:10px;font-size:.72rem;font-weight:800;color:var(--g);background:var(--g2);border-radius:99px;padding:1px 8px}
 .ec .ar{margin-top:10px;font-size:calc(var(--az) * 1.9rem);line-height:1.5}
 .dua{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:14px 0;overflow:hidden;box-shadow:var(--sh)}
@@ -468,7 +469,23 @@ function kible(i) {
 }
 /* ---------- Dualar / Umre ---------- */
 function duaListe(l) { return '<div class="mut">' + l.length + " dua</div>" + l.map(function (x) { return '<article class="dua"><div class="dt">' + esc(x[0]) + '</div><div class="ap">' + ar(x[1], 1.8, "c") + '</div><div class="dc"><div class="lb">Okunuşu</div><p>' + esc(x[2]) + '</p><div class="lb">Anlamı</div><p class="mut">' + esc(x[3]) + "</p></div></article>"; }).join(""); }
-function dualar() { bas.textContent = "Günlük dualar"; el(geri() + duaListe(V.dualar)); }
+var dac = -1;
+function dualar() {
+  bas.textContent = "Günlük dualar";
+  if (dac >= 0) {
+    el('<button class="btn alt" onclick="dac=-1;dualar()">◀ Tüm dualar</button>' + duaKart(V.dualar[dac]) + '<div style="display:flex;gap:8px"><button class="btn alt" style="flex:1" onclick="dac=(dac+V.dualar.length-1)%V.dualar.length;dualar()">◀ Önceki</button><button class="btn alt" style="flex:1" onclick="dac=(dac+1)%V.dualar.length;dualar()">Sonraki ▶</button></div>');
+    return;
+  }
+  el(geri() + '<div class="mut">Kartlara dokunarak okunuşunu ve anlamını açın.</div><input class="srch" id="da" type="search" placeholder="Dua ara" oninput="duaAra(this.value)"><div class="eg" id="dl"></div>');
+  duaAra("");
+}
+function duaAra(q) {
+  q = q.toLocaleLowerCase("tr").trim();
+  var h = V.dualar.map(function (x, i) { return [x, i]; }).filter(function (p) { return !q || (p[0][0] + p[0][2] + p[0][3]).toLocaleLowerCase("tr").indexOf(q) >= 0; }).map(function (p) {
+    return '<button class="ec dk" onclick="dac=' + p[1] + ';dualar()"><span class="eno">' + (p[1] + 1) + "</span>" + ar(p[0][1], 1.3, "c") + "<div><b>" + esc(p[0][0]) + "</b></div></button>";
+  }).join("");
+  document.getElementById("dl").innerHTML = h || '<div class="msg">Sonuç bulunamadı.</div>';
+}
 function umre() {
   bas.textContent = "Umre";
   el(geri() + '<div class="grid"><button class="kart" onclick="tavaf()"><i>🕋</i><b>Tavaf duaları</b></button><button class="kart" onclick="say()"><i>🚶</i><b>Sa\'y duaları</b></button><button class="kart" onclick="kontrolListe()"><i>🧳</i><b>Hazırlık listesi</b></button></div>');
