@@ -7,6 +7,7 @@ import copy
 import json
 import random
 import re
+import threading
 import time
 from datetime import date, datetime, timedelta
 from math import asin, atan2, cos, degrees, radians, sin, sqrt
@@ -153,6 +154,40 @@ def kaydet_bulut() -> bool:
         return False
 
 
+_ARKA = {"calisiyor": False, "sonuc": None}
+
+
+def _arka_yaz(c, profil, veri, sha):
+    """GitHub yazımı ayrı iş parçacığında yapılır, böylece dokunuşlar beklemez."""
+    try:
+        _ARKA["sonuc"] = ("ok", profil, _gh_yaz(c, profil, veri, sha), time.time())
+    except Exception as e:
+        _ARKA["sonuc"] = ("hata", profil, str(e)[:150], time.time())
+    finally:
+        _ARKA["calisiyor"] = False
+
+
+def kaydet_bulut_arka() -> None:
+    """kaydet_bulut'un engellemeyen sürümü: yazımı arka planda başlatır (zikir sayımı gibi sık değişen veriler için)."""
+    ss = st.session_state
+    sonuc = _ARKA.get("sonuc")
+    if sonuc and sonuc[1] == ss.get("_prog_profil"):
+        _ARKA["sonuc"] = None
+        if sonuc[0] == "ok":
+            ss["_prog_sha"] = sonuc[2]
+            ss["_prog_yaz_hata"] = ""
+        else:
+            ss["_prog_kirli"] = True
+            ss["_prog_yaz_hata"] = sonuc[2]
+    c = _gh()
+    if not c or ss.get("_prog_durum") != "bulut" or not ss.get("_prog_kirli") or _ARKA["calisiyor"]:
+        return
+    _ARKA["calisiyor"] = True
+    ss["_prog_kirli"] = False
+    ss["_prog_son"] = time.time()
+    threading.Thread(target=_arka_yaz, args=(c, ss["_prog_profil"], copy.deepcopy(ss["_prog"]), ss.get("_prog_sha")), daemon=True).start()
+
+
 def get_prog(key: str, default=None):
     return copy.deepcopy(_yukle().get(key, default))
 
@@ -166,7 +201,9 @@ def set_prog(key: str, value) -> None:
     except Exception:
         pass
     ss["_prog_kirli"] = True
-    if key == "zikir" and time.time() - ss.get("_prog_son", 0) < GH_ARALIK:
+    if key == "zikir":
+        if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
+            kaydet_bulut_arka()
         return
     kaydet_bulut()
 
@@ -3983,7 +4020,7 @@ def main(islevler: dict):
         kayit_paneli()
         _uygulama_adi()
     if st.session_state.get("_prog_kirli") and time.time() - st.session_state.get("_prog_son", 0) > GH_ARALIK:
-        kaydet_bulut()
+        kaydet_bulut_arka()
 
     sayfa = st.session_state.sayfa
     if sayfa == "ana":
