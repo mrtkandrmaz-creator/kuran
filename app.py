@@ -3786,13 +3786,23 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 # ======================================================================
 # Tavaf / Sa'y şavt takibi, Namaz Tesbihatı, Kıssalar, Kur'an'ı Anlıyorum
 # ======================================================================
-def anliyorum_gorsel(n: int, emojiler: str, baslik: str) -> str:
-    """Cüzün konusuna uygun, düz çizimli SVG sahne (anliyorum_sahne.py)."""
+def _anl_modul():
     import importlib.util
     spec = importlib.util.spec_from_file_location("anliyorum_sahne", Path(__file__).parent / "anliyorum_sahne.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.sahne_svg(n, baslik)
+    return mod
+
+
+def anliyorum_gorsel(n: int, emojiler: str, baslik: str) -> str:
+    """Cüzün konusuna uygun, düz çizimli SVG sahne (anliyorum_sahne.py)."""
+    return _anl_modul().sahne_svg(n, baslik)
+
+
+def anliyorum_sayfa(n: int) -> str:
+    """Çocuklar için tam sayfa resimli cüz sayfası (yazılar resmin içinde)."""
+    no, kapsam, baslik, emo, konular, mesaj, ayet, dusun = d.ANLIYORUM[n - 1]
+    return _anl_modul().sayfa_html(n, baslik, kapsam, f"{CUZLER[n - 1][1]} {CUZLER[n - 1][3]}. ayet", mesaj, konular, ayet, dusun, emo)
 
 
 def _savt_paneli(anahtar: str, savtlar: list, dualar: list, yol: bool):
@@ -3893,16 +3903,7 @@ def render_anliyorum():
 
     no, kapsam, baslik, emo, konular, mesaj, ayet, dusun = d.ANLIYORUM[n - 1]
     _, sure_ad, _, ayet_no = CUZLER[n - 1]
-    st.markdown(anliyorum_gorsel(n, emo, baslik), unsafe_allow_html=True)
-    st.markdown(f"### {n}. Cüz · {baslik}")
-    st.caption(f"Kapsam: {kapsam} · {n}. cüz {sure_ad} sûresi {ayet_no}. ayetle başlar.")
-    st.success(mesaj)
-    st.markdown("**Bu cüzde neler var?**")
-    for k in konular:
-        st.markdown(f"- {k}")
-    st.markdown("**Öne çıkan ayet**")
-    st.markdown(f"> {ayet}")
-    st.info(f"🤔 Düşün: {dusun}")
+    st.markdown(anliyorum_sayfa(n), unsafe_allow_html=True)
 
     isaretli = st.checkbox("Bu cüzü anladım", value=n in anladim, key=f"anl_ok_{n}")
     if isaretli != (n in anladim):

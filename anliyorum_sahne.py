@@ -124,3 +124,36 @@ def sahne_svg(n, baslik):
             f'<defs><linearGradient id="sk{n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ust}"/><stop offset="1" stop-color="{alt}"/></linearGradient></defs>'
             f'<rect width="540" height="200" fill="url(#sk{n})"/>{f()}'
             f'<rect x="12" y="12" width="40" height="28" rx="14" fill="#000" opacity=".45"/><text x="32" y="32" font-size="16" font-weight="800" fill="#fff" text-anchor="middle" font-family="system-ui,sans-serif">{n}</text></svg>')
+
+
+def sayfa_html(n, baslik, kapsam, bas, mesaj, konular, ayet, dusun, emo=""):
+    """Çocuklar için tam sayfa resimli cüz sayfası: yazılar resmin (gökyüzü zemininin) içindedir."""
+    from html import escape as e
+    ust, alt, _ = _s(n)
+    rozet = ["🌈", "⭐", "🌿", "🕊️", "🌙", "🍀"]
+    li = "".join(f'<li><span>{rozet[i % 6]}</span>{e(k)}</li>' for i, k in enumerate(konular))
+    css = (
+        "<style>.ak{border-radius:22px;overflow:hidden;position:relative;font-family:system-ui,sans-serif;color:#1d2a3a;padding-bottom:0}"
+        ".ak svg{display:block;width:100%;height:auto;border-radius:0}"
+        ".ak-b{padding:0 14px;margin-top:10px;position:relative}"
+        ".ak-t{margin:0 0 8px;padding:12px 14px;border-radius:20px;background:rgba(255,255,255,.93);box-shadow:0 4px 14px rgba(0,0,0,.15);font-size:1.45rem;line-height:1.2;font-weight:900;text-align:center;color:#1b5e3f}"
+        ".ak-k{width:fit-content;margin:0 auto 10px;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.9);text-align:center;font-size:.8rem;font-weight:700;color:#35506b}"
+        ".ak-m{background:#fff8d6;border:3px solid #f6c445;border-radius:22px;padding:12px 14px;font-weight:800;font-size:1.12rem;line-height:1.4;text-align:center;margin-bottom:12px;box-shadow:0 3px 10px rgba(0,0,0,.12)}"
+        ".ak-h{display:inline-block;background:#1b7f5a;color:#fff;font-weight:900;border-radius:99px;padding:5px 14px;margin:6px 0 8px;font-size:.95rem;box-shadow:0 2px 6px rgba(0,0,0,.18)}"
+        ".ak ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-direction:column;gap:8px}"
+        ".ak li{background:rgba(255,255,255,.93);border-radius:18px;padding:10px 12px;display:flex;gap:10px;align-items:flex-start;font-size:1.02rem;line-height:1.35;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.1)}"
+        ".ak li span{font-size:1.3rem;line-height:1}"
+        ".ak-a{background:#e9f7ef;border:3px dashed #2f9e6b;border-radius:20px;padding:12px 14px;font-size:1.05rem;line-height:1.5;font-weight:600;margin-bottom:10px}"
+        ".ak-d{background:#e7f0ff;border:3px solid #6fa8ff;border-radius:22px 22px 22px 4px;padding:12px 14px;font-weight:800;font-size:1.05rem;line-height:1.4}"
+        ".ak-d small{display:block;opacity:.7;font-weight:700;margin-bottom:2px}</style>"
+    )
+    return (
+        f'{css}<div class="ak" style="background:linear-gradient({ust} 0%,{alt} 420px,{alt} 100%)">{sahne_svg(n, baslik)}'
+        f'<div class="ak-b"><h2 class="ak-t">{n}. Cüz<br>{e(baslik)} {emo[:2]}</h2>'
+        f'<div class="ak-k">{e(kapsam)} · {e(bas)} ile başlar</div>'
+        f'<div class="ak-m">💡 {e(mesaj)}</div>'
+        f'<div class="ak-h">Bu cüzde neler var?</div><ul>{li}</ul>'
+        f'<div class="ak-h">📖 Öne çıkan ayet</div><div class="ak-a">{e(ayet)}</div>'
+        f'<div class="ak-d"><small>🤔 Düşün</small>{e(dusun)}</div></div>'
+        '<svg viewBox="0 0 540 70" preserveAspectRatio="none" style="margin-top:14px;height:56px"><path d="M0 30Q90 0 190 22T380 18T540 6V70H0Z" fill="#000" opacity=".12"/><path d="M0 46Q130 18 270 42T540 34V70H0Z" fill="#000" opacity=".16"/></svg></div>'
+    )

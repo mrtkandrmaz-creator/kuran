@@ -577,9 +577,7 @@ function anliyorum() {
 }
 function anCuz(n) {
   var c = V.anliyorum[n - 1]; bas.textContent = n + ". Cüz";
-  var h = geri("anliyorum()") + '<div class="bn">' + c.svg + "</div><h3>" + esc(c.baslik) + '</h3><div class="mut">Kapsam: ' + esc(c.kapsam) + " · " + esc(c.bas) + " ile başlar</div>" +
-    '<div class="nt2"><b>' + esc(c.mesaj) + "</b></div><b>Bu cüzde neler var?</b><ul>" + c.konular.map(function (k) { return "<li>" + esc(k) + "</li>"; }).join("") + "</ul>" +
-    "<b>Öne çıkan ayet</b><blockquote>" + esc(c.ayet) + '</blockquote><div class="nt2">🤔 Düşün: ' + esc(c.dusun) + "</div>" +
+  var h = geri("anliyorum()") + c.html +
     '<label class="chk' + (P.an.indexOf(n) >= 0 ? " done" : "") + '"><input type="checkbox" ' + (P.an.indexOf(n) >= 0 ? "checked" : "") + ' onchange="anDeg(' + n + ',this)"><span>Bu cüzü anladım</span></label>' +
     '<div class="tb"><button ' + (n === 1 ? "disabled" : "") + ' onclick="anCuz(' + (n - 1) + ')">← Önceki</button><button onclick="anliyorum()">Liste</button><button ' + (n === 30 ? "disabled" : "") + ' onclick="anCuz(' + (n + 1) + ')">Sonraki →</button></div>';
   el(h);
