@@ -201,7 +201,7 @@ def set_prog(key: str, value) -> None:
     except Exception:
         pass
     ss["_prog_kirli"] = True
-    if key == "zikir":
+    if key in ("zikir", "hatim_ilerleme"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
         return
@@ -2759,11 +2759,11 @@ def _cuz_detay(no):
 _AR_RAKAM = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
 
 
-def _cuz_sec(no):
+def _cuz_sec(no, sf=0):
     ss = st.session_state
     no = min(max(no, 1), 30)
     ss["cuz_sec"] = f"{no}. Cüz — {CUZLER[no - 1][1]}"
-    ss["cuz_sf"] = 0
+    ss["cuz_sf"] = sf
     set_prog("cuz_son", no)
 
 
@@ -2809,6 +2809,10 @@ def _cuz_oku(no):
     n = len(sayfalar)
     ss["cuz_sf"] = min(max(ss.get("cuz_sf", 0), 0), n - 1)
     sf = ss["cuz_sf"]
+    il = dict(get_prog("hatim_ilerleme", {}))
+    if sf + 1 > int(il.get(str(no), 0)):
+        il[str(no)] = sf + 1
+        set_prog("hatim_ilerleme", il)
     boyut = st.session_state.get("cuz_boy", 2.2)
     okunus_ac = st.session_state.get("cuz_ok", False)
 
@@ -3466,24 +3470,76 @@ def render_kible():
 # ======================================================================
 # modules/hatim.py
 # ======================================================================
+def _hatim_oran(no, okunan, ilerleme):
+    if no in okunan:
+        return 1.0
+    toplam = len(_cuz_sayfalari(no))
+    return min(int(ilerleme.get(str(no), 0)), toplam) / toplam if toplam else 0.0
+
+
+def _hatim_ac(no):
+    st.session_state["hatim_ac"] = no
+
+
+def _hatim_oku(no):
+    _cuz_sec(no, sf=int(get_prog("hatim_ilerleme", {}).get(str(no), 0)))
+    st.session_state["cuz_mod"] = "📖 Oku"
+    _git("cuzler")
+
+
+def _hatim_bitir(no):
+    okunan = set(get_prog("hatim", []))
+    okunan.add(no)
+    set_prog("hatim", sorted(okunan))
+
+
+def _hatim_sifirla_cuz(no):
+    okunan = set(get_prog("hatim", []))
+    okunan.discard(no)
+    set_prog("hatim", sorted(okunan))
+    il = dict(get_prog("hatim_ilerleme", {}))
+    il.pop(str(no), None)
+    set_prog("hatim_ilerleme", il)
+
+
 def render_hatim():
     st.title("✅ Hatim Takibi")
-    st.write("Okuduğunuz cüzleri işaretleyin, hatim ilerlemenizi görün.")
+    ss = st.session_state
     okunan = set(get_prog("hatim", []))
-    yeni = set()
-    for i in range(0, 30, 6):
-        cols = st.columns(6)
-        for col, (no, ad, _, ay) in zip(cols, CUZLER[i:i + 6]):
-            with col:
-                if st.checkbox(f"{no}. Cüz", value=no in okunan, key=f"hatim_{no}", help=f"{ad} {ay}"):
-                    yeni.add(no)
-    if yeni != okunan:
-        set_prog("hatim", sorted(yeni))
-    st.progress(len(yeni) / 30, text=f"{len(yeni)}/30 cüz okundu")
-    if len(yeni) == 30:
+    il = get_prog("hatim_ilerleme", {})
+    oranlar = {no: _hatim_oran(no, okunan, il) for no, *_ in CUZLER}
+    tam = sum(oranlar.values())
+    ac = ss.get("hatim_ac")
+
+    if ac in oranlar:
+        no, ad, _, ay = CUZLER[ac - 1]
+        toplam = len(_cuz_sayfalari(no))
+        st.button("◀ Tüm cüzler", key="hm_geri", on_click=_hatim_ac, args=(None,))
+        st.subheader(f"{no}. Cüz · {ad}")
+        yuzde = round(oranlar[no] * 100)
+        st.markdown(f'<div class="hm-buyuk" style="--o:{yuzde}%"><b>{no}</b><span>%{yuzde}</span></div>', unsafe_allow_html=True)
+        st.caption(f"{ad} Sûresi {ay}. ayetle başlar · {toplam} sayfa")
+        st.button("📖 Okumaya devam et" if il.get(str(no)) and no not in okunan else "📖 Oku", key="hm_oku", type="primary", on_click=_hatim_oku, args=(no,), use_container_width=True)
+        c1, c2 = st.columns(2)
+        c1.button("✓ Cüzü bitirdim", key="hm_bitir", on_click=_hatim_bitir, args=(no,), disabled=no in okunan, use_container_width=True)
+        c2.button("Sıfırla", key="hm_sifirla", on_click=_hatim_sifirla_cuz, args=(no,), use_container_width=True)
+        return
+
+    st.write("Her cüzün karesi, okudukça içi dolar. Cüz okuma ekranında sayfaları çevirdikçe ilerleme kendiliğinden işlenir.")
+    st.progress(min(tam / 30, 1.0), text=f"Hatim: %{round(tam / 30 * 100)} · {len(okunan)}/30 cüz tamamlandı")
+    for i in range(0, 30, 5):
+        with st.container(key=f"hmrow_{i}"):
+            for kol, (no, ad, _, ay) in zip(st.columns(5), CUZLER[i:i + 5]):
+                with kol:
+                    yuzde = round(oranlar[no] * 100)
+                    with st.container(key=f"kart_hm{no}"):
+                        st.markdown(f'<div class="hm-k{" hm-ok" if no in okunan else ""}" style="--o:{yuzde}%"><b>{no}</b><small>{"✓" if no in okunan else f"%{yuzde}"}</small></div>', unsafe_allow_html=True)
+                        st.button(f"{no}", key=f"git_hm{no}", on_click=_hatim_ac, args=(no,))
+    if len(okunan) == 30:
         st.success("Hatmi tamamladınız, Allah kabul etsin! 🤲")
         if st.button("Yeni hatim başlat"):
             set_prog("hatim", [])
+            set_prog("hatim_ilerleme", {})
             st.rerun()
 
 
@@ -3831,6 +3887,14 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 [data-testid="stHorizontalBlock"]:has([class*="st-key-kart_sr"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_sr"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-kart_sr"]{--c:#b8963e;padding:.7rem .5rem!important;border:1px solid rgba(184,150,62,.45)!important;border-radius:18px!important;background:linear-gradient(165deg,rgba(27,127,90,.10),rgba(184,150,62,.12))!important;margin-bottom:.35rem}
 .sr-ar{font-size:2rem!important;line-height:1.7;text-align:center!important;margin-top:.9rem}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_hm"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.4rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_hm"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_hm"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+[class*="st-key-kart_hm"]{--c:#1b7f5a;padding:0!important;border:1.5px solid rgba(27,127,90,.55)!important;border-radius:14px!important;background:rgba(128,128,128,.08)!important;overflow:hidden;min-height:0;margin-bottom:.3rem}
+.hm-k{position:relative;height:3.6rem;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(27,127,90,.78) var(--o),transparent var(--o))}
+.hm-k b{font-size:1.15rem;line-height:1}.hm-k small{font-size:.66rem;font-weight:700;opacity:.85}
+.hm-ok{background:#1b7f5a;color:#fff}
+.hm-buyuk{position:relative;margin:.4rem auto 1rem;width:9rem;height:9rem;border-radius:26px;border:3px solid #1b7f5a;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(27,127,90,.8) var(--o),rgba(128,128,128,.08) var(--o))}
+.hm-buyuk b{font-size:2.6rem;line-height:1}.hm-buyuk span{font-weight:800}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-zh_"] button{min-height:2.6rem;font-weight:700;border-radius:14px}

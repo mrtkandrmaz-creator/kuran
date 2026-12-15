@@ -98,6 +98,11 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .cz-sure small{font-weight:600;opacity:.8;font-size:.8rem}
 .cz-bes{text-align:center;font-size:.9em;margin-bottom:.3rem}
 .cz-no{color:#b8963e;font-size:.8em;white-space:nowrap}
+.hmg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
+.hmk{height:3.8rem;border-radius:14px;border:1.5px solid rgba(27,127,90,.55);background:linear-gradient(to top,rgba(27,127,90,.78) var(--o),var(--card) var(--o));color:var(--fg);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.hmk b{font-size:1.15rem;line-height:1}.hmk small{font-size:.66rem;font-weight:700}.hmk.ok{background:#1b7f5a;color:#fff}
+.hmb{margin:10px auto 14px;width:9rem;height:9rem;border-radius:26px;border:3px solid #1b7f5a;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(to top,rgba(27,127,90,.8) var(--o),var(--card) var(--o))}
+.hmb b{font-size:2.6rem;line-height:1}.hmb span{font-weight:800}
 .eg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ec{position:relative;background:linear-gradient(165deg,var(--g2),var(--card));border:1px solid rgba(184,150,62,.5);border-radius:18px;padding:14px 8px 12px;text-align:center;box-shadow:var(--sh);min-width:0}
 .ec b{color:var(--g);font-size:1.02rem}
@@ -189,6 +194,7 @@ var KARTLAR = [
   ["✨", "Esma-ül Hüsna", "99 isim", "esma()", "#b8860b"],
   ["📿", "Zikirmatik", "Sayaç ve zikirler", "zBas()", "#7a4fb3"],
   ["📖", "Kur'an-ı Kerîm", "30 cüz, internetsiz oku", "kuran()", "#0f6b4c"],
+  ["✅", "Hatim Takibi", "Her cüzün içi okudukça dolar", "hatim()", "#1b7f5a"],
   ["🤲", "Günlük dualar", "Gün içinde okunacaklar", "dualar()", "#2b70c9"],
   ["⬇️", "İndirilenler", "Namaz sûreleri, Yâsîn, Fetih", "indirilenler()", "#c2410c"],
   ["🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "tesbihat()", "#2b70c9"],
@@ -418,7 +424,7 @@ function kuran() {
   }
   if (!kCuz) { kCuz = P.kc || 1; kSf = P.ks || 0; }
   var sy = kuranSayfalar(kCuz); kSf = Math.min(Math.max(kSf, 0), sy.length - 1);
-  P.kc = kCuz; P.ks = kSf; kaydet();
+  P.kc = kCuz; P.ks = kSf; P.hi = P.hi || {}; if (kSf + 1 > (P.hi[kCuz] || 0)) P.hi[kCuz] = kSf + 1; kaydet();
   var h = geri() + '<select class="srch" id="kcz" onchange="kuranCuz(+this.value)">' + CUZ.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === kCuz ? " selected" : "") + ">" + c[0] + ". Cüz — " + c[1] + "</option>"; }).join("") + "</select>";
   var pg = '<div class="pg"><button ' + (kSf === 0 ? "disabled" : "") + ' onclick="kuranSf(-1)">← Önceki</button><b>Sayfa ' + (kSf + 1) + " / " + sy.length + '</b><button ' + (kSf === sy.length - 1 ? "disabled" : "") + ' onclick="kuranSf(1)">Sonraki →</button></div>';
   var m = "";
@@ -433,6 +439,30 @@ function kuran() {
 }
 function kuranCuz(n) { kCuz = n; kSf = 0; kuran(); scrollTo(0, 0); }
 function kuranSf(d) { kSf += d; kuran(); scrollTo(0, 0); }
+/* ---------- Hatim takibi ---------- */
+function hOran(n) {
+  P.hd = P.hd || []; P.hi = P.hi || {};
+  if (P.hd.indexOf(n) >= 0) return 1;
+  if (!KQ) return Math.min(P.hi[n] || 0, 40) / 40;
+  var t = kuranSayfalar(n).length; return Math.min(P.hi[n] || 0, t) / t;
+}
+var hAc = 0;
+function hatim() {
+  bas.textContent = "Hatim Takibi";
+  if (!KQ) { fetch("kuran.json").then(function (r) { return r.json(); }).then(function (j) { KQ = j; hatim(); }).catch(function () { KQ = null; el(geri() + '<div class="msg">Kur\'an metni yüklenemedi. Uygulamayı bir kez internetle açıp yenileyin.</div>'); }); el(geri() + '<div class="mut">Yükleniyor...</div>'); return; }
+  P.hd = P.hd || [];
+  if (hAc) {
+    var n = hAc, o = Math.round(100 * hOran(n)), done = P.hd.indexOf(n) >= 0;
+    el(geri() + '<button class="btn alt" onclick="hAc=0;hatim()">◀ Tüm cüzler</button><h3>' + n + ". Cüz · " + esc(CUZ[n - 1][1]) + '</h3><div class="hmb" style="--o:' + o + '%"><b>' + n + "</b><span>%" + o + '</span></div><p><button class="btn act" onclick="hOku(' + n + ')">📖 ' + (P.hi && P.hi[n] && !done ? "Okumaya devam et" : "Oku") + '</button></p><p><button class="btn" ' + (done ? "disabled" : "") + ' onclick="hBitir(' + n + ')">✓ Cüzü bitirdim</button> <button class="btn alt" onclick="hSifir(' + n + ')">Sıfırla</button></p>');
+    return;
+  }
+  var tam = 0, h = "";
+  for (var i = 1; i <= 30; i++) { var r = hOran(i), d = P.hd.indexOf(i) >= 0; tam += r; h += '<button class="hmk' + (d ? " ok" : "") + '" style="--o:' + Math.round(100 * r) + '%" onclick="hAc=' + i + ';hatim()"><b>' + i + "</b><small>" + (d ? "✓" : "%" + Math.round(100 * r)) + "</small></button>"; }
+  el(geri() + '<div class="mut">Her cüzün karesi okudukça dolar. Cüz okuma ekranında sayfa çevirdikçe ilerleme kendiliğinden işlenir.</div><div class="bar"><div style="width:' + (100 * tam / 30) + '%"></div></div><div class="mut">Hatim: %' + Math.round(100 * tam / 30) + " · " + P.hd.length + '/30 cüz tamamlandı</div><div class="hmg">' + h + "</div>");
+}
+function hOku(n) { kCuz = n; kSf = Math.max(((P.hi && P.hi[n]) || 1) - 1, 0); kuran(); }
+function hBitir(n) { P.hd = P.hd || []; if (P.hd.indexOf(n) < 0) P.hd.push(n); kaydet(); hatim(); }
+function hSifir(n) { P.hd = (P.hd || []).filter(function (x) { return x !== n; }); if (P.hi) delete P.hi[n]; kaydet(); hatim(); }
 /* ---------- Zikir ---------- */
 var RC = 2 * Math.PI * 52;
 function bugunStr() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }
