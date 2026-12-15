@@ -3800,9 +3800,19 @@ def anliyorum_gorsel(n: int, emojiler: str, baslik: str) -> str:
 
 
 def anliyorum_sayfa(n: int) -> str:
-    """Çocuklar için tam sayfa resimli cüz sayfası (yazılar resmin içinde)."""
+    """Çocuk kitabı tarzı resimli cüz sayfası (yazılar resmin içinde)."""
     no, kapsam, baslik, emo, konular, mesaj, ayet, dusun = d.ANLIYORUM[n - 1]
-    return _anl_modul().sayfa_html(n, baslik, kapsam, f"{CUZLER[n - 1][1]} {CUZLER[n - 1][3]}. ayet", mesaj, konular, ayet, dusun, emo)
+    k = _kuran_metni()
+    bas = (CUZLER[n - 1][2], CUZLER[n - 1][3])
+    bit = (CUZLER[n][2], CUZLER[n][3]) if n < 30 else (115, 1)
+    say = med = 0
+    for sn in range(1, 115):
+        for an in range(1, len(k["ay"][sn - 1]) + 1):
+            if bas <= (sn, an) < bit:
+                say += 1
+                med += k["tp"][sn - 1] == "m"
+    vahiy = "MEDİNE" if med > say * 0.6 else "MEKKE" if med < say * 0.4 else "MEKKE VE MEDİNE"
+    return _anl_modul().sayfa_html(n, baslik, kapsam, f"{CUZLER[n - 1][1]} {CUZLER[n - 1][3]}. ayet", mesaj, konular, ayet, dusun, emo, say, vahiy)
 
 
 def _savt_paneli(anahtar: str, savtlar: list, dualar: list, yol: bool):
