@@ -3297,15 +3297,36 @@ def render_dualar():
 # ======================================================================
 # modules/sureler.py
 # ======================================================================
+def _sure_ac(no):
+    st.session_state["sure_ac"] = no
+
+
 def render_sureler():
     st.title("🌙 Kısa Sûreler")
-    st.write("Namazda okunan ve ezberlenen sûreleri meal ve sesle öğrenin. Ayetleri tek tek dinleyip tekrar edin.")
+    ss = st.session_state
+    no = ss.get("sure_ac")
+    ezber = set(get_prog("ezber", []))
+    if no not in KISA_SURELER:
+        st.write("Namazda okunan ve ezberlenen sûreleri meal ve sesle öğrenin. Bir karta dokunarak sûreyi açın.")
+        st.progress(len(ezber) / len(KISA_SURELER), text=f"Ezberlenen sûre: {len(ezber)}/{len(KISA_SURELER)}")
+        k = _kuran_metni()
+        liste = list(KISA_SURELER.items())
+        for r in range(0, len(liste), 2):
+            with st.container(key=f"srrow_{r}"):
+                for kol, (sn, ad) in zip(st.columns(2), liste[r:r + 2]):
+                    with kol:
+                        with st.container(key=f"kart_sr{sn}"):
+                            tik = " es-ok" if sn in ezber else ""
+                            st.markdown(
+                                f'<div class="dk-k{tik}"><span class="es-no">{sn}</span>'
+                                f'<div class="ar sr-ar">{k["ad"][sn - 1]}</div><div class="es-ok-ad">{ad}{" ✓" if sn in ezber else ""}</div>'
+                                f'<div class="es-an">{len(k["ay"][sn - 1])} ayet</div></div>',
+                                unsafe_allow_html=True)
+                            st.button("Aç", key=f"git_sr{sn}", on_click=_sure_ac, args=(sn,))
+        return
 
-    secenekler = [f"{ad} ({no})" for no, ad in KISA_SURELER.items()]
-    numaralar = list(KISA_SURELER.keys())
-    secim = st.selectbox("Sûre seçin", secenekler)
-    no = numaralar[secenekler.index(secim)]
-
+    st.button("◀ Tüm sûreler", key="sure_geri", on_click=_sure_ac, args=(None,))
+    st.subheader(f"{KISA_SURELER[no]} Sûresi ({no})")
     ezber = set(get_prog("ezber", []))
     ezberlendi = st.checkbox("Ezberledim", value=no in ezber, key=f"ezber_{no}")
     if ezberlendi and no not in ezber:
@@ -3317,18 +3338,21 @@ def render_sureler():
     st.progress(len(ezber) / len(KISA_SURELER), text=f"Ezberlenen sûre: {len(ezber)}/{len(KISA_SURELER)}")
 
     kari = kari_sec()
+    k = _kuran_metni()
+    g = sum(len(k["ay"][i]) for i in range(no - 1))
+    ar, ses = [], []
+    for an, metin in enumerate(k["ay"][no - 1], 1):
+        tam = BESMELE + " " + metin if an == 1 and no not in (1, 9) else metin
+        ar.append({"text": tam, "numberInSurah": an, "surah": {"number": no, "englishName": k["tr"][no - 1]}})
+        ses.append({"audio": f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g + an}.mp3"})
+    meal = {}
     try:
-        with st.spinner("Sûre yükleniyor..."):
-            veri = ayet_yukle(f"/surah/{no}", kari)
-        ar, tr, ses = (v["ayahs"] for v in veri)
-        sure = veri[0]
+        for x in api_get(f"/surah/{no}/tr.diyanet")["data"]["ayahs"]:
+            meal[x["numberInSurah"]] = x["text"]
     except Exception:
-        st.error("Sûre yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.")
-        return
+        st.caption("Meal şu an alınamadı (meal için internet gerekir). Arapça, okunuş ve ses açık.")
+    tr = [{"text": meal.get(a["numberInSurah"], "")} for a in ar]
 
-    # sure bilgisini ayetlere ekle (ortak fonksiyon için)
-    for a in ar:
-        a["surah"] = {"number": sure["number"], "englishName": sure["englishName"]}
     ayet_listesi(ar, tr, ses, sayfa_boyutu=8, key=f"sure{no}")
 
 
@@ -3802,6 +3826,10 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 .cz-no{color:#b8963e;font-size:.8em;white-space:nowrap}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_sr"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_sr"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_sr"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+[class*="st-key-kart_sr"]{--c:#b8963e;padding:.7rem .5rem!important;border:1px solid rgba(184,150,62,.45)!important;border-radius:18px!important;background:linear-gradient(165deg,rgba(27,127,90,.10),rgba(184,150,62,.12))!important;margin-bottom:.35rem}
+.sr-ar{font-size:2rem!important;line-height:1.7;text-align:center!important;margin-top:.9rem}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-zh_"] button{min-height:2.6rem;font-weight:700;border-radius:14px}
