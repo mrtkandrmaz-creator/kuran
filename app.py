@@ -2647,17 +2647,13 @@ def _eb_sayi(tamam):
 
 # Elifba akışı: kitap sayfaları ve alıştırma aşamaları tek sırada ilerler.
 # ("k", n) = kitap sayfası n, ("a", n) = n. aşamanın anlatımı ve alıştırması
-EB_SIRA = ([("k", 0)]
-           + [("k", 1), ("k", 2), ("k", 3), ("k", 4), ("a", 7), ("k", 5), ("k", 6), ("k", 7), ("a", 8)]
-           + [("k", 8), ("k", 9), ("k", 10), ("a", 10), ("k", 11), ("k", 12), ("k", 13), ("a", 11)]
-           + [("k", 14), ("k", 15), ("k", 16), ("a", 9), ("k", 17), ("k", 18), ("a", 12)]
-           + [("k", 19), ("k", 20), ("k", 21), ("k", 22), ("k", 23), ("a", 13), ("a", 14), ("a", 15), ("k", 24), ("a", 16), ("a", 17)])
+EB_SIRA = [("k", i) for i in range(25)]  # yalnız kitap sayfaları, kitabın sırasıyla
 
 
 def _ongun_git(asama: int):
     st.session_state["ey_sec"] = asama
     st.session_state["ey_quiz"] = None
-    st.session_state["eb_poz"] = EB_SIRA.index(("a", asama))
+    st.session_state["eb_poz"] = 0
     _git("elifba")
 
 
@@ -2669,7 +2665,7 @@ def _eb_git(fark: int):
 def _eb_gezgin(sayfalar, poz, anahtar):
     n = len(EB_SIRA)
     tur, i = EB_SIRA[poz]
-    baslik = sayfalar[i][0] if tur == "k" else f"Alıştırma: {EY_ASAMALAR[i]['ad']}"
+    baslik = sayfalar[i][0]
     c1, c2, c3 = st.columns([1, 2, 1])
     c1.button("← Önceki", key=f"eb_onc_{anahtar}", on_click=_eb_git, args=(-1,), disabled=poz == 0, use_container_width=True)
     c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Sayfa {poz + 1} / {n}</b><br><small>{baslik}</small></div>", unsafe_allow_html=True)
@@ -2683,32 +2679,13 @@ def render_elifba():
     n = len(EB_SIRA)
     ss["eb_poz"] = min(max(ss.get("eb_poz", 0), 0), n - 1)
     poz = ss["eb_poz"]
-    tamam = set(_ey_prog().get("tamam", []))
-    st.progress(_eb_sayi(tamam) / len(EB_ASAMALAR), text=f"{_eb_sayi(tamam)}/{len(EB_ASAMALAR)} alıştırma aşaması tamamlandı")
-    with st.expander("🗓️ 10 günlük plan"):
-        _ongun_icerik()
+    st.progress((poz + 1) / n, text=f"Sayfa {poz + 1} / {n}")
     _eb_gezgin(sayfalar, poz, "ust")
-    tur, i = EB_SIRA[poz]
-    if tur == "k":
-        st.markdown(sayfalar[i][1], unsafe_allow_html=True)
-    else:
-        a = EY_ASAMALAR[i]
-        ss["ey_sec"] = i
-        st.subheader(f"{a['id'] + 1}. aşama: {a['ad']}")
-        with st.container(border=True):
-            _ey_ogren(a)
-        st.markdown("#### Alıştırma")
-        _ey_quiz(a, tamam)
-        if _eb_sayi(tamam) == len(EB_ASAMALAR):
-            st.balloons()
-            st.success("Elifba'yı bitirdin, Allah kabul etsin! Şimdi Kur'an Cüzler bölümünde ayetleri okuyabilirsin.")
-            st.button("Kur'an Cüzler'e geç ▶", type="primary", on_click=_git, args=("cuzler",), key="ey_cuz")
+    st.markdown(sayfalar[EB_SIRA[poz][1]][1], unsafe_allow_html=True)
     _eb_gezgin(sayfalar, poz, "alt")
-    with st.expander("Serbest alıştırma"):
-        _alistirma()
-    if tamam:
-        with st.expander("İlerlemeyi sıfırla"):
-            st.button("Elifba ilerlemesini baştan başlat", on_click=_ey_sifirla, key="ey_sifirla")
+    if poz == n - 1:
+        st.success("Elifba'yı bitirdin, Allah kabul etsin! Şimdi Kur'an Cüzler bölümünde ayetleri okuyabilirsin.")
+        st.button("Kur'an Cüzler'e geç ▶", type="primary", on_click=_git, args=("cuzler",), key="ey_cuz")
 
 
 # ======================================================================
@@ -4038,7 +4015,7 @@ def kitap_sayfalari():
 
 # anahtar: (simge, başlık, açıklama, işlev adı). Sıra, kenar çubuğu menüsünün de sırasıdır.
 KARTLAR = {
-    "elifba": ("🔤", "Elifba", "Kitap, alıştırmalar ve 10 günlük plan", "render_elifba"),
+    "elifba": ("🔤", "Elifba", "Diyanet kitabının sırasıyla 25 sayfa", "render_elifba"),
     "cuzler": ("📖", "Kur'an Cüzler", "30 cüz, okunuş, meal ve dinleme", "render_cuzler"),
     "tecvid": ("🎓", "Tecvid Dersleri", "Med, nun sâkin, kalkale ve test", "render_tecvid"),
     "anliyorum": ("💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları, görsel ve özet", "render_anliyorum"),
