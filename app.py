@@ -2750,6 +2750,7 @@ def _cuz_sf(d, sf_say):
 
 @st.cache_resource(show_spinner=False)
 def _kuran_metni():
+    """docs/kuran.json (v2: sûre türleri 'tp' dahil)."""
     return json.loads((Path(__file__).parent / "docs" / "kuran.json").read_text(encoding="utf-8"))
 
 
@@ -3810,7 +3811,7 @@ def anliyorum_sayfa(n: int) -> str:
         for an in range(1, len(k["ay"][sn - 1]) + 1):
             if bas <= (sn, an) < bit:
                 say += 1
-                med += k["tp"][sn - 1] == "m"
+                med += (k.get("tp") or ["k"] * 114)[sn - 1] == "m"
     vahiy = "MEDİNE" if med > say * 0.6 else "MEKKE" if med < say * 0.4 else "MEKKE VE MEDİNE"
     return _anl_modul().sayfa_html(n, baslik, kapsam, f"{CUZLER[n - 1][1]} {CUZLER[n - 1][3]}. ayet", mesaj, konular, ayet, dusun, emo, say, vahiy)
 
