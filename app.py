@@ -1842,6 +1842,7 @@ KARILER = {
     "Mişarî Râşid el-Afâsî": "ar.alafasy",
 }
 VARSAYILAN_KARI = "ar.alafasy"
+_KARI_BITRATE = {"ar.abdurrahmaansudais": 192, "ar.saoodshuraym": 64, "ar.mahermuaiqly": 128, "ar.alafasy": 128}
 
 
 def editions(kari: str) -> str:
@@ -1919,7 +1920,7 @@ def _ayet_karti(ar, tr, audio_url, sure_no, ayet_in_sure, sec):
         arabic(metin, 2.0)
         if sec["okunus"]:
             st.markdown(f"*{okunus_c(ar['text'], sure_no, ayet_in_sure)}*")
-        if sec["meal"]:
+        if sec["meal"] and tr["text"]:
             st.markdown(f"**{sure_no}:{ayet_in_sure}** — {tr['text']}")
         else:
             st.caption(f"{sure_no}:{ayet_in_sure}")
@@ -2708,13 +2709,25 @@ def _cuz_detay(no):
         set_prog("hatim", sorted(okunan))
 
     kari = kari_sec()
+    k = _kuran_metni()
+    bas = (CUZLER[no - 1][2], CUZLER[no - 1][3])
+    bit = (CUZLER[no][2], CUZLER[no][3]) if no < 30 else (115, 1)
+    ar, ses, g = [], [], 0
+    for sn in range(1, 115):
+        for an, metin in enumerate(k["ay"][sn - 1], 1):
+            g += 1
+            if (sn, an) < bas or (sn, an) >= bit:
+                continue
+            tam = BESMELE + " " + metin if an == 1 and sn not in (1, 9) else metin
+            ar.append({"text": tam, "numberInSurah": an, "surah": {"number": sn, "englishName": k["tr"][sn - 1]}})
+            ses.append({"audio": f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g}.mp3"})
+    meal = {}
     try:
-        with st.spinner("Cüz yükleniyor..."):
-            veri = ayet_yukle(f"/juz/{no}", kari)
-        ar, tr, ses = (v["ayahs"] for v in veri)
+        for x in api_get(f"/juz/{no}/tr.diyanet")["data"]["ayahs"]:
+            meal[(x["surah"]["number"], x["numberInSurah"])] = x["text"]
     except Exception:
-        st.error("Cüz yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.")
-        return
+        st.caption("Meal şu an alınamadı (meal için internet gerekir). Arapça, okunuş ve ses açık.")
+    tr = [{"text": meal.get((a["surah"]["number"], a["numberInSurah"]), "")} for a in ar]
 
     ayet_listesi(ar, tr, ses, sayfa_boyutu=10, key=f"cuz{no}")
 
