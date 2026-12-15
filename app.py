@@ -2691,14 +2691,10 @@ def render_elifba():
 # ======================================================================
 # modules/cuzler.py
 # ======================================================================
-def render_cuzler():
-    st.title("📖 Kur'an Cüzler")
+def _cuz_detay(no):
     okunan = set(get_prog("hatim", []))
 
     st.write("30 cüzü okuyabilir; her ayetin Türkçe okunuşunu, Diyanet mealini görebilir ve Mescid-i Haram imamlarından birinin sesiyle dinleyebilirsiniz.")
-    secenekler = [f"{n}. Cüz — {ad} {ay}" for n, ad, _, ay in CUZLER]
-    secim = st.selectbox("Cüz seçin", secenekler, index=0)
-    no = secenekler.index(secim) + 1
     _, ad, sure_no, ayet_no = CUZLER[no - 1]
 
     c1, c2 = st.columns([3, 1])
@@ -2721,6 +2717,96 @@ def render_cuzler():
         return
 
     ayet_listesi(ar, tr, ses, sayfa_boyutu=10, key=f"cuz{no}")
+
+
+_AR_RAKAM = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+
+
+def _cuz_sec(no):
+    ss = st.session_state
+    no = min(max(no, 1), 30)
+    ss["cuz_sec"] = f"{no}. Cüz — {CUZLER[no - 1][1]}"
+    ss["cuz_sf"] = 0
+    set_prog("cuz_son", no)
+
+
+def _cuz_sf(d, sf_say):
+    ss = st.session_state
+    ss["cuz_sf"] = min(max(ss.get("cuz_sf", 0) + d, 0), sf_say - 1)
+
+
+def _cuz_oku(no):
+    ss = st.session_state
+    try:
+        with st.spinner("Cüz yükleniyor..."):
+            ayetler = api_get(f"/juz/{no}/quran-uthmani")["data"]["ayahs"]
+    except Exception:
+        st.error("Cüz yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.")
+        return
+    sayfalar = {}
+    for a in ayetler:
+        sayfalar.setdefault(a.get("page", 0), []).append(a)
+    anahtarlar = sorted(sayfalar)
+    n = len(anahtarlar)
+    ss["cuz_sf"] = min(max(ss.get("cuz_sf", 0), 0), n - 1)
+    sf = ss["cuz_sf"]
+    boyut = st.session_state.get("cuz_boy", 2.2)
+    okunus_ac = st.session_state.get("cuz_ok", False)
+
+    def gezgin(k):
+        c1, c2, c3 = st.columns([1, 2, 1])
+        c1.button("◀ Önceki", key=f"cz_onc_{k}", on_click=_cuz_sf, args=(-1, n), disabled=sf == 0, use_container_width=True)
+        c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Mushaf sayfa {anahtarlar[sf]}</b><br><small>Cüz sayfası {sf + 1}/{n}</small></div>", unsafe_allow_html=True)
+        c3.button("Sonraki ▶", key=f"cz_snr_{k}", on_click=_cuz_sf, args=(1, n), disabled=sf == n - 1, use_container_width=True)
+
+    gezgin("ust")
+    parcalar, ok_parca = [], []
+    for a in sayfalar[anahtarlar[sf]]:
+        sn, an = a["surah"]["number"], a["numberInSurah"]
+        if an == 1:
+            parcalar.append(f'<div class="cz-sure">{a["surah"]["name"]} · <small>{a["surah"]["englishName"]}</small></div>')
+            if sn not in (1, 9):
+                parcalar.append(f'<div class="cz-bes">{BESMELE}</div>')
+        parcalar.append(f'{strip_bismillah(a["text"], sn, an)} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span> ')
+        if okunus_ac:
+            ok_parca.append(f"{okunus_c(a['text'], sn, an)} <sup>({an})</sup>")
+    st.markdown(f'<div class="ar cz-metin" style="font-size:{boyut}rem">{"".join(parcalar)}</div>', unsafe_allow_html=True)
+    if okunus_ac:
+        st.caption(OKUNUS_NOT)
+        st.markdown("<div style='line-height:1.9;font-size:1.05rem'><i>" + " ".join(ok_parca) + "</i></div>", unsafe_allow_html=True)
+    gezgin("alt")
+    if sf == n - 1:
+        okunan = set(get_prog("hatim", []))
+        if st.checkbox("Bu cüzü okudum", value=no in okunan, key=f"cuz_okudum_{no}"):
+            if no not in okunan:
+                okunan.add(no)
+                set_prog("hatim", sorted(okunan))
+        elif no in okunan:
+            okunan.discard(no)
+            set_prog("hatim", sorted(okunan))
+        if no < 30:
+            st.button(f"{no + 1}. cüze geç ▶", key="cz_sonraki_cuz", type="primary", on_click=_cuz_sec, args=(no + 1,), use_container_width=True)
+
+
+def render_cuzler():
+    st.title("📖 Kur'an-ı Kerîm")
+    ss = st.session_state
+    secenekler = [f"{n}. Cüz — {ad}" for n, ad, _, _ in CUZLER]
+    if "cuz_sec" not in ss:
+        son = get_prog("cuz_son", 1)
+        ss["cuz_sec"] = secenekler[min(max(int(son) if str(son).isdigit() else 1, 1), 30) - 1]
+        ss["cuz_sf"] = 0
+    secim = st.selectbox("Cüz seçin", secenekler, key="cuz_sec", on_change=lambda: ss.update(cuz_sf=0))
+    no = secenekler.index(secim) + 1
+    _, ad, sure_no, ayet_no = CUZLER[no - 1]
+    mod = st.radio("Görünüm", ["📖 Oku", "🎧 Ses, okunuş ve meal"], horizontal=True, key="cuz_mod", label_visibility="collapsed")
+    if mod.startswith("📖"):
+        with st.expander("Yazı ayarları"):
+            st.select_slider("Yazı boyutu", options=[1.6, 1.9, 2.2, 2.6, 3.0], value=2.2, key="cuz_boy")
+            st.checkbox("Okunuşu altta göster", key="cuz_ok")
+        _cuz_oku(no)
+    else:
+        _cuz_detay(no)
 
 
 # ======================================================================
@@ -3650,6 +3736,13 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 .dk-ar{font-size:1.45rem!important;line-height:1.8;text-align:center!important;margin-top:.9rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:5.2rem}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-duan_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-duan_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-duan_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+.cz-metin{direction:rtl;text-align:justify;text-align-last:center;line-height:2.5;padding:.9rem .8rem;border:1px solid rgba(184,150,62,.45);border-radius:18px;background:linear-gradient(165deg,rgba(27,127,90,.05),rgba(184,150,62,.08));margin:.5rem 0}
+.cz-sure{text-align:center;font-weight:800;color:#1b7f5a;border:1px solid rgba(184,150,62,.6);border-radius:12px;padding:.2rem .5rem;margin:.6rem 0;background:rgba(184,150,62,.12)}
+.cz-sure small{font-weight:600;opacity:.8;font-size:.8rem}
+.cz-bes{text-align:center;font-size:.9em;margin-bottom:.3rem}
+.cz-no{color:#b8963e;font-size:.8em;white-space:nowrap}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-zh_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-zh_"] button{min-height:2.6rem;font-weight:700;border-radius:14px}
