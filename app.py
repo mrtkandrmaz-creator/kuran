@@ -1928,6 +1928,20 @@ def _ayet_karti(ar, tr, audio_url, sure_no, ayet_in_sure, sec):
             st.audio(audio_url)
 
 
+def _ay_git(k, d, mx):
+    st.session_state[k] = min(max(st.session_state.get(k, 1) + d, 1), mx)
+
+
+def _ay_alt(key, sayfa, sayfa_sayisi):
+    if sayfa_sayisi <= 1:
+        return
+    k = f"{key}_sayfa"
+    c1, c2, c3 = st.columns([1, 1, 1])
+    c1.button("◀ Önceki sayfa", key=f"cz_ayonc_{key}", on_click=_ay_git, args=(k, -1, sayfa_sayisi), disabled=sayfa <= 1, use_container_width=True)
+    c2.markdown(f"<div style='text-align:center;padding-top:.5rem'><b>{sayfa} / {sayfa_sayisi}</b></div>", unsafe_allow_html=True)
+    c3.button("Sonraki sayfa ▶", key=f"cz_aysnr_{key}", on_click=_ay_git, args=(k, 1, sayfa_sayisi), disabled=sayfa >= sayfa_sayisi, use_container_width=True)
+
+
 def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay", hepsi_acik=False):
     """Ayetleri sayfalayarak gösterir. Okunuş, meal ve ses açılıp kapatılabilir."""
     toplam = len(ayetler_ar)
@@ -1971,6 +1985,7 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay",
             meal_parca = [f"<b>{a['numberInSurah']}.</b> {t['text']}" for a, t, s_ in dilim if t.get("text")]
             if meal_parca:
                 st.markdown("<div style='line-height:1.8;font-size:1rem;margin-top:.6rem'>" + " ".join(meal_parca) + "</div>", unsafe_allow_html=True)
+        _ay_alt(key, sayfa, sayfa_sayisi)
         return
 
     for a, t, s in dilim:
@@ -1985,6 +2000,7 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay",
             if sec["okunus"]:
                 st.markdown(f"<div style='text-align:center'><i>{okunus(BESMELE)}</i></div>", unsafe_allow_html=True)
         _ayet_karti(a, t, s.get("audio"), sure_no, ayet_no, sec)
+    _ay_alt(key, sayfa, sayfa_sayisi)
 
 
 # ======================================================================
