@@ -2742,7 +2742,7 @@ def _cuz_detay(no):
             g += 1
             if (sn, an) < bas or (sn, an) >= bit:
                 continue
-            tam = BESMELE + " " + metin if an == 1 and sn not in (1, 9) else metin
+            tam = metin
             ar.append({"text": tam, "numberInSurah": an, "surah": {"number": sn, "englishName": k["tr"][sn - 1]}})
             ses.append({"audio": f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g}.mp3"})
     meal = {}
@@ -2825,7 +2825,8 @@ def _cuz_oku(no):
             parcalar.append(f'<div class="cz-sure">{k["ad"][sn - 1]} · <small>{k["tr"][sn - 1]}</small></div>')
             if sn not in (1, 9):
                 parcalar.append(f'<div class="cz-bes">{BESMELE}</div>')
-        parcalar.append(f'{metin} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span> ')
+        goster = strip_bismillah(metin, sn, an)
+        parcalar.append(f'{goster} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span> ')
         if okunus_ac:
             ok_parca.append(f"{okunus_c(metin, sn, an)} <sup>({an})</sup>")
     st.markdown(f'<div class="ar cz-metin" style="font-size:{boyut}rem">{"".join(parcalar)}</div>', unsafe_allow_html=True)
@@ -3342,7 +3343,7 @@ def render_sureler():
     g = sum(len(k["ay"][i]) for i in range(no - 1))
     ar, ses = [], []
     for an, metin in enumerate(k["ay"][no - 1], 1):
-        tam = BESMELE + " " + metin if an == 1 and no not in (1, 9) else metin
+        tam = metin
         ar.append({"text": tam, "numberInSurah": an, "surah": {"number": no, "englishName": k["tr"][no - 1]}})
         ses.append({"audio": f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g + an}.mp3"})
     meal = {}

@@ -424,7 +424,7 @@ function kuran() {
   var m = "";
   sy[kSf].forEach(function (x) {
     if (x[1] === 1) { m += '<div class="cz-sure">' + esc(KQ.ad[x[0] - 1]) + " · <small>" + esc(KQ.tr[x[0] - 1]) + "</small></div>"; if (x[0] !== 1 && x[0] !== 9) m += '<div class="cz-bes">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>'; }
-    m += esc(x[2]) + ' <span class="cz-no">﴿' + arRakam(x[1]) + "﴾</span> ";
+    m += esc(x[1] === 1 && x[0] !== 1 && x[0] !== 9 ? x[2].split(" ").slice(4).join(" ") : x[2]) + ' <span class="cz-no">﴿' + arRakam(x[1]) + "﴾</span> ";
   });
   h += pg + '<div class="ar cz-metin">' + m + "</div>" + pg;
   if (kSf === sy.length - 1 && kCuz < 30) h += '<p><button class="btn act" onclick="kuranCuz(' + (kCuz + 1) + ')">' + (kCuz + 1) + ". cüze geç ▶</button></p>";
