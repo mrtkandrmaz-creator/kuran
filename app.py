@@ -3787,23 +3787,12 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 # Tavaf / Sa'y şavt takibi, Namaz Tesbihatı, Kıssalar, Kur'an'ı Anlıyorum
 # ======================================================================
 def anliyorum_gorsel(n: int, emojiler: str, baslik: str) -> str:
-    """Cüz için SVG afiş: cüz rengi, sekiz köşeli yıldız deseni, büyük numara, simgeler."""
-    h = ((n - 1) * 12 + 150) % 360
-    yildiz = "".join(
-        f'<g transform="translate({x},{y})"><rect x="-22" y="-22" width="44" height="44" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>'
-        f'<rect x="-22" y="-22" width="44" height="44" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2" transform="rotate(45)"/></g>'
-        for x in (40, 130, 220, 310, 400, 490) for y in (30, 120)
-    )
-    return (
-        f'<svg viewBox="0 0 540 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{n}. cüz görseli" style="width:100%;height:auto;border-radius:16px;display:block">'
-        f'<defs><linearGradient id="g{n}" x1="0" y1="0" x2="1" y2="1">'
-        f'<stop offset="0" stop-color="hsl({h},55%,30%)"/><stop offset="1" stop-color="hsl({(h + 35) % 360},62%,46%)"/></linearGradient></defs>'
-        f'<rect width="540" height="150" fill="url(#g{n})"/>{yildiz}'
-        f'<text x="24" y="104" font-size="92" font-weight="800" fill="#fff" fill-opacity=".92" font-family="system-ui,sans-serif">{n}</text>'
-        f'<text x="{24 + 56 * len(str(n)) + 14}" y="70" font-size="22" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">CÜZ</text>'
-        f'<text x="{24 + 56 * len(str(n)) + 14}" y="98" font-size="16" fill="#fff" fill-opacity=".9" font-family="system-ui,sans-serif">{baslik}</text>'
-        f'<text x="516" y="130" font-size="30" text-anchor="end">{emojiler}</text></svg>'
-    )
+    """Cüzün konusuna uygun, düz çizimli SVG sahne (anliyorum_sahne.py)."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("anliyorum_sahne", Path(__file__).parent / "anliyorum_sahne.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.sahne_svg(n, baslik)
 
 
 def _savt_paneli(anahtar: str, savtlar: list, dualar: list, yol: bool):
