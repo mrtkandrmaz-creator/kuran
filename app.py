@@ -3353,7 +3353,7 @@ def render_sureler():
         st.caption("Meal şu an alınamadı (meal için internet gerekir). Arapça, okunuş ve ses açık.")
     tr = [{"text": meal.get(a["numberInSurah"], "")} for a in ar]
 
-    ayet_listesi(ar, tr, ses, sayfa_boyutu=8, key=f"sure{no}")
+    ayet_listesi(ar, tr, ses, sayfa_boyutu=8, key=f"sure{no}", hepsi_acik=True)
 
 
 # ======================================================================
