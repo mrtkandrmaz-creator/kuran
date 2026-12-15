@@ -1928,16 +1928,20 @@ def _ayet_karti(ar, tr, audio_url, sure_no, ayet_in_sure, sec):
             st.audio(audio_url)
 
 
-def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay"):
+def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay", hepsi_acik=False):
     """Ayetleri sayfalayarak gösterir. Okunuş, meal ve ses açılıp kapatılabilir."""
     toplam = len(ayetler_ar)
-    c1, c2, c3, c4 = st.columns(4)
-    sec = {
-        "okunus": c1.checkbox("Okunuş", value=True, key=f"{key}_o"),
-        "meal": c2.checkbox("Meal", value=True, key=f"{key}_m"),
-        "ses": c3.checkbox("Ses", value=True, key=f"{key}_s"),
-    }
-    akis = c4.checkbox("Akış modu", value=False, key=f"{key}_a", help="Ayetleri kartsız, kesintisiz okuma düzeninde gösterir")
+    if hepsi_acik:
+        sec = {"okunus": True, "meal": True, "ses": True}
+        akis = True
+    else:
+        c1, c2, c3, c4 = st.columns(4)
+        sec = {
+            "okunus": c1.checkbox("Okunuş", value=True, key=f"{key}_o"),
+            "meal": c2.checkbox("Meal", value=True, key=f"{key}_m"),
+            "ses": c3.checkbox("Ses", value=True, key=f"{key}_s"),
+        }
+        akis = c4.checkbox("Akış modu", value=False, key=f"{key}_a", help="Ayetleri kartsız, kesintisiz okuma düzeninde gösterir")
     sayfa_sayisi = max(1, (toplam + sayfa_boyutu - 1) // sayfa_boyutu)
     sayfa = st.number_input("Sayfa", 1, sayfa_sayisi, 1, key=f"{key}_sayfa") if sayfa_sayisi > 1 else 1
     st.caption(f"{toplam} ayet · sayfa {sayfa}/{sayfa_sayisi}")
@@ -1963,6 +1967,10 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay")
         arabic("<br>".join(ar_parca), 2.0)
         if sec["okunus"]:
             st.markdown("<div style='line-height:1.9;font-size:1.05rem'><i>" + " ".join(ok_parca) + "</i></div>", unsafe_allow_html=True)
+        if sec["meal"]:
+            meal_parca = [f"<b>{a['numberInSurah']}.</b> {t['text']}" for a, t, s_ in dilim if t.get("text")]
+            if meal_parca:
+                st.markdown("<div style='line-height:1.8;font-size:1rem;margin-top:.6rem'>" + " ".join(meal_parca) + "</div>", unsafe_allow_html=True)
         return
 
     for a, t, s in dilim:
@@ -2729,7 +2737,7 @@ def _cuz_detay(no):
         st.caption("Meal şu an alınamadı (meal için internet gerekir). Arapça, okunuş ve ses açık.")
     tr = [{"text": meal.get((a["surah"]["number"], a["numberInSurah"]), "")} for a in ar]
 
-    ayet_listesi(ar, tr, ses, sayfa_boyutu=10, key=f"cuz{no}")
+    ayet_listesi(ar, tr, ses, sayfa_boyutu=10, key=f"cuz{no}", hepsi_acik=True)
 
 
 _AR_RAKAM = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
