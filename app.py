@@ -3983,22 +3983,39 @@ def render_tesbihat():
     st.caption("Sayaç için Günlük Zikir bölümündeki zikirmatiği kullanabilirsiniz.")
 
 
+def _kissa_ac(kid):
+    st.session_state["kissa_ac"] = kid
+
+
 def render_kissalar():
     st.title("📚 Kıssalar ve Hikâyeler")
+    kid = st.session_state.get("kissa_ac")
+    sec = next((k for k in d.KISSALAR if k["id"] == kid), None)
+    if sec:
+        st.button("◀ Tüm kıssalar", key="kissa_geri", on_click=_kissa_ac, args=(None,))
+        st.subheader(f"{sec['emoji']} {sec['ad']}")
+        st.caption(sec["kaynak"])
+        for p in sec["ozet"]:
+            st.write(p)
+        st.markdown("**Dersler**")
+        for ders in sec["dersler"]:
+            st.markdown(f"- {ders}")
+        return
     st.caption("Kısa özetlerdir. Ayrıntılar için sûrenin kendisini ve güvenilir tefsir ve siyer kitaplarını okuyun.")
     t1, t2 = st.tabs(["Sûrelerin kıssaları", "Dinî hikâyeler"])
     for tab, tur in ((t1, "sure"), (t2, "dini")):
         with tab:
-            for k in d.KISSALAR:
-                if k["tur"] != tur:
-                    continue
-                with st.expander(f"{k['emoji']} {k['ad']}"):
-                    st.caption(k["kaynak"])
-                    for p in k["ozet"]:
-                        st.write(p)
-                    st.markdown("**Dersler**")
-                    for ders in k["dersler"]:
-                        st.markdown(f"- {ders}")
+            liste = [k for k in d.KISSALAR if k["tur"] == tur]
+            for r in range(0, len(liste), 2):
+                with st.container(key=f"srrow_k{tur}{r}"):
+                    for kol, k in zip(st.columns(2), liste[r:r + 2]):
+                        with kol:
+                            with st.container(key=f"kart_sr_{k['id']}"):
+                                st.markdown(
+                                    f'<div class="dk-k"><div class="sr-ar" style="margin-top:.2rem">{k["emoji"]}</div>'
+                                    f'<div class="es-ok-ad">{k["ad"]}</div><div class="es-an">{k["kaynak"]}</div></div>',
+                                    unsafe_allow_html=True)
+                                st.button("Aç", key=f"git_sr_{k['id']}", on_click=_kissa_ac, args=(k["id"],))
 
 
 def _anl_ac(n: int):

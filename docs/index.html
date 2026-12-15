@@ -585,16 +585,21 @@ function tesbihat() {
   el(h);
 }
 function tbDeg(i, e) { P.tb[i] = e.checked; kaydet(); e.parentNode.classList.toggle("done", e.checked); }
-var kTab = "sure";
+var kTab = "sure", kSec = null;
 function kissalar() {
   bas.textContent = "Kıssalar ve Hikâyeler";
+  var sec = kSec && V.kissalar.filter(function (k) { return k.id === kSec; })[0];
+  if (sec) {
+    el('<button class="btn" onclick="kSec=null;kissalar()">◀ Tüm kıssalar</button><h3>' + sec.emoji + " " + esc(sec.ad) + '</h3><div class="mut">' + esc(sec.kaynak) + "</div>" +
+      sec.ozet.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "<b>Dersler</b><ul>" + sec.dersler.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>");
+    return;
+  }
   var h = geri() + '<div class="tb"><button class="' + (kTab === "sure" ? "on" : "") + '" onclick="kTab=\'sure\';kissalar()">Sûrelerin kıssaları</button><button class="' + (kTab === "dini" ? "on" : "") + '" onclick="kTab=\'dini\';kissalar()">Dinî hikâyeler</button></div>' +
-    '<div class="mut">Kısa özetlerdir; ayrıntı için sûreyi ve güvenilir tefsir ve siyer kitaplarını okuyun.</div>';
+    '<div class="mut">Kısa özetlerdir; ayrıntı için sûreyi ve güvenilir tefsir ve siyer kitaplarını okuyun.</div><div class="eg">';
   V.kissalar.filter(function (k) { return k.tur === kTab; }).forEach(function (k) {
-    h += '<details class="ks"><summary>' + k.emoji + " " + esc(k.ad) + '</summary><div class="kb"><div class="mut">' + esc(k.kaynak) + "</div>" + k.ozet.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
-      "<b>Dersler</b><ul>" + k.dersler.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul></div></details>";
+    h += '<button class="ec dk" onclick="kSec=\'' + k.id + '\';kissalar()"><div style="font-size:2rem">' + k.emoji + "</div><b>" + esc(k.ad) + '</b><div class="mut">' + esc(k.kaynak) + "</div></button>";
   });
-  el(h);
+  el(h + "</div>");
 }
 function cuzRenk(n) { return "hsl(" + (((n - 1) * 12 + 150) % 360) + ",55%,38%)"; }
 function anliyorum() {
