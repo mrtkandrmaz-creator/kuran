@@ -93,6 +93,11 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .ekk b{color:var(--g);font-size:1.25rem}
 .eno2{font-size:.75rem;font-weight:800;color:var(--g)}
 .eip{opacity:.35;font-size:1.3rem}
+.cz-metin{direction:rtl;text-align:justify;text-align-last:center;line-height:2.5;font-size:calc(var(--az) * 1.9rem);padding:.9rem .8rem;border:1px solid rgba(184,150,62,.5);border-radius:18px;background:linear-gradient(165deg,var(--g2),var(--card));margin:10px 0}
+.cz-sure{text-align:center;font-weight:800;color:var(--g);border:1px solid rgba(184,150,62,.6);border-radius:12px;padding:.2rem .5rem;margin:.6rem 0;background:var(--g2);font-size:1.1rem}
+.cz-sure small{font-weight:600;opacity:.8;font-size:.8rem}
+.cz-bes{text-align:center;font-size:.9em;margin-bottom:.3rem}
+.cz-no{color:#b8963e;font-size:.8em;white-space:nowrap}
 .eg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .ec{position:relative;background:linear-gradient(165deg,var(--g2),var(--card));border:1px solid rgba(184,150,62,.5);border-radius:18px;padding:14px 8px 12px;text-align:center;box-shadow:var(--sh);min-width:0}
 .ec b{color:var(--g);font-size:1.02rem}
@@ -183,6 +188,7 @@ var KARTLAR = [
   ["🔤", "Elifba", "Diyanet kitabının sırasıyla 25 sayfa", "elifba()", "#1b7f5a"],
   ["✨", "Esma-ül Hüsna", "99 isim", "esma()", "#b8860b"],
   ["📿", "Zikirmatik", "Sayaç ve zikirler", "zBas()", "#7a4fb3"],
+  ["📖", "Kur'an-ı Kerîm", "30 cüz, internetsiz oku", "kuran()", "#0f6b4c"],
   ["🤲", "Günlük dualar", "Gün içinde okunacaklar", "dualar()", "#2b70c9"],
   ["⬇️", "İndirilenler", "Namaz sûreleri, Yâsîn, Fetih", "indirilenler()", "#c2410c"],
   ["🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "tesbihat()", "#2b70c9"],
@@ -385,6 +391,48 @@ function esmaAra(q) {
   document.getElementById("esn").textContent = n + " isim";
 }
 
+/* ---------- Kur'an-ı Kerîm (30 cüz, çevrimdışı) ---------- */
+var CUZ = [[1,"Fâtiha",1,1],[2,"Bakara",2,142],[3,"Bakara",2,253],[4,"Âl-i İmrân",3,93],[5,"Nisâ",4,24],[6,"Nisâ",4,148],[7,"Mâide",5,82],[8,"En'âm",6,111],[9,"A'râf",7,88],[10,"Enfâl",8,41],[11,"Tevbe",9,93],[12,"Hûd",11,6],[13,"Yûsuf",12,53],[14,"Hicr",15,1],[15,"İsrâ",17,1],[16,"Kehf",18,75],[17,"Enbiyâ",21,1],[18,"Mü'minûn",23,1],[19,"Furkân",25,21],[20,"Neml",27,56],[21,"Ankebût",29,46],[22,"Ahzâb",33,31],[23,"Yâsîn",36,28],[24,"Zümer",39,32],[25,"Fussilet",41,47],[26,"Ahkâf",46,1],[27,"Zâriyât",51,31],[28,"Mücâdele",58,1],[29,"Mülk",67,1],[30,"Nebe'",78,1]];
+var KQ = null, kCuz = 0, kSf = 0;
+function arRakam(n) { return String(n).replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+function kuranSayfalar(no) {
+  var b = CUZ[no - 1], e = no < 30 ? CUZ[no] : [0, "", 115, 1], sy = [], sf = [], uz = 0;
+  for (var sn = 1; sn <= 114; sn++) {
+    var L = KQ.ay[sn - 1];
+    for (var an = 1; an <= L.length; an++) {
+      if (sn < b[2] || (sn === b[2] && an < b[3]) || sn > e[2] || (sn === e[2] && an >= e[3])) continue;
+      if (an === 1 && sf.length && uz > 250) { sy.push(sf); sf = []; uz = 0; }
+      sf.push([sn, an, L[an - 1]]); uz += L[an - 1].length;
+      if (uz >= 650) { sy.push(sf); sf = []; uz = 0; }
+    }
+  }
+  if (sf.length) sy.push(sf);
+  return sy;
+}
+function kuran() {
+  bas.textContent = "Kur'an-ı Kerîm";
+  if (!KQ) {
+    el(geri() + '<div class="mut">Kur\'an metni yükleniyor...</div>');
+    fetch("kuran.json").then(function (r) { return r.json(); }).then(function (j) { KQ = j; kuran(); }).catch(function () { el(geri() + '<div class="msg">Kur\'an metni yüklenemedi. Uygulamayı bir kez internetle açıp sayfayı yenileyin.</div>'); });
+    return;
+  }
+  if (!kCuz) { kCuz = P.kc || 1; kSf = P.ks || 0; }
+  var sy = kuranSayfalar(kCuz); kSf = Math.min(Math.max(kSf, 0), sy.length - 1);
+  P.kc = kCuz; P.ks = kSf; kaydet();
+  var h = geri() + '<select class="srch" id="kcz" onchange="kuranCuz(+this.value)">' + CUZ.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === kCuz ? " selected" : "") + ">" + c[0] + ". Cüz — " + c[1] + "</option>"; }).join("") + "</select>";
+  var pg = '<div class="pg"><button ' + (kSf === 0 ? "disabled" : "") + ' onclick="kuranSf(-1)">← Önceki</button><b>Sayfa ' + (kSf + 1) + " / " + sy.length + '</b><button ' + (kSf === sy.length - 1 ? "disabled" : "") + ' onclick="kuranSf(1)">Sonraki →</button></div>';
+  var m = "";
+  sy[kSf].forEach(function (x) {
+    if (x[1] === 1) { m += '<div class="cz-sure">' + esc(KQ.ad[x[0] - 1]) + " · <small>" + esc(KQ.tr[x[0] - 1]) + "</small></div>"; if (x[0] !== 1 && x[0] !== 9) m += '<div class="cz-bes">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>'; }
+    m += esc(x[2]) + ' <span class="cz-no">﴿' + arRakam(x[1]) + "﴾</span> ";
+  });
+  h += pg + '<div class="ar cz-metin">' + m + "</div>" + pg;
+  if (kSf === sy.length - 1 && kCuz < 30) h += '<p><button class="btn act" onclick="kuranCuz(' + (kCuz + 1) + ')">' + (kCuz + 1) + ". cüze geç ▶</button></p>";
+  h += '<div class="mut">Metin: Tanzil Projesi (tanzil.net), CC BY 3.0.</div>';
+  el(h);
+}
+function kuranCuz(n) { kCuz = n; kSf = 0; kuran(); scrollTo(0, 0); }
+function kuranSf(d) { kSf += d; kuran(); scrollTo(0, 0); }
 /* ---------- Zikir ---------- */
 var RC = 2 * Math.PI * 52;
 function bugunStr() { var d = new Date(); return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); }

@@ -2735,41 +2735,61 @@ def _cuz_sf(d, sf_say):
     ss["cuz_sf"] = min(max(ss.get("cuz_sf", 0) + d, 0), sf_say - 1)
 
 
+@st.cache_resource(show_spinner=False)
+def _kuran_metni():
+    return json.loads((Path(__file__).parent / "docs" / "kuran.json").read_text(encoding="utf-8"))
+
+
+@st.cache_data(show_spinner=False)
+def _cuz_sayfalari(no: int):
+    """Cüzün ayetlerini, yaklaşık bir mushaf sayfası uzunluğunda parçalara böler (internet gerekmez)."""
+    k = _kuran_metni()
+    bas = (CUZLER[no - 1][2], CUZLER[no - 1][3])
+    bit = (CUZLER[no][2], CUZLER[no][3]) if no < 30 else (115, 1)
+    sayfalar, sf, uz = [], [], 0
+    for sn in range(1, 115):
+        for an, metin in enumerate(k["ay"][sn - 1], 1):
+            if (sn, an) < bas or (sn, an) >= bit:
+                continue
+            if an == 1 and sf and uz > 250:
+                sayfalar.append(sf)
+                sf, uz = [], 0
+            sf.append((sn, an, metin))
+            uz += len(metin)
+            if uz >= 650:
+                sayfalar.append(sf)
+                sf, uz = [], 0
+    if sf:
+        sayfalar.append(sf)
+    return sayfalar
+
+
 def _cuz_oku(no):
     ss = st.session_state
-    try:
-        with st.spinner("Cüz yükleniyor..."):
-            ayetler = api_get(f"/juz/{no}/quran-uthmani")["data"]["ayahs"]
-    except Exception:
-        st.error("Cüz yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.")
-        return
-    sayfalar = {}
-    for a in ayetler:
-        sayfalar.setdefault(a.get("page", 0), []).append(a)
-    anahtarlar = sorted(sayfalar)
-    n = len(anahtarlar)
+    k = _kuran_metni()
+    sayfalar = _cuz_sayfalari(no)
+    n = len(sayfalar)
     ss["cuz_sf"] = min(max(ss.get("cuz_sf", 0), 0), n - 1)
     sf = ss["cuz_sf"]
     boyut = st.session_state.get("cuz_boy", 2.2)
     okunus_ac = st.session_state.get("cuz_ok", False)
 
-    def gezgin(k):
+    def gezgin(kk):
         c1, c2, c3 = st.columns([1, 2, 1])
-        c1.button("◀ Önceki", key=f"cz_onc_{k}", on_click=_cuz_sf, args=(-1, n), disabled=sf == 0, use_container_width=True)
-        c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Mushaf sayfa {anahtarlar[sf]}</b><br><small>Cüz sayfası {sf + 1}/{n}</small></div>", unsafe_allow_html=True)
-        c3.button("Sonraki ▶", key=f"cz_snr_{k}", on_click=_cuz_sf, args=(1, n), disabled=sf == n - 1, use_container_width=True)
+        c1.button("◀ Önceki", key=f"cz_onc_{kk}", on_click=_cuz_sf, args=(-1, n), disabled=sf == 0, use_container_width=True)
+        c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Sayfa {sf + 1} / {n}</b></div>", unsafe_allow_html=True)
+        c3.button("Sonraki ▶", key=f"cz_snr_{kk}", on_click=_cuz_sf, args=(1, n), disabled=sf == n - 1, use_container_width=True)
 
     gezgin("ust")
     parcalar, ok_parca = [], []
-    for a in sayfalar[anahtarlar[sf]]:
-        sn, an = a["surah"]["number"], a["numberInSurah"]
+    for sn, an, metin in sayfalar[sf]:
         if an == 1:
-            parcalar.append(f'<div class="cz-sure">{a["surah"]["name"]} · <small>{a["surah"]["englishName"]}</small></div>')
+            parcalar.append(f'<div class="cz-sure">{k["ad"][sn - 1]} · <small>{k["tr"][sn - 1]}</small></div>')
             if sn not in (1, 9):
                 parcalar.append(f'<div class="cz-bes">{BESMELE}</div>')
-        parcalar.append(f'{strip_bismillah(a["text"], sn, an)} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span> ')
+        parcalar.append(f'{metin} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span> ')
         if okunus_ac:
-            ok_parca.append(f"{okunus_c(a['text'], sn, an)} <sup>({an})</sup>")
+            ok_parca.append(f"{okunus_c(metin, sn, an)} <sup>({an})</sup>")
     st.markdown(f'<div class="ar cz-metin" style="font-size:{boyut}rem">{"".join(parcalar)}</div>', unsafe_allow_html=True)
     if okunus_ac:
         st.caption(OKUNUS_NOT)
@@ -2804,6 +2824,7 @@ def render_cuzler():
         with st.expander("Yazı ayarları"):
             st.select_slider("Yazı boyutu", options=[1.6, 1.9, 2.2, 2.6, 3.0], value=2.2, key="cuz_boy")
             st.checkbox("Okunuşu altta göster", key="cuz_ok")
+            st.caption("Kur'an metni uygulamanın içindedir, internet gerekmez. Ses, okunuş ve meal için internet gerekir. Metin: Tanzil Projesi (tanzil.net), CC BY 3.0.")
         _cuz_oku(no)
     else:
         _cuz_detay(no)
