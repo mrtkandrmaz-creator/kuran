@@ -1971,14 +1971,17 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay",
 
     if akis:
         ar_parca, ok_parca = [], []
+        kq = _kuran_metni()
         for a, t, s in dilim:
             sn, an = a["surah"]["number"], a["numberInSurah"]
-            if an == 1 and sn not in (1, 9):
-                ar_parca.append(f"<b>{a['surah']['englishName']}</b> " + BESMELE)
-                ok_parca.append(f"<b>{a['surah']['englishName']}</b> " + okunus(BESMELE))
-            ar_parca.append(f"{strip_bismillah(a['text'], sn, an)} ﴿{an}﴾")
+            if an == 1:
+                ar_parca.append(f'<div class="cz-sure">{kq["ad"][sn - 1]} · <small>{kq["tr"][sn - 1]}</small></div>')
+                if sn not in (1, 9):
+                    ar_parca.append(f'<div class="cz-bes">{BESMELE}</div>')
+                    ok_parca.append(f"<b>{kq['tr'][sn - 1]}</b> " + okunus(BESMELE))
+            ar_parca.append(f'{strip_bismillah(a["text"], sn, an)} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span> ')
             ok_parca.append(f"{okunus_c(a['text'], sn, an)} <sup>({an})</sup>")
-        arabic("<br>".join(ar_parca), 2.0)
+        st.markdown(f'<div class="ar cz-metin" style="font-size:{st.session_state.get("cuz_boy", 2.2)}rem">{"".join(ar_parca)}</div>', unsafe_allow_html=True)
         if sec["okunus"]:
             st.markdown("<div style='line-height:1.9;font-size:1.05rem'><i>" + " ".join(ok_parca) + "</i></div>", unsafe_allow_html=True)
         if sec["meal"]:
