@@ -2362,6 +2362,7 @@ KISA_SURELER = {
     100: "Âdiyât", 99: "Zilzâl", 98: "Beyyine", 97: "Kadir", 96: "Alak",
     95: "Tîn", 94: "İnşirâh", 93: "Duhâ", 92: "Leyl", 91: "Şems",
     90: "Beled", 89: "Fecr", 36: "Yâsîn", 48: "Fetih",
+    67: "Mülk (Tebâreke)", 78: "Nebe", 56: "Vâkıa", 62: "Cuma",
 }
 
 

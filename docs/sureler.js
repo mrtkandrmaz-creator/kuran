@@ -8,7 +8,8 @@
     { no: 107, ad: "Mâûn", ayet: 7, g: NAMAZ }, { no: 108, ad: "Kevser", ayet: 3, g: NAMAZ }, { no: 109, ad: "Kâfirûn", ayet: 6, g: NAMAZ },
     { no: 110, ad: "Nasr", ayet: 3, g: NAMAZ }, { no: 111, ad: "Tebbet", ayet: 5, g: NAMAZ }, { no: 112, ad: "İhlâs", ayet: 4, g: NAMAZ },
     { no: 113, ad: "Felak", ayet: 5, g: NAMAZ }, { no: 114, ad: "Nâs", ayet: 6, g: NAMAZ },
-    { no: 36, ad: "Yâsîn", ayet: 83, g: DIGER }, { no: 48, ad: "Fetih", ayet: 29, g: DIGER }
+    { no: 36, ad: "Yâsîn", ayet: 83, g: DIGER }, { no: 48, ad: "Fetih", ayet: 29, g: DIGER },
+    { no: 67, ad: "Mülk (Tebâreke)", ayet: 30, g: DIGER }, { no: 78, ad: "Nebe", ayet: 40, g: DIGER }, { no: 56, ad: "Vâkıa", ayet: 96, g: DIGER }, { no: 62, ad: "Cuma", ayet: 11, g: DIGER }
   ];
   var dbp = null, audio = null, cur = -1, sirali = false, curUrl = null, S = null, meta = null, sesli = {};
   // Yâsîn eski sürümde önek olmadan kaydedildi; telefondaki kayıt kaybolmasın diye aynı biçimi koruyoruz.
