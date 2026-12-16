@@ -2631,36 +2631,69 @@ def ayet_yukle(yol: str, kari: str):
 
 
 _OYNATICI = """
+<meta charset="utf-8">
 <style>
-:root{color-scheme:light dark}
-body{margin:0;font-family:system-ui,sans-serif;color:#222;background:transparent}
-@media (prefers-color-scheme:dark){body{color:#eee}}
-.r{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
-button,select{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #8886;background:#8881;color:inherit;cursor:pointer}
-#lbl{font-weight:700;margin-bottom:6px}
-audio{width:100%}
+:root{color-scheme:light dark;--g:#1b7f5a;--a:#b8963e;--f:#1d2a24;--m:#6b7a72;--c:#ffffff;--l:rgba(27,127,90,.25)}
+@media (prefers-color-scheme:dark){:root{--f:#eef3ef;--m:#9fb0a6;--c:#17221d;--l:rgba(120,200,160,.28)}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--f);background:transparent}
+.pl{border:1px solid var(--l);border-radius:20px;padding:14px 14px 12px;background:linear-gradient(165deg,rgba(27,127,90,.12),rgba(184,150,62,.12)),var(--c);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#lbl{font-weight:800;font-size:1.02rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cnt{font-size:.78rem;font-weight:700;color:var(--a);white-space:nowrap}
+.bar{height:5px;border-radius:5px;background:var(--l);margin:10px 0 2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--g),var(--a));border-radius:5px;transition:width .3s}
+.sk{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.74rem;color:var(--m);font-variant-numeric:tabular-nums}
+input[type=range]{flex:1;min-width:0;height:22px;-webkit-appearance:none;appearance:none;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,var(--g) var(--p,0%),var(--l) var(--p,0%))}
+input[type=range]::-moz-range-track{height:5px;border-radius:5px;background:var(--l)}
+input[type=range]::-moz-range-progress{height:5px;border-radius:5px;background:var(--g)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--g);border:2px solid #fff;margin-top:-5.5px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--g);border:2px solid #fff}
+.ct{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;-webkit-tap-highlight-color:transparent}
+.ic{width:44px;height:44px;border-radius:50%;background:rgba(128,128,128,.14);display:grid;place-items:center;font-size:1.05rem;transition:transform .08s,background .15s}
+.ic:active{transform:scale(.92)}.ic:disabled{opacity:.35}
+.pp{width:60px;height:60px;border-radius:50%;background:linear-gradient(145deg,var(--g),#14634a);color:#fff;font-size:1.5rem;display:grid;place-items:center;box-shadow:0 5px 14px rgba(27,127,90,.45);transition:transform .08s}
+.pp:active{transform:scale(.94)}
+.op{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.ch{padding:6px 12px;border-radius:999px;font-size:.8rem;font-weight:700;background:rgba(128,128,128,.14)}
+.ch.on{background:var(--a);color:#fff}
+button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 </style>
-<div id="lbl"></div>
-<audio id="a" controls preload="auto"></audio>
-<div class="r">
-  <button id="p">◀ Önceki ayet</button>
-  <button id="n">Sonraki ayet ▶</button>
-  <select id="v"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option></select>
+<div class="pl">
+  <div class="top"><div id="lbl"></div><div id="cnt"></div></div>
+  <div class="bar"><i id="ov"></i></div>
+  <div class="sk"><span id="t0">0:00</span><input id="sk" type="range" min="0" max="1000" value="0" aria-label="Ayet içinde konum"><span id="t1">0:00</span></div>
+  <div class="ct">
+    <button class="ic" id="p" aria-label="Önceki ayet"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
+    <button class="pp" id="pp" aria-label="Oynat"></button>
+    <button class="ic" id="n" aria-label="Sonraki ayet"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z"/></svg></button>
+  </div>
+  <div class="op"><button class="ch" id="sp">1x</button><button class="ch" id="lp">↻ Ayeti tekrarla</button></div>
 </div>
+<audio id="a" preload="auto"></audio>
 <script>
-const D=__DATA__;let i=D.b;const a=document.getElementById('a'),l=document.getElementById('lbl'),vs=document.getElementById('v');
-a.preload='auto';
+const D=__DATA__;let i=D.b,rp=0,hz=[0.75,1,1.25,1.5],hi=1,ol=false;
+const $=id=>document.getElementById(id),a=$('a');const PL='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
 const pre=[new Audio(),new Audio()];pre.forEach(p=>{p.preload='auto'});
 function hazirla(){for(let k=1;k<=2;k++){const u=D.u[i+k];if(u&&pre[k-1].dataset.u!==u){pre[k-1].dataset.u=u;pre[k-1].src=u;try{pre[k-1].load();}catch(e){}}}}
-function rate(){const r=+vs.value;a.defaultPlaybackRate=r;a.playbackRate=r;}
-function show(auto){a.src=D.u[i];l.textContent=D.l[i]+'  ('+(i+1)+'/'+D.u.length+')';rate();if(auto){const p=a.play();if(p&&p.catch)p.catch(()=>{});}hazirla();}
-a.onended=()=>{if(i<D.u.length-1){i++;show(true);}};
-a.onerror=()=>{if(i<D.u.length-1){setTimeout(()=>{i++;show(true);},400);}};
-document.getElementById('p').onclick=()=>{if(i>0){i--;show(true);}};
-document.getElementById('n').onclick=()=>{if(i<D.u.length-1){i++;show(true);}};
-vs.onchange=rate;
-a.onplay=rate;
-a.onplaying=hazirla;
+function rate(){a.defaultPlaybackRate=hz[hi];a.playbackRate=hz[hi];}
+function sn(t){if(!isFinite(t))return'0:00';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+function ui(){$('lbl').textContent=D.l[i];$('cnt').textContent=(i+1)+' / '+D.u.length;$('ov').style.width=(100*(i+1)/D.u.length)+'%';$('p').disabled=i<=0;$('n').disabled=i>=D.u.length-1;$('pp').innerHTML=a.paused?PL:PA;$('pp').setAttribute('aria-label',a.paused?'Oynat':'Duraklat');}
+function show(auto){a.src=D.u[i];$('sk').value=0;$('sk').style.setProperty('--p','0%');$('t0').textContent='0:00';$('t1').textContent='0:00';rate();ui();if(auto){const p=a.play();if(p&&p.catch)p.catch(()=>{});}hazirla();}
+a.onended=()=>{if(ol){a.currentTime=0;a.play().catch(()=>{});return;}if(i<D.u.length-1){i++;show(true);}else ui();};
+a.onerror=()=>{if(a.src&&i<D.u.length-1){setTimeout(()=>{i++;show(true);},400);}};
+a.onplay=()=>{rate();ui();};a.onpause=ui;a.onplaying=hazirla;
+a.ontimeupdate=()=>{if(a.duration){const v=1000*a.currentTime/a.duration;$('sk').value=v;$('sk').style.setProperty('--p',(v/10)+'%');$('t0').textContent=sn(a.currentTime);}};
+a.onloadedmetadata=()=>{$('t1').textContent=sn(a.duration);rate();};
+$('sk').oninput=e=>{if(a.duration){a.currentTime=a.duration*e.target.value/1000;e.target.style.setProperty('--p',(e.target.value/10)+'%');}};
+$('pp').onclick=()=>{if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{});}else a.pause();};
+$('p').onclick=()=>{if(a.currentTime>3){a.currentTime=0;return;}if(i>0){i--;show(!a.paused||true);}};
+$('n').onclick=()=>{if(i<D.u.length-1){i++;show(true);}};
+$('sp').onclick=()=>{hi=(hi+1)%hz.length;$('sp').textContent=hz[hi]+'x';rate();};
+$('lp').onclick=()=>{ol=!ol;$('lp').classList.toggle('on',ol);};
+$('sp').classList.add('on');
 show(false);
 </script>
 """
@@ -2671,7 +2704,7 @@ def oynatici(urls, etiketler, bas=0):
     import streamlit.components.v1 as components
 
     veri = json.dumps({"u": urls, "l": etiketler, "b": bas}, ensure_ascii=False).replace("</", "<\\/")
-    components.html(_OYNATICI.replace("__DATA__", veri), height=170)
+    components.html(_OYNATICI.replace("__DATA__", veri), height=225)
 
 
 OKUNUS_NOT = (
