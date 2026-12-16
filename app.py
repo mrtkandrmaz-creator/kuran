@@ -1220,6 +1220,8 @@ TESBIHAT = [
      "an": "Allah'tan başka ilah yoktur; tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır, O her şeye kadirdir.", "adet": 1, "not": "Üç tesbihle 99 olur; bu söz yüzü tamamlar."},
     {"ad": "İhlâs, Felak ve Nâs", "ar": "", "ok": "", "an": "", "adet": 1,
      "not": "İhlâs, Felak ve Nâs sûrelerini birer kez oku (sabah ve akşam namazlarından sonra üçer kez okunması tavsiye edilir). Metinleri Kısa Sûreler bölümünde var."},
+    {"ad": "Yâ Cemîlü yâ Allah (zikir)", "ar": "يَا جَمِيلُ يَا اللَّهُ", "ok": "Yâ Cemîlü yâ Allah.", "an": "Ey güzel olan, ey Allah! (Allah güzeldir, güzeli sever, hadis: Müslim, Îmân 147)", "adet": 1,
+     "not": "İsteğe bağlı zikirdir. Dilediğin kadar tekrar edebilirsin."},
     {"ad": "Dua", "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
      "ok": "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr.",
      "an": "Rabbimiz! Bize dünyada da iyilik ver, âhirette de iyilik ver ve bizi ateş azabından koru. (Bakara, 201)", "adet": 1,
@@ -2134,6 +2136,21 @@ KISSALAR = [
          "Hikâyesi, hakikati aramanın zahmetini ve Allah yolunda cesur konuşmanın bedelini gösterir.",
      ],
      "dersler": ["Hakikat arayışı zahmetle ve sabırla bulunur.", "Sade yaşamak ve doğru sözlü olmak güzel ahlâktır.", "İnandığı hakkı söylemekten çekinmemek cesarettir; ama hikmetle yapılmalıdır.", "Peygamberimiz’in emrini dinlemek her zaman en güvenli yoldur."]},
+    {"id": "zemzem", "tur": "dini", "emoji": "💧", "ad": "Zemzem'in Hikâyesi", "kaynak": "Buhârî, Enbiyâ 9; İbrâhim, 37; Bakara, 158",
+     "ozet": [
+         "Zemzem'in hikâyesi, Hz. İbrâhim'in eşi Hz. Hâcer'in ve oğulları İsmâil'in Mekke'de yaşadıkları imtihanla başlar. Bu anlatımın ayrıntıları Buhârî'nin Enbiyâ bölümündeki uzun bir hadisinde, İbn Abbâs'tan nakledilir. Kur'an'da ise İbrâhim sûresi 37. ayette, İbrâhim'in bu dönemdeki duası yer alır.",
+         "Hz. İbrâhim, Allah'ın emriyle eşi Hâcer'i ve henüz süt çağındaki oğlu İsmâil'i, o gün hiç ekin, su ve insan bulunmayan Mekke vadisine götürdü. Kâbe'nin bulunduğu yerin yakınında, büyük bir ağacın altına onları bıraktı. Yanlarına bir torba hurma ve bir kırba su koydu, sonra geri dönmeye başladı.",
+         "Hâcer peşinden gitti ve \"Ey İbrâhim, bizi bu vadide, yanında hiçbir şey olmayan yerde bırakıp nereye gidiyorsun?\" diye sordu. Birkaç kez sorduğu hâlde İbrâhim cevap vermedi. Sonunda Hâcer, \"Bunu sana Allah mı emretti?\" dedi. İbrâhim, \"Evet\" deyince, \"O hâlde bizi zâyi etmez\" diyerek geri döndü. Bu cümle, tevekkülün en açık örneklerinden biri sayılır.",
+         "İbrâhim, vadinin görünmediği bir yere gelince Kâbe'ye doğru döndü ve ellerini kaldırıp mealen şöyle dua etti: \"Rabbimiz, ben çocuklarımdan bir kısmını, ekin bitmeyen bir vadide, senin kutsal evinin yanına yerleştirdim. Rabbimiz, namazı dosdoğru kılsınlar diye. İnsanlardan bir kısmının gönlünü onlara meylettir, onları ürünlerle rızıklandır, belki şükrederler.\" (İbrâhim, 37)",
+         "Hâcer, çocuğunu emzirdi ve kırbadaki sudan içti. Su tükenince kendisi de, oğlu da susadı. İsmâil'in hâli kötüleşince Hâcer çocuğa bakamadı. Kendisine en yakın dağ olan Safâ'ya çıktı, vadiye bakıp birini görebilir miyim diye etrafa göz gezdirdi. Kimseyi göremeyince aşağı indi, vadiye gelince elbisesinin eteğini kaldırıp zor durumdaki insan gibi koşarak vadiyi geçti, Merve'ye ulaştı. Orada da bakındı, kimseyi göremedi. Bunu yedi kez tekrarladı.",
+         "Peygamberimiz (s.a.v.) bu olayı anlatırken, \"İşte insanların Safâ ile Merve arasında yaptığı sa'y bundandır\" buyurmuştur. Hac ve umrede yapılan sa'y, Hz. Hâcer'in bu çabasının hatırasını yaşatır. Bakara sûresi 158. ayette Safâ ile Merve'nin Allah'ın şiarlarından olduğu bildirilir.",
+         "Hâcer son defa Merve'deyken bir ses işitti ve \"Sus\" dedi, sonra tekrar dikkatle dinledi. \"Sesini duyurdun, eğer sende bir yardım varsa bize yardım et\" dedi. Bir de baktı ki, Zemzem'in bulunduğu yerde bir melek vardı. Hadise göre melek, topuğuyla (veya kanadıyla) yeri eşeledi ve su fışkırdı. Hâcer suyu çevreleyip havuz hâline getirmeye başladı, avucuyla kırbasını doldurdu. Su avuçla alındıkça daha çok kaynıyordu.",
+         "Peygamberimiz (s.a.v.) bunun üzerine, \"Allah Ümmü İsmâil'e rahmet etsin. Eğer Zemzem'i kendi hâline bıraksaydı (ve avuçla havuz yapmasaydı), akıp giden bir pınar olurdu\" buyurmuştur. Hâcer bu sudan içti, çocuğunu emzirdi. Melek ona, \"Zayi olmaktan korkmayın, burası Allah'ın evidir. Bu çocuk ve babası onu inşa edecek. Allah ehlini zâyi etmez\" dedi.",
+         "Bir süre sonra Cürhüm kabilesinden bir grup, yolculuk esnasında kuşların bir yerde dolaştığını gördü. Orada su olabileceğini düşünüp birini gönderdiler. Zemzem'i gördüklerinde Hâcer'den yanında kalmak için izin istediler. Hâcer, su üzerinde hak talep etmemeleri şartıyla izin verdi. Böylece Mekke'de yerleşim başladı. İsmâil bu kabilenin arasında büyüdü, Arapçayı onlardan öğrendi ve onlardan bir kadınla evlendi.",
+         "Zemzem hakkında hadislerde de bilgiler vardır. Ebû Zer (r.a.) hadisinde Peygamberimiz Zemzem için, \"Muhakkak ki o mübarektir, doyurucu bir yiyecektir\" buyurmuştur (Müslim). Zemzem'in ayağa kalkıp doyasıya içilmesi ve içerken dua edilmesi, hacılar arasında yaygın bir âdettir.",
+         "Rivayete göre Zemzem, sonraki dönemlerde bir süre kapanmış, Peygamberimizin dedesi Abdülmuttalib tarafından yeniden bulunmuştur. Bu bilgi siyer kaynaklarında anlatılır, hadis kaynaklarındaki kadar kesin ayrıntıya sahip değildir. Günümüzde Zemzem, Mescid-i Harâm'da Kâbe'nin yakınında yer alır ve hac mevsiminde dünyanın her yerinden gelen müminler tarafından içilir.",
+     ],
+     "dersler": ["Allah'a tevekkül edenleri zâyi etmez.", "Çalışmak ve çabalamak tevekkülün parçasıdır; Hâcer koştu, Allah yardım etti.", "Sa'y, bir annenin çaresizlik içindeki duasının ve çabasının hatırasıdır.", "Allah'ın verdiği nimeti kıymetini bilerek kullanmak gerekir.", "Zor durumda ümit kesmemek ve Allah'a sığınmak."]},
 ]
 
 # Kur'an'ı Anlıyorum: 30 cüzün konu özeti. (cüz, kapsam, başlık, emoji, konular, ana mesaj, öne çıkan ayet, düşün)
