@@ -141,6 +141,19 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .sv{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.sv button{min-width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:700}
 .sv button.on{background:var(--g);color:#fff;border-color:var(--g)}.sv button.dn:not(.on){background:var(--g2);color:var(--g)}
 .tb{display:flex;gap:8px;margin:10px 0}.tb button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);font-weight:700}.tb button.on{background:var(--g);color:#fff}
+.tbu{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:20px;border:1px solid rgba(43,112,201,.35);background:linear-gradient(135deg,rgba(43,112,201,.14),rgba(184,150,62,.12));margin:8px 0 12px}
+.tbh{flex:0 0 auto;width:62px;height:62px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--card) 76%,transparent 78%),conic-gradient(#2b70c9 var(--o),rgba(128,128,128,.25) 0)}
+.tbh b{font-size:1.2rem;line-height:1}.tbh small{font-size:.62rem;opacity:.7}.tbb{font-weight:800}
+.tbk{border:1px solid rgba(184,150,62,.5);border-radius:22px;padding:14px;margin:0 0 12px;background:linear-gradient(165deg,rgba(43,112,201,.08),var(--card));box-shadow:var(--sh)}
+.tbk.done{border-color:rgba(23,121,79,.65);background:linear-gradient(165deg,var(--g2),var(--card))}
+.tbt{display:flex;align-items:center;gap:10px}.tbs{flex:1;min-width:0;font-weight:800;line-height:1.25}
+.tbn{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.88rem;background:#2b70c9;color:#fff}.tbk.done .tbn{background:var(--ok)}
+.tbp{flex:0 0 auto;padding:2px 10px;border-radius:999px;background:#b8963e;color:#fff;font-weight:800;font-size:.82rem}
+.tba{margin:10px 0 6px;padding:8px 6px;border-radius:16px;background:rgba(128,128,128,.10)}
+.tbo{font-style:italic;text-align:center;margin:4px 0}.tbm{text-align:center;font-size:.9rem;opacity:.85;margin-bottom:6px}.tbd{text-align:center;font-size:.82rem;color:var(--mut);margin-bottom:6px}
+.tbr{height:6px;border-radius:6px;background:rgba(128,128,128,.22);margin:8px 0;overflow:hidden}.tbr i{display:block;height:100%;background:linear-gradient(90deg,#2b70c9,#b8963e);border-radius:6px}
+.tbj{display:flex;gap:8px}.tbg{flex:1;min-width:0;font-size:1.05rem;padding:14px}.tbz{flex:0 0 56px;padding:14px 0}
+.btn.alt{background:var(--g2);color:var(--g)}.btn:disabled{opacity:.7}
 .nt2{background:var(--tint);border-radius:12px;padding:10px 12px;margin:8px 0}
 .ks{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--card)}.ks summary{padding:12px 14px;font-weight:700;cursor:pointer}.ks .kb{padding:0 14px 12px}.ks p{margin:.5em 0}
 .bn svg{width:100%;height:auto;border-radius:16px;display:block}
@@ -574,17 +587,23 @@ function tavaf() { savt("tavaf"); }
 function say() { savt("say"); }
 /* ---------- Tesbihat / Kıssalar / Anlıyorum ---------- */
 function tesbihat() {
-  bas.textContent = "Namaz Tesbihatı"; P.tb = P.tb || {};
-  var h = geri() + '<div class="nt2">' + esc(V.tesbihat_not) + "</div>";
-  V.tesbihat.forEach(function (a, i) {
-    h += '<article class="dua"><div class="dt">' + (i + 1) + ". " + esc(a.ad) + (a.adet > 1 ? " · " + a.adet + " defa" : "") + "</div>" +
-      (a.ar ? '<div class="ap">' + ar(a.ar, 1.7, "c") + '</div><div class="dc"><div class="lb">Okunuşu</div>' + esc(a.ok) + '</div><div class="dc"><div class="lb">Anlamı</div>' + esc(a.an) + "</div>" : "") +
-      (a.not ? '<div class="dc mut">' + esc(a.not) + "</div>" : "") +
-      '<label class="chk' + (P.tb[i] ? " done" : "") + '"><input type="checkbox" ' + (P.tb[i] ? "checked" : "") + ' onchange="tbDeg(' + i + ',this)"><span>Okudum</span></label></article>';
+  bas.textContent = "Namaz Tesbihatı"; P.tc = P.tc || {};
+  var T = V.tesbihat, n = 0;
+  T.forEach(function (a, i) { if ((P.tc[i] || 0) >= a.adet) n++; });
+  var h = geri() + '<div class="tbu"><div class="tbh" style="--o:' + Math.round(100 * n / T.length) + '%"><b>' + n + "</b><small>/ " + T.length + '</small></div><div><div class="tbb">' +
+    (n === T.length ? "Tesbihat tamam, Allah kabul etsin 🤲" : "Namaz sonrası adımlar") + '</div><div class="mut">Her adımı okuyunca işaretle. 33 defalık adımlarda her okuyuşta dokun.</div></div></div>';
+  T.forEach(function (a, i) {
+    var c = Math.min(P.tc[i] || 0, a.adet), done = c >= a.adet;
+    h += '<article class="tbk' + (done ? " done" : "") + '"><div class="tbt"><span class="tbn">' + (done ? "✓" : i + 1) + '</span><div class="tbs">' + esc(a.ad) + "</div>" + (a.adet > 1 ? '<span class="tbp">' + a.adet + "×</span>" : "") + "</div>" +
+      (a.ar ? '<div class="tba">' + ar(a.ar, 1.7, "c") + '</div><div class="tbo">' + esc(a.ok) + '</div><div class="tbm">' + esc(a.an) + "</div>" : "") +
+      (a.not ? '<div class="tbd">' + esc(a.not) + "</div>" : "") +
+      (a.adet > 1 ? '<div class="tbr"><i style="width:' + Math.round(100 * c / a.adet) + '%"></i></div><div class="tbj"><button class="btn tbg" ' + (done ? "disabled" : "") + ' onclick="tbSay(' + i + ')">' + (done ? "✓ Tamamlandı" : "＋1 · " + c + " / " + a.adet) + '</button><button class="btn alt tbz" aria-label="Sıfırla" onclick="tbSet(' + i + ',0)">↺</button></div>'
+        : '<div class="tbj"><button class="btn tbg' + (done ? " alt" : "") + '" onclick="tbSet(' + i + "," + (done ? 0 : 1) + ')">' + (done ? "↺ Geri al" : "✓ Okudum") + "</button></div>") + "</article>";
   });
   el(h);
 }
-function tbDeg(i, e) { P.tb[i] = e.checked; kaydet(); e.parentNode.classList.toggle("done", e.checked); }
+function tbSay(i) { P.tc = P.tc || {}; var a = V.tesbihat[i]; P.tc[i] = Math.min((P.tc[i] || 0) + 1, a.adet); kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); if (navigator.vibrate) try { navigator.vibrate(P.tc[i] >= a.adet ? 60 : 12); } catch (e) {} }
+function tbSet(i, v) { P.tc = P.tc || {}; P.tc[i] = v; kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); }
 var kTab = "sure", kSec = null;
 function kissalar() {
   bas.textContent = "Kıssalar ve Hikâyeler";

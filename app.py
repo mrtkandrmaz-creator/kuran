@@ -4685,6 +4685,25 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 .cz-no{color:#b8963e;font-size:.8em;white-space:nowrap}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-tbs_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-tbs_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-tbs_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+[class*="st-key-tbopen-"],[class*="st-key-tbdone-"]{border:1px solid rgba(184,150,62,.45)!important;border-radius:22px!important;padding:.9rem .9rem .8rem!important;margin-bottom:.7rem;background:linear-gradient(165deg,rgba(43,112,201,.08),rgba(184,150,62,.10))!important;box-shadow:0 3px 12px rgba(0,0,0,.06)}
+[class*="st-key-tbdone-"]{border-color:rgba(27,127,90,.6)!important;background:linear-gradient(165deg,rgba(27,127,90,.14),rgba(27,127,90,.05))!important}
+.tb-ust{display:flex;align-items:center;gap:.9rem;padding:.8rem 1rem;border-radius:22px;border:1px solid rgba(43,112,201,.35);background:linear-gradient(135deg,rgba(43,112,201,.14),rgba(184,150,62,.12));margin:.3rem 0 .8rem}
+.tb-halka{flex:0 0 auto;width:62px;height:62px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--background-color,Canvas) 76%,transparent 78%),conic-gradient(#2b70c9 var(--o),rgba(128,128,128,.25) 0)}
+.tb-halka b{font-size:1.2rem;line-height:1}.tb-halka small{font-size:.62rem;opacity:.7}
+.tb-bas{font-weight:800;font-size:1.02rem}.tb-alt{font-size:.82rem;opacity:.75;margin-top:2px}
+.tb-h{display:flex;align-items:center;gap:.6rem}
+.tb-n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.88rem;background:#2b70c9;color:#fff}
+.tb-t{flex:1;min-width:0;font-weight:800;line-height:1.25}
+.tb-p{flex:0 0 auto;padding:.15rem .6rem;border-radius:999px;background:#b8963e;color:#fff;font-weight:800;font-size:.82rem}
+[class*="st-key-tbdone-"] .tb-n{background:#1b7f5a}
+.tb-ar{font-size:1.75rem;text-align:center;margin:.7rem 0 .4rem;padding:.6rem .5rem;border-radius:16px;background:rgba(128,128,128,.10);line-height:2.1}
+.tb-ok{font-style:italic;text-align:center;font-size:.95rem;margin:.2rem 0 .35rem}
+.tb-an{text-align:center;font-size:.88rem;opacity:.8;margin-bottom:.35rem}
+.tb-not{font-size:.8rem;opacity:.7;text-align:center;margin-bottom:.35rem}
+.tb-bar{height:6px;border-radius:6px;background:rgba(128,128,128,.22);margin:.5rem 0 .2rem;overflow:hidden}
+.tb-bar i{display:block;height:100%;background:linear-gradient(90deg,#2b70c9,#b8963e);border-radius:6px}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-kart_sr"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-kart_sr"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_sr"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-kart_sr"]{--c:#b8963e;padding:.7rem .5rem!important;border:1px solid rgba(184,150,62,.45)!important;border-radius:18px!important;background:linear-gradient(165deg,rgba(27,127,90,.10),rgba(184,150,62,.12))!important;margin-bottom:.35rem}
@@ -4760,26 +4779,52 @@ def _savt_paneli(anahtar: str, savtlar: list, dualar: list, yol: bool):
     c2.button("Sıfırla", key=f"savt_sifirla_{anahtar}", on_click=sifirla, use_container_width=True)
 
 
+def _tb_say(i, adet):
+    k = f"tbc_{i}"
+    st.session_state[k] = min(st.session_state.get(k, 0) + 1, adet)
+
+
+def _tb_ayar(i, deger):
+    st.session_state[f"tbc_{i}"] = deger
+
+
 def render_tesbihat():
     st.title("🧎 Namaz Tesbihatı")
-    st.caption("Farz namazlardan sonra yaygın olarak okunan sıra. Okunuşlar yaklaşıktır.")
-    st.info(d.TESBIHAT_NOT)
-    yapilan = 0
-    for i, a in enumerate(d.TESBIHAT):
-        with st.container(border=True):
-            adet = f" · {a['adet']} defa" if a["adet"] > 1 else ""
-            st.markdown(f"**{i + 1}. {a['ad']}**{adet}")
+    st.caption("Farz namazlardan sonra yaygın olarak okunan sıra. Okunuşlar yaklaşık yazılmıştır.")
+    ss = st.session_state
+    adimlar = d.TESBIHAT
+    yapildi = [ss.get(f"tbc_{i}", 0) >= a["adet"] for i, a in enumerate(adimlar)]
+    n = sum(yapildi)
+    st.markdown(
+        f'<div class="tb-ust"><div class="tb-halka" style="--o:{round(100 * n / len(adimlar))}%"><b>{n}</b><small>/ {len(adimlar)}</small></div>'
+        f'<div><div class="tb-bas">{"Tesbihat tamam, Allah kabul etsin 🤲" if n == len(adimlar) else "Namaz sonrası adımlar"}</div>'
+        f'<div class="tb-alt">Her adımı okuyunca işaretle. 33 defalık adımlarda her okuyuşta dokun.</div></div></div>',
+        unsafe_allow_html=True)
+    for i, a in enumerate(adimlar):
+        adet = a["adet"]
+        c = min(ss.get(f"tbc_{i}", 0), adet)
+        bitti = yapildi[i]
+        with st.container(key=f"{'tbdone' if bitti else 'tbopen'}-{i}"):
+            pill = f'<span class="tb-p">{adet}×</span>' if adet > 1 else ""
+            tik = "✓" if bitti else str(i + 1)
+            html = f'<div class="tb-h"><span class="tb-n">{tik}</span><div class="tb-t">{a["ad"]}</div>{pill}</div>'
             if a["ar"]:
-                arabic(a["ar"], 1.7)
-                ok = a["ok"]
-                st.markdown(f"*Okunuşu:* {ok}")
-                st.markdown(f"*Anlamı:* {a['an']}")
+                html += (f'<div class="ar tb-ar">{a["ar"]}</div><div class="tb-ok">{a["ok"]}</div>'
+                         f'<div class="tb-an">{a["an"]}</div>')
             if a["not"]:
-                st.caption(a["not"])
-            if st.checkbox("Okudum", key=f"tesb_{i}"):
-                yapilan += 1
-    st.progress(yapilan / len(d.TESBIHAT), text=f"{yapilan}/{len(d.TESBIHAT)} adım")
-    st.caption("Sayaç için Günlük Zikir bölümündeki zikirmatiği kullanabilirsiniz.")
+                html += f'<div class="tb-not">{a["not"]}</div>'
+            if adet > 1:
+                html += f'<div class="tb-bar"><i style="width:{round(100 * c / adet)}%"></i></div>'
+            st.markdown(html, unsafe_allow_html=True)
+            if adet > 1:
+                b1, b2 = st.columns([4, 1])
+                b1.button("✓ Tamamlandı" if bitti else f"＋1   ·   {c} / {adet}", key=f"tbs_{i}", on_click=_tb_say, args=(i, adet),
+                          disabled=bitti, type="secondary" if bitti else "primary", use_container_width=True)
+                b2.button("↺", key=f"tbr_{i}", on_click=_tb_ayar, args=(i, 0), help="Sıfırla", use_container_width=True)
+            else:
+                st.button("↺ Geri al" if bitti else "✓ Okudum", key=f"tbs_{i}", on_click=_tb_ayar, args=(i, 0 if bitti else 1),
+                          type="secondary" if bitti else "primary", use_container_width=True)
+    st.caption("Sayaç sayfa kapanınca sıfırlanır. Uzun zikirler için Günlük Zikir bölümündeki zikirmatiği kullanabilirsiniz.")
 
 
 def _kissa_ac(kid):
