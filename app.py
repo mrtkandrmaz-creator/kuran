@@ -2641,20 +2641,26 @@ button,select{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid #
 audio{width:100%}
 </style>
 <div id="lbl"></div>
-<audio id="a" controls preload="none"></audio>
+<audio id="a" controls preload="auto"></audio>
 <div class="r">
   <button id="p">◀ Önceki ayet</button>
   <button id="n">Sonraki ayet ▶</button>
   <select id="v"><option value="0.75">0.75x</option><option value="1" selected>1x</option><option value="1.25">1.25x</option></select>
 </div>
 <script>
-const D=__DATA__;let i=D.b;const a=document.getElementById('a'),l=document.getElementById('lbl');
-function show(auto){a.src=D.u[i];l.textContent=D.l[i]+'  ('+(i+1)+'/'+D.u.length+')';a.playbackRate=+document.getElementById('v').value;if(auto)a.play().catch(()=>{});}
+const D=__DATA__;let i=D.b;const a=document.getElementById('a'),l=document.getElementById('lbl'),vs=document.getElementById('v');
+a.preload='auto';
+const pre=[new Audio(),new Audio()];pre.forEach(p=>{p.preload='auto'});
+function hazirla(){for(let k=1;k<=2;k++){const u=D.u[i+k];if(u&&pre[k-1].dataset.u!==u){pre[k-1].dataset.u=u;pre[k-1].src=u;try{pre[k-1].load();}catch(e){}}}}
+function rate(){const r=+vs.value;a.defaultPlaybackRate=r;a.playbackRate=r;}
+function show(auto){a.src=D.u[i];l.textContent=D.l[i]+'  ('+(i+1)+'/'+D.u.length+')';rate();if(auto){const p=a.play();if(p&&p.catch)p.catch(()=>{});}hazirla();}
 a.onended=()=>{if(i<D.u.length-1){i++;show(true);}};
+a.onerror=()=>{if(i<D.u.length-1){setTimeout(()=>{i++;show(true);},400);}};
 document.getElementById('p').onclick=()=>{if(i>0){i--;show(true);}};
 document.getElementById('n').onclick=()=>{if(i<D.u.length-1){i++;show(true);}};
-document.getElementById('v').onchange=e=>{a.playbackRate=+e.target.value;};
-a.onplay=()=>{a.playbackRate=+document.getElementById('v').value;};
+vs.onchange=rate;
+a.onplay=rate;
+a.onplaying=hazirla;
 show(false);
 </script>
 """

@@ -41,7 +41,7 @@
     return out;
   }
   function $(id) { return document.getElementById(id); }
-  function durdur() { sirali = false; if (audio) audio.pause(); cur = -1; isaret(); }
+  function durdur() { sirali = false; if (audio) audio.pause(); cur = -1; if (typeof onbellekTemizle === "function") onbellekTemizle(); isaret(); }
   function isaret() {
     var l = document.querySelectorAll(".yk"); for (var i = 0; i < l.length; i++) l[i].classList.toggle("yc", i === cur);
     var mp = $("mp"); if (!mp) return;
@@ -170,17 +170,28 @@
   window.sureTog = function () { if (!audio || cur < 0) return; if (audio.paused) audio.play(); else audio.pause(); };
   window.sureOnce = function () { if (cur > 0) window.sureCal(cur - 1, sirali); };
   window.sureSonra = function () { if (cur >= 0 && cur + 1 < meta.ar.length) window.sureCal(cur + 1, sirali); };
+  var nxt = null;
+  function onbellekTemizle() { if (nxt && nxt.url) URL.revokeObjectURL(nxt.url); nxt = null; }
+  function sonrakiniHazirla(i) {
+    var j = i + 1; if (!meta || j >= meta.ar.length || !sesli[j] || (nxt && nxt.i === j)) return;
+    onbellekTemizle(); var k = { i: j, url: null }; nxt = k;
+    dget(pre(S.no) + "a" + j).then(function (b) { if (b && nxt === k) k.url = URL.createObjectURL(b); }).catch(function () {});
+  }
   window.sureCal = function (i, seri) {
     sirali = !!seri;
     if (!sesli[i]) { if (sirali && i + 1 < meta.ar.length) return window.sureCal(i + 1, true); return; }
-    dget(pre(S.no) + "a" + i).then(function (b) {
-      if (!b) return;
-      if (curUrl) URL.revokeObjectURL(curUrl);
-      curUrl = URL.createObjectURL(b); audio.src = curUrl; cur = i; isaret();
+    function cal(url) {
+      if (curUrl && curUrl !== url) URL.revokeObjectURL(curUrl);
+      curUrl = url; audio.src = url; cur = i; isaret();
       var e = $("y" + i); if (e && e.scrollIntoView) e.scrollIntoView({ block: "center", behavior: "smooth" });
       audio.onplay = audio.onpause = function () { isaret(); };
       audio.onended = function () { if (sirali && cur + 1 < meta.ar.length) window.sureCal(cur + 1, true); else { cur = -1; isaret(); } };
-      return audio.play();
+      var p = audio.play(); sonrakiniHazirla(i); return p;
+    }
+    if (nxt && nxt.i === i && nxt.url) { var u = nxt.url; nxt = null; return Promise.resolve(cal(u)).catch(function () {}); }
+    dget(pre(S.no) + "a" + i).then(function (b) {
+      if (!b) return;
+      return cal(URL.createObjectURL(b));
     }).catch(function () {});
   };
   window.sureSil = function () {
