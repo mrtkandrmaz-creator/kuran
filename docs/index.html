@@ -232,6 +232,7 @@ var KARTLAR = [
   ["🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "tesbihat()", "#2b70c9"],
   ["📚", "Kıssalar ve Hikâyeler", "Sûre kıssaları, dinî hikâyeler", "kissalar()", "#a0522d"],
   ["🕌", "Peygamberimizin Hayatı", "Mekke ve Medine hayatı, iki kitap", "siyer()", "#b8963e"],
+  ["🌟", "Hayâtü's-Sahâbe", "Sahâbenin hayatı, menüden seçerek", "sahabe()", "#2b70c9"],
   ["💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları ve görselleri", "anliyorum()", "#0e7490"],
   ["🧭", "Kıble Pusulası", "Canlı pusula ve şehir seçimi", "kible()", "#2b70c9"],
   ["🕋", "Umre", "Tavaf, sa'y şavt şavt, liste", "umre()", "#0f6b4c"]
@@ -628,7 +629,7 @@ function tesbihat() {
 function tbSay(i) { P.tc = P.tc || {}; var a = V.tesbihat[i]; P.tc[i] = Math.min((P.tc[i] || 0) + 1, a.adet); kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); if (navigator.vibrate) try { navigator.vibrate(P.tc[i] >= a.adet ? 60 : 12); } catch (e) {} }
 function tbSet(i, v) { P.tc = P.tc || {}; P.tc[i] = v; kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); }
 /* ---------- Etkinlik günlüğü ve profil ---------- */
-var AKT = [["kuran", "📖", "Kur'an sayfası"], ["elifba", "🔤", "Elifba sayfası"], ["siyer", "🕌", "Siyer sayfası"], ["kissa", "📚", "Kıssa ve hikâyeler"], ["dua", "🤲", "Dua"], ["tesbihat", "🧎", "Tesbihat adımı"]];
+var AKT = [["kuran", "📖", "Kur'an sayfası"], ["elifba", "🔤", "Elifba sayfası"], ["siyer", "🕌", "Siyer sayfası"], ["sahabe", "🌟", "Sahâbe sayfası"], ["kissa", "📚", "Kıssa ve hikâyeler"], ["dua", "🤲", "Dua"], ["tesbihat", "🧎", "Tesbihat adımı"]];
 function aIso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
 function aSay(x) { return Array.isArray(x) ? x.length : (+x || 0); }
 function aKaydet(t, id) {
@@ -694,24 +695,32 @@ function profil() {
   el(h);
 }
 /* ---------- Peygamberimizin hayatı ---------- */
-var syK = null, syS = 0;
-function syIl() { P.sy = P.sy || {}; return P.sy; }
-function syKaydet(k, s) { var il = syIl(); il[k] = s; il[k + "_m"] = Math.max(il[k + "_m"] || 0, s + 1); il.son = k; kaydet(); }
-function syAc(k, s) { var il = syIl(); syK = k; if (k) { syS = s == null ? (il[k] || 0) : s; syKaydet(k, syS); } siyer(); scrollTo(0, 0); }
-function syGit(d) { var kt = V.siyer.filter(function (x) { return x.id === syK; })[0]; syS = Math.min(Math.max(syS + d, 0), kt.sayfalar.length - 1); syKaydet(syK, syS); siyer(); scrollTo(0, 0); }
-function siyer() {
-  bas.textContent = "Peygamberimizin Hayatı";
-  var il = syIl(), kt = syK && V.siyer.filter(function (x) { return x.id === syK; })[0];
+var syK = null, syS = 0, SYC = { v: "siyer", p: "sy", ad: "Peygamberimizin Hayatı" };
+function syIl() { P[SYC.p] = P[SYC.p] || {}; return P[SYC.p]; }
+function syKaydet(k, s) { var il = syIl(); il[k] = s; il[k + "_m"] = Math.max(il[k + "_m"] || 0, s + 1); il.son = k; il.okunan = il.okunan || []; if (il.okunan.indexOf(k + ":" + s) < 0) il.okunan.push(k + ":" + s); kaydet(); }
+function syAc(k, s) { var il = syIl(); syK = k; if (k) { syS = s == null ? (il[k] || 0) : s; syKaydet(k, syS); } syCiz(); scrollTo(0, 0); }
+function syGit(d) { var kt = V[SYC.v].filter(function (x) { return x.id === syK; })[0]; syS = Math.min(Math.max(syS + d, 0), kt.sayfalar.length - 1); syKaydet(syK, syS); syCiz(); scrollTo(0, 0); }
+function siyer() { if (SYC.v !== "siyer") { SYC = { v: "siyer", p: "sy", ad: "Peygamberimizin Hayatı" }; syK = null; } syCiz(); }
+function sahabe() { if (SYC.v !== "sahabe") { SYC = { v: "sahabe", p: "sh", ad: "Hayâtü's-Sahâbe" }; syK = null; } syCiz(); }
+function syCiz() {
+  bas.textContent = SYC.ad;
+  var il = syIl(), kt = syK && V[SYC.v].filter(function (x) { return x.id === syK; })[0];
   if (kt) {
     var n = kt.sayfalar.length, p = kt.sayfalar[syS];
-    aKaydet("siyer", syK + ":" + syS);
+    aKaydet(SYC.v, syK + ":" + syS);
     var h = geri("syAc(null)") + '<div class="bar"><div style="width:' + (100 * (syS + 1) / n) + '%"></div></div><div class="mut">' + esc(kt.ad) + " · Sayfa " + (syS + 1) + " / " + n + '</div><article class="syf" lang="tr"><div class="syn">' + esc(kt.ad) + " · " + (syS + 1) + '. sayfa</div><h3 class="syb">' + esc(p.baslik) + "</h3>" +
       (p.tarih ? '<span class="syt">' + esc(p.tarih) + "</span>" : "") + p.metin.map(function (m, i) { return '<p class="syp' + (i === 0 ? " ilk" : "") + '">' + esc(m) + "</p>"; }).join("") +
       (p.ders ? '<div class="syd"><b>Bu sayfadan:</b> ' + esc(p.ders) + "</div>" : "") + '<div class="syn2">— ' + (syS + 1) + " —</div></article>" +
       '<div class="pg"><button ' + (syS === 0 ? "disabled" : "") + ' onclick="syGit(-1)">◀ Önceki sayfa</button><button ' + (syS === n - 1 ? "disabled" : "") + ' onclick="syGit(1)">Sonraki sayfa ▶</button></div>';
     if (syS === n - 1) { h += '<div class="msg">' + esc(kt.ad) + " kitabını bitirdiniz. Allah razı olsun.</div>"; if (kt.id === "mekke") h += '<p><button class="btn act" onclick="syAc(\'medine\',0)">🌴 Medine Hayatı kitabına geç</button></p>'; }
-    h += '<p><button class="btn alt" onclick="ana()">🏠 Ana sayfa</button></p>';
+    h += '<p>' + (SYC.v === "sahabe" ? '<button class="btn alt" onclick="syAc(null)">📚 Menü</button> ' : "") + '<button class="btn alt" onclick="ana()">🏠 Ana sayfa</button></p>';
     el(h); return;
+  }
+  if (SYC.v === "sahabe") {
+    var sk0 = V.sahabe[0], okn = il.okunan || [], hh = geri() + '<div class="mut">Bir sahâbî seçin. Sayfanın altında önceki ve sonraki sayfa düğmeleri vardır; kaldığın yer kaydedilir.</div>';
+    if (il.son) { var s0 = Math.min(il[il.son] || 0, sk0.sayfalar.length - 1); hh += '<button class="btn act" style="width:100%;margin-bottom:10px" onclick="syAc(\'sahabe\',' + s0 + ')">▶ Kaldığın yerden devam et: ' + esc(sk0.sayfalar[s0].baslik) + "</button>"; }
+    hh += '<div class="eg">' + sk0.sayfalar.map(function (p, i) { return '<button class="ec dk" onclick="syAc(\'sahabe\',' + i + ')"><div style="font-size:2rem">🌟</div><b>' + esc(p.baslik) + (okn.indexOf("sahabe:" + i) >= 0 ? " ✓" : "") + '</b><div class="mut">' + esc(p.tarih || "") + "</div></button>"; }).join("") + "</div>";
+    el(hh); return;
   }
   var h2 = geri() + '<div class="mut">İki kitap: Mekke ve Medine hayatı. Her sayfanın altında önceki ve sonraki sayfa düğmeleri vardır; kaldığın yer kaydedilir.</div>';
   var sk = V.siyer.filter(function (x) { return x.id === il.son; })[0];
