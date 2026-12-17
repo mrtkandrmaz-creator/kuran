@@ -119,8 +119,15 @@
     "av": "👦"
   },
   "siyer_ilerleme": {
-    "mekke": 0,
-    "mekke_maks": 1,
+    "mekke": 1,
+    "mekke_maks": 2,
     "son": "mekke"
+  },
+  "aktivite": {
+    "2026-12-17": {
+      "siyer": [
+        "mekke:0"
+      ]
+    }
   }
 }
