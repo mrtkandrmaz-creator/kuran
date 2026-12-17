@@ -708,11 +708,11 @@ function syCiz() {
   if (kt) {
     var n = kt.sayfalar.length, p = kt.sayfalar[syS];
     aKaydet(SYC.v, syK + ":" + syS);
-    var h = geri("syAc(null)") + '<div class="bar"><div style="width:' + (100 * (syS + 1) / n) + '%"></div></div><div class="mut">' + esc(kt.ad) + " · Sayfa " + (syS + 1) + " / " + n + '</div><article class="syf" lang="tr"><div class="syn">' + esc(kt.ad) + " · " + (syS + 1) + '. sayfa</div><h3 class="syb">' + esc(p.baslik) + "</h3>" +
+    var h = geri("syAc(null)") + (SYC.v === "sahabe" ? "" : '<div class="bar"><div style="width:' + (100 * (syS + 1) / n) + '%"></div></div><div class="mut">' + esc(kt.ad) + " · Sayfa " + (syS + 1) + " / " + n + '</div>') + '<article class="syf" lang="tr"><div class="syn">' + esc(kt.ad) + (SYC.v === "sahabe" ? "" : " · " + (syS + 1) + ". sayfa") + '</div><h3 class="syb">' + esc(p.baslik) + "</h3>" +
       (p.tarih ? '<span class="syt">' + esc(p.tarih) + "</span>" : "") + p.metin.map(function (m, i) { return '<p class="syp' + (i === 0 ? " ilk" : "") + '">' + esc(m) + "</p>"; }).join("") +
-      (p.ders ? '<div class="syd"><b>Bu sayfadan:</b> ' + esc(p.ders) + "</div>" : "") + '<div class="syn2">— ' + (syS + 1) + " —</div></article>" +
-      '<div class="pg"><button ' + (syS === 0 ? "disabled" : "") + ' onclick="syGit(-1)">◀ Önceki sayfa</button><button ' + (syS === n - 1 ? "disabled" : "") + ' onclick="syGit(1)">Sonraki sayfa ▶</button></div>';
-    if (syS === n - 1) { h += '<div class="msg">' + esc(kt.ad) + " kitabını bitirdiniz. Allah razı olsun.</div>"; if (kt.id === "mekke") h += '<p><button class="btn act" onclick="syAc(\'medine\',0)">🌴 Medine Hayatı kitabına geç</button></p>'; }
+      (p.ders ? '<div class="syd"><b>Bu sayfadan:</b> ' + esc(p.ders) + "</div>" : "") + '' + (SYC.v === "sahabe" ? "" : '<div class="syn2">— ' + (syS + 1) + " —</div>") + "</article>" +
+      (SYC.v === "sahabe" ? "" : '<div class="pg"><button ' + (syS === 0 ? "disabled" : "") + ' onclick="syGit(-1)">◀ Önceki sayfa</button><button ' + (syS === n - 1 ? "disabled" : "") + ' onclick="syGit(1)">Sonraki sayfa ▶</button></div>');
+    if (syS === n - 1 && SYC.v !== "sahabe") { h += '<div class="msg">' + esc(kt.ad) + " kitabını bitirdiniz. Allah razı olsun.</div>"; if (kt.id === "mekke") h += '<p><button class="btn act" onclick="syAc(\'medine\',0)">🌴 Medine Hayatı kitabına geç</button></p>'; }
     h += '<p>' + (SYC.v === "sahabe" ? '<button class="btn alt" onclick="syAc(null)">📚 Menü</button> ' : "") + '<button class="btn alt" onclick="ana()">🏠 Ana sayfa</button></p>';
     el(h); return;
   }

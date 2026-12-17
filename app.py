@@ -6137,20 +6137,26 @@ def _kitap_oku(m):
         p = kt["sayfalar"][sf]
         aktivite_kaydet(m, f"{kid}:{sf}")
         st.button("📚 Menü" if m == "sahabe" else "📚 Kitap listesi", key=f"{m}_kitaplar", on_click=_sy_ac, args=(m, None))
-        st.progress((sf + 1) / n, text=f"{kt['ad']} · Sayfa {sf + 1} / {n}")
-        html = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(kt["ad"])} · {sf + 1}. sayfa</div><div class="sy-bas">{_h.escape(p["baslik"])}</div>'
+        sh = m == "sahabe"
+        if not sh:
+            st.progress((sf + 1) / n, text=f"{kt['ad']} · Sayfa {sf + 1} / {n}")
+        html = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(kt["ad"]) if sh else _h.escape(kt["ad"]) + f" · {sf + 1}. sayfa"}</div><div class="sy-bas">{_h.escape(p["baslik"])}</div>'
         if p.get("tarih"):
             html += f'<span class="sy-tar">{_h.escape(p["tarih"])}</span>'
         for i, mt in enumerate(p["metin"]):
             html += f'<div class="sy-p{" ilk" if i == 0 else ""}">{_h.escape(mt)}</div>'
         if p.get("ders"):
             html += f'<div class="sy-ders"><b>Bu sayfadan:</b> {_h.escape(p["ders"])}</div>'
-        html += f'<div class="sy-pn">— {sf + 1} —</div>'
+        if not sh:
+            html += f'<div class="sy-pn">— {sf + 1} —</div>'
         st.markdown(html + "</div>", unsafe_allow_html=True)
         c1, c2 = st.columns(2)
-        c1.button("◀ Önceki sayfa", key=f"cz_{m}_onc", on_click=_sy_git, args=(m, kid, -1, n), disabled=sf == 0, use_container_width=True)
-        c2.button("Sonraki sayfa ▶", key=f"cz_{m}_snr", on_click=_sy_git, args=(m, kid, 1, n), disabled=sf == n - 1, use_container_width=True)
-        if sf == n - 1:
+        if m == "sahabe":
+            c1.empty(); c2.empty()
+        else:
+          c1.button("◀ Önceki sayfa", key=f"cz_{m}_onc", on_click=_sy_git, args=(m, kid, -1, n), disabled=sf == 0, use_container_width=True)
+          c2.button("Sonraki sayfa ▶", key=f"cz_{m}_snr", on_click=_sy_git, args=(m, kid, 1, n), disabled=sf == n - 1, use_container_width=True)
+        if sf == n - 1 and m != "sahabe":
             st.success(f"{kt['ad']} kitabını bitirdiniz. Allah razı olsun.")
             if m == "siyer" and kid == "mekke":
                 st.button("🌴 Medine Hayatı kitabına geç", key="sy_diger", on_click=_sy_ac, args=(m, "medine", 0), use_container_width=True)
