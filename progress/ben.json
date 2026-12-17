@@ -117,5 +117,10 @@
   "profil_bilgi": {
     "ad": "Test",
     "av": "👦"
+  },
+  "siyer_ilerleme": {
+    "mekke": 0,
+    "mekke_maks": 1,
+    "son": "mekke"
   }
 }
