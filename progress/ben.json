@@ -132,5 +132,13 @@
         "mekke:7"
       ]
     }
+  },
+  "sahabe_ilerleme": {
+    "sahabe": 0,
+    "sahabe_maks": 1,
+    "son": "sahabe",
+    "okunan": [
+      "sahabe:0"
+    ]
   }
 }
