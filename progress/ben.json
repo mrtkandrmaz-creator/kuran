@@ -130,15 +130,19 @@
         "mekke:1",
         "mekke:6",
         "mekke:7"
+      ],
+      "sahabe": [
+        "sahabe:0"
       ]
     }
   },
   "sahabe_ilerleme": {
-    "sahabe": 0,
-    "sahabe_maks": 1,
+    "sahabe": 1,
+    "sahabe_maks": 2,
     "son": "sahabe",
     "okunan": [
-      "sahabe:0"
+      "sahabe:0",
+      "sahabe:1"
     ]
   }
 }
