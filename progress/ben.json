@@ -113,5 +113,9 @@
   "hatim_ilerleme": {
     "1": 3,
     "30": 1
+  },
+  "profil_bilgi": {
+    "ad": "Test",
+    "av": "🙂"
   }
 }
