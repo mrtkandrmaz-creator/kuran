@@ -147,13 +147,14 @@
         "sahabe:13",
         "sahabe:14",
         "sahabe:15",
-        "sahabe:16"
+        "sahabe:16",
+        "sahabe:17"
       ]
     }
   },
   "sahabe_ilerleme": {
-    "sahabe": 17,
-    "sahabe_maks": 18,
+    "sahabe": 18,
+    "sahabe_maks": 19,
     "son": "sahabe",
     "okunan": [
       "sahabe:0",
@@ -173,7 +174,8 @@
       "sahabe:14",
       "sahabe:15",
       "sahabe:16",
-      "sahabe:17"
+      "sahabe:17",
+      "sahabe:18"
     ]
   }
 }
