@@ -154,6 +154,23 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .tbr{height:6px;border-radius:6px;background:rgba(128,128,128,.22);margin:8px 0;overflow:hidden}.tbr i{display:block;height:100%;background:linear-gradient(90deg,#2b70c9,#b8963e);border-radius:6px}
 .tbj{display:flex;gap:8px}.tbg{flex:1;min-width:0;font-size:1.05rem;padding:14px}.tbz{flex:0 0 56px;padding:14px 0}
 .btn.alt{background:var(--g2);color:var(--g)}.btn:disabled{opacity:.7}
+.pfs{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:20px;border:1px solid rgba(124,58,237,.4);background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(184,150,62,.12));color:var(--fg);margin-bottom:10px}
+.pfa{flex:0 0 auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.6rem;background:rgba(128,128,128,.2)}.pfa.big{width:62px;height:62px;font-size:2rem}
+.pfb{flex:1;min-width:0;display:flex;flex-direction:column}.pfb small{opacity:.8}.pfg{font-size:1.6rem;opacity:.6}
+.pfu{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:20px;border:1px solid rgba(124,58,237,.4);background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(184,150,62,.12));margin:6px 0 10px}.pfn{font-weight:800;font-size:1.2rem}
+.pfd{margin-bottom:10px}.pfd summary{font-weight:700;padding:6px 0}.avs{display:flex;flex-wrap:wrap;gap:6px}.avs button{font-size:1.5rem;padding:6px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card)}.avs .on{border-color:#7c3aed;background:rgba(124,58,237,.18)}
+.pfh{font-weight:800;margin:14px 0 6px}.pfgr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pfk{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-align:center}.pfk span{font-size:1.3rem}.pfk b{font-size:1.4rem}.pfk small{font-size:.74rem;opacity:.75}
+.pfc{display:flex;align-items:flex-end;gap:5px;height:150px;padding:20px 4px 2px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.pfc>div{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px}
+.pfc i{display:block;width:100%;max-width:34px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#2b70c9,#7c3aed);opacity:.75}.pfc .son i{background:linear-gradient(180deg,#b8963e,#1b7f5a);opacity:1}
+.pfc em{font-style:normal;font-size:.68rem;font-weight:700}.pfc span{font-size:.66rem;opacity:.75;white-space:nowrap}
+.syf{border:1px solid rgba(184,150,62,.5);border-radius:22px;padding:18px 16px 14px;margin:8px 0 12px;background:linear-gradient(180deg,rgba(184,150,62,.12),var(--card));box-shadow:var(--sh)}
+.syn{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#b8963e;text-transform:uppercase}.syb{font-size:1.45rem;line-height:1.25;margin:4px 0 8px}
+.syt{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(27,127,90,.16);font-size:.8rem;font-weight:700;margin-bottom:4px}
+.syp{font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;line-height:1.85;margin:11px 0;text-align:start;hyphens:auto}.syp.ilk::first-letter{font-size:2.6rem;font-weight:800;float:left;line-height:1;margin:2px 6px 0 0;color:#1b7f5a}
+.syd{margin-top:14px;padding:10px 12px;border-radius:14px;background:rgba(27,127,90,.12);border-left:4px solid #1b7f5a;font-size:.95rem;line-height:1.55}
+.syk{text-align:center;align-items:center}.syl{height:6px;border-radius:6px;background:rgba(128,128,128,.25);margin:8px 10px 4px;width:calc(100% - 20px);overflow:hidden}.syl i{display:block;height:100%;background:linear-gradient(90deg,#1b7f5a,#b8963e)}
 .nt2{background:var(--tint);border-radius:12px;padding:10px 12px;margin:8px 0}
 .ks{border:1px solid var(--line);border-radius:14px;margin:8px 0;background:var(--card)}.ks summary{padding:12px 14px;font-weight:700;cursor:pointer}.ks .kb{padding:0 14px 12px}.ks p{margin:.5em 0}
 .bn svg{width:100%;height:auto;border-radius:16px;display:block}
@@ -212,6 +229,7 @@ var KARTLAR = [
   ["⬇️", "İndirilenler", "Namaz sûreleri, Yâsîn, Fetih, Mülk, Nebe, Vâkıa, Cuma", "indirilenler()", "#c2410c"],
   ["🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "tesbihat()", "#2b70c9"],
   ["📚", "Kıssalar ve Hikâyeler", "Sûre kıssaları, dinî hikâyeler", "kissalar()", "#a0522d"],
+  ["🕌", "Peygamberimizin Hayatı", "Mekke ve Medine hayatı, iki kitap", "siyer()", "#b8963e"],
   ["💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları ve görselleri", "anliyorum()", "#0e7490"],
   ["🧭", "Kıble Pusulası", "Canlı pusula ve şehir seçimi", "kible()", "#2b70c9"],
   ["🕋", "Umre", "Tavaf, sa'y şavt şavt, liste", "umre()", "#0f6b4c"]
@@ -219,7 +237,8 @@ var KARTLAR = [
 function ana() {
   evde = true; if (window.sureDur) window.sureDur();
   bas.textContent = "Kur'an";
-  el('<p class="mut">İnternetsiz çalışır. İlerlemen yalnızca bu cihazda saklanır.</p><div class="grid">' + KARTLAR.map(function (k) {
+  var pb = pfBilgi(), bg = aToplam(new Date(), new Date());
+  el('<button class="pfs" onclick="profil()"><span class="pfa">' + pb.av + '</span><span class="pfb"><b>' + (pb.ad ? "Merhaba, " + esc(pb.ad) : "Profilini oluştur") + "</b><small>Bugün " + aEtkinlik(bg) + " etkinlik, " + bg.zikir + " zikir · 🔥 " + aSeri() + ' gün</small></span><span class="pfg">›</span></button><p class="mut">İnternetsiz çalışır. İlerlemen yalnızca bu cihazda saklanır.</p><div class="grid">' + KARTLAR.map(function (k) {
     return '<button class="kart" style="--c:' + k[4] + '" onclick="' + k[3] + '"><i>' + k[0] + "</i><b>" + k[1] + "</b><span>" + (k[3] === "elifba()" ? ebSay(EP().tamam) + "/" + EBN + " aşama tamamlandı" : k[2]) + "</span></button>";
   }).join("") + "</div>");
 }
@@ -250,6 +269,7 @@ function ebGezgin() {
 function elifba(n) {
   if (typeof n === "number") { poz = Math.min(Math.max(n, 0), SIRA.length - 1); P.eb = poz; kaydet(); } else if (typeof P.eb === "number" && !window.ebAcildi) poz = Math.min(P.eb, SIRA.length - 1);
   window.ebAcildi = true;
+  aKaydet("elifba", poz);
   bas.textContent = "Elifba";
   var it = SIRA[poz];
   var h = geri() + '<div class="bar"><div style="width:' + (100 * (poz + 1) / SIRA.length) + '%"></div></div><div class="mut">Sayfa ' + (poz + 1) + " / " + SIRA.length + "</div>";
@@ -437,7 +457,7 @@ function kuran() {
   }
   if (!kCuz) { kCuz = P.kc || 1; kSf = P.ks || 0; }
   var sy = kuranSayfalar(kCuz); kSf = Math.min(Math.max(kSf, 0), sy.length - 1);
-  P.kc = kCuz; P.ks = kSf; P.hi = P.hi || {}; if (kSf + 1 > (P.hi[kCuz] || 0)) P.hi[kCuz] = kSf + 1; kaydet();
+  P.kc = kCuz; P.ks = kSf; aKaydet("kuran", kCuz + ":" + kSf); P.hi = P.hi || {}; if (kSf + 1 > (P.hi[kCuz] || 0)) P.hi[kCuz] = kSf + 1; kaydet();
   var h = geri() + '<select class="srch" id="kcz" onchange="kuranCuz(+this.value)">' + CUZ.map(function (c) { return '<option value="' + c[0] + '"' + (c[0] === kCuz ? " selected" : "") + ">" + c[0] + ". Cüz — " + c[1] + "</option>"; }).join("") + "</select>";
   var pg = '<div class="pg"><button ' + (kSf === 0 ? "disabled" : "") + ' onclick="kuranSf(-1)">← Önceki</button><b>Sayfa ' + (kSf + 1) + " / " + sy.length + '</b><button ' + (kSf === sy.length - 1 ? "disabled" : "") + ' onclick="kuranSf(1)">Sonraki →</button></div>';
   var m = "";
@@ -551,6 +571,7 @@ var dac = -1;
 function dualar() {
   bas.textContent = "Günlük dualar";
   if (dac >= 0) {
+    aKaydet("dua", dac);
     el('<button class="btn alt" onclick="dac=-1;dualar()">◀ Tüm dualar</button>' + duaKart(V.dualar[dac]) + '<div style="display:flex;gap:8px"><button class="btn alt" style="flex:1" onclick="dac=(dac+V.dualar.length-1)%V.dualar.length;dualar()">◀ Önceki</button><button class="btn alt" style="flex:1" onclick="dac=(dac+1)%V.dualar.length;dualar()">Sonraki ▶</button></div>');
     return;
   }
@@ -589,7 +610,7 @@ function say() { savt("say"); }
 function tesbihat() {
   bas.textContent = "Namaz Tesbihatı"; P.tc = P.tc || {};
   var T = V.tesbihat, n = 0;
-  T.forEach(function (a, i) { if ((P.tc[i] || 0) >= a.adet) n++; });
+  T.forEach(function (a, i) { if ((P.tc[i] || 0) >= a.adet) { n++; aKaydet("tesbihat", i); } });
   var h = geri() + '<div class="tbu"><div class="tbh" style="--o:' + Math.round(100 * n / T.length) + '%"><b>' + n + "</b><small>/ " + T.length + '</small></div><div><div class="tbb">' +
     (n === T.length ? "Tesbihat tamam, Allah kabul etsin 🤲" : "Namaz sonrası adımlar") + '</div><div class="mut">Her adımı okuyunca işaretle. 33 defalık adımlarda her okuyuşta dokun.</div></div></div>';
   T.forEach(function (a, i) {
@@ -604,11 +625,108 @@ function tesbihat() {
 }
 function tbSay(i) { P.tc = P.tc || {}; var a = V.tesbihat[i]; P.tc[i] = Math.min((P.tc[i] || 0) + 1, a.adet); kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); if (navigator.vibrate) try { navigator.vibrate(P.tc[i] >= a.adet ? 60 : 12); } catch (e) {} }
 function tbSet(i, v) { P.tc = P.tc || {}; P.tc[i] = v; kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); }
+/* ---------- Etkinlik günlüğü ve profil ---------- */
+var AKT = [["kuran", "📖", "Kur'an sayfası"], ["elifba", "🔤", "Elifba sayfası"], ["siyer", "🕌", "Siyer sayfası"], ["kissa", "📚", "Kıssa ve hikâyeler"], ["dua", "🤲", "Dua"], ["tesbihat", "🧎", "Tesbihat adımı"]];
+function aIso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+function aSay(x) { return Array.isArray(x) ? x.length : (+x || 0); }
+function aKaydet(t, id) {
+  P.ak = P.ak || {}; var g = aIso(new Date()); P.ak[g] = P.ak[g] || {};
+  var l = P.ak[g][t]; if (l == null) l = P.ak[g][t] = []; if (!Array.isArray(l)) return;
+  id = String(id); if (l.indexOf(id) >= 0) return; l.push(id);
+  var sinir = aIso(new Date(Date.now() - 45 * 864e5));
+  for (var k in P.ak) if (k < sinir) for (var t2 in P.ak[k]) P.ak[k][t2] = aSay(P.ak[k][t2]);
+  kaydet();
+}
+function aToplam(b, e) {
+  var r = { zikir: 0 }; AKT.forEach(function (a) { r[a[0]] = 0; });
+  var d = new Date(b.getFullYear(), b.getMonth(), b.getDate()), son = new Date(e.getFullYear(), e.getMonth(), e.getDate());
+  P.ak = P.ak || {}; P.zc = P.zc || {};
+  while (d <= son) {
+    var g = P.ak[aIso(d)] || {}; for (var t in g) if (t in r) r[t] += aSay(g[t]);
+    var z = P.zc[d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate()] || {}; for (var n in z) r.zikir += +z[n] || 0;
+    d.setDate(d.getDate() + 1);
+  }
+  return r;
+}
+function aEtkinlik(r) { var s = 0; for (var k in r) if (k !== "zikir") s += r[k]; return s; }
+function aSeri() {
+  var d = new Date(), say = 0;
+  function var_(x) { var r = aToplam(x, x); return aEtkinlik(r) + r.zikir > 0; }
+  if (!var_(d)) d.setDate(d.getDate() - 1);
+  while (var_(d) && say < 4000) { say++; d.setDate(d.getDate() - 1); }
+  return say;
+}
+var AVAT = ["🙂", "😊", "🧕", "🧔", "👦", "👧", "🌙", "⭐", "🕌", "📖", "🌹", "🕊️"];
+function pfBilgi() { var b = P.pf || {}; return { ad: b.ad || "", av: AVAT.indexOf(b.av) >= 0 ? b.av : AVAT[0] }; }
+function pfAd(v) { P.pf = P.pf || {}; P.pf.ad = String(v).trim().slice(0, 30); kaydet(); }
+function pfAv(v) { P.pf = P.pf || {}; P.pf.av = v; kaydet(); profil(); }
+var pfD = "Günlük";
+function pfDonem(d) { pfD = d; profil(); }
+function pfSeri(d) {
+  var b = new Date(), gun = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"], ay = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"], s = [], i, x, y;
+  var bas0 = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+  if (d === "Günlük") { for (i = 6; i >= 0; i--) { x = new Date(bas0); x.setDate(x.getDate() - i); s.push([gun[x.getDay()], x, x]); } return { b: bas0, e: bas0, s: s }; }
+  if (d === "Haftalık") {
+    var pzt = new Date(bas0); pzt.setDate(pzt.getDate() - ((pzt.getDay() + 6) % 7));
+    for (i = 7; i >= 0; i--) { x = new Date(pzt); x.setDate(x.getDate() - 7 * i); y = new Date(x); y.setDate(y.getDate() + 6); s.push([x.getDate() + "." + (x.getMonth() + 1), x, y]); }
+    return { b: pzt, e: bas0, s: s };
+  }
+  if (d === "Aylık") { for (i = 11; i >= 0; i--) { x = new Date(b.getFullYear(), b.getMonth() - i, 1); y = new Date(x.getFullYear(), x.getMonth() + 1, 0); s.push([ay[x.getMonth()], x, y]); } return { b: new Date(b.getFullYear(), b.getMonth(), 1), e: bas0, s: s }; }
+  for (i = 4; i >= 0; i--) { s.push([String(b.getFullYear() - i), new Date(b.getFullYear() - i, 0, 1), new Date(b.getFullYear() - i, 11, 31)]); }
+  return { b: new Date(b.getFullYear(), 0, 1), e: bas0, s: s };
+}
+function profil() {
+  bas.textContent = "Profilim";
+  var pb = pfBilgi(), sr = pfSeri(pfD), r = aToplam(sr.b, sr.e), bas_ = { "Günlük": "Bugün", "Haftalık": "Bu hafta", "Aylık": "Bu ay", "Yıllık": "Bu yıl" }[pfD];
+  var h = geri() + '<div class="pfu"><div class="pfa big">' + pb.av + '</div><div><div class="pfn">' + (pb.ad ? esc(pb.ad) : "Adınızı yazın") + '</div><div class="mut">🔥 ' + aSeri() + ' gün üst üste</div></div></div>' +
+    '<details class="pfd"><summary>Adı ve simgeyi değiştir</summary><input class="srch" id="pfad" maxlength="30" placeholder="Görünen ad" value="' + esc(pb.ad) + '" onchange="pfAd(this.value);profil()"><div class="avs">' +
+    AVAT.map(function (a) { return '<button class="' + (a === pb.av ? "on" : "") + '" onclick="pfAv(\'' + a + '\')">' + a + "</button>"; }).join("") + "</div></details>" +
+    '<div class="tb chp">' + ["Günlük", "Haftalık", "Aylık", "Yıllık"].map(function (d) { return '<button class="' + (d === pfD ? "on" : "") + '" onclick="pfDonem(\'' + d + '\')">' + d + "</button>"; }).join("") + "</div>" +
+    '<div class="pfh">' + bas_ + ": " + aEtkinlik(r) + ' etkinlik</div><div class="pfgr">' +
+    AKT.map(function (a) { return '<div class="pfk"><span>' + a[1] + "</span><b>" + r[a[0]] + "</b><small>" + a[2] + "</small></div>"; }).join("") +
+    '<div class="pfk"><span>📿</span><b>' + r.zikir + "</b><small>Zikir (adet)</small></div></div>";
+  var v = sr.s.map(function (x) { return [x[0], aEtkinlik(aToplam(x[1], x[2]))]; }), mx = Math.max.apply(null, v.map(function (x) { return x[1]; }).concat([1]));
+  h += '<div class="pfh">Etkinlik grafiği</div><div class="pfc">' + v.map(function (x, i) { return '<div class="' + (i === v.length - 1 ? "son" : "") + '"><em>' + x[1] + '</em><i style="height:' + Math.max(4, Math.round(100 * x[1] / mx)) + '%"></i><span>' + x[0] + "</span></div>"; }).join("") + "</div>";
+  var t = aToplam(new Date(2000, 0, 1), new Date());
+  h += '<div class="mut">Tüm zamanlar: ' + aEtkinlik(t) + " etkinlik, " + t.zikir + " zikir. Etkinlik, o gün açılan benzersiz sayfa, kıssa, dua ve tesbihat adımı sayısıdır (aynı öğe bir günde bir kez sayılır). Veriler yalnızca bu cihazda saklanır.</div>";
+  el(h);
+}
+/* ---------- Peygamberimizin hayatı ---------- */
+var syK = null, syS = 0;
+function syIl() { P.sy = P.sy || {}; return P.sy; }
+function syKaydet(k, s) { var il = syIl(); il[k] = s; il[k + "_m"] = Math.max(il[k + "_m"] || 0, s + 1); il.son = k; kaydet(); }
+function syAc(k, s) { var il = syIl(); syK = k; if (k) { syS = s == null ? (il[k] || 0) : s; syKaydet(k, syS); } siyer(); scrollTo(0, 0); }
+function syGit(d) { var kt = V.siyer.filter(function (x) { return x.id === syK; })[0]; syS = Math.min(Math.max(syS + d, 0), kt.sayfalar.length - 1); syKaydet(syK, syS); siyer(); scrollTo(0, 0); }
+function siyer() {
+  bas.textContent = "Peygamberimizin Hayatı";
+  var il = syIl(), kt = syK && V.siyer.filter(function (x) { return x.id === syK; })[0];
+  if (kt) {
+    var n = kt.sayfalar.length, p = kt.sayfalar[syS];
+    aKaydet("siyer", syK + ":" + syS);
+    var h = geri("syAc(null)") + '<div class="bar"><div style="width:' + (100 * (syS + 1) / n) + '%"></div></div><div class="mut">' + esc(kt.ad) + " · Sayfa " + (syS + 1) + " / " + n + '</div><article class="syf"><div class="syn">' + esc(kt.ad) + " · " + (syS + 1) + '. sayfa</div><h3 class="syb">' + esc(p.baslik) + "</h3>" +
+      (p.tarih ? '<span class="syt">' + esc(p.tarih) + "</span>" : "") + p.metin.map(function (m, i) { return '<p class="syp' + (i === 0 ? " ilk" : "") + '">' + esc(m) + "</p>"; }).join("") +
+      (p.ders ? '<div class="syd"><b>Bu sayfadan:</b> ' + esc(p.ders) + "</div>" : "") + "</article>" +
+      '<div class="pg"><button ' + (syS === 0 ? "disabled" : "") + ' onclick="syGit(-1)">◀ Önceki sayfa</button><button ' + (syS === n - 1 ? "disabled" : "") + ' onclick="syGit(1)">Sonraki sayfa ▶</button></div>';
+    if (syS === n - 1) { h += '<div class="msg">' + esc(kt.ad) + " kitabını bitirdiniz. Allah razı olsun.</div>"; if (kt.id === "mekke") h += '<p><button class="btn act" onclick="syAc(\'medine\',0)">🌴 Medine Hayatı kitabına geç</button></p>'; }
+    h += '<p><button class="btn alt" onclick="ana()">🏠 Ana sayfa</button></p>';
+    el(h); return;
+  }
+  var h2 = geri() + '<div class="mut">İki kitap: Mekke ve Medine hayatı. Her sayfanın altında önceki ve sonraki sayfa düğmeleri vardır; kaldığın yer kaydedilir.</div>';
+  var sk = V.siyer.filter(function (x) { return x.id === il.son; })[0];
+  if (sk) { var ss = Math.min(il[sk.id] || 0, sk.sayfalar.length - 1); h2 += '<button class="btn act" style="width:100%" onclick="syAc(\'' + sk.id + "'," + ss + ')">▶ Kaldığın yerden devam et: ' + esc(sk.ad) + ", " + (ss + 1) + ". sayfa (" + esc(sk.sayfalar[ss].baslik) + ")</button>"; }
+  h2 += '<div class="eg" style="margin-top:10px">' + V.siyer.map(function (k) {
+    var m = Math.min(il[k.id + "_m"] || 0, k.sayfalar.length);
+    return '<button class="ec syk" onclick="syAc(\'' + k.id + '\')"><div style="font-size:2.3rem">' + k.emoji + "</div><b>" + esc(k.ad) + '</b><div class="mut">' + esc(k.alt) + '</div><div class="syl"><i style="width:' + Math.round(100 * m / k.sayfalar.length) + '%"></i></div><div class="mut">' + m + " / " + k.sayfalar.length + " sayfa</div></button>";
+  }).join("") + "</div>" + V.siyer.map(function (k) { return '<p><b>' + k.emoji + " " + esc(k.ad) + ":</b> " + esc(k.tanitim) + "</p>"; }).join("");
+  h2 += "<details><summary><b>İçindekiler</b></summary>" + V.siyer.map(function (k) { return "<p><b>" + esc(k.ad) + "</b></p>" + k.sayfalar.map(function (p, i) { return '<button class="btn alt" style="width:100%;text-align:left;margin-bottom:6px" onclick="syAc(\'' + k.id + "'," + i + ')">' + (i + 1) + ". " + esc(p.baslik) + "</button>"; }).join(""); }).join("") + "</details>";
+  el(h2);
+}
 var kTab = "sure", kSec = null;
 function kissalar() {
   bas.textContent = "Kıssalar ve Hikâyeler";
   var sec = kSec && V.kissalar.filter(function (k) { return k.id === kSec; })[0];
   if (sec) {
+    aKaydet("kissa", sec.id);
     el('<button class="btn" onclick="kSec=null;kissalar()">◀ Tüm kıssalar</button><h3>' + sec.emoji + " " + esc(sec.ad) + '</h3><div class="mut">' + esc(sec.kaynak) + "</div>" +
       sec.ozet.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "<b>Dersler</b><ul>" + sec.dersler.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>");
     return;
