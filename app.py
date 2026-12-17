@@ -5569,7 +5569,9 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 .sy-no{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#b8963e;text-transform:uppercase}
 .sy-bas{font-size:1.5rem;font-weight:800;line-height:1.25;margin:.2rem 0 .45rem}
 .sy-tar{display:inline-block;padding:.1rem .65rem;border-radius:999px;background:rgba(27,127,90,.16);font-size:.8rem;font-weight:700;margin-bottom:.4rem}
-.sy-p{font-family:Georgia,"Times New Roman",serif;font-size:1.08rem;line-height:1.85;margin:.7rem 0;text-align:start;hyphens:auto}
+.sy-p{font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;line-height:1.75;margin:0;text-indent:1.5em;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;word-spacing:-.02em}
+.sy-p.ilk{text-indent:0}
+.sy-pn{text-align:center;font-family:Georgia,serif;font-size:.85rem;opacity:.65;margin-top:1rem;letter-spacing:.2em}
 .sy-p.ilk::first-letter{font-size:2.6rem;font-weight:800;float:left;line-height:1;margin:.12rem .4rem 0 0;color:#1b7f5a}
 .sy-ders{margin-top:1rem;padding:.7rem .9rem;border-radius:14px;background:rgba(27,127,90,.12);border-left:4px solid #1b7f5a;font-size:.95rem;line-height:1.55}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-kart_syk"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
@@ -5758,13 +5760,14 @@ def render_siyer():
         aktivite_kaydet("siyer", f"{kid}:{sf}")
         st.button("📚 Kitaplar", key="sy_kitaplar", on_click=_sy_ac, args=(None,))
         st.progress((sf + 1) / n, text=f"{kt['ad']} · Sayfa {sf + 1} / {n}")
-        html = f'<div class="sy-sf"><div class="sy-no">{_h.escape(kt["ad"])} · {sf + 1}. sayfa</div><div class="sy-bas">{_h.escape(p["baslik"])}</div>'
+        html = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(kt["ad"])} · {sf + 1}. sayfa</div><div class="sy-bas">{_h.escape(p["baslik"])}</div>'
         if p.get("tarih"):
             html += f'<span class="sy-tar">{_h.escape(p["tarih"])}</span>'
         for i, m in enumerate(p["metin"]):
             html += f'<div class="sy-p{" ilk" if i == 0 else ""}">{_h.escape(m)}</div>'
         if p.get("ders"):
             html += f'<div class="sy-ders"><b>Bu sayfadan:</b> {_h.escape(p["ders"])}</div>'
+        html += f'<div class="sy-pn">— {sf + 1} —</div>'
         st.markdown(html + "</div>", unsafe_allow_html=True)
         c1, c2 = st.columns(2)
         c1.button("◀ Önceki sayfa", key="cz_siyer_onc", on_click=_sy_git, args=(kid, -1, n), disabled=sf == 0, use_container_width=True)
