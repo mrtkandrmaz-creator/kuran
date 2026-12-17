@@ -121,7 +121,10 @@
   "siyer_ilerleme": {
     "mekke": 8,
     "mekke_maks": 9,
-    "son": "mekke"
+    "son": "mekke",
+    "okunan": [
+      "mekke:8"
+    ]
   },
   "aktivite": {
     "2026-12-17": {
