@@ -192,7 +192,9 @@ html,body{overflow-x:hidden;max-width:100vw}
 <script>
 "use strict";
 var V = window.VERI, app = document.getElementById("app"), bas = document.getElementById("bas");
-var KEY = "kuran_offline_v1";
+var AKTIF = "", CIKIS = false;
+try { AKTIF = localStorage.getItem("kuran_aktif") || ""; CIKIS = localStorage.getItem("kuran_cikis") === "1"; } catch (e) {}
+var KEY = AKTIF ? "kuran_offline_v1_" + AKTIF : "kuran_offline_v1";
 var P = {};
 try { P = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { P = {}; }
 function kaydet() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
@@ -688,7 +690,7 @@ function profil() {
   var v = sr.s.map(function (x) { return [x[0], aEtkinlik(aToplam(x[1], x[2]))]; }), mx = Math.max.apply(null, v.map(function (x) { return x[1]; }).concat([1]));
   h += '<div class="pfh">Etkinlik grafiği</div><div class="pfc">' + v.map(function (x, i) { return '<div class="' + (i === v.length - 1 ? "son" : "") + '"><em>' + x[1] + '</em><i style="height:' + Math.max(4, Math.round(100 * x[1] / mx)) + '%"></i><span>' + x[0] + "</span></div>"; }).join("") + "</div>";
   var t = aToplam(new Date(2000, 0, 1), new Date());
-  h += '<div class="mut">Tüm zamanlar: ' + aEtkinlik(t) + " etkinlik, " + t.zikir + " zikir. Etkinlik, o gün açılan benzersiz sayfa, kıssa, dua ve tesbihat adımı sayısıdır (aynı öğe bir günde bir kez sayılır). Veriler yalnızca bu cihazda saklanır.</div>";
+  h += '<div class="mut">Tüm zamanlar: ' + aEtkinlik(t) + " etkinlik, " + t.zikir + " zikir. Etkinlik, o gün açılan benzersiz sayfa, kıssa, dua ve tesbihat adımı sayısıdır (aynı öğe bir günde bir kez sayılır). Veriler yalnızca bu cihazda saklanır.</div>" + '<p><button class="btn alt" style="width:100%" onclick="cikis()">🚪 Oturumu kapat</button></p>' + (AKTIF ? '<div class="mut">Etkin profil: <b>' + esc(AKTIF) + "</b></div>" : "");
   el(h);
 }
 /* ---------- Peygamberimizin hayatı ---------- */
@@ -767,7 +769,21 @@ function klSay() { var n = V.kontrol.filter(function (_, i) { return P.kl[i]; })
 function durum() { document.getElementById("durum").textContent = navigator.onLine ? "" : "çevrimdışı"; }
 window.addEventListener("online", durum); window.addEventListener("offline", durum); durum();
 if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
-ana();
+function cikis() { try { localStorage.setItem("kuran_cikis", "1"); } catch (e) {} location.reload(); }
+function giris(ad) {
+  var p = String(ad == null ? (document.getElementById("gad") || {}).value : ad).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+  try { localStorage.setItem("kuran_aktif", p); localStorage.setItem("kuran_cikis", "0"); } catch (e) {}
+  location.reload();
+}
+function girisEkrani() {
+  bas.textContent = "Giriş";
+  app.innerHTML = '<div class="pfu"><div class="pfa big">🔐</div><div><div class="pfn">Oturum kapatıldı</div><div class="mut">Devam etmek için profil adını yaz.</div></div></div>' +
+    '<input class="srch" id="gad" maxlength="20" placeholder="Profil adı (harf, rakam, - ve _)" autocapitalize="none" value="' + esc(AKTIF) + '">' +
+    '<p><button class="btn act" style="width:100%" onclick="giris()">Giriş yap</button></p>' +
+    '<p><button class="btn alt" style="width:100%" onclick="giris(\'\')">Bu cihazdaki ana profille devam et</button></p>' +
+    '<div class="mut">Şifre yoktur. Her profilin ilerlemesi bu cihazda ayrı saklanır; aynı adı yazan aynı ilerlemeyi görür.</div>';
+}
+if (CIKIS) girisEkrani(); else ana();
 </script>
 <script src="sureler.js"></script>
 </body>

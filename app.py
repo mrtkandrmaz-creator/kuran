@@ -5883,6 +5883,7 @@ def render_profil():
             st.write(f"{ic} {ad_}: **{tum[t]}**")
         st.write(f"📿 Zikir: **{tum['zikir']}** adet")
     st.caption("Veriler günlük kaydedilir ve profil koduna bağlıdır. GitHub ayarı açıksa bulutta saklanır.")
+    st.button("🚪 Oturumu kapat", key="cikis_profil", on_click=_cikis, use_container_width=True)
 
 
 def render_kissalar():
@@ -6282,6 +6283,37 @@ def ana_sayfa():
                     st.button(baslik, key=f"git_{k}", on_click=_git, args=(k,))
 
 
+def _cikis():
+    """Oturumu kapatır: bekleyen kaydı yazar, ekrandaki tüm durumu temizler ve giriş ekranını açar."""
+    ss = st.session_state
+    try:
+        kaydet_bulut()
+    except Exception:
+        pass
+    for k in list(ss.keys()):
+        del ss[k]
+    ss["giris_gerek"] = True
+
+
+def _giris(ad=None):
+    ss = st.session_state
+    ad = ss.get("giris_ad", "") if ad is None else ad
+    p = re.sub(r"[^a-z0-9_-]", "", str(ad).lower())[:30] or "ben"
+    for k in list(ss.keys()):
+        del ss[k]
+    ss["profil"] = p
+
+
+def giris_ekrani():
+    st.markdown(
+        '<div class="hero"><h1>Kur\'an Öğreniyorum</h1><p>Oturum kapatıldı. Devam etmek için profil adını yaz.</p></div>',
+        unsafe_allow_html=True)
+    st.text_input("Profil adı", key="giris_ad", help="Harf, rakam, - ve _ kullanın. Her profilin ilerlemesi ayrı tutulur.", max_chars=30)
+    st.button("Giriş yap", key="giris_btn", on_click=_giris, type="primary", use_container_width=True)
+    st.button("Varsayılan profille devam et (ben)", key="giris_ben", on_click=_giris, args=("ben",), use_container_width=True)
+    st.caption("Şifre yoktur; profil adı yalnızca ilerlemenin hangi dosyada tutulacağını belirler. Aynı adı bilen kişi aynı ilerlemeyi görür.")
+
+
 def kayit_paneli():
     ss = st.session_state
     ss.setdefault("profil", "ben")
@@ -6349,6 +6381,9 @@ def main(islevler: dict):
     st.set_page_config(page_title=UYGULAMA_ADI, page_icon="📖", layout="wide")
     st.markdown(CSS + "<style>" + KITAP_CSS + "</style>", unsafe_allow_html=True)
     st.session_state.setdefault("sayfa", "ana")
+    if st.session_state.get("giris_gerek"):
+        giris_ekrani()
+        return
 
     with st.sidebar:
         st.markdown(f"### 📖 {UYGULAMA_ADI}")
@@ -6360,6 +6395,7 @@ def main(islevler: dict):
             )
         st.divider()
         kayit_paneli()
+        st.button("🚪 Oturumu kapat", key="cikis_yan", on_click=_cikis, use_container_width=True)
         _uygulama_adi()
     if st.session_state.get("_prog_kirli") and time.time() - st.session_state.get("_prog_son", 0) > GH_ARALIK:
         kaydet_bulut_arka()
