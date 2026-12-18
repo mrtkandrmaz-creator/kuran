@@ -6753,9 +6753,13 @@ def _zikir_sayac(sec: int, renk: str):
         st.caption(f"Bu zikrin varsayılan hedefi {hedef}.")
     sayi = bugun.get(ad, 0)
     def degis(delta):
-        bugun[ad] = max(0, sayi + delta)
-        veri[gun] = bugun
-        set_prog("zikir", veri)
+        # güncel veriyi ve günü dokunma anında okur: sayfa gece boyu açık kalsa da eski günün sayısı bugüne karışmaz
+        g = today()
+        v2 = _sayaclar()
+        b2 = v2.get(g, {})
+        b2[ad] = max(0, int(b2.get(ad, 0)) + delta)
+        v2[g] = b2
+        set_prog("zikir", v2)
 
     with st.container(key="zk_halka"):
         st.markdown(_zikir_halka(sayi, hedef, renk), unsafe_allow_html=True)
@@ -6764,6 +6768,12 @@ def _zikir_sayac(sec: int, renk: str):
     if sayi >= hedef:
         st.success("Hedefe ulaştınız, Allah kabul etsin! 🤲")
     st.button("↶ Geri al", key="zk_geri_al", on_click=degis, args=(-1,), disabled=sayi == 0, use_container_width=True)
+
+
+def _zikir_bugun_sifirla():
+    v = _sayaclar()
+    v.pop(today(), None)
+    set_prog("zikir", v)
 
 
 def render_zikir():
@@ -6822,6 +6832,7 @@ def render_zikir():
         if bugun:
             with st.expander("Bugünün özeti"):
                 st.table({"Zikir": list(bugun.keys()), "Sayı": list(bugun.values())})
+                st.button("↺ Bugünün sayılarını sıfırla", key="zk_bugun_sifir", on_click=_zikir_bugun_sifirla)
         gunler = sorted(((g, v) for g, v in veri.items() if isinstance(v, dict) and sum(x for x in v.values() if isinstance(x, (int, float)))), reverse=True)[:30]
         if gunler:
             with st.expander("📅 Günlere göre zikir"):

@@ -525,8 +525,10 @@ function zikir() {
   });
   var gl = Object.keys(P.zc || {}).map(function (g) { var p = g.split("-"), t = 0, f = 0, v = P.zc[g]; for (var q in v) { t += +v[q] || 0; if (v[q]) f++; } return { k: +p[0] * 10000 + +p[1] * 100 + +p[2], s: ("0" + p[2]).slice(-2) + "." + ("0" + p[1]).slice(-2) + "." + p[0], g: g, t: t, f: f }; }).filter(function (x) { return x.t > 0; }).sort(function (x, y) { return y.k - x.k; }).slice(0, 30);
   if (gl.length) h += "<details><summary><b>📅 Günlere göre zikir</b></summary><table style='width:100%;border-collapse:collapse;margin-top:6px'><tr><th align=left>Gün</th><th align=right>Toplam</th><th align=right>Farklı zikir</th></tr>" + gl.map(function (x) { return "<tr><td>" + x.s + (x.g === bugunStr() ? " (bugün)" : "") + "</td><td align=right>" + x.t + "</td><td align=right>" + x.f + "</td></tr>"; }).join("") + "</table></details>";
+  if (top) h += '<p><button class="btn alt" onclick="zBugunSifir()">↺ Bugünün sayılarını sıfırla</button></p>';
   el(h + "</div>");
 }
+function zBugunSifir() { if (P.zc) delete P.zc[bugunStr()]; kaydet(); zikir(); }
 function zSec(b) { zkat = b.textContent; P.zk = zkat; kaydet(); zikir(); var o = document.querySelector(".tb .on"); if (o) o.scrollIntoView({ inline: "center", block: "nearest" }); }
 function zAra(q) { q = q.trim().toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll("#zg .kart"), function (k) { k.hidden = q && k.getAttribute("data-q").indexOf(q) < 0; }); }
 function zBas() { P.zi = null; zikir(); }
