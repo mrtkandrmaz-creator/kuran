@@ -2548,453 +2548,2071 @@ KISSALAR = [
 
 # ---------- Peygamberimizin hayatı (iki kitap) ----------
 SIYER = [
-    {"id": "mekke", "ad": "Mekke Hayatı", "emoji": "🕋", "alt": "Doğumdan hicrete (571-622)",
-     "tanitim": "Peygamberimizin (s.a.v.) doğumundan Medine'ye hicretine kadar geçen Mekke dönemi: çocukluk, gençlik, ilk vahiy, davet ve sabır yılları.",
-     "sayfalar": [
-         {"baslik": "Arabistan ve Mekke'nin İslâm Öncesi Durumu", "tarih": "Peygamberimizin doğumundan önceki yüzyıllar",
-          "metin": [
-              "Peygamberimizin hayatını anlatmaya, O’nun doğduğu toprakları tanıyarak başlamak gerekir. Arap Yarımadası; doğusunda Basra Körfezi, batısında Kızıldeniz, güneyinde Hint Okyanusu bulunan, büyük bölümü çöl ve kurak bozkırlardan oluşan geniş bir coğrafyadır. Suyun az, yaşamın zor olduğu bu topraklarda insanlar kabileler hâlinde yaşar, develerini ve koyunlarını otlak ve su aramak için bir yerden bir yere götürürdü. Yarımadanın kuzeyinde zamanın iki büyük gücü olan Bizans ve Sasani devletleri bulunuyordu. Araplar ise büyük ölçüde bu iki devletin dışında, kendi kabile düzenleriyle yaşıyorlardı.",
-              "Bu geniş çölün ortasında, iki sıra dağ arasındaki kurak bir vadide Mekke şehri yer alıyordu. Mekke’nin etrafı ekilebilir toprak değildi; fakat şehrin bir üstünlüğü vardı: içinde Kâbe bulunuyordu. Kur’an’ın bildirdiğine göre Kâbe’yi Hz. İbrahim ile oğlu Hz. İsmail yükseltmiş, orayı tek olan Allah’a ibadet yeri kılmışlardı. Yüzyıllar boyunca Araplar Kâbe’yi ziyaret etmiş, onun çevresinde bir saygı ve güven ortamı oluşmuştu. Savaşların bile durduğu haram aylarda Mekke’ye gelen kervanlar rahatça ticaret yapabiliyordu.",
-              "Zamanla Mekke’nin yönetimi Kureyş kabilesinin eline geçti. Kureyş’in atalarından Kusay b. Kilâb, Kâbe’nin hizmetlerini düzenledi; hacılara su dağıtma, yemek verme, Kâbe’nin anahtarını tutma ve toplantı evi gibi görevleri paylaştırdı. Kureyşliler ticarette de ileri gittiler. Kur’an’daki Kureyş sûresinde mealen anılan, kışın Yemen’e, yazın Şam’a düzenlenen ticaret yolculukları şehrin zenginliğini artırdı. Mekke böylece hem dinî hem de ticarî bir merkez hâline geldi.",
-              "Öte yandan Arapların inancı zamanla bozulmuştu. Hz. İbrahim’in tevhid mirası unutulmuş, Kâbe’nin çevresine ve içine putlar yerleştirilmişti. İnsanlar bu putların kendilerini Allah’a yaklaştıracağını sanıyorlardı. Rivayetlere göre Mekke’de putların en büyüklerinden biri Hübel’di. Toplumda kabile taassubu çok güçlüydü; haklı olsun haksız olsun herkes kendi kabilesini desteklerdi. Zayıflar, köleler, yoksullar ve yetimler korunmasız kalırdı. Bazı kabilelerde kız çocuklarının hayatına son verildiği de bilinir; Kur’an bu cahiliye âdetini şiddetle kınamıştır.",
-              "Bununla birlikte karanlığın içinde iyilik de yok değildi. Araplar cömertliğe, misafirperverliğe, verilen sözü tutmaya ve cesarete büyük değer verirdi. Şiir ve hitabet çok gelişmişti; Ukâz gibi panayırlarda şairler yarışır, dil bir sanat hâline gelirdi. Üstelik Arapların arasında putlara tapmayan, Hz. İbrahim’in dinini arayan “hanîf”ler de vardı. Varaka b. Nevfel gibi kişiler bunlar arasında anılır. İşte tarih, böyle bir ortamda, insanlığın son peygamberinin gelişini beklemekteydi.",
-          ],
-          "ders": "Hayat zor olsa da insanın içinde hakikat arayışı hiç sönmez; karanlık çağlar bile ışığa hazırlanır."},
-         {"baslik": "Peygamberimizin Ailesi ve Soyu", "tarih": "Hz. Adnan’dan Abdullah’a; yaklaşık 6. yüzyıl",
-          "metin": [
-              "Peygamberimiz (s.a.v.), Mekke’nin en saygın ailelerinden biri olan Kureyş kabilesinin Hâşimoğulları koluna mensuptur. Soyu Hz. İsmail’in oğullarından Adnan’a kadar güvenilir biçimde bilinir; Adnan’dan öteye giden soy zinciri ise kesin olmadığı için çoğu âlim tarafından ayrıntıya girilmeden bırakılır. Adnan’ın soyundan gelenler arasında Mudar, Kinâne ve Fihr yer alır; Kureyş adıyla anılan topluluk Fihr’in neslinden kabul edilir.",
-              "Bu zincirin önemli halkalarından biri Kusay’dır. Kusay Mekke’nin yönetimini düzene koymuş, ondan sonra oğulları Abdümenâf ve Abdüddâr’ın evlatları arasında görevler paylaşılmıştır. Abdümenâf’ın oğlu Hâşim, Mekke’de cömertliğiyle tanındı. Rivayete göre kıtlık zamanlarında hacılara ve halka yemek verir, ekmeği et suyuna doğrayarak herkese ikram ederdi. Hâşimoğulları adı ondan gelir. Hâşim, ticaret için Şam’a giderken Medine’de Neccâroğulları’ndan Selmâ ile evlendi ve onların oğlu Şeybe dünyaya geldi. Hâşim sonraki bir yolculukta Gazze’de vefat edince çocuk annesinin yanında, Medine’de büyüdü.",
-              "Hâşim’in kardeşi Muttalib yeğenini Medine’den alıp Mekke’ye getirdi. Çocuğu terkisine bindirmişti; Mekkeliler onu görünce “Muttalib’in kölesi” sandılar ve ona “Abdülmuttalib” dediler. Şeybe sonradan bu adla meşhur oldu. Abdülmuttalib büyüyünce Mekke’nin ileri gelenlerinden, hacılara su veren ve Kureyş’in saygı duyduğu bir lider oldu. Rivayetlere göre o, Cürhüm kabilesince gömülüp kaybolan Zemzem kuyusunu yeniden buldu ve açtı. Zemzem, Hz. İsmail ile annesi Hz. Hâcer’in kıssasından beri Mekke’nin bereket kaynağıdır.",
-              "Abdülmuttalib’in birçok oğlu vardı. Bunlardan Abdullah, Peygamberimizin babasıdır. Güzel ahlakıyla bilinen Abdullah, Mekke’nin Zühre oğulları kolundan Vehb’in kızı Âmine ile evlendi. Rivayetlerde, Abdullah’ın kurban edilmesi hakkındaki adağa dair anlatılar ve ona karşılık yüz deve verilmesi hikâyesi geçer; bu anlatı ayrıntılı olarak tartışıldığından biz onu “rivayete göre” diyerek anmakla yetiniyoruz.",
-              "Evlilikten kısa süre sonra Abdullah, Kureyş’in alışılmış ticaret kervanlarıyla Şam tarafına gitti. Dönüşte Medine’ye uğradığında hastalandı ve orada vefat etti. Çoğu kaynağa göre bu, Peygamberimiz doğmadan önceydi. Böylece Âmine genç yaşta eşini kaybetti ve gelecek çocuğunu yalnız başına beklemeye başladı. Bu çocuk, doğmadan yetim kalıyordu; fakat bu yetimliğin ardında, bütün insanlığa rahmet olacak bir peygamberin yetişmesine dair ilahî bir hikmet vardı.",
-          ],
-          "ders": "Şeref soydan değil, ahlâk ve hizmetten gelir; Hâşimoğulları cömertlik ve güvenle tanınırdı."},
-         {"baslik": "Fil Olayı ve Doğum", "tarih": "Fil yılı; yaklaşık 571, Rebîülevvel ayı",
-          "metin": [
-              "Peygamberimizin dünyaya geldiği yıl, Arap tarihinde “Fil Yılı” diye anılır. Bu ad, o yıl Mekke’de yaşanan olağanüstü bir olaydan gelir. O dönemde Yemen, Hristiyan Habeşlilerin hâkimiyetindeydi ve vali Ebrehe, San’a’da büyük bir kilise yaptırmıştı. Rivayete göre Ebrehe, Arapların hac için Mekke’ye değil, bu kiliseye gelmesini istiyordu. Kaynaklar, bu yüzden büyük bir ordu hazırlayarak Kâbe’yi yıkmaya karar verdiğini anlatır.",
-              "Ebrehe’nin ordusunda, o zamana kadar Hicaz’da pek görülmemiş fillerin bulunması Arapları çok etkiledi. Yolda bazı kabileler direnmeye çalıştılarsa da başarılı olamadılar. Ordu Mekke’nin yakınına ulaştığında, Kureyşliler bu güçle savaşamayacaklarını anladılar. Rivayete göre Abdülmuttalib, ordunun ele geçirdiği develerini istemek için Ebrehe ile görüştü. Ebrehe şaşırdı; Abdülmuttalib’in cevabı meşhurdur: “Develerin sahibi benim; Kâbe’nin de bir Sahibi vardır, O onu korur.” Ardından Mekkeliler şehri boşaltıp çevredeki dağlara çekildiler.",
-              "Ordu Mekke’ye girmek üzereyken, fil bir yerde durup yürümeyi reddetmiş, o sırada denizden kuş sürüleri çıkmıştır. Kur’an-ı Kerim, Fîl sûresinde bu olayı mealen şöyle özetler: Rabbin fil sahiplerine ne yaptığını görmedin mi? Onların tuzaklarını boşa çıkarmadı mı? Üzerlerine sürü sürü kuşlar gönderdi; bu kuşlar onlara pişmiş çamurdan taşlar atıyordu ve onları yenmiş ekin yaprağı gibi yaptı. Kaynaklarda ordunun dağılıp perişan olduğu, Ebrehe’nin de kısa süre sonra öldüğü anlatılır.",
-              "Mekkeliler bu olaydan sonra Kâbe’nin ilahî korumada olduğuna daha güçlü inandılar ve Kureyş’in Arap kabileleri nezdindeki itibarı arttı. Olay öylesine büyük bir iz bıraktı ki Araplar yılları bu olaya göre hesaplamaya başladılar. İşte Peygamberimiz, bu mucizevi koruma yılında, Rebîülevvel ayının on ikinci Pazartesi gününe rastlayan gece veya sabaha doğru Mekke’de dünyaya geldi. Miladî takvimde bu tarih yaklaşık 571 yılına denk gelir; kesin gün konusunda kaynaklarda farklı görüşler vardır.",
-              "Babası Abdullah vefat ettiği için küçük Muhammed yetim doğmuştu. Dedesi Abdülmuttalib sevinçle torununu Kâbe’ye götürüp Allah’a şükretti ve ona “Muhammed” adını verdi. Bu ad Araplar arasında nadirdi; “çokça övülen” anlamına gelir. Annesi Âmine ise ona rüyada “Ahmed” adının verileceğinin söylendiğini rivayet eder. İlk günlerde onu kısa bir süre Ebû Leheb’in azatlı cariyesi Süveybe emzirdi. Böylece insanlığa rahmet olarak gönderilen son peygamber, yetim ama Allah’ın himayesinde bir bebek olarak hayata gözlerini açtı.",
-          ],
-          "ders": "Allah, evini ve kulunu korur; zalimlerin güç gösterisi hak karşısında boşa çıkar."},
-         {"baslik": "Süt Annelik ve Yetimlik", "tarih": "Yaklaşık 571-576; Hz. Peygamber 0-5 yaş",
-          "metin": [
-              "O devirde Mekke eşrafı, çocuklarını sağlıklı büyüsün, temiz Arapça öğrensin diye çöl bölgelerinde yaşayan süt annelere vermeyi adet edinmişti. Peygamberimiz de bu geleneğe uygun olarak Sa’doğulları’ndan Halîme bint Ebî Züeyb’e emanet edildi. Halîme, o yıl kıtlık yaşayan bölgeden diğer kadınlarla birlikte Mekke’ye süt çocuğu aramaya gelmişti. Rivayete göre yetim olduğu için başkaları bu bebeği almak istememiş, Halîme ise boş dönmemek için onu aldı. Sonradan o evin bereketinin arttığını, hayvanlarının süt verdiğini anlatır.",
-              "Peygamberimiz yaklaşık beş yaşına kadar Sa’doğulları’nın yaylalarında, açık havada ve çocuklara özgü bir özgürlük içinde büyüdü. Orada hem sağlam bir bünye kazandı hem de Arapçanın en saf lehçelerinden birini öğrendi. Sa’doğulları ona sonraki yıllarda hep sevgi duydular; Halîme’nin çocukları, özellikle Şeymâ ve Abdullah, onun süt kardeşleri oldu. Peygamberimiz Halîme’ye hayatı boyunca saygı gösterdi; sonraki yıllarda onu ziyarete geldiğinde yerinden kalkıp ona ridasını serdiği rivayet edilir.",
-              "Bu dönemin en bilinen olaylarından biri, “şakku’s-sadr” yani göğsün yarılması hadisesidir. Müslim’in rivayet ettiği hadise göre Cebrail (a.s.) Peygamberimizi yere yatırıp göğsünü açmış, kalbini çıkararak içinden bir pay ayırmış ve onu zemzemle yıkamış, sonra yerine koymuştur. Çocuklar telaşla Halîme’ye koşup “Muhammed öldürüldü!” demişler, fakat onu rengi atmış hâlde ayakta bulmuşlardı. Enes (r.a.) “Ben o dikiş izini onun göğsünde görürdüm” der. Bu olay, Peygamberimizin küçüklüğünden itibaren ilahî bir hazırlıkla yetiştirildiğinin işareti sayılır. Halîme bu olaydan sonra endişelenerek çocuğu annesine geri getirmiştir.",
-              "Mekke’ye dönen küçük Muhammed, annesi Âmine’nin yanında yaşamaya başladı. Âmine, eşinin Medine’deki kabrini ve oradaki akrabalarını ziyaret etmek istedi. Altı yaşındaki oğlunu, bakıcısı Ümmü Eymen’i (Bereke) de yanına alarak Medine’ye gitti. Medine’de, Peygamberimizin dedesi Abdülmuttalib’in annesi Selmâ’nın akrabaları olan Neccâroğulları’nın yanında yaklaşık bir ay kaldılar. Daha sonra Peygamberimiz bu hatıraları ve yaşadığı evi uzun yıllar sonra tanıyıp yâd edecekti.",
-              "Dönüş yolunda, Mekke ile Medine arasındaki Ebvâ mevkiinde Âmine hastalandı ve orada vefat etti. Altı yaşındaki Muhammed artık hem babasından hem annesinden yoksun kalmıştı. Ümmü Eymen onu Mekke’ye getirerek dedesi Abdülmuttalib’e teslim etti. Peygamberimiz sonraki yıllarda, Ebvâ’dan geçerken annesinin kabrini ziyaret edip gözyaşı döktüğünü anlatmıştır. Kur’an’da Allah Peygamberimize, “Seni yetim bulup barındırmadı mı?” diye mealen hatırlatır; yetimlik, onun ömür boyu yetimlere merhamet göstermesinin de sebebi oldu.",
-          ],
-          "ders": "Yetimlik ve yokluk, Allah’ın sevdiği kulu olgunlaştırır; Peygamberimiz yetimleri koruyup gözetmeyi hep öğütlemiştir."},
-         {"baslik": "Abdülmuttalib ve Ebû Tâlib'in Himayesi, Bahîrâ", "tarih": "Yaklaşık 576-582; Hz. Peygamber 6-12 yaş",
-          "metin": [
-              "Annesinin vefatından sonra Peygamberimiz dedesi Abdülmuttalib’in himayesine girdi. Mekke’nin saygın reisi olan yaşlı dede, bu yetim torunu çok sevdi; Kâbe’nin gölgesinde kendisi için serilen minderine, çocuklarının bile oturmasına izin vermediği hâlde torununu oturturdu. Küçük Muhammed böylece, Mekke’nin ileri gelenlerinin meclislerini yakından görme imkânı buldu. Fakat bu sevgi dolu günler uzun sürmedi.",
-              "Peygamberimiz sekiz yaşlarındayken Abdülmuttalib vefat etti. Çok yaşlı olduğu rivayet edilir. Ölümünden önce torununun bakımını oğlu Ebû Tâlib’e vasiyet ettiği bildirilir. Ebû Tâlib, Abdullah’ın öz kardeşi olduğu için yeğenine ayrı bir yakınlık duyuyordu. Kalabalık bir ailesi vardı ve geliri bol sayılmazdı; ama küçük Muhammed’i kendi çocuklarından ayırmadı, onu yanından ayırmadan büyüttü. Peygamberimiz de bu dönemde çocukluk çağının sorumluluğunu taşıdı ve Mekke yakınlarında ücret karşılığı koyun güttü. Buhârî’deki hadiste, bütün peygamberlerin çobanlık yaptığı, kendisinin de Mekkelilere ait koyunları birkaç kırat karşılığında güttüğü bildirilir.",
-              "Peygamberimiz on iki yaşlarına geldiğinde Ebû Tâlib, Şam’a bir ticaret kervanıyla çıkmaya hazırlandı. Küçük yeğeni de gitmek istedi ve Ebû Tâlib dayanamayıp onu yanına aldı. Kervan Şam topraklarında Busrâ’ya vardığında, rivayetlere göre Bahîrâ adında bir Hristiyan rahibin manastırının yakınında konakladı. Aktarıldığına göre Bahîrâ, kervanın içindeki genç Muhammed’de bazı işaretler görüp Ebû Tâlib’e, onu Yahudilerden ve Bizanslılardan koruması gerektiğini, bu çocuğun ileride büyük bir görev üstleneceğini söyledi.",
-              "Bahîrâ olayı, kaynaklarda farklı ayrıntılarla anlatılan bir rivayettir. Hadis âlimleri, özellikle bazı ayrıntılarının sağlamlığı konusunda ihtiyatlı davranmışlardır; Bahîrâ’nın Peygamberimizin geleceğine dair konuşması ve işaretleri, kesin tarihî bilgi olarak değil, “rivayete göre” denerek aktarılması gereken ayrıntılardır. Bilinen şey şudur: Peygamberimiz bu yolculukta ticarî hayatı, farklı toplumları ve Şam yolunu yakından gördü. Ebû Tâlib de onu fazla uzatmadan Mekke’ye geri getirdi.",
-              "Bu yıllar, Peygamberimizin karakterinin şekillendiği yıllardı. Putlara hiçbir zaman saygı göstermediği, kötü âdetlerden uzak durduğu, çocukluğundan beri doğru sözlülüğü ve ağırbaşlılığıyla tanındığı kaynaklarda yer alır. Yetimlik ona yalnızlığı, çobanlık sabrı, Ebû Tâlib’in evi ise aile sıcaklığını öğretmişti. Allah, ileride yükleyeceği büyük sorumluluğa onu, böyle sade ve sağlam bir eğitimle hazırlıyordu.",
-          ],
-          "ders": "Yetim bir çocuğun üzerinde sevgi ve emek varsa, o çocuk büyük işlere hazırlanır; çalışmak ve sabır erdemdir."},
-         {"baslik": "Gençlik Yılları: el-Emîn, Hilfü'l-Fudûl ve Ticaret", "tarih": "Yaklaşık 590-595; Hz. Peygamber 20-25 yaş",
-          "metin": [
-              "Peygamberimiz gençlik çağına geldiğinde, Mekke’de adı “el-Emîn”, yani “güvenilir kişi” olarak yayılmıştı. Kaynaklar, onun hiçbir zaman yalan söylemediğini, emanete ihanet etmediğini, herkese güler yüzlü ve adil davrandığını belirtir. Hatta kavmi anlaşmazlıklarını bile onun hakemliğine bırakmaktan çekinmezdi. Bu isim kimse tarafından verilmiş resmî bir unvan değil, toplumun gönlünden gelen bir takdirdi. Kur’an da daha sonra onun ahlakını “Sen elbette büyük bir ahlak üzerindesin” diye mealen över.",
-              "Bu yıllarda Mekke’nin sakin hayatını sarsan Ficâr Savaşları yaşandı. Haram aylarda yapılan bu savaş Kureyş ile Hevâzin kabilesi arasında cereyan etti ve haram ayların çiğnenmesi yüzünden “günahlı savaş” anlamına gelen “Ficâr” adını aldı. Peygamberimiz yaklaşık yirmi yaşında, amcalarının yanında bulundu; kaynaklara göre ok toplayıp amcalarına verdi, fakat savaşmadı. Haksız yere kan akıtılmasının toplumda nasıl acı izler bıraktığını burada gördü.",
-              "Bu savaşın ardından, Mekke’de zulme uğrayanların haklarını koruma düşüncesi güçlendi. Hâşimoğulları, Zühreoğulları ve Teym gibi bazı kollar, Abdullah b. Cüd’ân’ın evinde toplanarak bir antlaşma yaptılar; Mekke’ye gelen yabancı da olsa, yerli de olsa, zulme uğrayanın yanında duracaklarına, hakkı sahibine ulaştırıncaya kadar mazlumun yanında olacaklarına söz verdiler. Bu antlaşmaya “Hilfü’l-Fudûl”, yani “Erdemliler Antlaşması” dendi. Peygamberimiz sonraki yıllarda peygamber olduktan sonra bile bu antlaşmayı hatırlayıp, onun için verilecek çağrıya cevap vereceğini söylemiştir; “Kızıl develere değişmem” dediği rivayet edilir.",
-              "Peygamberimiz ayrıca ticaretle de uğraştı. Ekonomik olarak zayıf olan ailesine yük olmak istemediği için, çalışmaya ve kazanmaya önem verdi. Ticaretteki dürüstlüğü, sözünde durması ve mal sattığı kişiyi aldatmaması sebebiyle şöhreti genişledi. Onunla ortak çalışan kimseler, hesabının hep açık ve doğru olduğunu söylemişlerdir.",
-              "Bu şöhret, Mekke’nin zengin ve saygın kadınlarından Hatice’nin kulağına gitti. Hatice, ticaret sermayesini güvenilir kişilere verip kâr payı karşılığında çalıştırırdı. Peygamberimizin ün yapmış dürüstlüğünü duyunca, ona Şam’a ticaret kervanı götürme teklifinde bulundu. Böylece Peygamberimiz hayatının önemli bir dönüm noktasına, Hz. Hatice ile yollarının kesiştiği güne yaklaşmış oluyordu.",
-          ],
-          "ders": "Dürüstlük, bir insanın en büyük sermayesidir; güven kazanmak, bütün başarıların temelidir."},
-         {"baslik": "Hz. Hatice ile Evlilik ve Aile Hayatı", "tarih": "Yaklaşık 595; Hz. Peygamber 25 yaşında",
-          "metin": [
-              "Hz. Hatice bint Huveylid, Kureyş’in Esed oğulları kolundan, hem soyu hem ahlakı bakımından saygın bir hanımdı. Daha önce iki evlilik yapmış ve dul kalmıştı. Ticareti çok iyi yönetir, mallarını güvendiği kişilerle Şam’a gönderirdi. Temiz ahlakı sebebiyle Mekke’de ona “Tâhire” (temiz, arı) denirdi. Peygamberimizin güvenilirliğini duyunca ona mallarını götürmesini teklif etti ve daha önce verdiğinden fazla bir pay önerdi. Peygamberimiz teklifi kabul etti ve Hatice’nin kölesi Meysere ile birlikte Şam’a gitti.",
-              "Yolculuk çok kârlı geçti. Dönüşte Meysere, yolculuk boyunca Peygamberimizde gördüğü edep, dürüstlük ve güzel ahlakı Hatice’ye anlattı. Bu anlatılanlar ve Peygamberimizin ticarî başarısı, Hatice’nin onun hakkındaki iyi düşüncesini daha da güçlendirdi. Rivayete göre Hatice, arkadaşı Nefîse bint Münye aracılığıyla evlilik teklifini Peygamberimize iletti. Peygamberimiz bu durumu amcalarına açtı.",
-              "Evlilik, Ebû Tâlib’in de aralarında bulunduğu Hâşimoğulları’nın hazır olduğu bir törenle gerçekleşti. Rivayete göre Peygamberimiz yaklaşık yirmi beş, Hatice ise daha yaşlıydı; Hatice’nin yaşı konusunda, kırk yaşında olduğu rivayet edilmekle birlikte, kaynaklarda başka sayılar da geçtiğinden kesin bir sayı vermek doğru olmaz. Mehir olarak yirmi deve verildiği rivayet edilir. Bu evlilik, Peygamberimizin hayatında hem manevi hem maddi bir destek oldu.",
-              "Peygamberimiz ile Hz. Hatice’nin birçok çocuğu oldu. Oğulları Kâsım ve Abdullah (Tâhir ve Tayyib adlarıyla da anılır) küçük yaşta vefat etti. Kızları ise Zeynep, Rukiyye, Ümmü Gülsüm ve Fâtıma’dır. Bu çocuklardan sadece Hz. Fâtıma Peygamberimizden sonra yaşamıştır; diğer kızları Peygamberimizin hayatında vefat etmişlerdir. Peygamberimiz çocuklarını çok severdi; sonraki yıllarda torunlarına gösterdiği şefkat, aile içindeki yumuşak huyunun bir göstergesidir.",
-              "Bu evde ayrıca Peygamberimizin yanında yetişen iki genç vardı. Hatice’nin kölesi olan Zeyd b. Hârise, Hatice tarafından Peygamberimize bağışlanmış, Peygamberimiz onu azat ederek evlat edinmişti. Ebû Tâlib’in oğlu Ali ise, bir kıtlık döneminde Peygamberimizin evine alınmış ve orada büyümüştü. Hz. Hatice, Peygamberimiz peygamberlik görevini alınca en yakın dayanağı olacak, onun için malını ve kalbini bütün samimiyetiyle ortaya koyacaktı. Peygamberimiz de onu ömrü boyunca vefayla andı.",
-          ],
-          "ders": "Güzel bir evlilik, karşılıklı güven, saygı ve destek üzerine kurulur; vefa, en değerli erdemlerdendir."},
-         {"baslik": "Kâbe'nin Yenilenmesi ve Hakemlik", "tarih": "Yaklaşık 605; Hz. Peygamber 35 yaşında",
-          "metin": [
-              "Peygamberimiz otuz beş yaşlarındayken Mekke’de büyük bir sel oldu. Su, Kâbe’nin içine kadar girdi ve zaten eski olan binanın duvarlarında çatlaklar oluştu. Kâbe’nin boyu o zamana kadar kısa tutulmuştu, çatısı yoktu ve hırsızlar tarafından hazinesinin çalındığı da anlatılır. Kureyş onu yeniden yapmaya karar verdi, fakat kutsal bir yapıyı yıkmaktan da çekiniyordu.",
-              "Kâbe’yi yıkmaya ilk cesaret eden Velîd b. Mugîre oldu. Önce Allah’a “Rabbimiz, biz hayır istiyoruz” diyerek dua etti ve duvarın bir köşesini yıktı. Halk o gece bekledi; başına bir şey gelmediğini görünce ertesi gün hep birlikte yıkıma devam ettiler. Rivayete göre yapı malzemesi olarak, Cidde limanında karaya oturmuş bir geminin ahşabı kullanıldı ve Bakûm adlı bir marangozdan faydalanıldı. Kureyş kabileleri inşaatı aralarında paylaştı ve helal kazançla yapmaya karar verdiler; bu yüzden gerekli para yetmeyince Kâbe’nin kuzey tarafındaki küçük bir bölüm (Hıcr, Hatîm) dışarıda kaldı.",
-              "İş, Hacerü’l-Esved’i yerine koyma noktasına geldiğinde büyük bir anlaşmazlık çıktı. Her kabile bu şerefli işi kendisi yapmak istiyordu. Tartışma o kadar büyüdü ki kılıçlar çekilecek, kan dökülecek noktaya gelindi. Rivayetlere göre günlerce süren bu gerginlik sonunda Mekke’nin en yaşlısı olan Ebû Ümeyye b. Mugîre, ilk olarak mescide kim girerse onun hakem olması önerisini getirdi.",
-              "Herkes kapıya baktı ve ilk giren kişi Muhammed el-Emîn oldu. Onu görünce “İşte el-Emîn! Ona razıyız!” dediler. Peygamberimiz durumu dinledikten sonra bir elbise getirtti, Hacerü’l-Esved’i kendi eliyle onun üzerine koydu ve her kabile reisinin kumaşın bir ucundan tutup taşı birlikte kaldırmasını istedi. Taş yerine gelince, onu kendi eliyle yerleştirdi. Böylece herkes onurlandırılmış, kan dökülmesi önlenmişti.",
-              "Bu olay, Peygamberimizin peygamberlikten önce de toplum içindeki yerini ve aklının üstünlüğünü gösterir. Aynı zamanda iyi bir liderin, kendisine ait bir üstünlük aramadan herkesi ortak payda etrafında buluşturan kişi olduğunu öğretir. Peygamberimiz henüz peygamber olmamıştı; ama Mekke halkı onun adaletine ve güvenilirliğine zaten şahitti.",
-          ],
-          "ders": "Akıllıca bir çözüm, kavgayı birliğe çevirir; adalet herkesi memnun eder."},
-         {"baslik": "Hira'da Tefekkür ve İlk Vahiy", "tarih": "Yaklaşık 610; Hz. Peygamber 40 yaşında, Ramazan ayı",
-          "metin": [
-              "Peygamberimiz kırk yaşına yaklaşırken, içinde bir tefekkür ve yalnızlık isteği büyümüştü. Mekke’nin gürültüsünden, putperestliğin ve haksızlığın ortamından uzaklaşıp Nûr Dağı’ndaki Hira Mağarası’na çekilmeye başladı. Bu mağara küçüktü; Kâbe’ye bakılabiliyordu. Orada günlerce, bazen Hatice’nin hazırladığı azıkla, Allah’ı düşünür, yaratılışı tefekkür ederdi. Hz. Âişe’nin Buhârî’de geçen anlatımına göre, vahyin başlangıcı uykuda gördüğü sâdık rüyalardı; gördüğü her rüya sabahın aydınlığı gibi aynen çıkardı.",
-              "Bir Ramazan gecesi Hira’da iken melek Cebrail (a.s.) geldi ve ona “Oku!” dedi. Peygamberimiz “Ben okuma bilmem” diye cevap verdi. Melek onu sıkıp bıraktı ve tekrar “Oku!” dedi; yine aynı cevabı alınca bir kez daha sıkıp bıraktı. Üçüncüde şu âyetleri okudu; mealen: “Yaratan Rabbinin adıyla oku! O, insanı bir alaktan yarattı. Oku! Rabbin en büyük kerem sahibidir; O, kalemle öğretti, insana bilmediğini öğretti.” Bunlar, Alak sûresinin ilk âyetleridir ve Kur’an’ın ilk inen âyetleri olarak kabul edilir.",
-              "Peygamberimiz heyecan ve korkuyla mağaradan çıkıp evine döndü, titreyerek Hatice’ye “Beni örtün, beni örtün!” dedi. Yaşadığı şeyi anlatıp “Kendimden korkuyorum” diye ekledi. Hz. Hatice onu yatıştırdı ve Buhârî’de geçen şu sözü söyledi: “Hayır, Allah’a yemin olsun ki Allah seni asla utandırmaz. Çünkü sen akrabayı gözetirsin, doğru konuşursun, yükü ağır olanın yükünü taşırsın, yoksula verirsin, misafiri ağırlarsın, hak yolunda gelen musibetlere yardım edersin.” Bu söz, Peygamberimizin peygamberlikten önceki karakterinin de bir özeti sayılır.",
-              "Hatice, Peygamberimizi amcasının oğlu Varaka b. Nevfel’e götürdü. Varaka Hristiyanlığı seçmiş, Tevrat ve İncil’i bilen yaşlı biriydi. Anlatılanları dinleyince, bunun Allah’ın Hz. Musa’ya gönderdiği Nâmûs’un (Cebrail) gelişi olduğunu söyledi. Kavminin onu yurdundan çıkaracağını da ekledi. Peygamberimiz şaşırarak “Onlar beni çıkaracaklar mı?” diye sordu. Varaka, öncesinde peygamberlerin hepsinin benzer şekilde düşmanlıkla karşılaştığını söyledi. Bu görüşmeden kısa süre sonra Varaka vefat etti.",
-              "Böylece İslam’ın ilk günü, kırk yaşındaki bir insanın, büyük bir sorumluluğu üstlendiği sakin bir Ramazan gecesinde doğmuş oldu. İlk emir “oku” idi; yani bilgi, öğrenmek ve düşünmek. Bu ilk âyetler, İslam’ın ilim ve akılla kurulan bir din olduğunu daha en başta gösterir. Peygamberimiz o geceyi yalnızca kendi şahsına verilmiş bir ihsan olarak değil, bütün insanlığa yönelik bir davetin başlangıcı olarak yaşamıştı.",
-          ],
-          "ders": "İlk emir “oku” oldu; ilim ve düşünce, Allah’a giden yolun başlangıcıdır."},
-         {"baslik": "Vahyin Ara Vermesi ve İlk Müslümanlar", "tarih": "Yaklaşık 610-613; ilk yıllar",
-          "metin": [
-              "İlk vahiyden sonra bir süre vahiy gelmedi; bu döneme “fetret” denir. Fetretin süresi hakkında rivayetler farklıdır; kimi birkaç gün, kimi daha uzun bir süre der. Peygamberimiz bu zamanda üzüntü ve bekleyişle geçirdi. Buhârî’deki rivayete göre bir gün yürürken gökten bir ses duydu, başını kaldırınca Hira’da gelen melek Cebrail’i gökle yer arasında bir kürsü üzerinde gördü. Korkarak eve döndü ve yine “Beni örtün” dedi.",
-              "Bunun üzerine Müddessir sûresinin ilk âyetleri indi. Meal olarak: “Ey örtüsüne bürünen! Kalk da uyar! Rabbini büyük tanı! Elbiseni temiz tut! Kötülüğü terk et!” Böylece Peygamberimize artık insanları uyarma ve Allah’ın birliğine davet etme görevi verilmiş oldu. O günden sonra vahiy aralıksız devam etti. Duhâ sûresi de, vahyin kesildiği zamanlarda üzülen Peygamberimizi teselli eder; mealen Rabbinin seni terk etmediğini, sana darılmadığını, ahiretin senin için dünyadan daha hayırlı olduğunu bildirir.",
-              "Peygamberimizin davetine ilk karşılık veren, eşi Hz. Hatice oldu. O, kadınlardan ilk iman eden kişi sayılır ve ömrü boyunca Peygamberimizin en büyük destekçisi oldu. Erkeklerden ve çocuklardan ise ilk Müslüman olanlar arasında Hz. Ali, Peygamberimizin azatlı kölesi ve evlatlığı Zeyd b. Hârise ve en yakın arkadaşı Hz. Ebû Bekir anılır. Hz. Ali’nin o sırada çocuk yaşta olduğu rivayet edilir. İlk Müslümanların sırasına dair kaynaklarda farklı görüşler vardır; bu yüzden hepsi “ilk Müslümanlar” olarak anılır.",
-              "Hz. Ebû Bekir, Mekke’de saygın ve sevilen bir tüccardı. İman ettikten sonra tanıdığı kişilere sessizce İslam’ı anlattı. Onun çağrısıyla Hz. Osman, Hz. Zübeyr, Abdurrahman b. Avf, Sa’d b. Ebî Vakkās ve Talha b. Ubeydullah gibi daha sonra büyük sahabe olacak kişiler Müslüman oldular. Bilâl-i Habeşî, Ammâr b. Yâsir ve ailesi gibi toplumun zayıf kabul edilen kesimlerinden insanlar da ilk günlerde İslam’a girdiler.",
-              "Bu ilk Müslümanlar, aralarında farklı kabileler, farklı yaş ve farklı ekonomik durumdan insanlar bulunan küçük bir topluluktu. Onları birleştiren şey ise tek bir Allah’a iman, ahirete inanç ve Peygamberimize bağlılıktı. Yeni inanç, Mekke’nin eski düzeninde yer alan kabile üstünlüğü ve zenginlik gururunu reddediyordu. Bu yüzden zamanla büyük bir sınavla karşılaşacaklardı; ama şimdilik iman gönüllerde sessizce kök salıyordu.",
-          ],
-          "ders": "Zorluklar sonunda yardım gelir; iman, bir kişinin kalbinden başlayıp bir topluluğa dönüşür."},
-         {"baslik": "Gizli Davet Dönemi ve Dârü'l-Erkam", "tarih": "Yaklaşık 610-613; üç yıl kadar",
-          "metin": [
-              "İlk üç yıl kadar Peygamberimiz davetini gizlice sürdürdü. Bu, korkudan değil, hikmetten kaynaklanan bir tedbirdi: Mekke’nin köklü putperest düzeni içinde yeni bir inancı açıktan anlatmak büyük bir karşı çıkışla karşılaşabilirdi. Peygamberimiz önce en yakınlarına ve güvendiği kişilere İslam’ı anlattı. Müslümanlar namaz vakitlerinde Mekke’nin dışındaki vadilere ve dağ geçitlerine çekilir, gizlice ibadet ederlerdi. Rivayete göre bir defasında Peygamberimiz ve Hz. Ali namaz kılarken Ebû Tâlib onları gördü ve onlara dokunmadı.",
-              "Bu dönemde Müslümanların toplanıp Peygamberimizden Kur’an öğrenebilecekleri güvenli bir merkez gerekiyordu. Bunun için Safa Tepesi yakınındaki, Erkam b. Ebi’l-Erkam’ın evi seçildi. Bu ev “Dârü’l-Erkam” (Erkam’ın evi) olarak tanınır. Erkam, Kureyş’in Mahzûm kolundan genç bir sahabeydi; evi Mekke’nin ortasında, Safa’ya yakın olması bakımından gözden uzak ve elverişliydi. Peygamberimiz burada sahabeye Kur’an okur, onlara dinin esaslarını öğretir, birlikte ibadet ederdi.",
-              "Dârü’l-Erkam’da Peygamberimizin ders verdiği ilk topluluk arasında Hz. Ebû Bekir, Hz. Ali, Zeyd b. Hârise, Hz. Osman, Hz. Zübeyr, Hz. Talha, Abdurrahman b. Avf, Sa’d b. Ebî Vakkās, Ebû Ubeyde b. Cerrâh, Mus’ab b. Umeyr, Habbâb b. Eret ve başka sahabeler vardı. Bazı kaynaklarda kırk kişiye ulaşıldığı anlatılır; fakat kesin sayı için kaynaklar ihtiyatla okunmalıdır. Bu küçük topluluk, ilahî vahyin eğitimiyle kendini yetiştirdi; zamanla İslam’ı dünyaya taşıyacak bir kadro olgunlaştı.",
-              "Bu dönemin en önemli yönlerinden biri, yetişmenin acelesizliğiydi. Peygamberimiz, insanları zorla değil, gönüllerini kazanarak ve onlara Kur’an’ı öğreterek yetiştirdi. Sahabe, aralarındaki dayanışma ve kardeşlik bağıyla birbirine kenetlendi. Kur’an’ın ayetleri, onların kalbini terbiye etti; her biri bir insan yetiştirme okulu gibi işleyen bu mütevazı evde şekillendi.",
-              "Üç yıl kadar sonra, Allah’ın emriyle gizli dönem sona erdi. “Önce en yakın akrabanı uyar” anlamındaki Şuarâ sûresi 214. âyet geldi ve Peygamberimiz artık davetini açıktan yapmakla görevlendirildi. Bu, sabırla yetişmiş küçük topluluğun, bütün Mekke’ye ve ondan öteye yayılacak büyük bir davetin ilk safı olduğunun işaretiydi.",
-          ],
-          "ders": "Büyük işler sabırla, hazırlıkla ve ilimle başlar; sessiz bir eğitim, güçlü bir geleceği kurar."},
-         {"baslik": "Açık Davet: Safâ Tepesi", "tarih": "Nübüvetin 3. yılı civarı (yaklaşık 613)",
-          "metin": [
-              "Üç yıl kadar süren gizli davet döneminde Hz. Muhammed'in (s.a.v.) etrafında küçük ama sağlam bir topluluk oluşmuştu. Hz. Hatice, Hz. Ali, Hz. Zeyd, Hz. Ebû Bekir ve onun vesilesiyle Müslüman olanlar, Erkam b. Ebi'l-Erkam'ın evinde bir araya geliyor, Kur'an öğreniyor ve ibadetlerini sakin bir biçimde yerine getiriyorlardı. Sonra Allah'ın emri geldi: artık davetin sesi daha geniş bir çevreye ulaşmalıydı.",
-              "İlk adım, en yakın çevreden başladı. Şuarâ sûresinde mealen, \"Önce en yakın akrabanı uyar\" buyruluyordu. Rivayete göre Peygamberimiz (s.a.v.) Abdülmuttalib oğullarını bir yemeğe çağırdı ve onlara Allah'ın birliğini ve kendisine verilen görevi anlattı. Bu görüşmenin ayrıntıları kaynaklarda farklı aktarılır; kesin olan, davetin önce aile çevresine ulaştırılmak istenmesi ve bu çağrıya hemen olumlu cevap verilmemesidir.",
-              "Ardından Hicr sûresindeki, mealen, \"Sana emredileni açıkça söyle ve müşriklere aldırış etme\" emri uyarınca halka açık bir çağrı yapılması gerekti. Buhârî ve Müslim'in naklettiğine göre Peygamberimiz (s.a.v.) Safâ tepesine çıktı ve Arapların, tehlike haberi vermek için kullandığı bir seslenişle Kureyş'in kabilelerini adım adım çağırdı. İnsanlar toplandı; gelemeyen biri varsa yerine adamını gönderdi.",
-              "Hz. Muhammed (s.a.v.) onlara şöyle sordu: \"Şu dağın ardında bir düşman atlısı var, size baskın yapmak üzere desem bana inanır mıydınız?\" Hepsi \"Evet; sende hiçbir zaman yalan görmedik\" diye cevap verdi. Çünkü yıllardır \"el-Emîn\", yani güvenilir kişi olarak tanınıyordu. Bunun üzerine şöyle devam etti: \"O hâlde ben, önünüzde duran çetin bir azaba karşı sizi uyarıyorum.\"",
-              "Orada bulunanlardan amcası Ebû Leheb sert bir tepki gösterdi ve \"Elin kurusun, bizi bunun için mi topladın?\" dedi. Bu olaydan sonra Tebbet sûresinin indiği rivayet edilir; sûrede Ebû Leheb'in bu tutumunun boşa çıkacağı bildirilir. Toplantı dağıldı; ama artık Mekke'de kimse bu çağrıyı duymamış gibi davranamazdı. Gizli dönem sona ermiş, insanları tek olan Allah'a çağıran ses şehrin meydanlarına çıkmıştı.",
-              "Safâ'daki çağrı, davetin ne kadar zor bir yol olduğunu da gösteriyordu. Peygamberimiz (s.a.v.) ne akrabalık bağlarını ne de dürüstlüğüyle kazandığı itibarı bir menfaat için kullandı; yalnızca hakikati, bütün açıklığıyla ortaya koydu. Bundan sonra hem Mekke'de hem de hac için gelen kabilelerin arasında bu çağrıyı sürdürecekti.",
-          ],
-          "ders": "Hakikati söylemek, güvenilir bir hayatın üzerine kurulduğunda sözün en güçlü dayanağı olur."},
-         {"baslik": "Kureyş'in Tepkisi ve Müslümanlara İşkenceler", "tarih": "Nübüvetin 4. yılından itibaren",
-          "metin": [
-              "Açık davetin ilk tepkisi alaydı. Kureyş, Hz. Muhammed'e (s.a.v.) hem \"mecnun\" hem \"sihirbaz\" gibi sözlerle saldırdı; çünkü onun söylediği şeyleri çürütecek bir delilleri yoktu. Peygamberimiz'in dürüstlüğü yıllardır herkesçe bilindiği için, doğrudan yalancılıkla suçlamak kolay değildi. Bu yüzden Kureyş, onun etkisini azaltmak için başka yollar aradı.",
-              "Mekke'nin ileri gelenlerinin çoğu, Kâbe'nin hizmetlerinden ve putlara dayalı ticaretten elde edilen konumlarını kaybetmekten çekiniyordu. Ebû Cehil, Ebû Leheb, Ukbe b. Ebî Muayt, Ümeyye b. Halef gibi isimler muhalefetin başını çekti. Başta alay, sonra baskı, sonra da fiilî saldırı geldi. Rivayete göre Peygamberimiz (s.a.v.) Kâbe'de namaz kılarken üzerine pislik atıldığı, hatta Ukbe'nin boynuna elbise dolayıp sıktığı olmuştur. Buhârî'nin aktardığına göre Hz. Ebû Bekir araya girerek, \"Rabbim Allah'tır dediği için bir adamı mı öldürüyorsunuz?\" diye seslenmiştir.",
-              "Peygamberimiz'e korumasını Hz. Ebû Tâlib sürdürdüğü için Kureyş ona doğrudan zarar vermekten çekinirdi. Fakat himayesi olmayan Müslümanlar, özellikle köleler ve zayıf düşenler çok ağır işkencelere uğradı. Habeşli Hz. Bilâl, Ümeyye b. Halef tarafından öğle sıcağında Mekke'nin yakıcı kumları üzerine yatırılıyor, göğsüne ağır bir taş konuyor; o ise \"Ehad, Ehad\", yani \"Allah birdir\" demeyi sürdürüyordu. Hz. Ebû Bekir onu satın alıp azat etti.",
-              "Hz. Yâsir ve eşi Hz. Sümeyye ile oğulları Hz. Ammâr da işkenceye uğrayan aileler arasındaydı. Siyer kaynaklarına göre Hz. Sümeyye, Ebû Cehil'in saldırısıyla şehit düştü ve İslâm'da ilk şehit kabul edilir; Hz. Yâsir de bu sıkıntılar sırasında vefat etti. Peygamberimiz (s.a.v.) bu aileye uğradığında, mealen, \"Sabredin ey Yâsir ailesi, size vaat edilen yer cennettir\" diyerek onları teselli ettiği rivayet edilir.",
-              "Hz. Habbâb b. Eret de demirciydi; efendisinin ateşte ezmesine rağmen imanından vazgeçmedi. Bu müminlerin hiçbirini, sahip oldukları bir mevki ya da servet taşımıyordu; yalnızca \"Rabbimiz Allah'tır\" demişlerdi. Kur'an, inananların böyle sınavlardan geçeceğini hatırlatır; Ankebût sûresinde mealen, insanların \"inandık\" demekle bırakılacaklarını sanmaması gerektiği, sınanacakları bildirilir.",
-              "Peygamberimiz (s.a.v.) ashabına işkenceler karşısında sabretmelerini tavsiye ediyor, intikam yerine dua ve dayanışma yolunu öğretiyordu. Bu sıkıntılı yıllar, Mekke'deki küçük topluluğu birbirine daha da bağladı; inanç, kâğıt üstünde değil, bedel ödenerek yaşandı. Bu bedel, ileride Habeşistan ve Medine'ye uzanan yolculuğun da başlangıcı olacaktı.",
-          ],
-          "ders": "İman, kolay günlerde değil, zor günlerde sabırla ve vazgeçmeden korunduğunda değer kazanır."},
-         {"baslik": "Habeşistan'a Hicretler", "tarih": "Nübüvetin 5. yılı (yaklaşık 615)",
-          "metin": [
-              "Mekke'deki baskı dayanılmaz hâle gelince Peygamberimiz (s.a.v.), ashabına bir çıkış yolu gösterdi. Rivayete göre şöyle buyurdu: \"Habeşistan'a gitseniz iyi olur; orada kimseye zulmedilmeyen bir hükümdar vardır. Allah sizin için bir kurtuluş yolu açıncaya kadar orada kalın.\" Habeşistan'ın Hristiyan hükümdarı Necâşî, adaletiyle ünlüydü; Kureyş'in ticaret yolları da Habeşistan'a uzandığı için oradaki durum biliniyordu.",
-              "İlk hicret, nübüvetin beşinci yılında, Recep ayında gerçekleşti. Kaynaklara göre ilk grupta on bir veya on iki erkek ile dört veya beş kadın vardı. Aralarında Hz. Osman ile Peygamberimiz'in kızı Hz. Rukiyye de bulunuyordu. Hz. Osman'la ilgili olarak Peygamberimiz'in, mealen, \"Hz. İbrahim ile Hz. Lût'tan sonra ailesiyle birlikte Allah yolunda hicret eden ilk kişi\" olduğunu söylediği aktarılır. Grup gizlice yola çıktı ve Habeşistan'da güvenle karşılandı.",
-              "Sonraki yıllarda ikinci bir hicret oldu ve Habeşistan'a giden Müslümanların sayısı yaklaşık seksen üç erkek ile bir miktar kadına ulaştı; sayılar rivayetlerde değişir. Bu grubun başında Peygamberimiz'in amcası oğlu Hz. Câfer b. Ebî Tâlib bulunuyordu. Müslümanlar orada dinlerini serbestçe yaşayabildiler ve bu durum Kureyş'i rahatsız etti.",
-              "Kureyş, Amr b. Âs ile Abdullah b. Ebî Rebîa'yı değerli hediyelerle Necâşî'nin sarayına gönderdi. Amaç, Müslümanların geri verilmesini sağlamaktı. Elçiler, Müslümanların atalarının dinini bırakıp yeni bir din getirdiğini söyleyerek onları kötülediler. Necâşî ise iki tarafı dinlemeden karar vermeyi reddetti ve Müslümanları saraya çağırdı.",
-              "Müslümanlar adına konuşan Hz. Câfer, cahiliye döneminin hâlini anlattı: put taparlığı, haksızlık, akrabalık bağlarını koparma. Sonra Peygamberimiz'in doğruluğunu, emaneti koruyuşunu, onlara namazı, doğruluğu, merhameti ve yardımlaşmayı öğrettiğini söyledi. Necâşî, getirilen vahiyden bir bölüm okunmasını istedi; Hz. Câfer, Meryem sûresinin baş kısmını okudu. Rivayete göre Necâşî ve yanındaki din adamları gözyaşlarına boğuldu ve Necâşî, \"Bu ve Hz. İsa'nın getirdiği, aynı kandilden çıkmıştır\" dedi.",
-              "Necâşî, Kureyş'in elçilerini hediyeleriyle geri çevirdi ve Müslümanların himayesini sürdürdü. Habeşistan hicreti, Müslümanların ilk defa başka bir ülkede güvenli bir yurt bulmasıydı ve ileride Medine'ye yapılacak hicrete giden yolda önemli bir tecrübe oldu. Hz. Câfer, yıllar sonra Medine'ye dönerek Hayber'in fethi sırasında Peygamberimiz'e kavuşacaktı.",
-          ],
-          "ders": "Bir yerde zulüm varsa, vatanını terk etmek bile imanı korumanın meşru ve onurlu bir yolu olabilir."},
-         {"baslik": "Hz. Hamza ve Hz. Ömer'in Müslüman Olması", "tarih": "Nübüvetin 6. yılı (yaklaşık 615-616)",
-          "metin": [
-              "Müslümanların sayısı azken ve Mekke'de baskı sürerken, iki büyük şahsiyetin Müslüman olması topluluğun hâlini değiştirdi: Hz. Hamza ve Hz. Ömer. İkisi de Kureyş'in güçlü, itibarlı ve cesur kişileriydi; kaynaklar, bu iki katılımın Müslümanlara ciddi bir moral ve dayanak kazandırdığını belirtir.",
-              "Hz. Hamza, Peygamberimiz'in amcası ve süt kardeşiydi; avcılığa düşkün, yiğit biriydi. İbn İshak'ın aktardığına göre Ebû Cehil bir gün Safâ'da Peygamberimiz'e hakaret etmiş, o ise cevap vermemişti. Hz. Hamza avdan dönerken bu olayı bir kadından öğrendi. Doğruca Kâbe'ye gitti, Ebû Cehil'e yayıyla vurdu ve \"Sen ona sövüyorsun, ben de onun dinindeyim, gücün yetiyorsa bana karşılık ver\" dedi. Başlangıçta bu bir kabile gururu ve yakınlık duygusuydu; ancak kısa süre içinde Hz. Hamza gerçekten iman etti ve ölünceye kadar İslâm'ın en yiğit savunucularından biri oldu. Uhud'da şehit düştüğünde Peygamberimiz ona \"Şehitlerin efendisi\" demişti.",
-              "Hz. Ömer b. Hattâb ise başlangıçta Müslümanlara sert davranan biriydi. Rivayetler onun Müslümanlara karşı çok sert olduğunu bildirir. Tirmizî ve Ahmed b. Hanbel'de geçen bir rivayete göre Peygamberimiz, \"Allah'ım, İslâm'ı Ömer b. Hattâb ile ya da Ebû Cehil b. Hişâm ile güçlendir\" diye dua etmiştir. Duanın Hz. Ömer hakkında kabul olduğu anlaşılmıştır.",
-              "İbn İshak ve diğer kaynaklarda anlatılan meşhur rivayete göre Hz. Ömer, Peygamberimiz'e karşı bir karar vermek üzere evden çıkmıştı. Yolda kız kardeşi Fâtıma ve eşi Saîd'in Müslüman olduğunu öğrendi. Evlerine gittiğinde Hz. Habbâb onlara Kur'an öğretiyordu. Hz. Ömer öfkelenip kız kardeşine vurdu, fakat onun kararlılığı karşısında sakinleşti ve okunan sahifeleri görmek istedi. Tâhâ sûresinin başındaki âyetleri okuyunca etkilendi ve Peygamberimiz'in bulunduğu eve giderek Müslüman oldu. Bu anlatının ayrıntılarında rivayet farkları bulunur.",
-              "Hz. Ömer'in Müslümanlığı gizli kalmadı. Abdullah b. Mes'ûd, \"Ömer'in Müslüman oluşuna kadar Kâbe'de namaz kılamıyorduk\" demiştir (Buhârî). Ömer'in cesaretiyle Müslümanlar Kâbe'de açıkça ibadet etmeye başladı. Bu, her şeyin kolaylaştığı anlamına gelmiyordu; ama cemaat artık kendini daha güvende hissediyordu.",
-              "Bu iki Müslümanlık, Kur'an'ın ve Peygamberimiz'in güzel ahlakının insanın kalbini değiştirdiğini gösterir. Bir zamanlar şiddetle karşı çıkan insanlar, hakikati görünce kendilerini bütünüyle ona vermiştir; ileride Hz. Ömer, Müslüman toplumun ikinci halifesi olacaktı.",
-          ],
-          "ders": "Hakikat kalbe dokunduğunda en sert görünen insanlar bile en samimi dostlara dönüşebilir."},
-         {"baslik": "Kureyş'in Teklifleri ve Mekke Döneminde İnen Vahiy", "tarih": "Nübüvetin 6-7. yılları",
-          "metin": [
-              "Müslümanların sayısı arttıkça Kureyş'in telaşı da büyüdü. Baskı ve işkence yolu sonuç vermemiş, Habeşistan'a gidenler güvenli bir yer bulmuş, Hz. Hamza ve Hz. Ömer'in Müslüman olması da topluluğu güçlendirmişti. Bu yüzden Kureyş, bu kez pazarlık yoluna başvurdu.",
-              "İbn İshak'ın aktardığı bir rivayete göre Kureyş'in ileri gelenlerinden Utbe b. Rebîa, Peygamberimiz'in yanına geldi ve şöyle bir teklifte bulundu: eğer mal istiyorsa onu en zengin edecekler, şeref istiyorsa kendilerine lider yapacaklar, hükümdarlık istiyorsa kral yapacaklar; bir hastalık söz konusuysa tedavisi için mallarını harcayacaklardı. Peygamberimiz (s.a.v.) onu sonuna kadar dinledi, sonra Fussılet sûresinin baş kısmını okudu. Rivayete göre Utbe sûreyi dinlerken yere dayanıp sessiz kaldı; sonra dönüp Kureyş'e bu sözün şiire ya da büyüye benzemediğini söyledi. Ama Kureyş onun görüşünü kabul etmedi.",
-              "Kureyş heyetleri, Ebû Tâlib'e de başvurdu. Yeğenine susması için baskı yapmasını istediler. Rivayete göre Ebû Tâlib durumu Peygamberimiz'e açtı; Peygamberimiz ise, mealen, \"Amcacığım, güneşi sağ elime, ayı sol elime koysalar da bu işi bırakmam; ya Allah bu dini üstün kılacak ya da ben bu yolda yok olacağım\" diye cevap verdi. Bu söz, Ebû Tâlib'i etkiledi ve yeğenini bırakmayacağını bildirdi.",
-              "Bu dönemde inen sûreler, Mekke'deki mücadelenin kalbini yansıtır. Kâfirûn sûresi, inançta uzlaşmanın olmadığını, herkesin kendi yolundan sorumlu olduğunu bildirir. İhlâs sûresi, Kureyş'in \"Rabbini bize anlat\" sorusu üzerine indiği rivayet edilir (Tirmizî); Allah'ın bir, her şeyin ona muhtaç, doğurmayan ve doğmayan, hiçbir şeyin dengi olmayan bir varlık olduğunu bildirir.",
-              "Mekke'de inen âyetler genellikle kısa, etkileyici ve çarpıcıdır; konuları Allah'ın birliği, ahiret, hesap günü, güzel ahlak ve geçmiş peygamberlerin kıssalarıdır. Kureyş, Yahudi din adamlarına danışarak Peygamberimiz'i sınamak için ona Ashâb-ı Kehf, Zülkarneyn ve ruh hakkında sorular yöneltmişti; bu sorular üzerine Kehf sûresinin ilgili kısımlarının indiği rivayet edilir. Ruh hakkında ise İsrâ sûresinde, mealen, bunun Rabbin işlerinden olduğu ve insana ilimden pek az verildiği bildirildi.",
-              "Kureyş'in teklifleri, imanın pazarlık konusu olmadığını gösterdi. Peygamberimiz (s.a.v.) ne dünya nimetlerine ne de makama tamah etti; onun için gerçek, hiçbir bedelle değiştirilemezdi. Vahyin bu süreçteki yönlendirici gücü, Müslümanlara da aynı dengeyi verdi: ne uzlaşma adına hakikatten ödün vermek, ne de karşıdakine haksızlık etmek.",
-          ],
-          "ders": "Hak, pazarlıkla küçültülemez; makam ve mal teklifleri imanın karşısında hiçbir şey ifade etmez."},
-         {"baslik": "Boykot Yılları (Şi'b-i Ebî Tâlib)", "tarih": "Nübüvetin 7-10. yılları (yaklaşık 616-619)",
-          "metin": [
-              "Kureyş'in baskıları ve teklifleri sonuç vermeyince Mekke'nin ileri gelenleri çok daha ağır bir yol seçti: Hâşimoğulları ve Muttalipoğulları ile her türlü alışveriş, evlilik ve görüşmeyi yasaklamak. Bunun için bir ahidname yazıldı ve rivayete göre Kâbe'nin içine asıldı. Boykot, nübüvetin yedinci yılının başında, yaklaşık 616-617 yıllarında başladı.",
-              "Hâşimoğulları ve Muttalipoğulları, Müslüman olsun ya da olmasın, Peygamberimiz'i yalnız bırakmamak için kabile bağı gereği onun yanında yer aldı. Yalnızca Ebû Leheb, Kureyş'in tarafına geçti. Bu topluluk, Mekke'nin kenarında Ebû Tâlib'e ait Şi'b denilen vadide toplanarak yaklaşık üç yıl zor şartlarda yaşadı.",
-              "Bu yıllar çok ağır geçti. Yiyecek ve içecek sıkıntısı yaşandığı, çocukların açlıktan ağladığının duyulduğu, zaman zaman ağaç yaprakları ve deri parçalarıyla karın doyurulduğu rivayet edilir. Boykottan yalnızca haram aylarda, insanların güvenle dolaşabildiği zamanlarda bir miktar rahatlama olurdu; Peygamberimiz bu aylarda hac için gelenlere davetini ulaştırmaya devam ediyordu. Hakîm b. Hizâm gibi bazı kimseler akrabalık bağı sebebiyle gizlice yiyecek göndermeye çalıştı.",
-              "Ebû Tâlib, yeğeninin güvenliği için geceleri onun yatağını değiştirir, oğullarından birini onun yerine yatırırdı; böylece olası bir suikast ihtimaline karşı tedbir alırdı. Bu davranış, onun yeğenine bağlılığının ne kadar güçlü olduğunu gösterir.",
-              "Boykot, Kureyş içinde de vicdanı rahatsız etmeye başladı. Hişâm b. Amr, Züheyr b. Ebî Ümeyye, Mut'im b. Adî gibi isimler bu zulme son verilmesi için harekete geçti. Rivayete göre Peygamberimiz, amcasına ahidnamenin güveler tarafından yenip yalnızca Allah'ın adının kaldığını haber vermişti. Ebû Tâlib durumu Kureyş'e bildirdi; sahife açıldığında bu rivayete göre Allah'ın adı dışındaki yazılar silinmişti. Rivayetin ayrıntılarında farklılık olsa da, kaynaklar boykotun yaklaşık üç yıl sonra, nübüvetin onuncu yılında sona erdiğinde birleşir.",
-              "Boykot sona erdi; ama bedelini ağır ödemişlerdi. Sağlık bozulmuş, mallar tükenmişti. Buna rağmen cemaat dağılmadı; aksine, ortak çile onları daha da kenetledi. Bu, hem imanın sınandığı hem de akrabalık ve vefa bağının kuvvetini gösteren bir dönemdi.",
-          ],
-          "ders": "Dayanışma ve vefa, en uzun ve en yorucu sınavlarda bile bir topluluğu ayakta tutar."},
-         {"baslik": "Hüzün Yılı: Ebû Tâlib ve Hz. Hatice'nin Vefatı", "tarih": "Nübüvetin 10. yılı (yaklaşık 619)",
-          "metin": [
-              "Boykotun hemen ardından Peygamberimiz (s.a.v.) iki büyük kayıpla karşılaştı: amcası Ebû Tâlib ile eşi Hz. Hatice'nin vefatı. Bu iki kayıp kısa bir süre içinde yaşandığı için, bu yıl siyer kitaplarında \"Senetü'l-Hüzn\", yani Hüzün Yılı diye anılır.",
-              "Ebû Tâlib, Peygamberimiz'i çocukluğundan beri himayesinde büyütmüş, nübüvetten sonra da Kureyş'in baskısına karşı onu savunmuştu. Hasta yatağındayken, Buhârî ve Müslim'deki rivayete göre Peygamberimiz yanına gitti ve, \"Amcacığım, 'lâ ilâhe illallah' de, bu kelime sayesinde Allah katında senin için şahitlik edeyim\" dedi. Yanında Ebû Cehil ve Abdullah b. Ebî Ümeyye de vardı; onlar, \"Abdülmuttalib'in dininden mi ayrılacaksın?\" diyerek onu vazgeçirmeye çalıştı. Ebû Tâlib, Abdülmuttalib'in dininde olduğunu söyleyerek öldü. Peygamberimiz çok üzüldü ve, \"Yasaklanıncaya kadar senin için bağışlanma dileyeceğim\" dedi. Bunun üzerine Tevbe sûresinin, müşrikler için mağfiret dilemeyi yasaklayan âyeti indi.",
-              "Hz. Hatice'nin vefatı ise Peygamberimiz için ayrı bir derin acıydı. Kaynaklarda vefat tarihi Ebû Tâlib'den kısa bir süre önce ya da sonra olarak farklı aktarılır; hangisinin önce olduğu kesin değildir. Hz. Hatice, ilk vahiy anında ona güç vermiş, malını ve servetini davete adamış, her sıkıntıda yanında durmuştu. Yaklaşık altmış beş yaşında vefat ettiği rivayet edilir.",
-              "Peygamberimiz, onu hayatı boyunca vefayla andı. Hz. Âişe, hiçbir kadına Hz. Hatice'ye duyduğu kadar kıskançlık duymadığını söylemiş; çünkü Peygamberimiz onu çok sık hatırlıyordu. Buhârî ve Müslim'in rivayetine göre bir gün Cebrail gelerek, Hz. Hatice'ye Rabbinden ve kendisinden selâm bildirilmesini, ona cennette gürültü ve yorgunluk olmayan, içi boşluklu inciden bir ev müjdelenmesini söylemişti.",
-              "Bu iki desteğin kaybı, Mekke'de Peygamberimiz'in korumasız kalması demekti. Rivayetlere göre Kureyş'in ona karşı tutumu sertleşti ve kendisi, \"Ebû Tâlib'in ölümünden sonra Kureyş bana hoşlanmayacağım şeyler yapmaya cüret etti\" buyurmuştur. Bu dönemde Peygamberimiz, Hz. Sevde ile evlendi; kaynaklar, onun evinin ve çocuklarının bakımı için de bir destek olduğunu belirtir.",
-              "Hüzün Yılı, sabrın ve tevekkülün en yoğun yaşandığı dönemlerden biridir. Peygamberimiz acısını Allah'a sığınarak yaşadı; insani üzüntüyü gizlemedi ama isyana da yönelmedi. Bu yıl, ona yeni bir yol aratacak ve Tâif'e doğru ilerleyecekti.",
-          ],
-          "ders": "Büyük kayıplar karşısında sabır ve Allah'a güven, insanı hem teselli eder hem yeni bir yola hazırlar."},
-         {"baslik": "Tâif Yolculuğu", "tarih": "Nübüvetin 10. yılı, Şevval (yaklaşık 619)",
-          "metin": [
-              "Mekke'de korumasız kalan Peygamberimiz (s.a.v.), daveti başka bir şehre taşımak için Tâif'e gitmeye karar verdi. Tâif, Mekke'nin yaklaşık yüz kilometre kadar güneydoğusunda, serin iklimli, bağları ve bahçeleriyle ünlü bir şehirdi ve Sakîf kabilesi burada yaşıyordu. Yanında yalnızca azatlısı ve evlatlığı Hz. Zeyd b. Hârise vardı; yolculuk büyük ölçüde yürüyerek yapıldı.",
-              "Tâif'e varınca Sakîf'in ileri gelenleriyle görüştü. Rivayete göre aralarında üç kardeş vardı. Onlara Allah'ın birliğini anlattı ve kendisine yardım etmelerini istedi. Fakat cevapları sert ve küçümseyiciydi; biri alay etti, diğeri uygunsuz bir söz söyledi. Peygamberimiz onlara, haberin Mekke'ye ulaşmaması için gizli tutmalarını rica etti; bunu da kabul etmediler.",
-              "Daha kötüsü, şehrin serserilerini ve çocuklarını onun üzerine saldılar. Taş atıldı, ayakları kanlı hâle geldi, Hz. Zeyd onu korumaya çalışırken başından yaralandı. Sonunda Utbe ve Şeybe'nin bağına sığınabildi. Bir ağacın gölgesinde dinlenirken, ellerini açarak Rabbine yöneldi. Siyer kaynaklarında yer alan, ancak senet bakımından tartışmalı olan meşhur duasında şu mealde sözler geçer: \"Allah'ım, gücümün azlığını, çaresizliğimi ve insanlar nezdinde değersiz görülüşümü sana arz ederim. Sen merhametlilerin en merhametlisisin. Bana yalnızca senin rızan yeter.\"",
-              "Utbe ve Şeybe, Mekkeli müşrik olmalarına rağmen acıyıp kölesi Addâs'ı bir tabak üzümle gönderdi. Peygamberimiz üzümü \"Bismillah\" diyerek aldı. Ninovalı Hristiyan olan Addâs buna şaşırdı; Peygamberimiz ona, Hz. Yunus'u hatırlatarak \"o benim kardeşim, o da bir peygamberdi, ben de peygamberim\" dedi. Addâs, rivayete göre eğilip elini ve ayağını öptü.",
-              "Dönüş yolunda Karnü's-Se'âlib denilen yerde, Buhârî ve Müslim'in rivayet ettiğine göre Cebrail ve dağlarla görevli melek göründü. Melek, isterse Tâif'in iki yanındaki dağları şehrin üzerine kapatabileceğini söyledi. Peygamberimiz ise, \"Hayır; ben, Allah'ın onların soyundan, kendisine hiçbir şey ortak koşmadan yalnızca Allah'a kulluk edecek kimseler çıkarmasını umuyorum\" diye cevap verdi.",
-              "Mekke'ye dönerken Nahle'de kaldığı sırada cinlerden bir grubun Kur'an'ı dinleyip iman ettiği bildirilir; Ahkâf ve Cin sûrelerinde bu olaya işaret vardır. Mekke'ye ancak Mut'im b. Adî'nin himayesiyle girebildi. Tâif yolculuğu, davetin en acı ama aynı zamanda ahlaken en yüksek örneklerinden birini ortaya koydu.",
-          ],
-          "ders": "Kötülüğe misilleme yerine merhametle karşılık vermek, gerçek gücün ve peygamber ahlakının işaretidir."},
-         {"baslik": "İsrâ ve Mi'râc", "tarih": "Nübüvetin 10-12. yılları arası; Recep 27 olarak yaygın bilinir",
-          "metin": [
-              "Tâif'in ağır sıkıntısının ardından Peygamberimiz (s.a.v.), Allah'tan özel bir ikram gördü: tek bir gecede Mekke'den Kudüs'e, oradan da yüce âlemlere yapılan yolculuk. İsrâ, Mescid-i Haram'dan Mescid-i Aksâ'ya gece yolculuğunu; Mi'râc ise oradan göğe yükselişi ifade eder. Olayın tarihi hakkında kaynaklarda farklı görüşler vardır; halk arasında Recep ayının yirmi yedinci gecesi olarak bilinir.",
-              "İsrâ sûresi, mealen, \"Kulunu bir gece Mescid-i Haram'dan, çevresini mübarek kıldığımız Mescid-i Aksâ'ya götüren Allah'ın şanı yücedir\" diye başlar. Necm sûresinde de Peygamberimiz'in Sidretü'l-Müntehâ yanında gördükleri anlatılır. Ayrıntılar ise Buhârî ve Müslim gibi sahih hadis kaynaklarında geçer.",
-              "Rivayete göre Peygamberimiz Kâbe yakınında, Hatîm denilen yerde uyku ile uyanıklık arasında iken Cebrail geldi, göğsünü açıp kalbini zemzemle yıkadı ve iman ile hikmetle doldurdu. Ardından Burak denilen bineğe bindirildi ve Mescid-i Aksâ'ya götürüldü. Orada bütün peygamberlere imam olup namaz kıldırdı.",
-              "Daha sonra Cebrail eşliğinde semalara yükseldi. Hadislerde, birinci gökte Hz. Âdem'i, ikincide Hz. Yahya ve Hz. İsa'yı, üçüncüde Hz. Yusuf'u, dördüncüde Hz. İdris'i, beşincide Hz. Harun'u, altıncıda Hz. Musa'yı, yedincide ise Beyt-i Ma'mûr'a yaslanmış Hz. İbrahim'i gördüğü anlatılır. Sonra Sidretü'l-Müntehâ'ya ulaştı; orada Allah'ın bildirdiği şekilde vahiy aldı.",
-              "Bu yolculuğun en önemli armağanı namaz oldu. İlk olarak günde elli vakit namaz farz kılındı. Dönüşte Hz. Musa'nın tavsiyesiyle Peygamberimiz defalarca Rabbine müracaat etti ve sayı beşe indirildi; ancak sevap elli vakit olarak kaldı. Ayrıca Bakara sûresinin son iki âyetinin de bu vesileyle verildiği rivayet edilir. Bu yüzden namaz, mü'minin Mi'râcı olarak anılır.",
-              "Sabah olunca Peygamberimiz olayı anlattığında, müşrikler alay etti; bazı yeni Müslümanların imanında bile sarsıntı oldu. Rivayete göre Hz. Ebû Bekir, \"O söylediyse doğrudur\" diyerek tasdik etti ve bu yüzden \"es-Sıddîk\" lakabıyla anıldı. Peygamberimiz, Mescid-i Aksâ'yı kendilerine tarif ettiğinde de tarifin doğruluğu anlaşıldı. Olay, vahye teslimiyetin ve imanda sebatın önemli bir örneği olarak kaldı.",
-          ],
-          "ders": "Namaz, insanın Rabbine yükseldiği, zorluklar içinde teselli bulduğu bir buluşmadır."},
-         {"baslik": "Akabe Biatları ve Medine'de İslâm", "tarih": "Nübüvetin 11-13. yılları (yaklaşık 620-622)",
-          "metin": [
-              "Mekke'de davet çok zorlaşınca Peygamberimiz (s.a.v.) her yıl hac mevsiminde şehre gelen kabilelere kendini tanıtıp Allah'ın dinini anlatmaya devam etti. Çoğu kabile ya soğuk davrandı ya da ret cevabı verdi. Ancak Allah, bu çabanın karşılığını beklenmedik bir yerden hazırladı: Yesrib, yani sonradan Medine adını alacak şehir.",
-              "Yesrib'de Evs ve Hazrec kabileleri uzun yıllardır birbiriyle savaşıyordu; yakın zamanda yaşanan Buâs savaşı da onları yıpratmıştı. Şehirde yaşayan Yahudilerden, yakında bir peygamberin geleceğini sık sık duymuşlardı. Nübüvetin on birinci yılında, hac mevsiminde Akabe denilen yerde Hazrec kabilesinden altı kişi Peygamberimiz'le görüştü, daveti dinledi ve Müslüman oldu. Dönüşte şehirlerinde İslâm'ı anlatmaya başladılar.",
-              "Ertesi yıl, nübüvetin on ikinci yılında, aralarında Evs'ten kişilerin de bulunduğu on iki kişi Akabe'de Peygamberimiz'le buluştu ve ona biat etti. Buna Birinci Akabe Biatı denir. Biat metninde Allah'a şirk koşmamak, hırsızlık ve zina yapmamak, çocukları öldürmemek, iftira etmemek ve iyilikte Peygamberimiz'e karşı gelmemek vardı. Peygamberimiz, onlara Kur'an öğretmesi için Hz. Mus'ab b. Umeyr'i gönderdi.",
-              "Hz. Mus'ab, Es'ad b. Zürâre'nin evinde kalıp Medine'de güzel ahlakı ve Kur'an'ı anlattı. Yumuşak üslubu sayesinde Üseyd b. Hudayr ve Sa'd b. Muâz gibi kabile liderleri Müslüman oldu. Sa'd b. Muâz'ın Müslüman olmasından sonra kabilesinin neredeyse tamamının İslâm'a girdiği rivayet edilir. Bir yıl içinde Medine'de hemen her evde Peygamberimiz'in adı anılır oldu.",
-              "Nübüvetin on üçüncü yılında hac mevsiminde, yetmiş üç erkek ve iki kadından oluşan bir grup Medineli Müslüman Mekke'ye geldi. Gece vakti, Akabe'de gizlice Peygamberimiz'le buluştular. Amcası Hz. Abbas, henüz Müslüman olmamasına rağmen yeğeninin güvenliği için toplantıda hazır bulundu ve Medinelilerden net bir söz istedi. Medineliler, Peygamberimiz'e kendileri ve ailelerini koruduğu gibi onu da koruyacaklarına söz verdiler. Buna İkinci Akabe Biatı veya Büyük Akabe Biatı denir.",
-              "Bu görüşmede on iki temsilci (nakîb) seçildi. Her biri kendi kabilesinden sorumlu olacaktı. Bu biat, Medine'de İslâm'ın kök salmasının ve Peygamberimiz'in oraya hicretinin temelini attı. Mekke'de yıllarca sabırla ekilen tohum, artık yeni bir toprakta filizleniyordu.",
-          ],
-          "ders": "Sabırla sürdürülen samimi çağrı, beklenmedik bir kapıyı açabilir; iyi niyetli bir gönül, tüm toplumu değiştirebilir."},
-         {"baslik": "Hicret Hazırlığı ve Hicret Gecesi", "tarih": "Nübüvetin 13. yılı (yaklaşık 622)",
-          "metin": [
-              "İkinci Akabe Biatı'ndan sonra Peygamberimiz (s.a.v.) Müslümanlara Medine'ye hicret etmelerine izin verdi. Mekke'deki Müslümanlar, gruplar hâlinde ve çoğu gizlice yola çıktı. İlk hicret edenlerden biri Hz. Ebû Seleme'ydi; Hz. Ömer de yola çıkarken Kâbe'yi tavaf edip açıkça meydan okuduğu rivayet edilir. Mallarını ve evlerini bırakıp yola düştüler; çünkü iman yurttan, mülkten daha değerliydi.",
-              "Peygamberimiz ise Allah'tan izin gelinceye kadar beklemişti. Hz. Ebû Bekir hicret etmek isteyince, ona \"Acele etme, belki Allah sana bir arkadaş verir\" buyurdu; Hz. Ebû Bekir de bu sözden Peygamberimiz'le birlikte gideceğini anladı ve iki deve hazırlayıp bekledi.",
-              "Kureyş, durumu fark edince, Dârünnedve'de toplanıp Peygamberimiz hakkında karar almak istedi. İbn İshak'a göre, her kabileden birer genç seçilip birlikte saldırması önerildi ki sorumluluk bütün kabilelere dağılsın. Enfâl sûresi, mealen, \"Hani o kâfirler seni tutuklamak, öldürmek ya da sürgün etmek için tuzak kuruyorlardı; onlar tuzak kurarken Allah da tuzak kuruyordu\" buyurur. Allah, Cebrail aracılığıyla Peygamberimiz'i durumdan haberdar etti.",
-              "Peygamberimiz, o gece yatağına Hz. Ali'yi yatırdı ve ona, kendisine bırakılan emanetleri sahiplerine iade etmesini söyledi; Mekkeliler bile, düşmanlıklarına rağmen kıymetli eşyalarını ona emanet ederlerdi. Evin etrafını saran gençlerin arasından, Allah'ın izniyle fark edilmeden çıktı. Rivayete göre Yâsin sûresinin ilk âyetlerini okuyarak onların arasından geçti. Doğruca Hz. Ebû Bekir'in evine gitti ve birlikte şehrin güneyindeki Sevr Dağı'ndaki mağaraya yöneldiler.",
-              "Mağarada üç gece kaldılar. Hz. Ebû Bekir'in oğlu Abdullah geceleri haber getiriyor, kölesi Âmir b. Füheyre koyunlarını sürerek izleri siliyordu. Kızı Hz. Esmâ ise yiyecek taşıyordu; yiyecek bağını kuşağını ikiye bölerek bağladığı için \"Zâtü'n-Nitâkayn\" (iki kuşak sahibi) diye anılır. Müşrikler mağaranın ağzına kadar geldi. Buhârî ve Müslim'deki rivayete göre Hz. Ebû Bekir, \"Ey Allah'ın Resûlü, biri eğilip baksa bizi görür\" dedi. Peygamberimiz, \"Ey Ebû Bekir, üçüncüleri Allah olan iki kişi hakkında ne düşünürsün?\" cevabını verdi. Tevbe sûresi de bu anı, mealen, \"Hani ikisi mağaradaydı; arkadaşına 'Üzülme, Allah bizimle beraberdir' diyordu\" diye anar.",
-              "Üç gün sonra Abdullah b. Ureykıt'in rehberliğinde, kıyı yolundan Medine'ye doğru yola çıktılar. Hicret, hicrî takvimin başlangıcı oldu. Tarih olarak Rebîülevvel ayına, milâdî 622 yılının Eylül ayına denk gelir. Mekke dönemi, yaklaşık on üç yıllık sabır, sınav ve davetin ardından sona erdi; Medine dönemi ise, İslâm'ın toplumsal hayata yerleştiği yeni bir sayfa olarak başlıyordu.",
-          ],
-          "ders": "Tevekkül, gerekli tedbiri almakla birlikte sonucu Allah'a bırakmaktır; Allah'ın yardımı, sabredenlerle birlikte olur."},
-     ]},
-    {"id": "medine", "ad": "Medine Hayatı", "emoji": "🌴", "alt": "Hicretten vefata (622-632)",
-     "tanitim": "Hicretten vefatına kadar geçen Medine dönemi: toplumun kuruluşu, savaşlar ve antlaşmalar, Mekke'nin fethi ve Veda Haccı.",
-     "sayfalar": [
-         {"baslik": "Sevr'den Medine'ye: Yolculuk ve Kuba", "tarih": "Hicret'in 1. yılı, Rebîülevvel (yaklaşık Eylül 622)",
-          "metin": [
-              "Peygamberimiz (s.a.v.) ve Hz. Ebû Bekir, Mekke'den ayrıldıktan sonra Sevr Mağarası'nda üç gece kaldılar. Kureyş, onları bulana büyük bir ödül vaat etmiş, her yöne arayıcılar göndermişti. Takipçiler mağaranın ağzına kadar geldiğinde Hz. Ebû Bekir endişelendi. Peygamberimiz (s.a.v.) onu teselli etti. Kur'an bu anı mealen şöyle anar: \"Üzülme, Allah bizimle beraberdir.\" (Tevbe, 40)",
-              "Bu üç gün boyunca mağaradaki iki yolcunun işlerini sessizce yürüten güvenilir kişiler vardı. Hz. Ebû Bekir'in oğlu Abdullah geceleri Mekke'deki haberleri getiriyor, kızı Hz. Esmâ yiyecek ulaştırıyordu. Rivayete göre Hz. Esmâ, azık torbasını bağlamak için kuşağını ikiye böldüğü için \"iki kuşak sahibi\" anlamında \"Zâtünnitâkayn\" diye anıldı. Çoban Âmir b. Füheyre ise koyunlarını sürerek ayak izlerini örtüyordu.",
-              "Üçüncü gecenin ardından yola çıkıldı. Yol göstermek üzere, henüz Müslüman olmamakla birlikte güvenilir ve yolları iyi bilen Abdullah b. Ureykıt tutulmuştu. Sahil yolundan, bilinen kervan güzergâhlarından uzak bir hat izlendi. Yolculuk sırasında Sürâka b. Mâlik'in ödül hırsıyla yolcuları takip ettiği, atının birkaç kez yere saplanması üzerine vazgeçip eman dilediği Buhârî'de anlatılır.",
-              "Kafile günler süren bir yolculuktan sonra Medine'ye yaklaştı. Medineliler haberi almışlar, her sabah şehrin dışına çıkıp sıcak basana kadar yolu gözlüyorlardı. Peygamberimiz (s.a.v.), Rebîülevvel ayında bir Pazartesi günü Medine'nin güneyindeki Kuba köyüne ulaştı. Halk sevinçle onu karşıladı, Medine'nin evlerinden ve yollarından hamd ve tekbir sesleri yükseldi.",
-              "Kuba'da Amr b. Avf oğullarının yanında, rivayete göre Külsüm b. Hidm'in evinde misafir oldu. Burada ilk iş olarak bir mescid inşa edildi; Peygamberimiz (s.a.v.) de taş taşıdı. Bu mescid, Kur'an'da \"ilk günden takvâ üzerine kurulan mescid\" olarak övülen yer kabul edilir (Tevbe, 108). Hz. Ali de Mekke'deki emanetleri sahiplerine teslim ettikten sonra yürüyerek gelip kafileye katıldı.",
-              "Bu yolculuk, Mekke'de on üç yıl süren sabrın ardından yeni bir sayfanın açıldığını gösterir. Kaynaklar, Medine'nin çocuklarının ve kadınlarının evlerinin damlarına çıkıp karşılama sevincini yaşadığını anlatır. Hz. Enes'in rivayetine göre Peygamberimiz (s.a.v.)'in geldiği gün Medine'de her şey aydınlanmış gibiydi. Müslümanlar, uzun süren zulmün ardından ilk defa kendi yurtlarında güven içinde ibadet edebileceklerini hissettiler.",
-              "Peygamberimiz (s.a.v.) Kuba'da birkaç gün kaldıktan sonra Medine merkezine doğru yola çıktı. Yolda Salim b. Avf oğullarının yurdunda ilk Cuma namazını kıldırdığı rivayet edilir. Böylece on üç yıl süren sıkıntıdan sonra Müslümanlar için yeni bir dönem başlamış oldu.",
-          ],
-          "ders": "Gerçek tevekkül, her tedbiri aldıktan sonra sonucu Allah'a bırakmaktır."},
-         {"baslik": "Mescid-i Nebevî ve Suffe", "tarih": "Hicret'in 1. yılı",
-          "metin": [
-              "Kuba'dan ayrılan Peygamberimiz (s.a.v.) devesi üzerinde Medine'ye girdi. Yol boyunca her kabile, onu kendi evine misafir etmek için devenin yularına yapışıyor, ısrarla davet ediyordu. O ise her seferinde aynı cevabı verdi: Deve Allah tarafından emrolunmuştur, bırakın yürüsün. Deve, sonunda Neccâroğulları yurdunda, iki yetim çocuğa ait bir hurma kurutma yerinde çöktü.",
-              "Peygamberimiz (s.a.v.) o gece dayısının oğulları Neccâroğulları'na yakın olan Hz. Ebû Eyyûb el-Ensârî'nin evinde misafir oldu. Arsanın sahibi çocukları çağırdılar; çocuklar bedelsiz vermek istedilerse de Peygamberimiz (s.a.v.) arsayı satın aldı. Bu yer hurmalık ve bir miktar harabe, kimi mezarlardan oluşuyordu. Hurma ağaçları kesildi, yer düzeltildi.",
-              "Mescidin yapımına bizzat Peygamberimiz (s.a.v.) de katıldı. Muhacirler ve Ensâr, omuzlarında kerpiç ve taş taşıyor, kimi zaman birlikte beyitler okuyarak çalışıyordu. Temel taşlardan, duvarlar kerpiçten, direkler hurma kütüklerinden, çatı hurma dallarından yapıldı. Süslü, gösterişli bir yapı değildi; hedef, ibadetin ve toplanmanın yapılacağı sade bir mekân kurmaktı.",
-              "Mescid yalnızca namaz kılınan bir yer olmadı. İlim burada öğretildi, elçiler burada ağırlandı, toplum işleri burada görüşüldü. Hz. Peygamber'in hanımları için mescide bitişik küçük odalar yapıldı. Böylece Peygamberimiz (s.a.v.) evi ve mescidi birbirine yakın bir hayat kurdu.",
-              "Mescidin bir kenarında gölgelik gibi bir bölüm ayrıldı; buraya \"Suffe\" denir. Evi, ailesi olmayan fakir Muhacirler burada kalırdı. Bunlara Ashâb-ı Suffe denir; sayıları dönem dönem değişti. Gündüz çalışıp kazananlar olduğu gibi çoğu zamanını ilim öğrenmeye ayırırdı. Hz. Ebû Hüreyre de bu topluluğun içinde bulunmuştu. Peygamberimiz (s.a.v.) onların hâlini sorar, sadaka ve hediyelerden onlara pay ayırırdı.",
-              "Mescidin yapımı sırasında kıble Kudüs yönündeydi ve cemaat o tarafa dönerek namaz kılıyordu. Mescidin bir köşesinde ilk dönemlerde yaralıların tedavi edildiği, misafirlerin ağırlandığı da anlatılır. Peygamberimiz (s.a.v.), hurma kütüğüne dayanarak hutbe okurdu; rivayete göre sonradan minber yapılınca kütük inlemiş, sahabe bunu Peygamberimiz (s.a.v.)'e duyulan sevginin bir işareti olarak aktarmıştır. Bu sade yapı, İslam medeniyetinin ilk çekirdeği oldu.",
-              "Mescid-i Nebevî bugün de dünyanın dört bir yanından gelen ziyaretçilerin uğrak yeridir. Fakat onun asıl değeri, taşından çok o gün kurulan anlayıştadır: ibadet, ilim ve dayanışma bir arada olmalıdır.",
-          ],
-          "ders": "Mescid, yalnızca ibadet edilen değil, ilim ve dayanışmanın da kurulduğu toplum merkezidir."},
-         {"baslik": "Muhacir ve Ensâr Kardeşliği", "tarih": "Hicret'in 1. yılı",
-          "metin": [
-              "Medine'ye gelen Muhacirler, Mekke'de mallarını, evlerini ve işlerini geride bırakmışlardı. Medine'de ise geçim büyük ölçüde tarım ve hurmalığa dayanıyordu. Bu insanların barınma ve geçim ihtiyacını karşılamak gerekiyordu. Peygamberimiz (s.a.v.) bu sorunu, sevgi ve sorumluluğa dayalı bir kardeşlik bağıyla çözdü.",
-              "Rivayetlere göre Peygamberimiz (s.a.v.), Muhacirleri Ensâr'dan birer kişiyle kardeş yaptı. Kardeşlik, yalnızca söz değildi; bir süre mirasta bile birbirine vâris sayıldılar. Daha sonra Kur'an'daki miras hükümleri inince bu uygulama sona erdi, fakat dostluk ve yardımlaşma devam etti. Bu kardeşlik eşleştirmelerinde bazı isimler rivayetle bilinir: Ebû Bekir ile Hârice b. Zeyd, Ömer ile İtbân b. Mâlik gibi.",
-              "Bu kardeşliğin en çok anlatılan örneklerinden biri Abdurrahman b. Avf ile Sa'd b. Rebî arasındadır. Sa'd, malını ve evini ikiye bölüp yarısını kardeşine vermek istedi. Abdurrahman b. Avf ise teşekkür etti ve sadece çarşının yolunu sordu. Ticaret bilgisiyle çalışmaya başladı, kısa sürede kendi geçimini sağladı. Buhârî'de geçen bu olay, hem verenin cömertliğini hem de alanın izzetini gösterir.",
-              "Ensâr'ın bu tutumu Kur'an'da da övülür. Mealen: Onlar, kendi ihtiyaçları olsa bile kardeşlerini kendilerine tercih ederler. (Haşr, 9) Bir başka rivayete göre Ensâr, hurmalıklarını Muhacirlerle paylaşmak istediklerini Peygamberimiz (s.a.v.)'e bildirmişti. Peygamberimiz (s.a.v.) ise çalışarak karşılıksız yük olmamaları ve emeğin ortak yapılması şeklinde bir düzen önerdi.",
-              "Muhacirler zamanla işlerini kurdu, yeni evlerine yerleşti; bazıları ticarete, bazıları tarıma yöneldi. Böylece Mekke'den gelenlerin Medine'de güçlü bir toplum içinde yerleşmesi sağlandı. Kardeşlik, Medine toplumunun ilk güçlü harcıydı.",
-              "Kardeşlik anlayışı yalnızca maddi yardımla sınırlı kalmadı. Ensâr, Muhacirleri evlerine aldı, onlara yemek yedirdi, hastalandıklarında baktı. Muhacirler de sabır ve şükürle geçindi; bir şekilde yük olmamaya, emeğiyle kazanmaya gayret ettiler. Hz. Peygamber'in \"Kişi sevdiği ile beraberdir\" sözü, bu dostluğun ahiret boyutunu da hatırlatır. Aus ve Hazrec arasındaki eski düşmanlıkların bu kardeşlikle yumuşadığı da kaynaklarda vurgulanır; Kur'an, kalpleri birleştirmenin Allah'ın bir nimeti olduğunu bildirir (Âl-i İmrân, 103).",
-              "Bu uygulama bize bir şey öğretir: Bir toplumda iyi niyet yetmez; sevgi, somut paylaşımla gerçek olur. Verenin gururu, alanın utancı olmadığında yardım gerçek anlamını bulur.",
-          ],
-          "ders": "Gerçek kardeşlik, paylaşmakla ve karşılıklı saygıyla kurulur."},
-         {"baslik": "Medine Vesikası", "tarih": "Hicret'in 1. yılı",
-          "metin": [
-              "Medine tek bir topluluktan oluşmuyordu. Müslüman Muhacirler ve Ensâr'ın yanı sıra çok tanrıcı Arap kabileleri ve birkaç Yahudi kabilesi şehirde yaşıyordu. Aus ve Hazrec kabileleri uzun yıllar süren iç savaşlardan yorgun düşmüştü. Peygamberimiz (s.a.v.) bu karışık yapıda barışın ve düzenin nasıl korunacağını yazılı bir metinle ortaya koydu.",
-              "İbn İshak'ın aktardığı bu metne tarihçiler \"Medine Vesikası\" veya \"Medine Sözleşmesi\" der. Metnin ayrıntıları ve ne zaman tek bir belge olarak yazıldığı konusunda araştırmacılar arasında tartışma vardır; ancak ana hatları siyer kaynaklarında kabul görür. Vesikanın temel fikri, Medine'de yaşayanların ortak bir toplum, bir \"ümmet\" oluşturmasıydı.",
-              "Sözleşmeye göre Müslümanlar bir topluluk oluşturuyor, kan davaları ve fidye gibi konularda eski kabile düzenine uygun şekilde adaletle sorumluluk üstleniyorlardı. Yahudi kabileleri kendi dinlerinde serbest olacak, Medine'nin savunmasında ve şehre saldırı hâlinde birlikte hareket edeceklerdi. Medine, kutsal ve dokunulmaz bir şehir sayılıyordu.",
-              "Vesikada suçu işleyenin kendi sorumluluğunu taşıması, mazlumun korunması, haksızlık yapana ve suçluya yardım edilmemesi gibi ilkeler vardı. Anlaşmazlık çıkarsa son hakem Allah ve Peygamberi olacaktı. Böylece şehirde bir hukuk ve düzen çerçevesi oluştu.",
-              "Bu belge, inançları farklı olan insanların aynı şehirde güven içinde yaşayabilmesi için atılmış önemli bir adım olarak görülür. Söz verildi ve Peygamberimiz (s.a.v.) bu sözlere bağlı kaldı. Ancak sonraki yıllarda bazı kabilelerin antlaşmayı bozduğu rivayet edilir; bunu ilerleyen sayfalarda göreceğiz.",
-              "Bu belge, devlet yönetimi ve hukuk açısından da dikkat çekicidir. Savaş ve barış kararlarının topluca alınması, suçta bireysel sorumluluk, mazlumu koruma ve dışarıdan gelecek saldırıya karşı ortak savunma gibi maddeler, o dönem Arap kabile geleneğinde alışılmış olandan farklıydı. Bu yüzden birçok araştırmacı, vesikayı Medine'de yeni bir siyasi ve hukuki düzenin başlangıcı sayar.",
-              "Medine Vesikası bize toplumsal barışın yolunu gösterir: Farklılıklar yok sayılarak değil, ortak kurallar, karşılıklı haklar ve verilen sözlere sadakatle birlikte yaşanabilir hâle gelir.",
-          ],
-          "ders": "Farklı inançlardan insanlar, adalet ve verilen sözün korunmasıyla aynı şehirde barış içinde yaşayabilir."},
-         {"baslik": "Ezanın Başlaması ve Kıblenin Kâbe'ye Çevrilmesi", "tarih": "Hicret'in 1-2. yılı",
-          "metin": [
-              "Medine'de Müslümanların sayısı arttıkça namaz vakitlerini duyurmanın bir yolu aranmaya başlandı. Önce vakti gelince insanların kendiliğinden toplanması düşünüldü. Kimileri borazan, kimileri çan önerdi; fakat bunlar başka toplulukların âdetlerini hatırlattığı için Müslümanların ortak sesi olacak daha uygun bir çözüm aranıyordu.",
-              "Hadislere göre bu sırada Abdullah b. Zeyd rüyasında ezan sözlerini duydu ve sabahleyin Peygamberimiz (s.a.v.)'e anlattı. Peygamberimiz (s.a.v.) bu rüyanın doğru bir rüya olduğunu söyledi. Hz. Ömer de aynı rüyayı gördüğünü bildirdi. Peygamberimiz (s.a.v.), sesi güzel ve gür olduğu için bu sözleri Hz. Bilâl'e öğretmesini istedi. Böylece Hz. Bilâl, İslam'ın ilk müezzini oldu.",
-              "Ezanın sözleri, Allah'ın büyüklüğünü, tevhidi, Peygamberin elçiliğini ve namaza, kurtuluşa çağrıyı dile getirir. Medine'nin damlarında yükselen bu ses, Mekke'de gizlice ibadet edilen yıllardan sonra açık bir ibadet düzeninin habercisiydi. Bir zamanlar Mekke'de işkence gören Hz. Bilâl'in sesi, şimdi şehrin ufkunda duyuluyordu.",
-              "Hicretten sonra Müslümanlar yaklaşık on altı veya on yedi ay boyunca Kudüs'teki Beyt-i Makdis'e doğru namaz kıldılar. Peygamberimiz (s.a.v.), Kâbe'ye yönelmeyi gönülden arzu ediyordu; çünkü Kâbe, Hz. İbrahim'in kıblesiydi. Bu arzusu üzerine gökyüzüne bakıp beklediği Kur'an'da mealen şöyle anlatılır: Biz senin yüzünü sık sık göğe çevirdiğini görüyoruz; seni hoşnut olacağın kıbleye çevireceğiz. (Bakara, 144)",
-              "Rivayete göre bu emir namaz kılınırken geldi ve cemaat, namazın ortasında yönünü Kâbe'ye çevirdi. Bu yüzden Medine'deki mescide \"Mescid-i Kıbleteyn\", yani iki kıbleli mescid denir. Kıblenin değişmesi kimilerini şüpheye düşürdü; Kur'an bunun, Peygambere uyanlarla başka yöne dönenleri ayırmak için de bir sınama olduğunu bildirir.",
-              "Ezanın ilk günlerde yalnızca Hz. Bilâl tarafından değil, sonraki dönemlerde Abdullah b. Ümmü Mektûm gibi başka müezzinler tarafından da okunduğu bilinir. Peygamberimiz (s.a.v.), Hz. Bilâl'in ezanını sevdiğini ve ona \"Bilâl, namazla bizi rahatlat\" dediğini hadis kaynakları aktarır. Namaz, onların gözünde bir yük değil, huzur ve dinlenme anıydı.",
-              "Bu iki olay, ibadetin hem şekil hem ruh yönünü bize gösterir. Ezan Müslümanlara ortak bir çağrı, Kâbe ortak bir yön verdi. Dünyanın her yerindeki Müslümanlar bugün aynı yöne dönerek bir arada olduklarını hissederler.",
-          ],
-          "ders": "Ortak çağrı ve ortak yön, farklı insanları tek bir ümmet bilinciyle birleştirir."},
-         {"baslik": "Oruç, Zekât ve Medine Toplumunun Kuruluşu", "tarih": "Hicret'in 2. yılı, Şâban-Ramazan",
-          "metin": [
-              "Medine'de toplum yavaş yavaş şekillenirken ibadet ve ahlak düzenini belirleyen hükümler de indirilmeye devam ediyordu. Hicretin ikinci yılında, Kıble'nin değişmesinin ardından, Ramazan orucu farz kılındı. Kur'an mealen şöyle der: Ey iman edenler! Oruç, sizden öncekilere farz kılındığı gibi size de farz kılındı; umulur ki korunursunuz. (Bakara, 183)",
-              "Oruç, yalnızca aç kalmak değil, nefsi terbiye etmek, sabrı öğrenmek ve yoksulun hâlini yaşayarak anlamaktır. İlk Ramazan, Hicret'in ikinci yılında geldi. Müslümanlar o Ramazan'ın başlarında Medine'de iftar ve sahur düzenini öğrendiler. Aynı ayın sonunda Fıtır sadakası, yani fitre verilmesi ve Ramazan Bayramı namazı da başladı.",
-              "Zekât da bu dönemde farz oldu. Zekât, Mekke'de de iyilik ve infak emriyle övülmüştü, fakat belli ölçülerle ve düzenli bir sistem hâlinde Medine'de yerleşti. Zenginin malında yoksulun hakkı vardır; bu hak bir lütuf değil, Allah'ın koyduğu bir sorumluluktur. Zekât, toplumda zenginlik ve yoksulluk arasındaki uçurumu azaltan bir dayanışma yoludur.",
-              "Medine'de aile hayatına, ticarete ve komşuluk ilişkilerine dair ahlaki ilkeler de netleşti. Faiz, haksız kazanç, yalan ve hile gibi toplumu zayıflatan davranışlar yasaklandı; adalet, emanet ve verilen sözün tutulması vurgulandı. Peygamberimiz (s.a.v.) hem öğreten hem de uygulayan biriydi. Kendisi gibi sahabe de bu değerlerin canlı örneği olmaya çalıştı.",
-              "Böylece Medine'de, mescidi, çarşısı, ibadet ve adalet düzeniyle bir toplum kuruldu. Bu toplum Mekke'den gelen ve Medine'de yaşayan insanları ortak bir değerler çerçevesinde birleştirdi. Güçlü olmak yalnızca asker ve silahla değil; ahlak, dayanışma ve düzenle mümkündü.",
-              "Ramazan'da Kur'an'ın indirilmeye başlandığı da Bakara suresinde hatırlatılır. Bu yüzden Ramazan, hem oruç hem de Kur'an ayı olarak kutlanır. Sahabe, gündüz oruç tutar, geceleri teravih ve diğer ibadetlerle ayı değerlendirirdi. Peygamberimiz (s.a.v.), Ramazan'da cömertliği daha da artardı; rivayete göre o ay estiği zaman bereketli bir rüzgâr gibi bol bol verirdi.",
-              "Her yıl oruç tutan veya zekât veren bir Müslüman, aslında o ilk Medine toplumunun mirasını sürdürmektedir.",
-          ],
-          "ders": "Oruç ve zekât, hem kişiyi arındırır hem de toplumu dayanışmayla ayakta tutar."},
-         {"baslik": "Bedir Savaşı", "tarih": "Hicret'in 2. yılı, 17 Ramazan (yaklaşık Mart 624)",
-          "metin": [
-              "Kureyş, Müslümanları Mekke'den çıkarmış, mallarına el koymuştu. Müslümanlar ise Şam'dan dönen büyük bir Kureyş ticaret kervanını beklemeye çıktı. Kervanın başında Ebû Süfyân vardı. Kervan yolunu değiştirip kurtulunca, Mekke'den Ebû Cehil'in önderliğinde yaklaşık bin kişilik bir ordu yola çıkmıştı. Müslümanlar ise üç yüz on küsur kişiydi; yanlarında çok az at ve az sayıda deve vardı.",
-              "Peygamberimiz (s.a.v.) durumu sahabe ile istişare etti. Muhacirler destek verdi; Ensâr adına Sa'd b. Muâz, \"Denizi aşmamızı emretsen seninle birlikte aşarız\" diyerek tam bağlılık bildirdi. Müslümanlar Bedir kuyularının yakınında konakladılar. Gece yağmur yağdı; Kur'an bunu bir rahmet olarak anar. Peygamberimiz (s.a.v.) Allah'a dua ederek yardım diledi.",
-              "Savaş, Ramazan'ın on yedinci günü, tek tek mücadelelerle başladı. Kureyş'ten üç seçkin savaşçı meydan okudu; Hz. Hamza, Hz. Ali ve Ubeyde b. Hâris bunlarla karşılaştı. Ardından genel çarpışma başladı. Müslümanlar disiplinli ve kararlı davrandı; Kur'an, o gün Allah'ın yardımının melekler aracılığıyla da geldiğini bildirir (Âl-i İmrân, 123-125; Enfâl, 9).",
-              "Sonunda Kureyş yenildi. Yaklaşık yetmiş kişi öldü, yaklaşık yetmiş kişi esir alındı; bunların arasında Ebû Cehil de vardı. Müslümanlardan ise on dört kişi şehit oldu. Bu sayılar kaynaklara göre küçük farklar gösterebilir ama genel tablo böyledir. Bedir, Kur'an'da \"Furkan günü\", yani hak ile bâtılın ayrıldığı gün olarak anılır.",
-              "Esirlere iyi davranıldı. Okuma yazma bilenlerin, Medineli çocuklara yazı öğretmesi karşılığında serbest bırakıldığı rivayet edilir. Esirlerin durumu konusunda Kur'an'da bir uyarı da indi; savaş ganimeti ve fidye konusunda sahabe arasında farklı görüşler vardı. Böylece Müslümanlar, zaferin kibirle değil adaletle taçlanması gerektiğini öğrendi.",
-              "Savaşın ardından Bedir kuyularının yakınında şehitler defnedildi. Peygamberimiz (s.a.v.), Medine'ye dönerken yolda esirleri sahabeye emanet etti ve onlara iyi davranmalarını tavsiye etti. Rivayete göre bazı sahabe esirlere kendi ekmeklerini verip kendileri hurma ile yetindi. Zaferin hemen ardından yapılan bu merhamet, İslam'ın savaş ahlakına dair önemli bir örnektir.",
-              "Bedir, az sayıda ama inançlı insanların, hazırlık, istişare, tevekkül ve dua ile zorlukları aşabileceğini gösteren bir olay olarak hatırlanır. Zafer, Müslümanların Arap yarımadasında dikkate alınan bir güç olduğunu da gösterdi.",
-          ],
-          "ders": "Hazırlık, istişare ve tevekkül birleştiğinde azlık çokluğa karşı da güç bulabilir."},
-         {"baslik": "Uhud Savaşı", "tarih": "Hicret'in 3. yılı, Şevval (yaklaşık Mart 625)",
-          "metin": [
-              "Bedir'deki yenilginin acısı Mekke'de unutulmamıştı. Kureyş, intikam ve itibarını geri kazanmak için yaklaşık üç bin kişilik bir ordu hazırladı. Ordu, Medine yakınlarına geldi. Peygamberimiz (s.a.v.) önce şehir içinde savunma yapmayı düşünmüş, fakat genç sahabenin ısrarı üzerine Medine dışında, Uhud Dağı eteğinde karşılaşmaya karar verilmişti.",
-              "Müslümanlar yaklaşık bin kişiyle yola çıktı. Yolda münafıkların başı Abdullah b. Übey, yaklaşık üç yüz kişiyle ordudan ayrıldı. Geriye kalan yaklaşık yedi yüz kişi Uhud'da savaş düzeni aldı. Peygamberimiz (s.a.v.) arkadan dolaşma ihtimaline karşı Ayneyn tepesine elli kadar okçu yerleştirdi ve Abdullah b. Cübeyr'i başlarına getirdi. Ne olursa olsun yerlerini terk etmemelerini emretti.",
-              "Savaşın başında Müslümanlar üstünlük sağladı. Kureyş saflarının dağıldığını gören bazı okçular, savaşın kazanıldığını düşünerek ganimet toplamak için tepeden indi. Abdullah b. Cübeyr ve az sayıda arkadaşı emre bağlı kalmaya çalıştı. Hâlid b. Velîd bu boşluğu görüp süvarilerle arkadan saldırdı. Müslümanlar iki ateş arasında kaldı.",
-              "Bu karışıklıkta Hz. Hamza dahil yetmiş kadar sahabi şehit oldu. Peygamberimiz (s.a.v.) yaralandı; dişi kırıldı, yüzü kanadı. Bir ara Peygamberimiz (s.a.v.)'in öldüğü söylentisi yayıldı; ancak Kâ'b b. Mâlik onun sağ olduğunu fark edip müjdeledi. Mus'ab b. Umeyr, Talha b. Ubeydullah ve başka sahabiler onu korumak için büyük fedakârlık gösterdi.",
-              "Kureyş, savaş sonunda Mekke'ye dönmeyi tercih etti; Medine'ye girmedi. Müslümanlar yaralarını sararak şehitlerini defnetti. Kur'an, bu olaydan sonra Müslümanlara şunu hatırlattı: Gevşemeyin, üzülmeyin; inanıyorsanız üstün gelecek olan sizsiniz. (Âl-i İmrân, 139) Ayrıca emre itaatsizlik ve dünya malına yönelmenin bedeli de açıkça anlatıldı.",
-              "Hz. Hamza'nın şehadeti Peygamberimiz (s.a.v.)'i çok üzdü; Hz. Hamza, \"Allah'ın aslanı\" olarak anılırdı. Uhud şehitleri, cenaze namazı kılınarak ve çoğu bulundukları yere defnedilerek uğurlandı. Medine'ye dönüşte kadınlar da yaralıları sarmak için çok çaba gösterdi; Nesîbe (Ümmü Umâre) gibi bazı hanım sahabelerin Peygamberimiz (s.a.v.)'i korumak için gösterdiği cesaret kaynaklarda özellikle anılır.",
-              "Uhud, yenilgiden de ders çıkarılabileceğini gösterir. Hata kabul edilmiş, bağışlanma dilenmiş, hemen ertesi gün Hamrâülesed'e çıkılarak moral toparlanmıştır. Başarının sırrı, görevde sabır ve emre bağlılıktır.",
-          ],
-          "ders": "Görev bilinci ve emre uyum, dünya hırsına kapılmaktan daha değerlidir; hatadan ders alan toplum güçlenir."},
-         {"baslik": "Bi'r-i Maûne, Racî' ve Uhud Sonrası", "tarih": "Hicret'in 3-4. yılı",
-          "metin": [
-              "Uhud'dan sonra Müslümanların zayıfladığını düşünen bazı kabileler Medine'ye ve Müslümanlara karşı cesaretlendi. Bu dönemde yaşananlar, Müslümanlar için yeni bir sınav oldu. Yine de Peygamberimiz (s.a.v.) hem savunma tedbirlerini hem de davet çalışmalarını sürdürdü.",
-              "Uhud'un hemen ertesi günü Peygamberimiz (s.a.v.), yaralı olmalarına rağmen savaşa katılanlarla birlikte Hamrâülesed'e kadar düşmanı takibe çıktı. Amaç, Kureyş'e Müslümanların hâlâ ayakta olduğunu göstermek ve geri dönüp Medine'yi basmalarını caydırmaktı. Kur'an bu tutumu övgüyle anar (Âl-i İmrân, 172-173).",
-              "Hicretin dördüncü yılının başlarında Racî' olayı yaşandı. Adal ve Kâre kabilelerinden bazı kişiler, İslam öğretecek kişiler gönderilmesini istedi. Gönderilen on kadar sahabeye Huzeyl kolundan Benî Lihyân tuzak kurdu. Bir kısmı şehit edildi; Hubeyb b. Adî ve Zeyd b. Desinne esir alınıp Mekke'de öldürüldü. Hubeyb'in ölüm öncesi iki rekât namaz kıldığı rivayet edilir.",
-              "Aynı dönemde Bi'r-i Maûne faciası yaşandı. Necid bölgesinden Âmir b. Mâlik, Peygamberimiz (s.a.v.)'den İslam'ı anlatacak birkaç kişi istedi. Peygamberimiz (s.a.v.) önce çekinse de, o kabilenin himayesini garanti eden kişinin sözüne güvenilerek, çoğu Kur'an okuyucusu yaklaşık yetmiş sahabi gönderildi. Bir kabile liderinin emriyle kabileler onlara saldırdı ve sahabelerin neredeyse tamamı şehit edildi.",
-              "Bu acı olaylar Peygamberimiz (s.a.v.)'i derinden üzdü. Rivayete göre bir süre sabah namazında bu kabilelere beddua edecek kadar etkilendi. Ancak Müslümanlar bu olaylara rağmen davet ve diplomasi yolunu kesmedi. Aynı yıl Medine'den Benî Nadîr kabilesinin ayrılmasını gerektiren gelişmeler de yaşandı.",
-              "Racî' olayında esir alınan Hubeyb'in karakteri Kureyşlilerin bile dikkatini çekmişti. Ona verilen ölüm kararından önce namaz kılma izni verildi ve o dingin bir şekilde ibadetini bitirdi. Siyer kaynaklarında bu olay, sahabenin imanındaki sebat ve teslimiyetin güzel örneklerinden biri olarak anlatılır. Bi'r-i Maûne şehitleri için ise Peygamberimiz (s.a.v.)'in çok üzüldüğü nakledilir.",
-              "Bu süreç Müslümanların hem sabrını hem tevekkülünü sınadı. Güvenle yola çıkanların hıyanetle karşılaşması ağır bir imtihandı; ama dava, kişilerin kaybıyla bitmedi. Sahabe, şehitlerini hatırlayıp yolda devam etti.",
-          ],
-          "ders": "Acı olaylar karşısında umutsuzluğa kapılmak yerine sabır, tedbir ve yola devam etmek gerekir."},
-         {"baslik": "Hendek Savaşı", "tarih": "Hicret'in 5. yılı, Şevval-Zilkade (yaklaşık Mart 627)",
-          "metin": [
-              "Medine'den çıkarılan bazı Yahudi Benî Nadîr ileri gelenleri Mekke'ye giderek Kureyş'i ve diğer kabileleri Müslümanlara karşı birleşmeye çağırdı. Kureyş, Gatafân ve başka kabilelerden toplanan müttefikler, yaklaşık on bin kişilik büyük bir ordu hâlinde Medine'ye yöneldi. Bu yüzden bu savaşa \"Ahzâb\", yani gruplar savaşı da denir.",
-              "Müslümanlar bu kadar büyük bir orduya açık alanda karşı koyamazdı. Rivayete göre Selmân-ı Fârisî, Fars usulüyle şehrin açık tarafına hendek kazılmasını önerdi. Medine'nin diğer yönleri evler, hurmalıklar ve kayalıklarla korunduğu için asıl açık olan kuzey tarafa hendek kazıldı. Peygamberimiz (s.a.v.) de bizzat çalışmaya katıldı. Açlık ve soğukta, karınlarına taş bağlayarak çalışan sahabe, sabrın örneğini gösterdi.",
-              "Düşman ordusu hendeğin karşısında konakladı; hendek, onların süvarilerini engelledi. Aralarında Amr b. Abdüvüd gibi bazı cesur savaşçılar hendeği atla geçmeye çalıştılar. Hz. Ali, onlarla karşılaştı ve engelledi. Okçuluk ve nöbet, günlerce sürdü. Müslümanlar kimi zaman namaz vakitlerini bile kaçıracak kadar yoğun bir savunma yaptı.",
-              "Bu sırada Medine'deki Benî Kurayza'nın antlaşmayı bozabileceği endişesi Müslümanları çok sıkıntıya soktu. Kur'an bu zor günleri mealen şöyle anlatır: Gözler kaydı, yürekler gırtlağa dayandı. (Ahzâb, 10) Münafıklar korkularını açığa vurdu, müminler ise imanlarını artırdı.",
-              "Yaklaşık bir ay süren kuşatmanın sonunda hava bozdu. Şiddetli rüzgâr ve soğuk, düşmanın çadırlarını devirdi, ateşlerini söndürdü. Kur'an bunu Allah'ın gönderdiği bir yardım olarak anar (Ahzâb, 9). Nuaym b. Mes'ûd'un ittifak içinde güvensizlik oluşturan diplomasisi de rivayet edilir. Sonunda ordular dağılarak geri çekildi.",
-              "Hendek'in kazılması yaklaşık altı gün gibi kısa bir sürede, rivayete göre on kişilik gruplara bölünerek yapıldı. Bu sırada sahabe sert bir kayaya rastladı; Peygamberimiz (s.a.v.) kazmayı vurunca kayanın kırıldığı, ışık çıktığı ve ilerideki fetihlerin müjdelendiği rivayet edilir. Gerçek zorluk içindeyken bile umudu canlı tutmak, bu dönemin temel özelliğiydi.",
-              "Hendek'te geniş çaplı bir meydan savaşı olmadı, ama bu, imanın ve sabrın en büyük sınavlarından biriydi. Peygamberimiz (s.a.v.) zaferin ardından, artık Kureyş'in Müslümanlara saldırması değil, Müslümanların Mekke'ye yürümesi dönemi başlayacağını müjdeledi.",
-          ],
-          "ders": "Akıllıca tedbir, ortak çalışma ve sabır, en büyük tehdidi bile aşabilir."},
-         {"baslik": "Beni Kurayza ve Hendek Sonrası", "tarih": "Hicret'in 5. yılı, Zilkade-Zilhicce",
-          "metin": [
-              "Hendek'ten çekilen düşman ordusunun ardından Peygamberimiz (s.a.v.) evine döndü. Rivayete göre öğleye doğru Cebrâil (a.s.) gelip Benî Kurayza meselesinin halledilmesi gerektiğini bildirdi. Benî Kurayza, Medine Vesikası'ndaki taahhütlerine rağmen savaşın en zor anında Müslümanlara karşı düşmanla temas kurmuştu.",
-              "Müslümanlar Benî Kurayza'nın hisarlarını yaklaşık yirmi beş gün kuşattı. Kuşatma uzayınca Kurayza, eski müttefikleri olan Evs kabilesinden Sa'd b. Muâz'ın hakemliğini kabul ettiklerini söyledi. Sa'd b. Muâz, Hendek'te aldığı bir ok yarasıyla yataktaydı ve getirilerek hüküm vermesi istendi.",
-              "Sa'd'ın hükmüne göre savaşçı erkekler cezalandırılacak, kadın ve çocuklar esir sayılacak, malları paylaştırılacaktı. Bu olay, tarih kitaplarında farklı yorumlarla anlatılan hassas bir konudur. Karar, ihanet ve savaş hâlinde yapılan antlaşma ihlali üzerine, o dönemin hukuk anlayışı ve karşı tarafın da kabul ettiği hakem üzerinden verilmiştir. Bu konuyu, tarihî bağlamıyla ele almak gerekir.",
-              "Hendek sonrasında Peygamberimiz (s.a.v.) bir tespitte bulundu: Artık Kureyş bize saldıramayacak, biz onlara gideceğiz. Medine'nin güvenliği büyük ölçüde sağlanmıştı. Ahzâb suresindeki aile ve toplum düzenine dair birçok hüküm de bu dönemde indi.",
-              "Hz. Sa'd b. Muâz, Hendek'te aldığı yaranın ardından kısa süre sonra vefat etti. Hadis kaynaklarında onun faziletini öven rivayetler vardır. Peygamberimiz (s.a.v.) onun faziletini sık sık anardı.",
-              "Hendek sonrası dönem, Müslümanlar için hem rahatlama hem de yeni bir sorumluluk dönemiydi. Ordular dağıldıktan sonra Peygamberimiz (s.a.v.), diplomasiyi ve barışı daha çok gündeme getirmeye başladı. Bir yıl sonra yapılacak Hudeybiye barışı, bu düşüncenin bir sonucuydu. Böylece savaşın yorgunluğundan, sözün ve anlaşmanın gücüne geçiş mümkün oldu.",
-              "Hendek ve sonrasında yaşananlar, ahde vefanın ne kadar ciddi bir değer olduğunu gösterir. Bir toplumun huzuru, verilen sözlere bağlılığa dayanır. Müslümanlar için ise bu dönem, güvenli bir Medine'den yeni hedeflere, yani Hudeybiye ve Mekke'nin fethine uzanan yola geçişti.",
-          ],
-          "ders": "Verilen söze sadakat toplumun güvenliğidir; ihanet ise ağır sonuçlar doğurur."},
-         {"baslik": "Hudeybiye Antlaşması", "tarih": "Hicret'in 6. yılı (yaklaşık Mart 628)",
-          "metin": [
-              "Hendek'ten sonra Medine'de güven ortamı biraz artmıştı. Bu günlerde Peygamberimiz (s.a.v.) bir rüya gördü: Müslümanlar emniyet içinde, başlarını tıraş etmiş ya da saçlarını kısaltmış olarak Mescid-i Haram'a giriyorlardı. Peygamberlerin rüyası boş değildi. Hz. Muhammed, Zilkade ayında umre yapmak üzere yola çıkacağını duyurdu. Kendisiyle birlikte yaklaşık bin dört yüz kişi (rivayetler bin üç yüz ile bin beş yüz arasında değişir) hazırlandı. Kimse savaş malzemesi almadı; yalnızca yolcu kılıçları vardı, ihrama girildi ve kurbanlık develer önden sürüldü.",
-              "Mekke'ye yaklaşıldığında Kureyş'in yolu kapatmak için süvari gönderdiği haberi geldi. Peygamberimiz, çatışmadan kaçınmak için yolunu değiştirdi. Mekke'nin hemen yakınındaki Hudeybiye denen yerde devesi Kasvâ çöktü ve kalktımıyordu. Sahabe “Kasvâ inat etti” deyince Peygamberimiz şöyle buyurdu: “Kasvâ inat etmedi, bu onun huyu da değil; onu Fil'i durduran (Allah) durdurdu.” Sonra Kureyş'in, akrabalık bağlarına saygı gösteren her teklifini kabul edeceğini söyledi.",
-              "Elçiler gidip geldi. Kureyş adına gelen Urve b. Mes'ud, Müslümanların Peygamberimize gösterdiği saygıyı görünce dönüp halkına bunu anlattı. Peygamberimiz, Mekke'ye elçi olarak Hz. Osman'ı gönderdi. Hz. Osman'ın öldürüldüğü haberi yayılınca Peygamberimiz bir ağacın altında sahabeden biat aldı. Bu biata “Rıdvan Biati” denir. Kur'an bu biatı överek, Allah'ın ağacın altında sana biat eden müminlerden razı olduğunu bildirir (Fetih suresi, 18). Haberin asılsız olduğu anlaşıldı ve Hz. Osman döndü.",
-              "Sonunda Kureyş adına Süheyl b. Amr ile bir antlaşma yazıldı. Başlıca maddeler şunlardı: Taraflar on yıl boyunca birbirleriyle savaşmayacaktı; Müslümanlar o yıl umre yapmadan dönecek, ertesi yıl Mekke'ye girip üç gün kalacaktı; Mekke'den Medine'ye sığınan kişi geri verilecek, Medine'den Mekke'ye gideni ise Mekkeliler geri vermeyecekti; kabileler diledikleri tarafla ittifak yapabilecekti. Metin yazılırken Süheyl, “Resûlullah” ifadesine itiraz etti. Hz. Ali bunu silmek istemedi; Peygamberimiz yazıyı kendi eliyle gösterip sildirdi.",
-              "Şartların bir kısmı Müslümanlara ağır geldi. Hz. Ömer gibi birçok sahabe üzüldü. Tam o sırada Süheyl'in oğlu Ebû Cendel, zincirleriyle Mekke'den kaçıp geldi ve antlaşma maddesi gereği geri gönderildi. Peygamberimiz sabırla ona, Allah'ın kendisi ve diğer mazlumlar için bir çıkış yolu açacağını söyledi. Sonra sahabeye kurbanlarını kesip tıraş olmalarını emretti. İlk anda tereddüt gösterdiler; eşi Ümmü Seleme'nin tavsiyesiyle Peygamberimiz kendisi kurbanını kesip tıraş oldu ve herkes ona uydu.",
-              "Dönüş yolunda Fetih suresi indi: “Biz sana apaçık bir fetih verdik.” Birçokları için bu, antlaşmanın görünüşte bir geri çekilme olduğu halde asıl zaferin barış ortamında geleceğinin müjdesiydi. Gerçekten de savaşın durmasıyla insanlar birbirini tanıdı; Müslümanlar sakin biçimde İslam'ı anlattı ve iki yıl içinde Müslümanların sayısı, daha önceki on yıldan fazla arttı.",
-          ],
-          "ders": "Barış ve sabır, ilk bakışta kayıp gibi görünen şartları bile büyük bir fetih haline getirebilir."},
-         {"baslik": "Hayber ve Devlet Başkanlarına Mektuplar", "tarih": "Hicret'in 7. yılı (yaklaşık 628)",
-          "metin": [
-              "Hudeybiye'den döndükten kısa süre sonra Peygamberimiz (s.a.v.), Medine'nin kuzeyindeki Hayber'e sefer düzenledi. Hayber, güçlü kalelere sahip bir Yahudi yerleşimiydi ve Hendek'te Medine'ye karşı kurulan ittifakın önemli ortaklarından olmuştu. Burası Müslümanlara karşı yeni bir saldırının üssü olma tehlikesi taşıyordu. Yaklaşık bin dört yüz kişilik ordu yola çıktı ve kaleler tek tek kuşatıldı.",
-              "Kuşatma sırasında bazı kaleler uzun süre direndi. Bir gün Peygamberimiz, sancağı, Allah'ı ve Resulü'nü seven, Allah ve Resulü'nün de kendisini sevdiği bir kimseye vereceğini söyledi. Ertesi sabah sahabe merakla bekledi; sancak Hz. Ali'ye verildi ve onun elinde kale fethedildi. Bu olay Buhârî ve Müslim'de geçer. Kaleler teslim olduktan sonra Peygamberimiz yerli halkı yurtlarından sürmedi; toprakları işlemeye devam etmeleri ve ürünün yarısını vermeleri şartıyla anlaşma yapıldı.",
-              "Hayber'de rivayete göre bir Yahudi kadın, Peygamberimize zehirli koyun eti ikram etti. Peygamberimiz lokmanın zehirli olduğunu anlayıp yemeyi bıraktı. Bu zehirden etkilendiği ve ömrünün son günlerinde onun izini hissettiği bazı rivayetlerde belirtilir. Bu sefer sırasında, Habeşistan'da yıllarca kalan Hz. Cafer ve arkadaşları da Medine'ye döndü; Peygamberimiz Hz. Cafer'e sarılıp “Hangisine daha çok sevindiğimi bilmiyorum, Hayber'in fethine mi, Cafer'in gelişine mi” buyurdu.",
-              "Hudeybiye'nin sağladığı sükûnet sayesinde, Peygamberimiz davetin Arap Yarımadası'nın dışına da ulaşmasını istedi. Çevredeki hükümdarlara mektuplar yazdırdı. Bu mektuplar mühürle mühürlenirdi; mührün üzerinde üç satır halinde “Muhammed – Resûl – Allah” yazılıydı. Mektuplar, sade bir üslupla onları tek olan Allah'a imana davet ediyor, kabul etmezlerse halkın günahının onların boynuna olacağını hatırlatıyordu. Mektuplarda sıkça Âl-i İmrân suresinin 64. ayetine yer verilir: “Ey Ehl-i kitap, bizimle sizin aranızda ortak olan bir söze gelin.”",
-              "Mektuplar çeşitli devlet başkanlarına gitti: Habeş Necâşîsi'ne, Bizans İmparatoru Herakleios'a (Dıhye b. Halîfe aracılığıyla), İran Kisrası'na (Abdullah b. Huzâfe ile), Mısır Mukavkıs'ına (Hâtıb b. Ebî Beltea ile) ve başkalarına. Herakleios, o sırada Şam'da bulunan Ebû Süfyân'ı çağırıp Peygamberimiz hakkında sorular sordu; Ebû Süfyân'ın doğru cevapları karşısında Hz. Muhammed'in sözlerindeki sadeliği ve dürüstlüğü takdir etti. Buhârî'de bu konuşma ayrıntılı anlatılır. Mısır hükümdarı nazik cevap verip hediyeler gönderdi. İran Kisrası ise mektubu yırtmıştı.",
-              "Mektuplara verilen cevaplar farklı oldu; ama İslam'ın artık yalnızca bir şehrin değil, bütün insanlığın davası olduğu açıkça ilan edilmişti.",
-          ],
-          "ders": "Hak davet, sabırla ve güzellikle herkese ulaştırılmalı; sonuç ise Allah'a aittir."},
-         {"baslik": "Umretü'l-Kazâ ve Mûte Savaşı", "tarih": "Hicret'in 7. ve 8. yılları (yaklaşık 629)",
-          "metin": [
-              "Hudeybiye Antlaşması gereği Müslümanlar ertesi yıl, Zilkade ayında umre için Mekke'ye gitti. Bu umreye “Umretü'l-Kazâ” (yerine getirilen umre) denir. Yaklaşık iki bin kişi Peygamberimizle birlikte yola çıktı. Üç günlük süre boyunca Kureyş'in önde gelenleri şehri boşaltıp çevredeki tepelere çıktı. Müslümanlar Kâbe'yi tavaf etti, Safa ile Merve arasında sa'y yaptı. Yıllar sonra kavuştukları Mekke'de kimse kimseye zarar vermedi; bu tutum, Mekkelilerin kalbinde derin bir iz bıraktı.",
-              "Bu sırada Peygamberimiz, Hz. Meymûne ile evlendi. Mekkelilerin önde gelenlerinden bazılarının kalbi yumuşadı. Üç gün dolunca Müslümanlar ahde vefa göstererek Mekke'den ayrıldı. Kısa süre sonra Halid b. Velid, Amr b. As ve Osman b. Talha gibi Kureyş'in tanınmış isimleri Medine'ye gelip Müslüman oldular.",
-              "Aynı yılın sonlarında, Hicret'in 8. yılında, Mûte olayı yaşandı. Peygamberimiz, Busrâ hükümdarına bir mektup götüren elçi Hâris b. Umeyr'i yolda Gassânî bir kabile reisi öldürmüştü. Elçilerin dokunulmazlığı bütün dünyada kabul gören bir ilkeydi; bu cinayet hem ağır bir saldırı hem de bölgeye karşı bir tehdit anlamına geliyordu. Peygamberimiz üç bin kişilik bir ordu hazırladı ve komutanlığını Zeyd b. Hârise'ye verdi. “Zeyd şehit olursa Cafer, Cafer şehit olursa Abdullah b. Revâha komuta etsin” buyurdu.",
-              "Müslüman ordu, Şam sınırında Mûte'de çok daha büyük bir Bizans ve müttefiki Arap kuvvetiyle karşılaştı. Rivayetlere göre düşman sayısı yüz binlerle ifade edilir; bu rakam kesin değildir ama büyük bir sayısal üstünlük olduğu kesindir. Üç komutan sırasıyla savaşırken şehit düştü. Hz. Cafer'in sancağı tutarken iki kolunun kesildiği, vücudunda çok sayıda yara bulunduğu aktarılır. Peygamberimiz, daha haber gelmeden Medine'de bu olayı sahabeye anlattı ve gözleri yaşardı (Buhârî).",
-              "Orduda sancağı Halid b. Velid aldı. Halid, savaş düzenini değiştirip ordusunu akıllıca geri çekti. Müslümanların büyük kaybı önlendi ve ordu Medine'ye döndü. Peygamberimiz Halid için “Allah'ın kılıçlarından bir kılıç” ifadesini kullandı (Buhârî). Bu seferin ardından Bizans'la ilişkiler yeni bir aşamaya girdi; Tebük seferinin zemini hazırlandı.",
-          ],
-          "ders": "Verilen sözün arkasında durmak, hem barışı hem de insanların kalbini kazandırır."},
-         {"baslik": "Mekke'nin Fethi", "tarih": "Hicret'in 8. yılı, Ramazan (yaklaşık Ocak 630)",
-          "metin": [
-              "Hudeybiye Antlaşması'na göre kabileler taraf seçebiliyordu. Huzâa kabilesi Müslümanların yanında, Beni Bekir ise Kureyş'in yanında yer almıştı. Beni Bekir bir gece Huzâa'ya saldırdı; Kureyş'ten bazıları da onlara silah vererek destek oldu. Bu, antlaşmanın ihlaliydi. Huzâalılar Medine'ye gelip yardım istedi. Peygamberimiz (s.a.v.) bu ihlalin giderilmesini istedi; Kureyş bunu kabul etmeyince ve sonradan pişman olup Ebû Süfyân'ı antlaşmayı yenilemek için gönderse de olumlu sonuç alınamadı.",
-              "Peygamberimiz, mümkün olduğunca kan dökülmeden Mekke'ye girmek için büyük bir hazırlık yaptı. Yaklaşık on bin kişilik ordu Ramazan'da Medine'den ayrıldı. Mekke'ye yakın Merrüzzahrân'da konakladığında her bir kişi ayrı bir ateş yaktı; Mekkeliler bu kadar büyük bir ordu karşısında direnmenin anlamsız olduğunu anladı. Gece keşfe çıkan Ebû Süfyân, Hz. Abbas'ın yardımıyla Peygamberimizin huzuruna getirildi ve Müslüman oldu. Peygamberimiz, “Kim Ebû Süfyân'ın evine girerse güvendedir; kim evine kapanırsa güvendedir; kim Mescid-i Haram'a girerse güvendedir” diye ilan ettirdi.",
-              "Ordu dört koldan Mekke'ye girdi; kısa bir yerde çok küçük bir çatışma oldu ve şehir büyük ölçüde kansız ele geçirildi. Peygamberimiz devesinin üzerinde, Allah'a şükürle başını o kadar eğdi ki sakalı neredeyse devenin semerine değiyordu (rivayet). Fetih suresini okuyarak şehre girdi. Kâbe'yi tavaf ettikten sonra çevresindeki putları, “Hak geldi, bâtıl yok oldu; bâtıl zaten yok olmaya mahkûmdur” (İsrâ, 81) ayetini okuyarak yıktırdı. Hz. Bilal Kâbe'nin üzerinde ezan okudu.",
-              "Kâbe'nin anahtarı Osman b. Talha'da kaldı; Peygamberimiz anahtarı ona iade etti. Şehrin eski düşmanları, yıllarca kendilerine eziyet eden insanların karşısında ne olacağını bekliyordu. İbn İshak'ın rivayetine göre Peygamberimiz onlara, “Ey Kureyş topluluğu, benim size ne yapacağımı sanıyorsunuz?” diye sordu. “İyilik, çünkü sen cömert bir kardeşsin, cömert bir kardeşin oğlusun” dediler. O da, “Gidiniz, hepiniz serbestsiniz” karşılığını verdi.",
-              "Af, genel bir esasken yalnızca bazı ağır suçlular istisna tutuldu; onların da pek çoğu sonradan bağışlandı. Ebû Cehil'in oğlu İkrime ve Safvân b. Ümeyye gibi eski düşmanlar da affedildi ve Müslüman oldu. Peygamberimiz Mekke'de yaklaşık on beş gün kaldı; insanlara İslam'ı öğretmek için görevliler bıraktı ve sonra Medine'ye döndü.",
-              "Mekke, yıllar önce Peygamberimizi çıkaran şehir, artık onu rahmetle karşılıyordu.",
-          ],
-          "ders": "Gücün zirvesinde affetmek, gerçek büyüklüğün ve merhametin en güzel ifadesidir."},
-         {"baslik": "Huneyn ve Tâif Kuşatması", "tarih": "Hicret'in 8. yılı, Şevval (yaklaşık Ocak-Şubat 630)",
-          "metin": [
-              "Mekke'nin fethinden sonra Mekke'nin doğusunda yaşayan güçlü Hevâzin ve Sakîf kabileleri, Müslümanlara karşı birleşti. Komutanları Mâlik b. Avf, askerlerinin ailelerini ve sürülerini de savaşa getirtmişti; böylece kimsenin kaçmayacağını sandı. Peygamberimiz (s.a.v.) bu haberi alınca, Mekke'den ve Medine'den oluşan yaklaşık on iki bin kişilik orduyla yola çıktı. Bu, Müslümanların o güne kadar topladığı en büyük ordu idi.",
-              "Ordudaki bazı kişiler “Bugün sayıca az kalmayız” dedi. Kur'an bu ruh haline dikkat çeker: Allah, Huneyn günü sayınızın çokluğu sizi şımarttı, ama bu size bir fayda sağlamadı; yer, genişliğine rağmen size dar geldi, sonra sırtınızı dönüp kaçtınız (Tevbe suresi, 25). Sabaha karşı Huneyn vadisinde, düşman okçuları dar geçitlerde pusu kurmuştu. Ani ok yağmuru karşısında ordunun önünde yer alan birlikler dağıldı.",
-              "Bu karışıklıkta Peygamberimiz yerinden ayrılmadı. Dönüp kaçmak yerine, “Ben Peygamberim, bunda yalan yok; ben Abdülmuttalib'in torunuyum” diyerek düşmana doğru ilerledi (Buhârî). Amcası Abbas'a, sesi gür olduğu için sahabeyi çağırmasını söyledi. Çağrıyı duyan sahabe toplandı ve karşı saldırı başladı. Kur'an, Allah'ın Resulü'nün ve müminlerin üzerine huzur indirdiğini, görmediğiniz ordular gönderdiğini bildirir (Tevbe, 26). Savaş Müslümanların lehine sonuçlandı.",
-              "Çok sayıda ganimet ve esir ele geçirildi. Peygamberimiz, Mekke'ye yeni Müslüman olan, kalpleri İslam'a ısındırılması gereken kimselere ganimetten cömert pay verdi. Ensar'dan bazıları bundan gönülleri incinerek bir şeyler söyledi. Peygamberimiz onları bir araya toplayıp, insanların deve ve koyun götürdüğünü, kendilerinin ise Peygamber'i evlerine götürdüklerini hatırlattı (Buhârî, Müslim). Ensar gözyaşlarına boğuldu ve razı oldu. Kısa süre sonra Hevâzin heyeti gelip Müslüman oldu; esirler ailelerine iade edildi.",
-              "Bozguna uğrayan Sakîf kabilesi Tâif şehrindeki surların içine çekilmişti. Peygamberimiz şehri bir süre kuşattı. Kuşatma yaklaşık yirmi gün sürdü; surlar aşılamadı. Peygamberimiz, daha fazla can kaybı olmaması için kuşatmayı kaldırdı. Sahabe, Tâiflilere beddua etmesini isteyince, “Allah'ım, Sakîf'e hidayet ver ve onları bize getir” diye dua etti (Tirmizî).",
-              "Bu dua kısa sürede kabul oldu: Ertesi yıl Tâif heyeti Medine'ye geldi ve şehir barış içinde Müslüman oldu.",
-          ],
-          "ders": "Kalabalık, güç değildir; asıl güç Allah'a güvenmek, sabır ve disiplindir."},
-         {"baslik": "Heyetler Yılı", "tarih": "Hicret'in 9. yılı (yaklaşık 630-631)",
-          "metin": [
-              "Mekke'nin fethinden sonra Arap Yarımadası'nda çok önemli bir değişim yaşandı. Kureyş'in İslam'a girmesi, diğer kabileler için büyük bir işaretti; çünkü Kureyş, Kâbe'nin hizmetini yürüten ve Arapların saygı duyduğu kabileydi. Böylece yarımadanın dört bir yanından kabileler heyetler halinde Medine'ye gelmeye başladı. Bu sebeple Hicret'in 9. yılına “Senetü'l-Vüfûd”, yani “Heyetler Yılı” denir. Bu heyetlerden bir kısmı Müslüman olmak, bir kısmı anlaşma yapmak için geliyordu.",
-              "Peygamberimiz (s.a.v.), heyetleri Mescid-i Nebevî'de ağırladı; gelenlerin konaklaması ve ihtiyaçları için özel ilgi gösterdi. Onların örf ve âdetlerine saygı göstererek konuştu; kabile büyüklerini ismine ve payesine uygun şekilde karşıladı. Medine, İslam'ı öğrenmek isteyenlerin okuluna dönüştü. Heyetler memleketlerine dönerken yanlarında Kur'an öğretecek kişiler ve İslam'ı anlatacak öğretmenler gönderildi.",
-              "Heyetlerden biri de Necrân Hristiyanları idi. Yaklaşık altmış kişilik bu grup, Medine'ye gelip Peygamberimizle uzun uzun dinî konularda konuştu. İbn İshak'a göre Mescid-i Nebevî'de ibadet vakitleri geldiğinde onlara da kendi ibadetlerini yapmaları için yer verildi. Tartışma, Hz. İsa'nın mahiyeti üzerine yoğunlaşınca Âl-i İmrân suresinin ilgili ayetleri indi. Allah'ın katında İsa'nın durumu, Âdem'in durumu gibidir; onu topraktan yarattı sonra ona “ol” dedi ve oldu (Âl-i İmrân, 59). Sonunda Necrânlılar cizye ödemek karşılığında dinlerinde ve can-mal güvenliğinde kalmak üzere anlaşma yaptı.",
-              "Bu yıl Peygamberimiz, Hz. Ebû Bekir'i hac emiri olarak Mekke'ye gönderdi. Daha sonra Tevbe suresinin ilk ayetleri indi; bu ayetler müşriklerle yapılan antlaşmaların durumunu bildiriyordu. Peygamberimiz, bu ayetleri hac sırasında halka okuması için Hz. Ali'yi gönderdi. Bu görevle, artık Kâbe'ye çıplak tavaf yapılmayacağı ve müşriklerin hac yapmayacağı da ilan edildi.",
-              "Yemen'e Hz. Muaz b. Cebel ve Ebû Mûsâ el-Eş'arî gönderildi. Peygamberimiz Hz. Muaz'a, insanlara kolaylık göstermelerini, zorlaştırmamalarını, müjdeleyip nefret ettirmemelerini tembihledi (Buhârî, Müslim). Böylece İslam, kılıçla değil; öğretmenlerin ahlâkı, kolaylık ve güzel örneklik sayesinde yayıldı.",
-              "Bu yılın sonunda yarımadanın büyük bölümü İslam'ın siyasî ve manevî otoritesini kabul etmişti.",
-          ],
-          "ders": "İnsanlar baskıyla değil, güzel ahlâk ve kolaylıkla İslam'a yaklaşır."},
-         {"baslik": "Peygamberimizin Aile Hayatı", "tarih": "Hz. Muhammed'in (s.a.v.) evlilikleri ve çocukları",
-          "metin": [
-              "Peygamberimiz (s.a.v.) yirmi beş yaşında, Mekke'nin saygın ve iş kadını olan Hz. Hatice ile evlendi. Hz. Hatice, rivayete göre kendisinden yaşça büyüktü. Bu evlilik yaklaşık yirmi beş yıl sürdü. Vahiy geldiği zaman onu ilk destekleyen ve ilk iman eden kişi oldu. Mal ve canıyla Peygamberimizin yanında durdu. Peygamberimizin çocuklarının İbrahim dışındakileri hep ondandı: Kâsım, Zeynep, Rukiyye, Ümmü Gülsüm, Fâtıma ve (rivayete göre) Abdullah. Oğulları küçük yaşta vefat etti.",
-              "Hz. Hatice'nin vefatından sonra Peygamberimiz Hz. Sevde ile evlendi. Ardından Hz. Ebû Bekir'in kızı Hz. Âişe ile nikâhlandı. Hicret'ten sonra Hz. Hafsa (Hz. Ömer'in kızı), Hz. Zeynep bint Huzeyme, Hz. Ümmü Seleme, Hz. Zeynep bint Cahş, Hz. Cüveyriye, Hz. Ümmü Habîbe, Hz. Safiyye ve Hz. Meymûne ile evlendi. Bu evliliklerin her birinde farklı sebepler vardı: Bazıları şehit sahabilerin dul bırakıp gittiği hanımlara sahip çıkmak, bazıları kabileler arasında barış ve kardeşlik kurmak, bazıları ise Câhiliye âdetlerini kaldıracak hukuki örnekler vermekti.",
-              "Kur'an, Peygamberimizin hanımlarını “müminlerin anneleri” diye anar (Ahzâb, 6) ve onlara özel sorumluluklar yükler. Hanımlarına, dünyayı mı yoksa Allah'ı ve Resulü'nü mü seçeceklerini sorduğunda hepsi ikincisini tercih etti (Ahzâb, 28-29). Hz. Âişe, ilmiyle tanınan, hadis rivayet eden ve ümmete fıkıh öğreten bir hanım olarak öne çıktı.",
-              "Peygamberimiz eşlerine hep nazik davrandı: “Sizin en hayırlınız, ailesine karşı en hayırlı olanınızdır; ben de ailesine karşı sizin en hayırlınızım” buyurdu (Tirmizî). Hz. Âişe'nin anlattığına göre evde ailesinin işlerine yardım eder, elbisesini yamar, ayakkabısını onarır, ezan okununca namaza kalkardı (Buhârî). Hz. Âişe ile koşu yarışı yaptığı da rivayet edilir (Ebû Dâvûd).",
-              "Kızı Fâtıma'yı çok severdi; onu gelince ayağa kalkar, öper ve yerine oturturdu (Ebû Dâvûd, Tirmizî). Fâtıma, Hz. Ali ile evlendi; torunları Hasan ve Hüseyin, Peygamberimizin sevgi ve ilgisini gördü. Rukiyye ve Ümmü Gülsüm Hz. Osman ile, Zeynep ise Ebu'l-Âs ile evlenmişti. Hz. Mâriye'den doğan oğlu İbrahim, bir buçuk yaşında vefat etti. Peygamberimiz bu acıda gözyaşı döküp, “Göz yaşarır, kalp hüzünlenir; ama biz Rabbimizi hoşnut edecek sözden başkasını söylemeyiz” buyurdu (Buhârî).",
-              "Peygamberimizin evi sade ama merhametle dolu bir yuvaydı. Bu yuva, bütün aileler için örnek oldu.",
-          ],
-          "ders": "Güçlü bir aile, saygı, merhamet ve güzel ahlâkla kurulan yuvadır."},
-         {"baslik": "Tebük Seferi", "tarih": "Hicret'in 9. yılı, Recep (yaklaşık Ekim 630)",
-          "metin": [
-              "Mûte'de karşılaşılan Bizans kuvvetlerinin Müslümanlara karşı yeni bir saldırı hazırladığı haberi Medine'ye ulaştı. Peygamberimiz (s.a.v.), çok zor bir dönemde sefer kararı aldı: Mevsim aşırı sıcaktı, yol uzundu, kıtlık vardı ve hurmalar toplanma zamanına gelmişti. Bu yüzden sefere “Usre Ordusu”, yani zorluk ordusu denir. Genellikle seferlere yönünü söylemeyen Peygamberimiz bu sefer, işin zor olduğunu bildirerek hedefi açıkladı.",
-              "Müslümanlar büyük fedakârlık gösterdi. Hz. Osman'ın büyük bir ordunun donanımını karşıladığı, Hz. Ebû Bekir'in rivayete göre malının tamamını getirdiği, Hz. Ömer'in malının yarısını verdiği aktarılır. Kadınlar takılarını bağışladı. Binecek bulamadığı için sefere katılamayan ve “ağlayanlar” anlamında “Bekkâîn” denen sahabîlerin hâli ise Kur'an'da anılır: Gözleri yaşla dolarak, harcayacak bir şey bulamadıkları için dönüp gittiler (Tevbe, 92).",
-              "Yaklaşık otuz bin kişilik ordu yola çıktı. Münafıklar çeşitli bahanelerle geride kaldı ve sefere çıkanlarla alay etti. Peygamberimiz Medine'de Hz. Ali'yi yerine bıraktı; bazı münafıkların dedikodusu üzerine Hz. Ali üzüldü. Peygamberimiz ona, “Sen bana, Hârûn'un Mûsâ'ya olduğu gibi (bir yardımcısın)” buyurdu (Buhârî, Müslim). Yolda Semûd kavminin yurdu olan Hicr bölgesinden geçerken, Peygamberimiz azaba uğramış bu kavmin yurduna ağlayarak girilmesini, aksi halde hiç girilmemesini öğütledi (Buhârî).",
-              "Ordu Tebük'e ulaştığında Bizans ordusu ortada yoktu; çatışma yaşanmadı. Peygamberimiz yirmi güne yakın orada kaldı. Çevredeki Eyle (Akabe), Ceryâ ve Ezruh gibi yerlerin yöneticileri ile antlaşmalar yapıldı. Halid b. Velid Dûmetü'l-Cendel'e gönderildi ve oranın reisi ile anlaşma sağlandı. Böylece Müslümanların kuzey sınırı güvence altına alındı.",
-              "Seferin sonunda sebepsiz geri kalanların hesabı görüldü. Kâ'b b. Mâlik ve iki arkadaşı, bahane uydurmayıp doğruyu söyledi. Peygamberimiz onlarla konuşmayı bıraktı ve halk da onlara kırk gün, ardından eşlerinden uzaklaşmalarıyla birlikte elli gün boyunca selam vermedi. Allah onların tevbesini kabul etti (Tevbe, 118). Kâ'b, doğruluğunun kendisini kurtardığını söylerdi.",
-              "Münafıkların Müslümanlara zarar vermek için yaptığı Mescid-i Dırâr da bu seferin dönüşünde yıktırıldı (Tevbe, 107).",
-          ],
-          "ders": "Zorluk anında gösterilen fedakârlık ve doğruluk, bir müminin gerçek imtihanını verir."},
-         {"baslik": "Veda Haccı ve Veda Hutbesi", "tarih": "Hicret'in 10. yılı (yaklaşık Mart 632)",
-          "metin": [
-              "Hicret'in 10. yılında Peygamberimiz (s.a.v.) hacca gideceğini duyurdu. Arap Yarımadası'nın her yerinden büyük kalabalıklar Medine'ye gelip ona katıldı; hacıların sayısının kesin rakamı bilinmez, rivayetlerde doksan binden yüz yirmi bine kadar sayılar geçer. Zilkade'nin sonlarında yola çıkıldı. Bu, Peygamberimizin yaptığı tek hacdır ve bu sebeple “Veda Haccı” diye anılır; çünkü kısa süre sonra vefat etti.",
-              "Peygamberimiz hac ibadetlerinin her adımını sahabeye bizzat uygulayarak öğretti ve “Hac menâsikinizi benden alın” buyurdu (Müslim). Arefe günü Arafat'ta, Urane vadisinde bir hutbe verdi. Bu hutbe Cabir b. Abdullah'ın uzun rivayetinde (Müslim) ve diğer kaynaklarda ayrıntılı geçer. Sesi arka saflara ulaşsın diye bazı sahabeler cümleleri tekrar ederek duyurdu.",
-              "Hutbede şu temel ilkeler yer aldı: “Kanlarınız ve mallarınız, bu günün, bu ayın ve bu şehrin haramlığı gibi birbirinize haramdır.” Câhiliye döneminin kan davaları ve faizi kaldırıldı. Kadınlar hakkında Allah'tan korkulması, onlara iyi davranılması vasiyet edildi. Peygamberimiz, “Size, sarıldığınız müddetçe asla sapmayacağınız bir şey bırakıyorum: Allah'ın Kitabı” dedi (Müslim). Ayrıca, bir Arap'ın Arap olmayana, bir beyazın siyaha üstünlüğü olmadığını, üstünlüğün ancak takvâ ile olduğunu bildirdi (Ahmed b. Hanbel).",
-              "Hutbenin sonunda kalabalığa, “Tebliğ ettim mi?” diye sordu. Herkes “Evet” dedi. Peygamberimiz parmağını göğe kaldırıp, “Allah'ım, şahit ol” buyurdu. Aynı gün Arafat'ta Mâide suresinin şu ayeti indi: “Bugün sizin için dininizi kemale erdirdim, size olan nimetimi tamamladım ve size din olarak İslam'ı seçtim” (Mâide, 3).",
-              "Peygamberimiz Müzdelife'ye geçti, sonra Mine'de şeytan taşlamayı yaptı, kurbanlarını kesti ve tıraş oldu. Hac menasiki tamamlanınca Mekke'ye gidip tavaf yaptı. Kurban olarak yaklaşık altmış üç deve kestiği, kalanını Hz. Ali'nin kestiği rivayet edilir. Sonra Medine'ye döndü.",
-              "Veda Hutbesi, sadece o günün insanlarına değil, bütün insanlığa insan hakları, adalet, eşitlik ve kardeşlik üzerine bırakılmış evrensel bir vasiyettir.",
-          ],
-          "ders": "İnsanlar arasındaki gerçek üstünlük soy ve servette değil, takvâda ve güzel ahlâktadır."},
-         {"baslik": "Son Günler ve Vefat", "tarih": "Hicret'in 11. yılı (yaklaşık Haziran 632)",
-          "metin": [
-              "Veda Haccı'ndan sonra Peygamberimiz (s.a.v.) Medine'de, Bizans sınırına gönderilecek ordunun hazırlıklarıyla ilgilendi. Komutan olarak genç Üsâme b. Zeyd'i seçti; babası Zeyd, Mûte'de şehit olmuştu. Bu sıralarda Uhud şehitlerinin kabrini ziyaret etti, onlara dua etti. Mescidde yaptığı konuşmada, Allah'ın bir kulunu dünya ile kendi katındakiler arasında serbest bıraktığını, o kulun Allah katındakini seçtiğini söyledi. Bunu yalnızca Hz. Ebû Bekir anlayıp ağladı (Buhârî).",
-              "Safer ayının sonlarına doğru Peygamberimizin baş ağrısı ve ateşle başlayan hastalığı ağırlaştı. Eşlerinden izin alarak Hz. Âişe'nin odasına yerleşti. Hasta olmasına rağmen bir süre namazı kıldırmaya devam etti. Artık mescide çıkamayacak hale geldiğinde, “Ebû Bekir'e söyleyin, insanlara namaz kıldırsın” buyurdu (Buhârî, Müslim). Hz. Âişe, babasının yumuşak kalpli olduğunu, ağlamaktan okuyamayacağını söyleyerek itiraz ettiyse de Peygamberimiz emrini tekrarladı.",
-              "Vefatından birkaç gün önce Peygamberimiz sahabeyi uyardı; Yahudi ve Hristiyanların peygamberlerinin kabirlerini mescit edindiğini hatırlatıp bunun yapılmamasını istedi (Buhârî). Ayrıca “Namaz, namaz ve elinizin altındakiler (köle, hizmetçi ve zayıflar)” diye vasiyet etti. Pazartesi sabahı, hafiflediği bir anda perdeyi kaldırıp, Hz. Ebû Bekir'in imamlığıyla namaz kılan sahabeye bakıp gülümsedi. Sahabe sevinçten namazı bozacak oldu; Peygamberimiz işaretle namazlarına devam etmelerini söyledi (Buhârî).",
-              "O gün öğleye doğru, başı Hz. Âişe'nin göğsünde, Rabbine kavuştu. Rivayetlere göre son sözlerinden biri “Er-Rafîku'l-A'lâ” (en yüce dost) idi (Buhârî, Müslim). Bu, Hicret'in 11. yılı Rebîülevvel ayında, Pazartesi günüydü; yaklaşık altmış üç yaşındaydı. Haber Medine'ye yayılınca büyük bir sarsıntı oldu. Hz. Ömer kılıcını çekip Peygamber'in ölmediğini söyleyerek halkı uyarmaya çalıştı.",
-              "Hz. Ebû Bekir gelip Peygamberimizin yanına girdi, alnından öptü ve çıkıp halka şu hitabı yaptı: “Kim Muhammed'e tapıyorsa bilsin ki Muhammed ölmüştür; kim Allah'a tapıyorsa bilsin ki Allah diridir, ölmez.” Sonra Âl-i İmrân suresinin 144. ayetini okudu: Muhammed ancak bir peygamberdir; ondan önce de peygamberler gelip geçmiştir (Buhârî). Hz. Ömer bu ayeti duyunca ayakları üstünde duramadı.",
-              "Peygamberimiz, vefat ettiği odada, Hz. Âişe'nin evinde defnedildi. Ailesinden ve sahabeden bir grup onu yıkadı, üç beyaz kefene sardı. Cenaze namazını sahabe gruplar halinde kıldı. Geride dünyalık olarak neredeyse hiçbir şey bırakmamıştı; zırhı bile bir Yahudi'ye rehindi (Buhârî).",
-          ],
-          "ders": "Peygamberimiz ümmetine Kur'an ve güzel örneklik bırakarak göçtü; asıl miras da budur."},
-         {"baslik": "Peygamberimizin Ahlâkı ve Mirası", "tarih": "Ahlâkı, ümmete bıraktıkları",
-          "metin": [
-              "Kur'an, Peygamberimiz (s.a.v.) hakkında, “Sen elbette büyük bir ahlâk üzerindesin” buyurur (Kalem, 4). Yine Kur'an, Allah'ın Resulü'nde sizin için güzel bir örnek vardır diye bildirir (Ahzâb, 21). Hz. Âişe'ye Peygamberimizin ahlâkı sorulduğunda, “Onun ahlâkı Kur'an idi” cevabını vermiştir (Müslim). Peygamberimiz de, “Ben güzel ahlâkı tamamlamak için gönderildim” buyurmuştur (Muvatta, Ahmed b. Hanbel).",
-              "Hz. Enes, on yıl boyunca Peygamberimize hizmet etti ve bu sürede kendisine hiç “of” demediğini, “niçin yaptın?” veya “neden yapmadın?” diye çıkışmadığını anlatır (Buhârî, Müslim). Hz. Âişe, Peygamberimizin kendisine yapılan bir kötülükten dolayı hiçbir zaman şahsi intikam almadığını, ancak Allah'ın yasaklarının çiğnenmesi halinde hesap sorduğunu aktarır (Buhârî, Müslim).",
-              "Peygamberimiz çok cömertti. İbn Abbas'ın anlattığına göre, en cömert insandı ve Ramazan'da Cebrail ile buluştuğu zaman esen rüzgâr gibi cömert olurdu (Buhârî). “Yarım hurma ile de olsa cehennemden korunun” buyurur, kendisi ise yoksul bir hayat yaşardı. Çocuklara selam verir, onlarla şakalaşır, torunlarını omzunda taşırdı. Hayvanlara merhamet etmeyi emrederdi; “Yeryüzündekilere merhamet edin ki gökteki size merhamet etsin” buyurmuştur (Ebû Dâvûd, Tirmizî).",
-              "Komşu hakkına büyük önem verdi; “Komşusu aç iken tok yatan bizden değildir” hadisi bu yaklaşımı anlatır (Ahmed b. Hanbel, Taberânî). Doğruluğu ile Mekke'de daha peygamberlikten önce “el-Emîn” (güvenilir) diye anıldı. Kendi elbisesini yamar, koyununu sağar, mescidin inşasında sahabeyle birlikte taş taşırdı. Mütevazı bir kişiydi; “Beni, Hristiyanların Meryem oğlu İsa'yı aştıkları gibi övmeyin; ben ancak kuluyum, bana Allah'ın kulu ve Resulü deyin” buyurmuştur (Buhârî).",
-              "Peygamberimizin asıl mirası, Allah'ın Kitabı Kur'an ve onun hayatından oluşan sünnettir. Bir hadisinde, “Size iki şey bırakıyorum, bunlara sarıldığınız sürece sapmazsınız: Allah'ın Kitabı ve Peygamberi'nin sünneti” buyurmuştur (Muvatta). Kur'an ise onu “âlemlere rahmet” olarak tanıtır (Enbiyâ, 107).",
-              "Bugün de milyonlarca insan, onun gösterdiği adalet, merhamet, doğruluk ve kardeşlik yolunu kendi hayatında yaşatmaya çalışır.",
-          ],
-          "ders": "Peygamberimizi sevmek, onun güzel ahlâkını hayatımıza taşımakla gerçek olur."},
-     ]},
+ {
+  "id": "mekke",
+  "ad": "Mekke Hayatı",
+  "emoji": "🕋",
+  "alt": "Doğumdan hicrete (571-622)",
+  "tanitim": "Peygamberimizin (s.a.v.) doğumundan Medine'ye hicretine kadar geçen Mekke dönemi: çocukluk, gençlik, ilk vahiy, davet ve sabır yılları.",
+  "sayfalar": [
+   {
+    "baslik": "Arabistan Yarımadası: Vahyin Coğrafyası",
+    "tarih": "Peygamberlik öncesi Arabistan",
+    "metin": [
+     "Arabistan Yarımadası; doğuda Basra Körfezi, batıda Kızıldeniz, güneyde Hint Okyanusu, kuzeyde Şam ve Irak çöllerine uzanan geniş bir coğrafyadır. Ülkenin büyük bölümü çöl ve kurak bozkırdan oluşur. Yağmur az, su kıt olduğundan hayat vahaların ve kuyuların çevresinde şekillenmiştir. Bu sert iklim, insanları göçebe hayata, yani bedevîliğe yöneltmiş; develer ve hurma ise yaşamın temel dayanağı olmuştur.",
+     "Yarımada üç büyük medeniyet alanının, Bizans, Sasanî İranı ve Habeşistan’ın arasında yer alıyordu. Güneyde Yemen’de bir zamanlar Sebe ve Himyerî devletleri gelişmiş, Me’rib Barajı gibi eserler bırakmıştı. Kuzeyde ise Gassânîler Bizans’ın, Hîre’deki Lahmîler İran’ın nüfuz alanında kalıyordu. Buna karşılık Hicaz’ın iç kesimi bu büyük devletlerin doğrudan hâkimiyetine girmemişti. Çölün zorlukları, istilacılar için caydırıcı bir engeldi.",
+     "Hicaz’daki Mekke ise Yemen ile Şam arasındaki ticaret yolunun üzerinde yer alıyordu. Kışın Yemen’e, yazın Şam’a çıkan kervanlar, Kur’ân’ın Kureyş Sûresi’nde andığı iki mevsimlik yolculuğun gerçeğini yansıtır. Bu yollar yalnızca mal değil, fikir, şiir ve haber de taşıyordu. Arap dilinin ve şiirinin zirveye ulaşması, çölün sadeliği ile kabile hayatının belleği korumaya dayalı yapısının sonucuydu."
+    ],
+    "ders": "Allah, son vahyin duyurulacağı yeri ve toplumu bir hikmetle hazırlamıştır; coğrafya da tarihin sessiz bir öğretmenidir."
+   },
+   {
+    "baslik": "İbrâhim, İsmâil ve Kâbe’nin Bina Edilmesi",
+    "tarih": "Mekke’nin en eski dönemi",
+    "metin": [
+     "İslâmî kaynaklara göre Hz. İbrâhim, Allah’ın emriyle eşi Hâcer’i ve oğlu İsmâil’i, ekin bitmeyen Mekke vadisine bıraktı. Bırakırken yaptığı duâ Kur’ân’da zikredilir: Rabbim, ben neslimden bir kısmını Beytullah’ın yanındaki ekilmez bir vadiye yerleştirdim. Hâcer’in Safâ ile Merve arasında su arayışı ve İsmâil’in ayağının dibinden Zemzem’in fışkırması, Buhârî’de geçen meşhur rivayetlerdendir.",
+     "Su bulununca bölgeye yerleşmek isteyen Cürhüm kabilesi Hâcer’in izniyle vadide konakladı. İsmâil bu kabileden evlendi ve Arapçayı onlardan öğrendiği rivayet edilir. Daha sonra İbrâhim, oğluyla birlikte Kâbe’nin temellerini yükseltti. Kur’ân, bu inşayı Ey Rabbimiz, bizden kabul buyur diye yalvaran iki kulun samimiyetiyle anlatır. Hacerülesved’in de bu bina ile birlikte anıldığı bilinir.",
+     "Kâbe, tevhid inancının merkezi olarak kuruldu; ancak zamanla Arap yarımadasında putperestlik yayıldı. Yine de İbrâhim’den kalma hac, tavaf ve kurban gibi bazı âdetler bozulmuş biçimde de olsa sürdü. Peygamberimiz, nesep olarak İsmâil’in soyundan geldiği için; geçmişte yeniden kurulacak bir tevhid mirasının varisi sayılır. Kur’ân’da İbrâhim’in duasında istenen, aralarından bir peygamber gönderilmesi, bu bakımdan dikkate değerdir."
+    ],
+    "ders": "Mekke’nin kaderi bir tevhid duasıyla başlar; peygamberlik, bir anda değil, uzun bir hazırlığın sonunda gelir."
+   },
+   {
+    "baslik": "Cürhüm, Huzâa ve Kusayy’ın Mekke’si",
+    "tarih": "Kâbe’nin idaresi el değiştirirken",
+    "metin": [
+     "İsmâil’den sonra Kâbe’nin hizmeti bir süre onun çocuklarına, ardından Cürhümlülere geçti. Zamanla Cürhümlüler şımardı, Harem’in hürmetini çiğneyip Kâbe’ye ait mallara el uzattı. Rivayete göre sonunda Huzâa kabilesi onları Mekke’den çıkardı. Cürhümlülerin Zemzem kuyusunu kapatıp gizledikleri de anlatılır. Böylece Mekke’nin yönetimi Huzâa’nın eline geçti ve bu dönemde putperestliğin yayıldığı belirtilir.",
+     "Huzâa idaresinin ardından Kureyş’in büyük atası Kusayy b. Kilâb ön plana çıktı. Kusayy, Huzâa ile yaptığı mücadele sonunda Mekke’nin yönetimini ele aldı ve dağınık hâlde yaşayan Kureyş’i Kâbe çevresinde toplayarak şehre yerleştirdi. Kaynaklar onun Dârü’n-Nedve’yi kurduğunu bildirir. Burası danışma meclisi olarak kullanılıyor; evlilikler, savaş kararları, kervan hazırlıkları orada görüşülüyordu.",
+     "Kusayy ayrıca Kâbe’nin bekçiliği (hicâbe), sancak (livâ), hacılara su dağıtma (sikâye) ve yemek verme (rifâde) gibi görevleri üstlendi. Bu görevler ilerleyen yıllarda oğulları arasında paylaşıldı ve Hâşimoğulları ile Abdüddâroğulları arasındaki rekabetin kaynağı oldu. Kısacası Peygamberimiz doğduğunda Mekke, dinî ve ticarî önemi olan, kurumları oturmuş bir şehir hâline gelmişti."
+    ],
+    "ders": "Bir toplum, kurumlarını korudukça ayakta kalır; haksızlık ve şımarıklık ise en köklü emaneti bile elden aldırır."
+   },
+   {
+    "baslik": "Nesep: Adnân’dan Abdülmuttalib’e",
+    "tarih": "Soy ağacı ve Hâşimoğulları",
+    "metin": [
+     "Peygamberimizin soyu, İbn Hişâm ve İbn Sa’d gibi kaynaklarda Muhammed b. Abdillâh b. Abdilmuttalib b. Hâşim b. Abdimenâf şeklinde kayda geçmiştir. Abdimenâf’ın üstünde Kusayy, Kilâb, Mürre, Ka’b ve Lüeyy gelir; zincir Kureyş’in atası Fihr b. Mâlik’e, oradan da Adnân’a ulaşır. Adnân’dan İsmâil’e kadar olan halkaların isimleri ve sayısı konusunda ise alimler ihtilaf etmiş, ihtiyatlı davranmıştır.",
+     "Hâşim, Kureyş’in ticaretini düzenleyen ve kıtlık yılında Mekkelilere yemek ikram eden cömert bir kişi olarak anılır. Ekmeği ufalayıp çorbaya doğradığı için Hâşim, yani ufalayan lakabını aldığı rivayet edilir. Şam yolculuğundan dönerken Medine’de Neccâroğullarından Selmâ ile evlendi; oğlu Şeybe orada dünyaya geldi ve sonradan Abdülmuttalib adıyla tanındı. Hâşim’in bu seyahatte vefat ettiği kaydedilir.",
+     "Peygamberimiz, nesebinin saflığını ve şerefini şu hadisle belirtmiştir: Allah, İsmâil’in çocuklarından Kinâne’yi, Kinâne’den Kureyş’i, Kureyş’ten Hâşim’i, Hâşim’den de beni seçti (Müslim). Anne tarafından ise Zühre oğullarından Âmine bint Vehb’e dayanır. Böylece O, Mekke’nin hem en itibarlı koluna hem de Medine’deki Neccâroğullarıyla akrabalık bağına sahipti; bu bağ, ilerideki hicretin sosyal zemini açısından da anlamlıdır."
+    ],
+    "ders": "İslâm’da asıl üstünlük takvâdadır; ama Allah’ın seçtiği şahsiyetin yetiştiği temiz bir aile ortamı da ilâhî tedbirin bir parçasıdır."
+   },
+   {
+    "baslik": "Cahiliye Toplumu: İnanç, Âdet ve Kabile Hayatı",
+    "tarih": "VI. yüzyıl Arap toplumu",
+    "metin": [
+     "İslâm öncesi Arap toplumu, bilgisizlikten çok, hak ve adalet ölçülerini kaybetmiş bir hâli ifade etmek üzere cahiliye diye anılır. Toplum kabile esasına dayanıyordu; kişinin güvencesi ailesi ve kabilesiydi. Kan davaları yıllarca sürebilir, bir kabilenin hakkı için ötekilerle savaşılabilirdi. Şiir, kabile gururunun ve hafızasının en güçlü aracıydı; Ukâz gibi panayırlarda şairler yarışırdı.",
+     "Dinî hayatta tevhid inancı bozulmuş, Kâbe çevresinde putlar çoğalmıştı. Lât, Uzzâ ve Menât gibi putlar ile Hübel’e saygı gösteriliyordu. Yine de Arapların Allah’ı yaratıcı olarak tanıdığı, Kur’ân’ın birçok âyetinde anlatılır. Hac ve umre ibadeti çıplak tavaf gibi uygulamalarla bozulmuştu. Yarımadada Yahudi ve Hristiyan topluluklar da vardı; Yesrib’de Yahudiler, Necrân’da Hristiyanlar öne çıkıyordu.",
+     "Toplumsal hayatta kadınların durumu bölgeye ve kabileye göre değişiyordu; kız çocuklarının diri diri gömülmesi gibi acımasız uygulamaların bazı kabilelerde görüldüğü Kur’ân’da açıkça kınanır. Faiz, kumar, içki ve zorbalık yaygındı. Bununla birlikte cömertlik, misafirperverlik, sözünde durma ve cesaret gibi erdemler de Araplar nezdinde yüksek değer taşıyordu. Peygamberimiz, bu iyi huyları geliştirmek üzere gönderilmiştir."
+    ],
+    "ders": "Her toplumda hem düzeltilmesi gereken kusurlar hem de korunacak güzellikler bulunur; hikmet, ikisini ayırt edebilmektir."
+   },
+   {
+    "baslik": "Abdülmuttalib ve Zemzem’in Yeniden Bulunması",
+    "tarih": "Peygamberimizin dedesi, Mekke’nin ileri geleni",
+    "metin": [
+     "Abdülmuttalib, Hâşim’in oğlu Şeybe’dir. Babasının vefatından sonra Medine’de annesinin yanında büyüdü, amcası Muttalib onu Mekke’ye getirdi. Mekke’ye ilk girişte kendisi yabancı bir köle sanıldığından Abdülmuttalib, yani Muttalib’in kölesi diye anıldığı rivayet edilir. Sonradan Kureyş’in lideri oldu; hacılara su ve yemek hizmetini üstlendi. Cömertliği, vakarı ve sözünün dinlenmesiyle tanınırdı.",
+     "Rivayete göre Abdülmuttalib rüyasında defalarca Zemzem’i kazması emredildi; Cürhümlülerin gizlediği kuyunun yerini rüyasında işaret edilen noktada kazmaya başladı. Oğlu Hâris yardımcısıydı. Kazı sonunda kuyunun ağzı göründüğünde Abdülmuttalib sevinçle tekbir getirdi. Kuyuda bazı kıymetli eşyaların bulunduğu da anlatılır. Kureyş, kuyuda hak iddia etti; ancak sonunda Zemzem’in hizmeti Abdülmuttalib’de kaldı.",
+     "Bu olay onun itibarını çok artırdı. Kazı sırasında yalnız bir oğlunun olması, ona sıkıntı vermişti; bu yüzden Allah kendisine on oğul nasip ederse birini Kâbe’de kurban edeceğine dair bir adakta bulundu. Bu adak, ilerleyen yıllarda Peygamberimizin babası Abdullah’ın hayatını doğrudan etkileyecek bir olay zincirinin başlangıcı oldu."
+    ],
+    "ders": "Verilen sözün ağırlığı hayat boyu sürer; adak ve ahit, ihtiyatsızca verilirse sonradan insanı büyük imtihana sokabilir."
+   },
+   {
+    "baslik": "Abdullah’ın Kurtuluşu ve Âmine ile Evlilik",
+    "tarih": "Fil yılından yaklaşık bir yıl öncesi",
+    "metin": [
+     "Abdülmuttalib’in on oğlu oldu ve adağını yerine getirmek için kura çekti; kura Abdullah’a çıktı. Abdullah, oğulları içinde en sevileniydi. Kureyşliler ve Abdullah’ın dayıları buna karşı çıktı; bir kâhin ya da bilge kadının önerisiyle kurbanın diyeti olan develerle Abdullah’ın arasında kura çekildi. Develer on’ar artırıldı ve yüz deveye ulaşınca kura devede kaldı. Böylece Abdullah kurtuldu, yüz deve kurban edildi. Bu rivayet İbn İshak’ta yer alır.",
+     "Bunun ardından Abdülmuttalib oğlu Abdullah’ı, Zühre oğullarının ileri gelenlerinden Vehb b. Abdimenâf’ın kızı Âmine ile evlendirmek üzere harekete geçti. Âmine, soyca ve ahlâkça Kureyş’in itibarlı hanımlarındandı. Aynı günlerde Abdülmuttalib de Vehb’in amcasının kızı Hâle ile evlendi; Hz. Hamza bu evlilikten doğdu. Böylece Peygamberimizle Hamza hem amca-yeğen hem de akraba çocukları olarak yetişti.",
+     "Evlilikten sonra Abdullah, Âmine’nin yanında birkaç gün kaldı. Sonra ticaret için Şam’a gitti. Dönüşte Medine’de hastalanıp vefat edeceği, Âmine’nin ise hamile kalacağı kaydedilir. Abdullah’ın genç yaşta ve kimsesiz bir yolculukta vefatı, doğacak çocuğun yetim olarak dünyaya gelmesi anlamına geliyordu. Bu, Peygamberimizin hayatındaki ilk yetimlik imtihanıydı."
+    ],
+    "ders": "Allah’ın takdiri çoğu zaman insanın planlarının ötesindedir; yüz deve ile kurtulan can, büyük bir emanetin babası olacaktı."
+   },
+   {
+    "baslik": "Ebrehe ve Fil Olayı",
+    "tarih": "Yaklaşık 570 civarı, Fil yılı",
+    "metin": [
+     "Habeşistan’ın Yemen valisi Ebrehe, San’a’da büyük bir kilise yaptırıp Arapların hac için Kâbe yerine oraya yönelmesini istedi. Arapların buna rağbet etmemesi üzerine Kâbe’yi yıkmaya karar verdi. Bu amaçla büyük bir orduyla, içinde fillerin de bulunduğu bir sefere çıktı. Yolda Yemenli ve Arap bazı grupların kendisine karşı koymak istediği, fakat dağıtıldığı anlatılır. Ordu, Mekke yakınlarında Mugammes’e kadar ulaştı.",
+     "Ebrehe’nin adamları Abdülmuttalib’in develerine el koydu. Abdülmuttalib develerini istemek için Ebrehe’ye gitti. Ebrehe onun Kâbe’yi değil de develerini sormasına şaşırınca şu meşhur cevabı aldığı rivayet edilir: Develerin sahibi benim; Beyt’in de bir sahibi var, onu o korur. Mekkeliler şehri boşaltıp dağlara çekildi. Ebrehe’nin ordusu ilerlerken fil, Mekke’ye doğru yürümeyi reddetti.",
+     "Fîl Sûresi, bu orduya Allah’ın sürü sürü kuşlar gönderdiğini; kuşların yanmış balçıktan taşlar attığını ve ordunun yenmiş ekin yaprağı gibi olduğunu bildirir. Ordu dağıldı ve Ebrehe de çok geçmeden öldü. Olay Araplar arasında o kadar derin bir iz bıraktı ki yıl, Fil yılı olarak anılmaya başlandı ve takvim başlangıcı sayıldı. Peygamberimiz bu mucizevî olaydan kısa süre sonra dünyaya gelmiştir."
+    ],
+    "ders": "Allah, evini ve bu evin hâmisini korur; zalimin gücü ne kadar büyük olursa olsun, ilâhî iradenin karşısında sonuçsuzdur."
+   },
+   {
+    "baslik": "Babasız Bir Bekleyiş: Âmine’nin Hamileliği",
+    "tarih": "Fil yılı öncesi ve sırası",
+    "metin": [
+     "Abdullah’ın Medine’de vefatı kaynaklarda genellikle yirmi beş yaşlarında, Âmine’nin hamileliği sırasında olduğu şeklinde anlatılır; İbn Sa’d, vefatı Peygamberimizin doğumundan önce kaydeden rivayetleri öne çıkarır. Bazı rivayetler ise doğumdan kısa süre sonrasına işaret eder; âlimler çoğunlukla doğumdan önceyi tercih etmiştir. Abdullah, Medine’de Neccâroğulları’nın yanında, dayılarının evinde defnedildi.",
+     "Âmine’nin hamilelik sürecine dair kaynaklarda bazı olağanüstü rivayetler bulunur. Bunlardan biri, Âmine’ye hamileliğinde doğacak çocuğa Muhammed adının verilmesinin bildirildiği, ayrıca çocuğun doğumunda bir nur çıktığı ve bu nurun Şam saraylarını aydınlattığına dair anlatılardır. Bu rivayetlerin bir kısmı İbn İshak ve sonraki eserlerde geçer; ancak sağlamlık dereceleri konusunda âlimler farklı görüşler belirtmiştir.",
+     "Kesin olan şudur: Âmine, kocasını kaybetmiş genç bir kadın olarak çocuğunu bekliyordu. Mekke’de Abdülmuttalib, gelini ve doğacak torununun koruyucusuydu. Yetim bir çocuğun doğumu, Arap toplumunda ekonomik ve sosyal bakımdan zayıflık demekti; ama yine de bu çocuğa ilâhî bir hazırlık eşlik ediyordu. Kur’ân, sonradan Peygamberimize seni yetim bulup barındırmadı mı? diye hatırlatacaktır (Duhâ, 6)."
+    ],
+    "ders": "Yetimlik bir eksiklik değil, Allah’ın özel terbiyesinin başlangıcı olabilir; himaye ve şefkat bu yüzden büyük bir değer taşır."
+   },
+   {
+    "baslik": "Doğum: Fil Yılı, Rebîülevvel’in Pazartesisi",
+    "tarih": "Yaklaşık 570-571, Rebîülevvel ayı",
+    "metin": [
+     "Peygamberimiz, Fil yılında, Rebîülevvel ayında bir pazartesi günü Mekke’de doğdu. Müslim’de, pazartesi günü oruç tutmasının sebebi sorulduğunda Bu, benim doğduğum ve bana peygamberlik verildiği gündür buyurduğu bildirilir. Doğumun ayın hangi günü olduğu konusunda ise rivayetler farklıdır; en çok anılan tarih 12 Rebîülevvel’dir. Bazı âlimler ise ayın ikisi, sekizi veya onunu tercih etmiştir. Milâdî karşılığı genellikle 570 veya 571 olarak verilir.",
+     "Doğduğunda Âmine, haberi dedesi Abdülmuttalib’e iletti. Abdülmuttalib sevinçle çocuğu Kâbe’ye götürdü, Allah’a şükretti ve dua etti. Çocuğa Muhammed adını verdi; bu isim Araplar arasında o zamana dek pek yaygın değildi. Kureyşliler bu ismi merak edince, Abdülmuttalib’in Göklerde ve yerde övülsün diye bu adı koyduğunu söylediği rivayet edilir. Âmine ise rivayete göre rüyasında kendisine bu ismin verilmesi bildirilmişti.",
+     "Doğumla ilgili bazı olağanüstü anlatılar da vardır; Kisrâ’nın sarayından bazı kubbelerin çatlaması, Sâve Gölü’nün kuruması ve Fâris ateşinin sönmesi bunlar arasında sayılır. Bu rivayetlerin sağlamlığı konusunda hadis âlimleri ihtiyatlı davranmıştır. Biz, asıl hakikatin hayatının sonraki yıllarında ortaya çıkan örnek ahlâk ve vahiy olduğunu bilir, bu rivayetleri kaynak değerleri ölçüsünde anarız."
+    ],
+    "ders": "Doğum günü bir kutlama gösterisinden önce, Allah’ın insanlığa bir rahmet armağan etmesinin şükürle anılmasını gerektirir."
+   },
+   {
+    "baslik": "Süveybe’nin Sütü ve Muhammed İsminin Anlamı",
+    "tarih": "Doğumu izleyen ilk günler",
+    "metin": [
+     "Doğumdan sonra Peygamberimizi ilk emziren kişinin, amcası Ebû Leheb’in cariyesi Süveybe olduğu Buhârî’de bildirilir. Süveybe aynı süre içinde amcası Hz. Hamza’yı ve Ebû Seleme’yi de emzirmişti. Bu yüzden onlarla süt kardeşliği bağı doğdu. Peygamberimiz sonraları Süveybe’ye ve onun akrabalarına vefa gösterdi; Hatice ile evliliğinden sonra da ona ikramda bulunduğu kaydedilir.",
+     "Bu sırada Mekke’de önemli bir âdet vardı. Şehir eşrafı, çocuklarını sağlıklı ve fasih Arapça konuşan bedevîlerin yanına süt anne yanına vermeyi tercih ederdi. Çünkü Mekke’nin havası bazı hastalıklara yol açabiliyor, çöl ise bedeni güçlü ve dili temiz yetiştiriyordu. Süt anneler kabilelerinden her yıl belirli aylarda Mekke’ye gelir, çocuk bulmaya çalışırdı.",
+     "Peygamberimizin ismi olan Muhammed, ‘çok övülen’ anlamına gelir. Başka bir ismi olan Ahmed ise ‘Allah’ı en çok öven’ ya da ‘en çok övülen’ gibi manalar taşır; Kur’ân’da Ahmed adı Saff Sûresi’nde, Muhammed adı ise birkaç yerde geçer. Hadislerde ayrıca Hâşir, Mâhî, Âkıb gibi isimleri de bulunduğu bildirilir (Buhârî, Müslim). Bu isimler hem öncekilere hem sonrakilere dönük özelliklerini belirtir."
+    ],
+    "ders": "Sütün hakkı, emeğin hakkıdır; bir ihsanı gören kişi, ömür boyu kadirbilirliği terk etmemelidir."
+   },
+   {
+    "baslik": "Halîme ve Benî Sa’d Yurdunda Süt Annelik",
+    "tarih": "Doğumdan yaklaşık beş-altı yaşına kadar",
+    "metin": [
+     "Benî Sa’d kabilesinden süt analık arayan kadınlar Mekke’ye geldi. Aralarında Halîme bint Ebî Zueyb de vardı. Rivayete göre kıtlık yaşanıyordu ve Halîme’nin merkebi zayıftı; devesi de süt vermiyordu. Diğer kadınlar yetim olduğu için Muhammed’i almak istemedi, çünkü ödülü babadan beklerlerdi. Halîme ise boş dönmemek için bu çocuğu aldı. İbn İshak’ın aktardığına göre eve döndüklerinde süt ve bereket arttı.",
+     "Peygamberimiz yaklaşık iki yıl Halîme’nin yanında emzirildi. Sonra Âmine’ye getirildi, ancak Mekke’de salgın korkusu bulunduğundan Halîme’nin ısrarı üzerine tekrar çöle götürüldüğü anlatılır. Çölde Halîme’nin oğlu Abdullah, kızı Şeymâ ve diğer çocuklarla birlikte büyüdü; Şeymâ’nın sonradan onu kucaklayıp taşıdığına dair rivayetler vardır. Benî Sa’d’ın dili fasihti; Peygamberimiz bu çevrede Arapçanın en saf hâlini edindi.",
+     "Peygamberimiz sonraki hayatında Benî Sa’d’ı ve Halîme’yi unutmadı. Rivayete göre Hatice ile evlendikten sonra Halîme geldiğinde ona koyun ve bir deve hediye etti. Huneyn’de Hevâzin esirleri meselesinde de Benî Sa’d’la olan süt akrabalığı hatırlanmış, esirler serbest bırakılmıştır. Çöl hayatı, Peygamberimizin bedensel olarak sağlıklı, ruhen sade ve dilce güçlü yetişmesine katkı sağlamıştır."
+    ],
+    "ders": "Hayırlı bir komşuluk, bereketi getirir; küçük görülen yetim bir çocuğa gösterilen şefkat, hanenin rızkını da genişletir."
+   },
+   {
+    "baslik": "Şakku’s-Sadr: Göğsün Yarılması",
+    "tarih": "Çocukluk dönemi, Benî Sa’d’da",
+    "metin": [
+     "Müslim’de Enes b. Mâlik’ten gelen sahih bir rivayete göre, Peygamberimiz çocuklarla oynarken Cebrâil geldi, onu yere yatırdı, göğsünü yardı, kalbini çıkardı ve içinden bir pıhtı alarak Bu, senden şeytanın payıdır dedi. Sonra kalbi altın bir leğende Zemzem suyuyla yıkadı, yerine koydu. Çocuklar korkuyla Halîme’ye koşup Muhammed öldürüldü dedi; yetişenler Peygamberimizin rengi solmuş hâlde olduğunu gördüler.",
+     "Enes, sonradan bu dikişin izlerinin Peygamberimizin göğsünde görüldüğünü söyler. Bu olay, İbn İshak ve İbn Sa’d’ın eserlerinde de zikredilir. Halîme’nin bu hadiseden sonra çocuğa bir şey olacağı endişesiyle onu Âmine’ye geri getirdiği rivayeti yaygındır. Bu hadise, hayatının sonraki bölümlerinde Mirâc gecesindeki benzer bir olayla da ilişkilendirilir.",
+     "Alimler bu olayı Allah’ın peygamberini ilerideki ağır görevlere hazırlaması olarak yorumlar. Kalpteki pıhtının ayrılması, onun şeytanın vesvesesinden korunmuş olmasını, yani ismet sıfatının bir yönünü gösterir. Hâdisenin bir mucize olduğu ve akıl yürütmeyle çözümlenemeyecek bir konuda iman gerektirdiği kabul edilir. Bu olayda beden sağlığını aşan, manevî bir arınma ve hazırlık dikkat çeker."
+    ],
+    "ders": "Allah’ın seçtiği kulu, ilmî ve ahlâkî olarak çok erken yaşlardan itibaren görevine hazırlar; asıl arınma kalbin arınmasıdır."
+   },
+   {
+    "baslik": "Âmine ile Medine Yolculuğu ve Ebvâ’da Vefat",
+    "tarih": "Yaklaşık 6 yaşında",
+    "metin": [
+     "Peygamberimiz Mekke’ye döndükten sonra annesi Âmine ile birlikte yaşadı. Âmine, kocasının kabrini ve Medine’deki Neccâroğulları akrabalarını ziyaret etmek istedi. Yanına oğlunu, bakıcı Ümmü Eymen’i (Berekeh) ve Abdülmuttalib’in desteğini alarak yola çıktı. Medine’de yaklaşık bir ay kaldılar. Peygamberimiz bu ziyaretteki bazı hatıraları, örneğin Neccâroğullarının havuzunda yüzmeyi, sonraki yıllarda anlatmıştır.",
+     "Dönüş yolunda Âmine hastalandı ve Mekke ile Medine arasındaki Ebvâ’da vefat etti. İbn Sa’d ve İbn İshak bunu aktarır. Ümmü Eymen, altı yaşındaki yetimi alarak Mekke’ye getirdi. Böylece Peygamberimiz hem babasını hem de annesini küçük yaşta kaybetmiş oldu. Hicretten sonraki yıllarda, Hudeybiye dönüşü Ebvâ’dan geçerken annesinin kabrini ziyaret ettiği, ağladığı ve çevresindekileri de ağlattığı Müslim’de yer alır.",
+     "Ümmü Eymen, sonraki yıllarda da Peygamberimize bakmaya devam etti; o, bu hanıma annem derdi ve ‘benim ev halkımdan geriye kalan’ olarak anardı. Bu yaşta yaşadığı yetimlik, onun kimsesizlere, yetimlere ve dulların haline karşı derin bir duyarlılık kazanmasına zemin hazırladı. Kur’ân’da yetimi korumanın bunca vurgulanması, bu açıdan da anlamlıdır."
+    ],
+    "ders": "Annesizlik ve babasızlık, Resûlullah’ı mazlumların hâlinden anlayan bir merhamet kaynağı olarak yetiştirdi."
+   },
+   {
+    "baslik": "Abdülmuttalib’in Himayesi ve Vefatı",
+    "tarih": "Yaklaşık 6-8 yaş",
+    "metin": [
+     "Âmine’nin vefatından sonra Peygamberimizi dedesi Abdülmuttalib yanına aldı. Kaynaklar, onun torununu çok sevdiğini, Kâbe’nin gölgesinde kendisine kurulan minderde torunu için ayrıca yer bulunduğunu bildirir. Oğulları bile o minderde oturmaya cesaret edemezken, küçük Muhammed gelip oturduğunda Abdülmuttalib ‘Bırakın oğlumu, bu çocuğun büyük bir şanı olacak’ dediği rivayet edilir.",
+     "Abdülmuttalib’in hâlen ellerinde taşıdığı sorumluluk, aslında Mekke’nin sosyal ve dinî yükü idi; ancak ileri yaşına rağmen torununa karşı şefkatli davrandı. Kaynaklarda, onu bazı kâhin ve kıyafetçilerin izlerine bakarak Peygamberimizin ileride büyük bir şahsiyet olacağını söylediği de anlatılır. Bu anlatılar tarihî rivayet olarak aktarılsa da, hayatın gelişmesi, dedenin torununa özel bir ilgisini gösterir.",
+     "Abdülmuttalib, yaklaşık seksen yaşlarında, Peygamberimiz sekiz yaşına geldiğinde vefat etti. Hz. Muhammed cenazesinde ağladı ve cenazeye uzun süre eşlik etti. Dedenin ölümüyle Mekke’deki himaye görevi amcası Ebû Tâlib’e geçti. Abdülmuttalib, ölümünden önce torununu Ebû Tâlib’e emanet etti; Ebû Tâlib ise bu emaneti sonuna kadar büyük bir bağlılıkla yerine getirdi. Bu geçiş, kaderin küçük bir çocuğa verdiği bir sonraki sığınak idi."
+    ],
+    "ders": "İhtiyar bir dedenin sıcak bir kucağı, yetim bir çocuğun hayatında büyük bir boşluğu doldurabilir."
+   },
+   {
+    "baslik": "Ebû Tâlib’in Himayesinde",
+    "tarih": "8 yaşından itibaren",
+    "metin": [
+     "Ebû Tâlib, Abdullah’ın öz kardeşiydi ve Hâşimoğulları’nın ileri gelenlerindendi. Malı mülkü çok değildi, fakat kalabalık bir ailesi vardı. Buna rağmen yeğenini kendi çocuklarından önce tutar, yemekte onu beklemeden sofraya oturmazdı. Peygamberimiz, onun yanında çobanlık yaptı; Mekke’de bir süre ailenin işlerine yardım etti. Ebû Tâlib’in eşi Fâtıma bint Esed, ona annelik etti; sonradan Peygamberimiz onun vefatında çok üzüldü.",
+     "Ebû Tâlib, yeğenini bir yere giderken yanından ayırmazdı. Yolculuklarda ve toplantılarda onu beraberinde götürürdü. Bazı kaynaklarda, Mekke kuraklığa uğradığında Ebû Tâlib’in ve Kureyş’in Kâbe’de yağmur duası ettiği, yanlarında küçük Muhammed’in de bulunduğu ve duanın ardından yağmur yağdığı rivayet edilir. Ebû Tâlib sonradan yeğeninin yüzü suyu hürmetine yağmur dilediği yönünde şiirler söylemiştir.",
+     "Ebû Tâlib, Peygamberliğin ilanından sonra da yeğenini Kureyş’in baskılarına karşı korudu; ancak kendisi tevhide girmemiş, ‘atalarımın dininden ayrılmam’ diyerek ölmüştür. Bu hüzünlü durum, Kur’ân’da Sen sevdiğini hidayete erdiremezsin, fakat Allah dilediğini hidayete erdirir (Kasas, 56) âyetiyle ilişkilendirilir. Bununla birlikte onun kendi yeğenine olan vefası, tarihin en çarpıcı koruma örneklerinden biridir."
+    ],
+    "ders": "İyilik görmenin karşılığı vefadır; ama hidayet yalnızca Allah’ın elindedir, en sevilen kişiyi bile kimse zorla hidayete erdiremez."
+   },
+   {
+    "baslik": "Şam Seferi ve Rahip Bahîrâ",
+    "tarih": "Yaklaşık 12 yaş, Busrâ yakınları",
+    "metin": [
+     "Peygamberimiz on iki yaşlarında iken Ebû Tâlib, Kureyş’in bir ticaret kervanıyla Şam’a yöneldi. Küçük Muhammed, başlangıçta yola çıkmaya isteksiz olan amcasına yalvardı; Ebû Tâlib dayanamayıp onu da yanına aldı. Kervan, Şam’ın güney kesiminde Busrâ yakınlarında mola verdi. Bu yolculuk, İbn İshak ve Tirmizî gibi kaynaklarda anlatılır; Tirmizî’deki rivayetin senedi konusunda ise hadis âlimleri tartışmıştır.",
+     "Busrâ’da bir manastırda Bahîrâ adlı bir rahip yaşıyordu. Kervanları her yıl görmekle birlikte bu kez onlara yemek hazırladı. Rivayete göre Bahîrâ kervanda bir bulutun veya ağacın küçük Muhammed’i gölgelediğini görmüş, onunla konuşup bazı alametleri incelemişti. Ebû Tâlib’e, yeğeni için Bizanslılardan ve Yahudilerden endişe ederek onu geri götürmesini öğütlediği anlatılır.",
+     "Bu hâdise, bazı oryantalistlerce Peygamberimizin Hristiyanlıktan etkilendiği iddiasına dayanak yapılmaya çalışılmıştır. Oysa konuşma yalnızca kısa bir mola sırasında geçmiş, çocuk yaştaki biri için ilâhî bir öğreti aktarımı söz konusu bile olamaz. Bunun ötesinde vahiy, Kur’ân’ın bizzat bildirdiğine göre Allah’tan gelir. Ebû Tâlib, yolculuğu kısaltıp Mekke’ye döndü; Peygamberimiz ise daha sonra da Şam ticareti için tekrar yola çıkacaktır."
+    ],
+    "ders": "Büyük bir yolculuğun başlangıcında küçük bir uyarı bile korunmanın bir vesilesi olabilir; fakat peygamberliğin kaynağı yalnız vahiydir."
+   },
+   {
+    "baslik": "Gençlik Yılları: Çobanlık ve Ficâr Savaşı",
+    "tarih": "Yaklaşık 12-20 yaş",
+    "metin": [
+     "Peygamberimiz gençliğinde Mekke’de, ücret karşılığı Mekkelilerin koyunlarını güttü. Buhârî’de Peygamberimiz Allah hiçbir peygamber göndermemiştir ki koyun gütmemiş olsun; siz de güttünüz mü? diye sorulunca, Evet, ben de birkaç kîrât karşılığında Mekkelilerin koyunlarını güttüm buyurmuştur. Çobanlık sabrı, şefkati ve sorumluluğu öğretir; yalnızlık içinde tefekkür imkânı da verir.",
+     "Gençliğinin ilk dönemlerinde Mekke’de Ficâr Savaşı denilen bir çatışma çıktı. Kinâne ve Kureyş ile Kays Aylân arasında Haram aylarda yaşanan bu savaş, kutsal ayların hürmetini çiğnediği için Ficâr, yani fücûr savaşı diye anıldı. Peygamberimiz o sırada yaklaşık yirmi yaşındaydı; amcalarıyla birlikte savaşa katıldığı, ancak o zaman çok genç olduğu için okları toplayıp amcalarına verdiği rivayet edilir.",
+     "Bu savaşın rivayetlerde dört kez tekrarlandığı ve haksızlıktan doğan bir çatışma olarak nitelendiği görülür. Peygamberimiz sonradan bu savaşa katılmasını kendi iradesiyle bir hakkı savunmak için değil, akrabalarının yanında yer almak için yaptığını belirtmiştir. Bu çatışmanın acı sonuçları, Mekke’de adaleti sağlamaya dönük bir ittifak ihtiyacını gündeme getirmiş ve Hılfü’l-fudûl’un zeminini hazırlamıştır."
+    ],
+    "ders": "Gençlik, emek ve sorumlulukla olgunlaşır; haksız savaşların acı tecrübesi, adalet arayışının ilk tohumudur."
+   },
+   {
+    "baslik": "Hılfü’l-Fudûl: Mazlumun Yanında Bir Ahit",
+    "tarih": "Ficâr’dan sonra, yaklaşık 20 yaş",
+    "metin": [
+     "Ficâr’ın ardından Mekke’de güçsüz yabancıların hakları sık sık çiğneniyordu. Rivayete göre Zebîd’den bir tüccar Mekke’de malını Âs b. Vâil’e sattı ancak bedelini alamadı. Adam Kâbe yanında şiirle yardım istedi. Bunun üzerine Zübeyr b. Abdülmuttalib’in önerisiyle Kureyş’in bazı kolları Abdullah b. Cud’ân’ın evinde toplanıp, hakkı alınmayan herkesin hakkını alıncaya kadar yanında duracaklarına dair söz verdi.",
+     "Bu anlaşmaya Hılfü’l-fudûl, yani faziletliler antlaşması denildi. Peygamberimiz de bu toplantıda yirmi yaşlarında bulundu. Sonraları peygamber olduktan sonra şöyle buyurmuştur: Abdullah b. Cud’ân’ın evinde öyle bir ahde şahit oldum ki, bana kızıl develer verilse onu değişmem. İslâm’da böyle bir ahde çağırılsam yine katılırım (İbn Hişâm, Beyhakî rivayeti).",
+     "Bu ahit, cahiliye ortamında bile adalet duygusunun yaşadığını ve gelecekteki Peygamber’in mazlumun yanında yer almaya meyilli olduğunu gösterir. Sözleşmenin ardından Mekke’de tüccarın hakkı iade edildi. Peygamberimiz sonraki hayatında da ‘hilf’ yani ittifak anlayışına değer verdi; ancak cahiliyedeki kabilecilik esaslı ittifakların İslâm’da yeri olmadığını, asıl dayanışmanın din kardeşliği ve adalet üzerine kurulduğunu belirtmiştir."
+    ],
+    "ders": "Adalet, çağdan ve inançtan bağımsız bir erdemdir; mazlumun yanında durmak, peygamberlik öncesinden beri O’nun karakteriydi."
+   },
+   {
+    "baslik": "el-Emîn: Güvenilir Genç",
+    "tarih": "Gençlik ve ilk yetişkinlik yılları",
+    "metin": [
+     "Peygamberimiz gençliğinde dürüstlüğü, sözünde durması ve emanete hıyanet etmemesiyle tanındı. Mekkeliler ona el-Emîn, yani güvenilir kişi dediler. Bu isim, Kureyş’in kendi aralarında verdiği bir lakaptı ve sonradan peygamberlik iddiasında bulunduğunda bile bu vasfını inkâr edemediler. İbn İshak ve diğer siyer yazarları bu hususta birleşir.",
+     "Peygamberimiz yalan söylemez, kötü söz sarf etmez, çarşıda bağırıp çağırmaz ve putlara yemin etmezdi. Kaynaklarda, Mekkelilerin değerli eşyalarını ona emanet ettikleri, hatta düşman oldukları kişilerin bile emanetlerini ona bıraktıkları anlatılır. Hicret gecesinde de Hz. Ali’yi Mekke’de bırakıp emanetleri sahiplerine iade ettirmiştir. Bu durum, onun emanet bilincinin ne kadar derin olduğunu gösterir.",
+     "Allah, peygamberlik görevini verdiği kişiyi öncesinde bir toplumun gözü önünde sınamıştı. Kur’ân’da Peygamberimize Sizin içinizde bundan önce ömür boyu kaldım; hâlâ akıl etmeyecek misiniz? (Yûnus, 16) diye söyletilir. Safâ Tepesi’nde onları toplayıp dağın arkasında bir ordu olduğunu söylerse inanır mısınız diye sorduğunda tamamı Evet, sen asla yalan söylemedin demiştir (Buhârî). Bu nedenle güven, davanın ilk temelidir."
+    ],
+    "ders": "Güven, ancak yıllar içinde, küçük şeylerde bile doğruluktan ayrılmamakla kazanılır; en büyük davanın dayanağı da karakterdir."
+   },
+   {
+    "baslik": "Ticaret Hayatı ve Hatice’nin Kervanı",
+    "tarih": "Yaklaşık 25 yaş",
+    "metin": [
+     "Ebû Tâlib’in maddî gücü kısıtlı olduğundan Peygamberimiz, ticaretle uğraşmaya başladı. Kureyş’in itibarlı ve zengin hanımı Hatice bint Huveylid, kendi malıyla ticaret yaptırmak üzere güvenilir kişiler arıyordu. Muhammed’in doğruluğunu duyunca ona, başkalarına verdiğinden fazla pay vererek Şam’a ticaret kervanı götürmesini teklif etti. Peygamberimiz bu teklifi kabul etti ve yaklaşık yirmi beş yaşlarında yola çıktı.",
+     "Hatice, yanına kölesi Meysere’yi katarak onun güzel ahlâkını gözlemlemesini istedi. Meysere, yolculuk boyunca Peygamberimizin dürüstlüğünü, ticaretteki becerisini ve insanlarla ilişkisindeki ölçülü tavrını gördü. İbn İshak’a göre kervan, Şam’da mallarını yüksek kazançla sattı ve Mekke’ye döndü. Meysere, gördüklerini Hatice’ye aktardı. Bazı rivayetlerde Nestûra adlı bir rahibin ağacın altında dinlenen Muhammed hakkında söylediği sözler de anılır.",
+     "Peygamberimiz hiçbir zaman hile yapmaz, malın kusurunu saklamaz, yalan yere yemin etmezdi. Sonradan Müslümanlara öğrettiği ticaret ahlâkı, bu tecrübenin ışığında şekillenmiştir. Hadislerde Doğru sözlü, güvenilir tüccar kıyamet gününde peygamberler, sıddîklar ve şehitlerle beraberdir buyrulur (Tirmizî). Bu kervan, hayatının yalnız ticarî değil, kişisel yönünü de değiştirecek bir yolculuk oldu."
+    ],
+    "ders": "Dürüst kazanç, hem dünyada hem ahirette itibarın yoludur; ticaret ahlâkı, imanın günlük hayattaki aynasıdır."
+   },
+   {
+    "baslik": "Hz. Hatice ile Evlilik",
+    "tarih": "Yaklaşık 595",
+    "metin": [
+     "Meysere’nin anlattıkları ve Peygamberimizin güzel ahlâkı, Hatice’nin dikkatini çekti. Daha önce iki evlilik yapmış, dul kalmış, itibarlı bir hanım olan Hatice, arkadaşı Nefîse bint Münye aracılığıyla evlilik teklifinde bulundu. Peygamberimiz bunu amcalarına bildirdi. Amcası Hamza (bazı rivayetlerde Ebû Tâlib) Hatice’nin amcası Amr b. Esed ile görüşerek evlilik gerçekleştirildi. İbn İshak’a göre Peygamberimiz yirmi beş, Hatice ise kırk yaşındaydı; bu yaş konusunda farklı rivayetler vardır.",
+     "Mehir olarak yirmi genç deve verildiği anlatılır. Ebû Tâlib’in nikâh hutbesinde Peygamberimizi överek, ‘Muhammed, hangi kişiyle tartılsa kendisinden daha ağır gelir’ dediği kaydedilir. Hatice, hayatının sonuna kadar Peygamberimizin en yakın destekçisi oldu; kendisi hayatta olduğu müddetçe Peygamberimiz başka bir hanımla evlenmedi.",
+     "Peygamberimiz, ilerleyen yıllarda Hatice’yi hep vefayla andı. Buhârî ve Müslim’de Aişe, Peygamberimizin Hatice’yi sık sık anması sebebiyle ona gıpta ettiğini belirtir. Hatice, onun peygamberliğine ilk inanan kişi olacaktır. Bu evlilik, huzur dolu bir aile ortamıyla, Peygamberimizi sonraki ağır sorumluluklara hazırlayan manevî bir sığınak teşkil etti."
+    ],
+    "ders": "Vefalı bir eş, hayat yolculuğunda en büyük destektir; evlilik, kıymet bilmek ve karşılıklı güvenle kuvvet bulur."
+   },
+   {
+    "baslik": "Hane Halkı: Çocukları ve Aile Çevresi",
+    "tarih": "Evlilikten vahye kadar, yaklaşık 595-610",
+    "metin": [
+     "Hatice ile evliliğinden Peygamberimizin çocukları dünyaya geldi. Kaynaklarda Kâsım, Abdullah (Tayyib, Tâhir lakaplarıyla anılır), Zeyneb, Rukiyye, Ümmü Gülsüm ve Fâtıma adları geçer. Oğulları Kâsım ve Abdullah küçük yaşta vefat etti; kızlarından Fâtıma dışındakiler ise sonraki yıllarda, Peygamberimizin hayatında vefat etmiştir. Doğum sırası ve zamanlar hakkında rivayet farklılıkları bulunur.",
+     "Bu dönemde evde bakımı üstlenilen iki kişi daha vardı. Biri, Hatice’nin Peygamberimize hediye ettiği ve Peygamberimizin sonradan azat ettiği Zeyd b. Hârise idi. Zeyd, babası ve amcası gelip almak istediklerinde Peygamberimizi seçmiş, ‘ben bu zatın yanından ayrılmam’ demişti. Diğeri ise amcası Ebû Tâlib’in oğlu Ali’dir; Ebû Tâlib’in geçim sıkıntısı yaşadığı bir sırada Peygamberimiz onu yanına almıştır.",
+     "Evlatlarını kaybetmek, Peygamberimizin gönlünü yaralamakla birlikte onu sabra ve tevekküle yöneltti. Çocuklarına şefkatle yaklaştığı, onları öpüp kucakladığı hadislerde bildirilir. Bu hane, onun ilk müminlerini, yani Hatice, Ali ve Zeyd’i hazırlayan ortam oldu. Peygamberlik gelmeden önce de ailesine karşı güler yüzlü, yardımsever ve adaletli bir baba olarak tanınmaktaydı."
+    ],
+    "ders": "Aile, peygamberlik görevinin ilk okuludur; evde sabır, merhamet ve sadakat gösteremeyen kişi toplumda da güvenilir olamaz."
+   },
+   {
+    "baslik": "Kâbe’nin Yenilenmesi ve Hacerülesved Hakemliği",
+    "tarih": "Yaklaşık 605, Peygamberimiz 35 yaşında",
+    "metin": [
+     "Kâbe, sel baskınları ve yangınlar yüzünden zayıflamış, duvarları çatlamıştı. Kureyş, Kâbe’yi yeniden inşa etmeye karar verdi. Yıkmaya Velîd b. Muğîre başladı; halk onun başına bir şey gelmeyeceğini görünce yıkıma devam etti. İnşaat için bir Rum gemisinin Cidde’de parçalanmasıyla elde edilen ahşap malzemeden yararlanıldığı, Kıpti Bâkûm adlı bir marangozun yardım ettiği anlatılır. Kâbe’nin bazı kısımları, helâl kazançla inşa şartı nedeniyle dar tutuldu.",
+     "Yapı, Hacerülesved’in yerine konacağı seviyeye yükseldiğinde kabileler arasında anlaşmazlık çıktı. Her kabile bu şerefi kendi istiyordu. Kan dökülmesine ramak kaldı. Sonunda en yaşlı kişi Ebû Ümeyye b. Muğîre, Mescid’in kapısından ilk giren kişinin hakem olmasını önerdi. İlk giren kişi Muhammed’di; Kureyşliler onu görünce ‘İşte el-Emîn, razıyız’ dediler.",
+     "Peygamberimiz bir örtü getirtti, Hacerülesved’i eliyle ortasına koydu ve her kabilenin ileri gelenlerinin örtünün bir ucunu tutup kaldırmalarını istedi. Taş yerine gelince, onu kendi elleriyle yerine yerleştirdi. Böylece büyük bir kan davası önlendi. Kaynaklarda bu olayın yaklaşık peygamberliğinden beş yıl önce olduğu kaydedilir. Hz. Muhammed’in basiret ve adalet duygusu, toplumun gözleri önünde en açık biçimde bu hâdisede ortaya çıktı."
+    ],
+    "ders": "Bilgelik, taraflardan hiçbirini küstürmeden hakkı teslim edecek yolu bulabilmektir; aklın ve adaletin bir araya geldiği yerde fitne söner."
+   },
+   {
+    "baslik": "Hanîfler ve Hira’da Tefekkür",
+    "tarih": "Yaklaşık 605-610, ilk vahye hazırlık",
+    "metin": [
+     "Cahiliye döneminde putlara tapmayıp İbrâhim’in tevhid dinine yönelen kişilere hanîf denirdi. Bunların arasında Zeyd b. Amr b. Nufeyl, Varaka b. Nevfel, Ubeydullah b. Cahş ve Osman b. Huveyris sayılır. Zeyd’in, Allah’a yöneldiği, putlara kesilen hayvanın etinden yemediği ve kız çocuklarını diri diri gömmeyi engellemek için çalıştığı rivayet edilir. Hanîfler genelde aralarında bir peygamberin çıkmasını beklerlerdi. Varaka ise sonradan Hristiyanlığa yönelmiştir.",
+     "Peygamberimiz de toplumun hâllerinden uzaklaşıp yalnız kalmayı sevmeye başladı. Mekke’nin kuzeyindeki Hira Mağarası’na yiyecek ve su alarak çekilir, günlerce orada kalır, kâinat üzerinde tefekkür ederdi. Aişe’den gelen rivayete göre, kendisine ilk olarak uykuda görülen sâdık rüyalar gelmeye başladı; gördüğü her rüya sabah aydınlığı gibi aynen çıkıyordu (Buhârî). Bu hâl, vahyin ilk hazırlıklarıydı.",
+     "Hira’daki ibadet ve tefekkür, onun putlardan uzak, tevhid yönelişini güçlendiren bir arınma devresiydi. Kur’ân’da Seni yolunu şaşırmış bulup hidayete erdirmedi mi? (Duhâ, 7) buyrulur. Peygamberimiz o yıllarda ne yazı ne kitap bilirdi; ümmî idi. Hatice, her seferinde yiyeceğini hazırlar, Hira’ya gitmesine anlayış gösterirdi. Böylece kırk yaşına yaklaşırken, yeryüzünün sonsuza dek değişecek en büyük olayına, ilk vahye hazır hâle geldi."
+    ],
+    "ders": "Hakikate hazırlık sessizlikte olgunlaşır; insanın kendi içine ve evrene dönük tefekkürü, vahyi karşılamanın ilk adımıdır."
+   },
+   {
+    "baslik": "Hira’ya Çekilen Gönül",
+    "tarih": "610 öncesi, Mekke",
+    "metin": [
+     "Mekke, nübüvvet öncesinde ticaretin, panayırların ve Kâbe çevresinde gelişen putperest geleneğin şehriydi. İbrahim’den kalma mukaddes ev, yüzlerce put ile çevrilmiş; kabile taassubu, içki, kumar ve kız çocuklarına yönelik zulüm toplumun gündelik hayatına girmişti. Bu ortamda Muhammed b. Abdullah, doğruluğu ve güvenilirliği sebebiyle “el-Emîn” diye anılıyor, Kureyş’in büyükleri bile ona emanetlerini bırakıyordu. Putlara tapmaktan uzak duran bu genç, yaşı kırka yaklaştıkça çevresindeki yaşayıştan içten içe rahatsızlık duyuyordu.",
+     "Siyer kaynaklarına göre bu yıllarda yalnızlığa meyletti. Mekke’nin yakınındaki Nûr Dağı’nda bulunan Hira Mağarası’na çekiliyor, yanına azık alarak günlerce orada kalıyor, ibadet ve tefekkürle vakit geçiriyordu. Kaynaklar bu hâli “tehannüs” kelimesiyle anlatır. Hz. Âişe’den gelen meşhur rivayete göre vahyin başlangıcı, uykuda görülen ve sabahın aydınlığı gibi aynen gerçekleşen sadık rüyalardı. Ardından halvet ona sevdirildi.",
+     "Hira’nın küçük mağarası, Kâbe’nin bulunduğu vadiye bakan sakin bir yerdi. Eşi Hatice, ona azık hazırlar, gerektiğinde yeniden yiyecek gönderirdi. Kâinatın düzeni üzerine düşünen, insanlığın ahlâkî çöküşünü gören bir kalp, henüz bilmediği büyük bir sorumluluğa böylece hazırlanıyordu. Sessizlik, gürültülü bir şehrin ortasında ilahî çağrıyı duyabilecek bir olgunluğun yetişme yeriydi."
+    ],
+    "ders": "Büyük görevler çoğu zaman sükûnet, tefekkür ve dürüst bir hayatın içinde olgunlaşır."
+   },
+   {
+    "baslik": "İkra: İlk Vahiy",
+    "tarih": "Ramazan, 610 civarı",
+    "metin": [
+     "Hz. Peygamber kırk yaşındayken, Ramazan ayında bir gece Hira’da bulunuyordu. Buhârî ve Müslim’de nakledilen Hz. Âişe rivayetine göre melek ona gelerek “Oku!” dedi. Allah Resûlü, “Ben okuma bilen biri değilim” karşılığını verdi. Melek onu bağrına basıp sıktı, bıraktı ve aynı emri tekrarladı. Aynı cevap alınınca bu sahne üç kez yinelendi. Sonunda melek, “Yaratan Rabbinin adıyla oku! O, insanı bir alaktan yarattı. Oku! Rabbin en büyük kerem sahibidir; kalemle öğreten, insana bilmediğini öğretendir” anlamındaki âyetleri okudu.",
+     "Bunlar Alak sûresinin ilk beş âyetidir ve Kur’an’ın ilk inen âyetleri olduğu en yaygın görüştür. Vahyin ilk kelimesinin “oku” olması, İslâm’ın ilim ve öğrenmeye verdiği değeri sonraki asırlarda da hatırlatan bir işaret kabul edilmiştir. Ayrıca bu âyetlerde “yaratan Rabbin adıyla” ifadesi, okumanın ve bilmenin Allah’la ilişkisini kurar.",
+     "Yaşadığı bu eşsiz tecrübe karşısında Hz. Peygamber’in kalbi titriyordu. Rivayete göre Hira’dan çıktı, dağdan inerken yeniden gökten bir ses duydu; baktığında aynı meleği, yani Cebrail’i, ufku kaplamış hâlde gördü. Hangi yöne baksa onu karşısında buluyordu. Sonra eve, Hatice’nin yanına koşarak dönecek ve hayatının en büyük tecrübesini onunla paylaşacaktı."
+    ],
+    "ders": "İslâm, öğrenmeyi ve Yaratan’ın adıyla bilmeyi hayatın merkezine koyan bir çağrıyla başlamıştır."
+   },
+   {
+    "baslik": "Hz. Hatice ve Varaka b. Nevfel",
+    "tarih": "610, Mekke",
+    "metin": [
+     "Hira’dan dönen Hz. Peygamber, titreyerek Hatice’nin yanına girdi ve “Beni örtün, beni örtün!” dedi. Heyecanı yatışınca olanları anlattı ve “Canımdan endişe ediyorum” buyurdu. Hz. Hatice’nin cevabı siyerin en meşhur cümlelerinden biri olarak nakledilir: “Hayır, vallahi Allah seni asla utandırmaz. Sen akraba haklarını gözetirsin, yükü ağır olanın yükünü taşırsın, yoksula verirsin, misafiri ağırlarsın, hak yolunda gelen musibetlerde yardım edersin.” Hatice, kocasının hayatına uzun yıllardır tanıklık eden biri olarak, ahlâkına dayanarak onu teselli etmişti.",
+     "Ardından Peygamber’i amcasının oğlu Varaka b. Nevfel’e götürdü. Varaka, câhiliye döneminde Hıristiyanlığı seçmiş, İbranice yazı bilen, yaşlanmış ve gözleri görmez olmuş bir zattı. Peygamber olanları anlattı. Varaka, “Bu, Allah’ın Mûsâ’ya indirdiği nâmustur” dedi ve ekledi: “Keşke o gün genç olsaydım; kavmin seni çıkaracağı zaman sağ olsaydım.” Allah Resûlü şaşırarak, “Onlar beni çıkaracaklar mı?” diye sordu. Varaka, “Evet, senin getirdiğin gibi bir şey getiren her kişiye mutlaka düşmanlık edilmiştir” dedi.",
+     "Rivayete göre Varaka kısa bir süre sonra vefat etti. Hz. Hatice ise vahyin ilk günlerinde Peygamber’e en yakın destekçi oldu. Bu sahne, İslâm’ın ilk anında bir kadının sağduyusunu, bir bilginin önceki kitaplara dair bilgisini ve gelecekteki sıkıntıların daha baştan haber verilmesini bir arada gösterir."
+    ],
+    "ders": "Zor anlarda en büyük teselli, hayatını yakından bilen birinin güvenli ve sakin sözüdür."
+   },
+   {
+    "baslik": "Fetret Dönemi ve Müddessir",
+    "tarih": "610’dan sonra, Mekke",
+    "metin": [
+     "İlk vahiyden sonra bir süre vahiy gelmedi. Bu kesintiye siyer ve hadis kaynaklarında “fetret” denir. Sürenin uzunluğu hakkında rivayetler farklıdır; bazı kaynaklar bunu birkaç aya kadar uzatır, kesin bir süre vermek mümkün değildir. Bu günlerde Hz. Peygamber’in üzüntüsünü anlatan rivayetler vardır. Kendisine verilen büyük sorumluluğun ardından gelen sessizlik, onu endişelendirmişti.",
+     "Buhârî’de nakledilen rivayete göre Resûlullah bir gün yürürken gökten bir ses işitti. Başını kaldırdığında Hira’da gördüğü meleğin gök ile yer arasında bir kürsü üzerinde oturduğunu gördü. Korkuyla eve döndü ve “Beni örtün” dedi. Bunun üzerine Müddessir sûresinin ilk âyetleri indi: “Ey örtüsüne bürünen! Kalk da uyar. Rabbini büyük tanı. Elbiseni temizle. Pislikten uzak dur.”",
+     "Bu âyetler, ilk vahyin “oku” emrinden sonra tebliğ görevini açıkça bildirir. “Kalk da uyar” emri, Peygamber’i yalnızca kendi iç dünyasında yaşanan bir tecrübeden çıkararak insanlara yönelik bir görevle yüz yüze getirdi. Bu yüzden bazı âlimler Resûlullah’ın nebi oluşunu ilk vahiyle, resûl olarak tebliğle görevlendirilmesini ise bu âyetlerle ilişkilendirir. Bundan sonra vahiy devam etti ve Mekke’de iman çağrısının ilk adımları atıldı."
+    ],
+    "ders": "Beklemek de ilahî terbiyenin bir parçasıdır; sabırla gelen çağrı, görevi daha bilinçle taşıtır."
+   },
+   {
+    "baslik": "İlk Müslümanlar: Hatice, Ali ve Zeyd",
+    "tarih": "610 civarı, Mekke",
+    "metin": [
+     "Tebliğin başında ilk iman edenler, Hz. Peygamber’i en yakından tanıyanlardı. Kaynaklarda kadınlardan ilk Müslüman olan Hz. Hatice’dir. Evde Peygamber’in himayesinde büyüyen amcasının oğlu Ali b. Ebû Tâlib de erken yaşta iman etti. Hz. Ali, o dönemde henüz çocuk denecek yaştaydı; yaşı hakkında rivayetler farklı olsa da on civarında anılır. Peygamber onu, Mekke’deki kıtlık yıllarında Ebû Tâlib’in ailesinin yükünü hafifletmek için yanına almıştı.",
+     "Bir diğer ilk Müslüman, Peygamber’in azatlısı ve evlatlığı Zeyd b. Hârise’ydi. Zeyd, çocukken esir edilip Mekke’de köle olarak satılmış, Hatice’ye geçmiş, Hatice de onu Peygamber’e bağışlamıştı. Sonra babası ve amcası onu aramaya gelince Zeyd, Hz. Peygamber’in yanında kalmayı seçmiş, Resûlullah da onu azat ederek evlat edinmişti. Zeyd’in Müslüman oluşu, Peygamber’in ev halkının nasıl bir ahlâkla yetiştiğini gösteren sade bir kanıttır.",
+     "Bu ilk iman edenler, kimseyi baskıyla değil; güven ve tanıklıkla ikna eden ilk çevreyi oluşturdular. Peygamber’i yıllarca yakından izlemiş, ona yalan izafe edilmediğini bilen insanlar, ilk günden onun yanında yer aldılar. Davet, henüz kalabalıklara değil; güven ilişkisine dayanan küçük bir çevreye yöneliyordu."
+    ],
+    "ders": "Hakikat, önce onu en yakından tanıyanların gözünde sınanır."
+   },
+   {
+    "baslik": "Hz. Ebû Bekir ve İlk Sahâbîler",
+    "tarih": "610-613 arası, Mekke",
+    "metin": [
+     "Erkeklerden ilk iman edenlerin başında Ebû Bekir es-Sıddîk’ın geldiği kaynaklarda anılır. Ticaretteki dürüstlüğü, cömertliği ve ahlâkıyla Kureyş içinde sevilen biriydi. Peygamber’in sözünü duyduğunda tereddüt etmediği, bu sebeple “sıddîk” diye anıldığı nakledilir. Ebû Bekir, İslâm’ı gizlice güvendiği kimselere anlatmaya başladı.",
+     "Onun daveti ve çabasıyla Osman b. Affân, Zübeyr b. Avvâm, Abdurrahman b. Avf, Sa’d b. Ebû Vakkas ve Talha b. Ubeydullah’ın Müslüman olduğu kaynaklarda geçer. Ayrıca Ebû Ubeyde b. Cerrâh, Erkam b. Ebi’l-Erkam, Osman b. Maz’ûn, Ebû Seleme, Sa’îd b. Zeyd ve Ebû Huzeyfe gibi isimler de ilk Müslümanlar arasında sayılır. Hz. Bilâl-i Habeşî de bu erken dönemde iman edenlerdendi. Bunların kimi varlıklı bir ailenin çocuğu, kimi köle ya da azatlıydı; İslâm daha ilk günden toplumsal sınıfların üzerinde bir kardeşlik kuruyordu.",
+     "Bu ilk topluluk, çoğu genç denecek yaştaki insanlardan oluşuyordu. Kureyş’in ileri gelenleri ise başlangıçta onlara ciddi bir tehdit gözüyle bakmadı. Müslümanlar ibadetlerini gizli yaptılar; yeni inancın kabul görmesi, önce şehrin saygın ve etkili şahsiyetleri üzerinde olurken, hem zengin hem yoksul kesim bir araya geliyordu."
+    ],
+    "ders": "İslâm’ın ilk toplumu sınıf farkını değil, imanın ortak yönünü esas aldı."
+   },
+   {
+    "baslik": "Gizli Davet ve Dârü’l-Erkam",
+    "tarih": "613 civarına kadar, Mekke",
+    "metin": [
+     "Kaynaklar, ilk yıllarda davetin gizlice yürütüldüğünü nakleder. Süre konusunda genel olarak üç yıl denir, ancak bu rakam rivayete dayanır. Müslümanlar namaz vakitlerinde Mekke’nin dar vadilerine çıkar, orada gizlice ibadet ederlerdi. Bu dönemde Kureyş’in dikkatini çekmemek için ihtiyatlı davranıldı.",
+     "Safâ tepesi yakınında bulunan Erkam b. Ebi’l-Erkam’ın evi, Müslümanların toplanma merkezi oldu. Erkam, Mahzûm kabilesindendi ve çok genç yaşta Müslüman olmuştu. Bu ev, Peygamber’in Müslümanlara Kur’an okuduğu, onlara dinin esaslarını öğrettiği, inananları eğittiği bir yer hâline geldi. Mekke’nin kalabalığından uzak olması ve Kureyş’in ileri gelenleri tarafından hemen şüphe çekmemesi, bu evi elverişli kıldı. Sonraki dönemlerde bu yer, “Dârü’l-İslâm” diye de anıldı.",
+     "Dârü’l-Erkam’da her Müslüman, ilahî kelâmı doğrudan Peygamber’den dinleme imkânı buldu. Eğitim, ibadet ve kardeşlik burada birlikte yürüdü. Bu dönem, tebliğin ihtiyatlı ve planlı bir şekilde yürütülmesinin örneğidir. Müslümanların sayısı yavaş yavaş arttı; fakat henüz açık bir karşılaşma yaşanmamıştı. İslâm, baskıya meydan vermeden ilk toplumunu kuruyordu."
+    ],
+    "ders": "Hikmetli bir hazırlık dönemi, açık tebliğin gücünü ve sağlamlığını artırır."
+   },
+   {
+    "baslik": "Mekke’de İnen İlk Sûreler ve Temaları",
+    "tarih": "610-615, Mekke",
+    "metin": [
+     "Mekke’de inen ilk sûrelerin kısa ve vurucu bir üslubu vardı. Alak ve Müddessir’in yanında Müzzemmil, Kalem, Fâtiha, Tekvîr, A’lâ, Leyl, Fecr, Duhâ, İnşirâh, Asr, Kevser gibi sûreler Mekke döneminin ilk yıllarına ait kabul edilir. İniş sırası konusunda âlimler arasında bazı görüş ayrılıkları vardır; yine de bu sûrelerin ortak özellikleri açıkça görülür.",
+     "Başlıca konular tevhid, ahiret ve ahlâktır. Âyetler Allah’ın birliğini, kâinattaki delilleri, öldükten sonra dirilmeyi ve hesap gününü anlatır. Tekvîr’de kıyametin ürkütücü sahneleri, Leyl’de cömertlik ve cimriliğin sonuçları, Duhâ’da yetime ve yoksula merhamet, Asr’da zarara uğramayanların vasıfları ele alınır. Müzzemmil, gece namazına ve Kur’an’ı ağır ağır okumaya davet eder.",
+     "Bu sûreler, sadece inanç esaslarını bildirmekle kalmaz, aynı zamanda insanı terbiye eder. Müşrik Araplar, şiire ve belâgate çok değer veriyordu; Kur’an’ın ilk âyetleri onların dilinde, fakat onların şiir ve kâhin sözlerinden çok farklı bir etkiyle geldi. Hz. Peygamber’i teselli eden, ona sabrı emreden âyetler de bu dönemde nâzil oldu. Böylece hem bireysel iman, hem toplumsal adalet, hem de ahirete bağlılık duygusu birlikte işlendi."
+    ],
+    "ders": "Kur’an, ilk günden itibaren inancı, ahlâkı ve toplumsal sorumluluğu birbirinden ayırmadı."
+   },
+   {
+    "baslik": "Yakınların Davet Edilmesi",
+    "tarih": "613 civarı, Mekke",
+    "metin": [
+     "Şuarâ sûresinin “Önce en yakın akrabanı uyar” anlamındaki âyeti inince Peygamber, gizli davetin ardından aile çevresine yöneldi. Taberî ve Ahmed b. Hanbel’in naklettiği rivayetlere göre Hz. Ali’ye bir yemek hazırlamasını söyledi ve Abdülmuttalib’in çocuklarından kırk kişi kadar kimseyi davet etti. Yemekte Ebû Leheb’in sert sözleri yüzünden Peygamber o gün konuşamadı. Ertesi gün tekrar toplanıldı.",
+     "Bu ikinci toplantıda Resûlullah, Allah’a hamd ettikten sonra şunları söyledi: “Allah’a yemin ederim, Arap dünyasında kavmine, benim size getirdiğimden daha hayırlı bir şey getiren bir genç bilmiyorum. Size dünya ve âhiretin hayrını getirdim.” Sonra, bu işte kendisine kimin yardımcı olacağını sordu. Rivayete göre sessizlik olunca Hz. Ali kalkarak, yaşça en küçük olmasına rağmen yardım edeceğini söyledi. Rivayet tafsilat bakımından farklılıklar taşısa da, davetin aile çevresine açıkça yöneltildiğini gösterir.",
+     "Hâşimoğulları içinde bu çağrıya karşı farklı tepkiler doğdu. Ebû Tâlib, yeğenini yalnız bırakmayacağını bildirdi, fakat kendi dininden de ayrılmayacağını söyledi. Ebû Leheb ise açık bir düşmanlık gösterdi. Böylece aile bağlarının, imanla her zaman aynı yönde işlemediği ilk kez bu kadar belirgin hâle geldi."
+    ],
+    "ders": "Hakkı en yakınlara duyurmak, tebliğin ilk sorumluluğudur; ancak kabul etmek herkesin kendi iradesine bağlıdır."
+   },
+   {
+    "baslik": "Safâ Tepesinde Açık Davet",
+    "tarih": "613 civarı, Mekke",
+    "metin": [
+     "Tebliğ, yakın çevreden sonra bütün Mekke’ye açıldı. Buhârî’de İbn Abbâs’tan nakledilen rivayete göre Resûlullah Safâ tepesine çıktı ve Arapların âdeti olan tehlike haberi çağrısıyla “Yâ sabâhâh!” diye seslendi. Kureyş’in kabileleri tepenin eteğinde toplandılar; gelemeyenler yerine adam gönderdiler.",
+     "Peygamber onlara şöyle sordu: “Size bu dağın ardında bir süvari birliği var, sizi basacak desem bana inanır mıydınız?” Cevapları kısa ve açıktı: “Evet, senin hakkında yalan deneyimi görmedik.” Bunun üzerine buyurdu ki: “O hâlde ben, şiddetli bir azaptan önce sizi uyaran bir peygamberim.” Bu konuşma, güvenilirlik temeli üzerine kurulan bir hitaptı. Kureyş, Muhammed’in ömrü boyunca doğruluk dışında bir şey göstermediğini kendi ağzıyla itiraf etmişti.",
+     "Fakat itiraf, kabule dönüşmedi. Kalabalığın büyük kısmı sessiz ya da kayıtsız kaldı. Çağrı, onların ataların dinine ve toplumsal konumlarına doğrudan dokunuyordu. Bu olaydan sonra Mekke’de artık İslâm’ın varlığı herkesin bildiği bir gerçek hâline geldi. Müslümanların ilk toplumsal sınavı başladı: dostluk ya da inkâr kararı, artık herkesin önünde duruyordu."
+    ],
+    "ders": "Güvenilir bir hayat, en sert muhalefet karşısında bile tebliğin en güçlü delilidir."
+   },
+   {
+    "baslik": "Ebû Leheb ve Tebbet Sûresi",
+    "tarih": "613 civarı, Mekke",
+    "metin": [
+     "Safâ’daki toplantıda Peygamber’e en sert karşılığı veren, amcası Abdüluzzâ b. Abdülmuttalib oldu; “Ebû Leheb” diye bilinirdi. Rivayete göre “Helâk olasın, bizi bunun için mi topladın?” dedi. Bunun üzerine Tebbet sûresi indi: “Ebû Leheb’in elleri kurusun, kurudu da!” Sûre, onun mal ve kazancının kendisine fayda vermeyeceğini, alevli bir ateşe gireceğini bildirir; karısı da bu azabın ortağı olarak anılır.",
+     "Ebû Leheb’in karısı Ümmü Cemîl, Ebû Süfyân’ın kız kardeşiydi ve Peygamber’e yönelik düşmanlığıyla tanınırdı. Siyer kaynakları, Peygamber’in kızları Rukiyye ve Ümmü Gülsüm’ün Ebû Leheb’in oğulları Utbe ve Uteybe ile nişanlı olduklarını, düşmanlığın başlamasıyla bu nişanların bozulduğunu nakleder. Ayrıca hac mevsiminde Peygamber’in insanlara davet yaptığı yerlerde Ebû Leheb’in peşinden gidip onu yalanladığına dair rivayetler vardır.",
+     "Bu sûre, Mekke’de bir amcanın Peygamber’e karşı tutumunu ve Kur’an’ın buna verdiği cevabı gösterir. Soy bağının, imanın yerine geçemeyeceği anlatılır. Aynı aileden olan Hamza ile Ebû Leheb’in farklı yolları da bunu ortaya koyar. Böylece Mekke’de akrabalık, kabile hamiyeti ile iman arasındaki ilişki, ilk kez Kur’an’ın doğrudan konuşmasıyla ele alındı."
+    ],
+    "ders": "İman, soy ve makamdan değil, kalbin kararından doğar; yakınlık hiçbir zaman kurtuluşun güvencesi sayılmaz."
+   },
+   {
+    "baslik": "Kureyş’in Alay ve Baskıları",
+    "tarih": "613-614, Mekke",
+    "metin": [
+     "Açık davetten sonra Kureyş’in tutumu zamanla sertleşti. İlk dönemde daha çok alay, küçümseme ve karalama yoluna gidildi. Peygamber’i gördüklerinde “Allah’ın peygamber olarak gönderdiği kişi bu mu?” diyerek eğlendiler; Furkan sûresi bu tavrı anlatır. Kur’an’a “eskilerin masalları” dendi, Peygamber’e kâhin, şair, sihirbaz ve mecnun gibi sıfatlar yakıştırıldı.",
+     "Ebû Cehil (Amr b. Hişâm), Ebû Leheb, Ukbe b. Ebû Muayt, Ümeyye b. Halef, Velîd b. Mugîre ve Âs b. Vâil gibi isimler, düşmanlığın önde gelen temsilcileri olarak anılır. Buhârî’deki İbn Mes’ûd rivayetine göre Peygamber bir gün Kâbe’nin yanında secdedeyken, Kureyş’ten bazı kişiler bir deve işkembesini getirip sırtına koydular. Kızı Fâtıma gelerek onu temizledi ve onlara sert sözler söyledi. Olayın zamanı hakkında kesin bir tarih verilmez.",
+     "Baskı sadece Peygamber’e değil, onu izleyenlere de uygulandı. Müslüman olan kişi, kabilesi tarafından sıkıştırıldı; himayesi olmayanlar ise daha ağır sıkıntılar çekti. Müslümanların cevabı, çoğunlukla sabır ve dua oldu. Henüz savunma ya da karşılık verme hakkı yoktu. Bu dönem, İslâm toplumunun sabır ile imtihan edildiği ilk büyük safha olarak tarihe geçti."
+    ],
+    "ders": "Haklı bir dava, alaya ve baskıya karşı öfkeyle değil, sebat ve ahlâkla yürütülür."
+   },
+   {
+    "baslik": "Bilâl-i Habeşî’nin Sabrı",
+    "tarih": "614 civarı, Mekke",
+    "metin": [
+     "Mekke’de himayesi olmayan Müslümanlar, özellikle köleler, en ağır işkencelerle karşılaştı. Bunların başında Bilâl b. Rebâh gelir. Habeşli bir annenin çocuğu olan Bilâl, Ümeyye b. Halef’in kölesiydi. İslâm’ı kabul ettiği anlaşılınca efendisi onu cezalandırmaya başladı.",
+     "Kaynaklara göre Bilâl, Mekke’nin kızgın kumlarına yatırılır, göğsüne ağır taşlar konur, Ümeyye ondan Allah’ı inkâr etmesini ve Lât ile Uzzâ’ya tapmasını isterdi. Bilâl ise bütün bu zulmün içinde “Ehad, Ehad” yani “Allah birdir, birdir” diyerek cevap verirdi. Bazı rivayetlere göre, çocuklar tarafından Mekke sokaklarında sürüklenmişti. Bu sahneler, imanın kalpte yer ettiğinde bedensel ıstırabın onu söküp atamadığını gösterir.",
+     "Ebû Bekir, işkence altındaki Bilâl’i görünce Ümeyye ile pazarlık yaparak onu satın aldı ve azat etti. Bilâl, daha sonra Medine’de ilk müezzin olacak, Peygamber’in yanında en yakın sahabelerden biri sayılacaktı. Bir Habeşli köle, Arap toplumunun sınıf düzeninde alt kademeden iken, İslâm’da en saygın seslerden biri hâline geldi. Bu dönüşüm, imanın insana verdiği değerin kaynağını gösterir."
+    ],
+    "ders": "İnsanın kıymeti soyunda ya da statüsünde değil, imanındaki sebatta aranır."
+   },
+   {
+    "baslik": "Ammâr Ailesi ve Sümeyye’nin Şehâdeti",
+    "tarih": "614 civarı, Mekke",
+    "metin": [
+     "Yâsir b. Âmir, eşi Sümeyye ve oğulları Ammâr, Yemen’den Mekke’ye gelmiş, Mahzûm oğullarının himayesine girmişlerdi. Aile erken dönemde Müslüman oldu. Mahzûm oğullarının önde gelenleri, özellikle Ebû Cehil, onlara ağır işkence uyguladı. Mekke’nin kızgın taş zemininde günlerce bekletildiler.",
+     "Rivayete göre Peygamber, bu aile işkence altındayken oradan geçti ve onlara şöyle seslendi: “Sabredin, ey Yâsir ailesi! Size vaat edilen yer cennettir.” Bu söz, işkence altındaki aile için büyük bir teselli oldu. Sümeyye, Ebû Cehil’in saldırısı sonucu şehit düştü; kaynaklarda genellikle İslâm’ın ilk şehidi olarak anılır. Yâsir’in de işkencenin etkisiyle vefat ettiği nakledilir.",
+     "Ammâr ise sonunda dilinden istemeyerek kâfirlerin istediği sözleri söylemek zorunda kaldı. Gelişmeyi Peygamber’e anlattığında, Peygamber ona kalbinin ne durumda olduğunu sordu. Ammâr, kalbinin imanla dolu olduğunu söyledi. Bunun üzerine Nahl sûresinde “kalbi imanla dolu olduğu hâlde zorlananlar” hakkındaki hüküm indi. Ammâr, sonraki yıllarda Peygamber’in yanında yer aldı ve İslâm tarihinde saygın bir sahabî olarak anıldı."
+    ],
+    "ders": "İman, kalbin tasdikidir; zorlama altındaki kişi sorumlu tutulmaz ve sebat edenin makamı yücedir."
+   },
+   {
+    "baslik": "Habbâb b. Eret’in Çilesi",
+    "tarih": "614 civarı, Mekke",
+    "metin": [
+     "Habbâb b. Eret, Mekke’de demircilik yapan bir kölenin adıdır. Ümmü Enmâr’ın azatlısı olarak anılır ve İslâm’a ilk girenler arasında yer alır. Kureyş’in ileri gelenleri, özellikle onu işkence altında tutarak dininden döndürmek istediler.",
+     "Rivayetlere göre Habbâb’ı kızgın kömürler üzerine yatırırlar, sırtından akan yağ ve kan o ateşi söndürürdü. Sonraki yıllarda Hz. Ömer halife iken, ondan başından geçenleri anlatmasını istemiş, Habbâb da sırtını açarak o izleri göstermiştir. Habbâb bir gün Kâbe’nin gölgesinde Peygamber’e giderek “Bizim için yardım istemeyecek, dua etmeyecek misin?” diye sordu.",
+     "Buhârî’deki rivayete göre Peygamber, yüzünün rengi değişerek ona şöyle cevap verdi: “Sizden öncekiler vardı ki, yakalanıp bir çukura konur, başına testere konularak ikiye bölünürdü; demir taraklarla etleri kemiklerinden sıyrılırdı. Bu, onları dinlerinden döndürmezdi. Allah bu işi tamamlayacak.” Bu söz, Habbâb ile birlikte tüm Müslümanlar için sabırla teselli oldu. Habbâb ayrıca Kur’an öğretmekle de bilinir; Hz. Ömer’in Müslüman oluşuna giden olayda, Fâtıma’nın evinde Tâhâ sûresini okuyan da oydu."
+    ],
+    "ders": "Büyük davalar, sabırla geçilen çilelerin üzerine kurulur; Allah’a güvenen, sonucu O’ndan bekler."
+   },
+   {
+    "baslik": "Ebû Bekir’in Azat Ettikleri",
+    "tarih": "614-615, Mekke",
+    "metin": [
+     "Mekke’de köle olup Müslüman olanlar, sahiplerinin sert baskısına maruz kalıyordu. Ebû Bekir es-Sıddîk, varlıklı bir tüccar olarak, malını bu insanların kurtuluşuna harcadı. Kaynaklarda Bilâl’in yanı sıra Âmir b. Füheyre, Ümmü Übeys, Zinnîre, Nehdiyye ve kızı ile Benî Mu’ammel’in cariyesi gibi pek çok kişinin Ebû Bekir tarafından satın alınıp azat edildiği zikredilir.",
+     "Rivayete göre babası Ebû Kuhâfe ona, “Oğlum, madem azat ediyorsun, güçlü ve gençleri azat etsene; seni korurlar” dedi. Ebû Bekir ise bunun kendi menfaati için olmadığını, Allah rızasını amaçladığını söyledi. Bazı tefsir rivayetlerine göre Leyl sûresinin “Allah’tan korkan ve malını arınmak için verenler” hakkındaki âyetleri onun bu davranışı sebebiyle indi. Bu bilgi, nüzûl sebebi rivayeti olarak nakledilir.",
+     "Ebû Bekir’in azatları, çoğunlukla Müslüman olmanın bedelini ödemiş zayıf ve himayesiz insanlardı. Onun cömertliği, Müslümanlar arasında kardeşliğin yalnız söz değil, mal ve fedakârlıkla da yaşandığını gösterdi. Mekke’nin ilk dönemindeki maddî destek, sadece Hatice’nin mallarıyla değil, Ebû Bekir’in servetiyle de ayakta kaldı."
+    ],
+    "ders": "Malın en güzel kullanımı, mazlumun özgürlüğüne ve Hakk’ın yolunda kardeşin kurtuluşuna vesile olmasıdır."
+   },
+   {
+    "baslik": "Kureyş’in Ebû Tâlib’e Başvuruları",
+    "tarih": "614-615, Mekke",
+    "metin": [
+     "Kureyş’in ileri gelenleri, Peygamber’in tebliğini durduramayınca onu koruyan amcası Ebû Tâlib’e başvurdular. İbn İshâk’a göre ilk gelişte, yeğenini tanrılarına sövmekten alıkoymasını rica ettiler. Ebû Tâlib onlara yumuşak bir cevap verdi, onlar da bir süre bekledi. Ancak davet devam etti.",
+     "İkinci başvuruda daha sert konuştular: ya Ebû Tâlib yeğenini engelleyecek, ya da onlarla Peygamber arasında bir çatışma çıkacaktı. Ebû Tâlib bu durumdan rahatsız olarak Peygamber’e durumu anlattı. Peygamber’in cevabı, siyerde şöyle nakledilir: “Amca! Güneşi sağ elime, ayı sol elime koysalar da bu davadan vazgeçmeyeceğim; ya Allah bunu galip kılar, ya da ben bu uğurda helâk olurum.” Bu sırada gözlerinin dolduğu ve ayrılmak istediği anlatılır. Ebû Tâlib, “Yeğenim, git ve istediğini söyle; vallahi seni hiçbir şey için onlara teslim etmem” dedi.",
+     "Kaynaklarda, Kureyş’in bir sonraki girişiminde genç ve güçlü Ammâre b. Velîd’i evlat edinmesi karşılığında Muhammed’i kendilerine teslim etmesini teklif ettiği rivayet edilir. Ebû Tâlib bu teklifi şiddetle reddetti. Hâşimoğulları ve Muttalipoğulları kabile dayanışmasıyla Peygamber’i korudular; Ebû Leheb dışında Hâşimoğulları, Müslüman olmayanlarla birlikte, onu savunmaya devam etti."
+    ],
+    "ders": "Davadan taviz verilmez; ancak kabile desteği, Allah’ın verdiği bir koruma vesilesi olabilir."
+   },
+   {
+    "baslik": "Velîd b. Mugîre ve Kur’an’a İftiralar",
+    "tarih": "614-615, Mekke",
+    "metin": [
+     "Mahzûm oğullarının reisi Velîd b. Mugîre, Kureyş’in yaşça ve itibarca en önde gelenlerinden biriydi. Hac mevsimi yaklaşırken Kureyş büyükleri, Mekke’ye gelecek Arap heyetlerine Muhammed hakkında ortak bir söz söylemek üzere ondan fikir istediler. Hac vesilesiyle gelen kabilelerin Peygamber’in sözlerini dinleyip etkilenmesinden endişe ediyorlardı.",
+     "İbn İshâk’ın aktardığına göre Velîd, “kâhin” denmesini reddetti, çünkü Peygamber’in sözleri kâhinlerin kafiyeli lafzına benzemiyordu. “Mecnun” ya da “şair” de olamazdı; çünkü bunların hâlini biliyorlardı. Sonunda “sihir” iftirasında karar kıldılar; sözlerin insanlar arasına, baba oğul arasına ayrılık soktuğu gerekçesi ileri sürüldü. Müddessir sûresindeki âyetler bu tavrı anlatır: “Düşündü ve hesap etti… Sonra yüzünü ekşitti, çatıldı ve ‘Bu, öncekilerden nakledilen bir sihirden başka bir şey değildir’ dedi.”",
+     "Bu hâl, kendi iç sesini bastırarak kararını inadına dayandıran bir kimsenin tablosudur. Nadr b. Hâris gibi kimseler de Kur’an’a karşı Fars hikâyelerini anlatarak insanların dikkatini dağıtmaya çalıştılar. Kur’an ise bu iddiaları reddetmiş ve herkesi benzerini getirmeye çağırmıştır. Müşriklerin çaresizliği, söz ile mücadelede kaybettiklerini bilmelerinden doğuyordu."
+    ],
+    "ders": "Hakikati görüp inkâr etmek, bilgisizlikten değil, kibirden doğan bir bilinçli tercihtir."
+   },
+   {
+    "baslik": "Habeşistan’a Birinci Hicret",
+    "tarih": "615, Recep ayı",
+    "metin": [
+     "Baskılar ağırlaşınca Peygamber, Müslümanlardan bir grubun Habeşistan’a gitmesine izin verdi. İbn İshâk’ın naklettiğine göre onlara, orada kimsenin zulmetmediği adil bir kral bulunduğunu ve bir kurtuluş yolu açılana kadar orada kalmalarını söyledi. Bu hicret nübüvvetin beşinci yılında, Recep ayında gerçekleşti; yani yaklaşık 615 yılına denk düşer.",
+     "İlk grubun sayısı hakkında rivayetler farklıdır; çoğunlukla on bir erkek ve dört kadından söz edilir. Aralarında Osman b. Affân ve eşi Peygamber’in kızı Rukiyye, Zübeyr b. Avvâm, Abdurrahman b. Avf, Mus’ab b. Umeyr, Ebû Seleme ile eşi Ümmü Seleme, Osman b. Maz’ûn ve Ebû Huzeyfe ile eşi Sehle vardı. Kızıldeniz kıyısında Şuayba limanına inerek bir ticaret gemisiyle karşı kıyıya geçtiler. Kureyş’in peşlerinden gittiği, ancak yetişemediği rivayet edilir.",
+     "Bu hicret, İslâm tarihinin ilk yurt değiştirme olayıdır. Müslümanlar dinlerini serbestçe yaşamak için yurtlarını bıraktılar. Habeşistan’da güvenli bir ortam buldular. Bu olay, Müslümanların imanı için malından, vatanından ve ailesinden fedakârlık yapabileceğini göstermiş; diplomasi ve hukuk bakımından da önemli bir ilk örnek olmuştur."
+    ],
+    "ders": "İman uğruna vatanı terk etmek, yeryüzünün başka bir köşesinde adaleti aramanın vakur bir yoludur."
+   },
+   {
+    "baslik": "İkinci Hicret ve Habeşistan’daki Hayat",
+    "tarih": "615-616, Habeşistan",
+    "metin": [
+     "İlk muhacirler Habeşistan’da güvenli bir ortam buldular. Bu sırada Mekke’den Müslümanların barış bulduğuna ve Kureyş’in de Müslüman olduğuna dair bir haber ulaştığı rivayet edilir. Bazı kaynaklar bunu, Necm sûresi okunduğunda Mekke’de herkesin secde etmesi olayıyla bağlantılandırır. Bu rivayet hakkında âlimler arasında farklı değerlendirmeler vardır.",
+     "Haberi duyan bazı muhacirler Mekke’ye döndüler. Şehre yaklaştıklarında haberin doğru olmadığını anladılar. Bir kısmı yeniden Habeşistan’a gitti; kimileri ise Mekke’de bir kimsenin himayesine girerek şehre girdi. Osman b. Maz’ûn’un Velîd b. Mugîre’nin himayesine girip sonra bunu bırakması bu dönemin bilinen olaylarındandır.",
+     "Bunun ardından daha büyük bir ikinci hicret gerçekleşti. Kaynaklarda seksen küsur erkek ve onun üzerinde kadından söz edilir; sayılarda farklılıklar vardır. Bu grupta Hz. Peygamber’in amcasının oğlu Ca’fer b. Ebû Tâlib ve eşi Esmâ bint Umeys de bulunuyordu. Muhacirler Habeşistan’da dinlerini serbestçe yaşadılar, ticaretle uğraştılar ve güvenli bir hayat sürdürdüler. Kureyş ise bunu kabullenmeyerek onları geri almak için çaba göstermeye başladı."
+    ],
+    "ders": "Bir yuvanın kaybı, imanını koruma uğruna katlanılan fedakârlığın en çıplak ifadesidir."
+   },
+   {
+    "baslik": "Necâşî’nin Sarayında Kureyş Heyeti",
+    "tarih": "616 civarı, Habeşistan",
+    "metin": [
+     "Kureyş, Habeşistan’daki Müslümanları geri getirmek için Amr b. Âs ve Abdullah b. Ebî Rebîa’yı hediyelerle Necâşî’ye gönderdi. Ümmü Seleme’den nakledilen rivayete göre heyet önce kralın etrafındaki piskoposlara hediyeler dağıttı ve Müslümanların teslim edilmesi için onları kendi tarafına çekti.",
+     "Sonra Necâşî’ye giderek, kralın ülkesine “kendi kavimlerinin dinini bırakan, ama sizin dininize de girmeyen, yeni bir din çıkarmış beyinsiz gençlerin” sığındığını söylediler. Piskoposlar da bu isteği destekledi. Necâşî ise, tarafı dinlemeden bir karar vermeyeceğini belirtti ve Müslümanları çağırdı. Kaynaklarda Necâşî’nin adı Ashame olarak da geçer.",
+     "Müslümanlar, bu durumda ne cevap vereceklerini istişare ettiler ve Peygamber’den öğrendiklerini olduğu gibi anlatmaya karar verdiler. Bu kararlılık, siyer boyunca doğruluğun dış baskıdan daha güçlü olduğuna örnek gösterilir. Necâşî’nin sarayı, hem hukukî, hem diplomatik, hem de dinî bir mahkeme hâlini aldı. Müslümanlar adına konuşma görevini ise Ca’fer b. Ebû Tâlib üstlendi."
+    ],
+    "ders": "Hakikati kuşatan zenginlik ve rüşvet, adalet duygusuna sahip bir hükümdarın önünde etkisiz kalır."
+   },
+   {
+    "baslik": "Ca’fer’in Konuşması",
+    "tarih": "616 civarı, Habeşistan",
+    "metin": [
+     "Necâşî’nin huzurunda Ca’fer b. Ebû Tâlib şöyle konuştu: “Ey kral! Biz cahil bir kavimdik; putlara tapar, leş yer, kötülükler işler, akrabalık bağlarını keser, komşuya kötü davranırdık; güçlümüz zayıfımızı ezerdi. Sonra Allah bize, soyunu, doğruluğunu, güvenilirliğini ve iffetini bildiğimiz bir peygamber gönderdi.”",
+     "Konuşmasına şöyle devam etti: Peygamber onları yalnız Allah’a ibadete, doğruluğa, emanete riayete, akrabayı gözetmeye ve komşuya iyiliğe çağırdı; haramlardan, kan dökmekten, fuhuştan, yalan söylemekten, yetim malı yemekten ve iffetli kadına iftiradan menetti; namaz, zekât ve oruçla emretti. Kavimleri ise onlara düşman olmuş, işkence etmiş ve dinlerinden döndürmek istemişti. Necâşî, ellerinde Allah’tan inen bir şey olup olmadığını sorunca Ca’fer, Meryem sûresinin baş kısımlarını okudu. Rivayete göre Necâşî ve piskoposlar o kadar ağladı ki sakalları ve kitapları ıslandı. Necâşî, “Bu da, Mûsâ’nın getirdiği de aynı kandilden çıkıyor” dedi.",
+     "Ertesi gün Amr b. Âs, Müslümanların Îsâ hakkındaki sözlerini sorarak bir tuzak kurmaya çalıştı. Ca’fer, Îsâ’nın Allah’ın kulu, peygamberi, ruhu ve kelimesi olduğunu söyledi. Necâşî yerden bir çöp aldı ve “Îsâ senin dediğinden bu çöp kadar fazla bir şey söylemedi” dedi. Hediyeleri geri çevirdi ve Müslümanlara güvence verdi. Bu, Müslümanların ilk diplomatik başarılarından biridir."
+    ],
+    "ders": "Dürüst ve sade bir anlatım, siyasî entrikaların karşısında en güçlü savunmadır."
+   },
+   {
+    "baslik": "Hz. Hamza’nın Müslüman Olması",
+    "tarih": "615-616 civarı, Mekke",
+    "metin": [
+     "Peygamber’in amcası ve süt kardeşi Hamza b. Abdülmuttalib, Kureyş’in en güçlü ve en cesur gençlerinden biriydi. Avcılığı ve yiğitliğiyle tanınırdı. Rivayete göre bir gün Safâ’da Ebû Cehil, Peygamber’e hakaret edip ona saldırdı; Peygamber ise karşılık vermedi. Bu olayı, Abdullah b. Cud’ân’ın bir cariyesi gördü.",
+     "Hamza avdan dönünce olay kendisine anlatıldı. Kâbe’de Ebû Cehil’i bulup yayıyla başına vurdu ve “Sen ona söylüyorsun, ben de onun dinindeyim; gücün varsa bana da söyle!” dedi. Ebû Cehil’in yakınları Hamza’ya saldırmak istediyse de Ebû Cehil, haksızlık ettiğini söyleyerek onları durdurdu. İlk anda Hamza’nın tepkisi, soy hamiyeti ve akrabalık duygusundan doğmuştu. Fakat sonra bu duygu, gerçek bir iman arayışına dönüştü; Allah onun kalbini İslâm’a açtı. Hamza’nın Müslüman olma zamanı için rivayetler farklıdır; çoğu kaynak bunu nübüvvetin altıncı yılına yerleştirir.",
+     "Hamza’nın İslâm’a girişiyle Kureyş, Müslümanlar üzerindeki baskıyı bir süre için azalttı; çünkü Peygamber’in gücü olan bir koruyucusu vardı. Hamza, sonraki yıllarda “Allah’ın ve Resûlü’nün arslanı” diye anılacaktı. Mekke’de bu olay, Müslümanların moralini yükseltti."
+    ],
+    "ders": "Gerçek iman, bazen bir duygu sarsıntısıyla başlar, kalbin derinliklerinde karara dönüşür."
+   },
+   {
+    "baslik": "Kureyş’in Teklifleri",
+    "tarih": "616 civarı, Mekke",
+    "metin": [
+     "Hamza’nın Müslüman olmasından sonra Müslümanların sayısı arttı. Kureyş, bu defa baskı yerine ödünler teklif ederek Peygamber’i davasından vazgeçirmeye çalıştı. İbn İshâk’ın naklettiğine göre Utbe b. Rebîa, Kureyş adına Peygamber’le konuşmayı üstlendi. Ona mal, mevki, saltanat ve hastalık varsa tedavi ettirmeyi vaat etti.",
+     "Peygamber Utbe’yi sakin bir şekilde dinledikten sonra Fussilet sûresinin baş kısmını okudu. Utbe ellerini arkasına dayayıp dinledi; secde âyetine gelinceki hâli etkili olmuştu. Kavmine dönünce, duyduğu sözlerin şiire, kâhinlik ya da sihre benzemediğini söyledi ve Muhammed’i kendi hâline bırakmalarını önerdi. Onlar ise bu fikri kabul etmedi.",
+     "Kaynaklarda bir başka teklif daha geçer: Velîd b. Mugîre, Âs b. Vâil ve bazı müşrik büyükleri, “Bir yıl sen bizim ilahlarımıza ibadet et, bir yıl biz senin ilahına ibadet edelim” diye bir uzlaşma önerdi. Kâfirûn sûresinin bu teklif üzerine indiği rivayet edilir. Sûre, “Sizin dininiz size, benim dinim banadır” diyerek inançta uzlaşmanın mümkün olmadığını açıkça ortaya koydu. Kureyş’in vaatleri, Peygamber’in kararlılığı karşısında sonuçsuz kaldı."
+    ],
+    "ders": "Hak, makam ve maldan daha değerlidir; inançta pazarlığa yer olmaz."
+   },
+   {
+    "baslik": "Hz. Ömer’in Müslüman Olması",
+    "tarih": "616 civarı, Mekke",
+    "metin": [
+     "Adî oğullarından Ömer b. Hattâb, güçlü, haşin ve Müslümanlara şiddetle karşı biriydi. Rivayete göre bir gün Peygamber’i öldürmek üzere kılıcıyla evinden çıktı. Yolda karşılaştığı Nuaym b. Abdullah, ona önce kız kardeşi Fâtıma ve eniştesi Saîd b. Zeyd’in Müslüman olduğunu söyledi.",
+     "Ömer doğruca eniştesinin evine gitti. Evde Habbâb, onlara Tâhâ sûresi yazılı bir sahifeyi okutuyordu. Ömer’in sesini duyunca Habbâb saklandı, Fâtıma sahifeyi gizledi. Ömer, ikisine de vurdu ve Fâtıma’nın yüzünü yaraladı. Kanı görünce yumuşadı ve sahifeyi okumak istedi. Fâtıma, temiz olmadıkça ona dokunamayacağını söyleyince Ömer yıkandı. Tâhâ sûresinin ilk âyetlerini okuyunca “Ne güzel, ne kerim bir söz bu!” dedi.",
+     "Ardından Dârü’l-Erkam’a gitti. Kapıda Hamza ve bazı sahabîler vardı. Peygamber, Ömer’i gördüğünde onu yakasından tutup “Ey Hattâboğlu, ne için geldin?” dedi; Ömer iman ettiğini söyledi ve sahabîler tekbir getirdiler. Peygamber’in “Allahım, İslâm’ı Ebû Cehil ya da Ömer’le aziz kıl” diye dua ettiği Tirmizî’de rivayet edilir. İbn Mes’ûd’un “Ömer Müslüman olunca biz güçlendik” sözü nakledilir. Müslümanlar artık Kâbe’de açıkça ibadet edebildiler."
+    ],
+    "ders": "Hakkın tesirini en beklenmedik kalpler bile hissedebilir; bir âyetin sesi, kılıcın hışmını dindirebilir."
+   },
+   {
+    "baslik": "Kureyş'in Boykot Kararı",
+    "tarih": "Nübüvvetin 7. yılı başı (yaklaşık 616-617)",
+    "metin": [
+     "Hz. Hamza ve Hz. Ömer'in Müslüman olması, Habeşistan'daki Müslümanların Necâşî'den gördüğü iyi muamele ve İslâm'ın Mekke dışına taşan sesi, Kureyş ileri gelenlerini ciddi biçimde tedirgin etti. İşkence, alay ve pazarlıklar sonuç vermemişti. Peygamber Efendimiz'i savunan amcası Ebû Tâlib, Haşimoğulları ve Muttalibîler'den oluşan geniş bir aile ağı hâlâ onun arkasında duruyordu. Kureyş bu ağı çözmeden davayı durduramayacağını anladı.",
+     "İbn İshak ve İbn Sa'd'ın aktardığına göre Kureyş ileri gelenleri Kinâne kabilesinin yurdu olan Muhassab mevkiinde toplandı ve Haşimoğulları ile Muttaliboğulları'na karşı bir ittifak yaptı. Bu kabilelerle evlenmeyecek, onlara bir şey satmayacak, onlardan bir şey satın almayacak, onlarla konuşmayacak ve Peygamber'i teslim etmedikleri sürece barış yapmayacaklardı. Karar bir sahifeye yazıldı; yazanın Mansûr b. İkrime (bazı rivayetlerde Bağîd b. Âmir) olduğu söylenir. Sahife, bağlayıcılığı artırmak için Kâbe'nin içine asıldı. Rivayete göre sahifeyi yazan kişinin eli sonradan kurumuştur.",
+     "Boykota Haşimoğulları ve Muttalibîler topluca girdi; bunların arasında müşrik olanlar da vardı, çünkü mesele artık dinden çok kabile onuru ve himaye geleneğiydi. Ebû Leheb ise bu hususta Kureyş saflarına geçti ve akrabalarını yalnız bıraktı. Bu tutum, İslâm'a karşı sergilenen düşmanlığın kan bağlarının bile üstüne çıkabildiğini gösterir.",
+     "Kararın ağırlığı, Mekke'nin ticaret ve akrabalık düzeninde ne demek olduğu düşünülünce anlaşılır. Bir kabileyi alışverişten ve evlilikten dışlamak, onu hem ekonomik hem toplumsal olarak boğmak demekti. Savaş açmadan yapılan bu kuşatma, kan dökmeden sabrı ve bağlılığı sınayan bir yöntemdi."
+    ],
+    "ders": "Haksızlık, bazen kılıçla değil ambargo ve yalnızlaştırmayla da yapılır; hak davasının sahibi ise buna sabırla ve dayanışmayla karşılık verir."
+   },
+   {
+    "baslik": "Şi'b-i Ebî Tâlib'e Çekilmek",
+    "tarih": "Nübüvvetin 7. yılı başından itibaren",
+    "metin": [
+     "Boykot ilan edilince Ebû Tâlib, Haşimoğulları ve Muttalibîler'i Mekke'nin doğu yamacındaki dağ aralığına, kendi adıyla anılan Şi'b-i Ebî Tâlib'e toplayıp çekildi. Peygamber Efendimiz, ailesiyle ve müminlerle birlikte bu daracık vadide yaşamaya başladı. Hz. Hatice de servetini ve sağlığını bu yıllara harcayanlar arasındaydı; hanımı Hz. Hatice'nin bu dönemde yanından ayrılmadığı kaynaklarda anılır.",
+     "Mekke'ye yiyecek ancak gizlice girebiliyor, Kureyşliler pazarlara çıkan Haşimoğulları'nın aleyhine fiyatları yükseltmek için pazarları tutuyordu. Kaynaklarda yer alan rivayetlere göre açlıktan çocukların ağlama sesleri vadinin dışından duyuluyor, insanlar ağaç yaprakları ve deri parçalarıyla karınlarını doyurmaya çalışıyordu. Sa'd b. Ebî Vakkâs, bir gece ayağının altında yumuşak bir şeye basıp onu yediğini, aslında bunun bir deri parçası olduğunu anlatır. Bu tür anlatılar, kuşatmanın ne kadar ağır olduğunu gösterir.",
+     "Haram aylar dışında kuşatma sıkı tutuluyordu. Haram aylarda ise Peygamber ve arkadaşları vadiden çıkabilir, hac için gelen kabilelere İslâm'ı anlatırdı. Boykot süresince davet tamamen kesilmedi; vadinin dışına çıkıldığı her fırsatta Kur'an okunmaya, insanlar uyarılmaya devam edildi.",
+     "Ebû Tâlib, yeğenine bir zarar gelmesinden korktuğu için geceleri tedbir alırdı. Rivayete göre, Peygamber'i herkesin bildiği yatağından kaldırıp başka birini oraya yatırır, oğullarını ve kardeşlerinin oğullarını da ona göre dizerdi. Üç yıl boyunca süren bu hayat, ilk Müslümanların sabrını ve ailenin birbirine bağlılığını sınayan uzun bir imtihandı."
+    ],
+    "ders": "Dava uğruna katlanılan zorluk, topluluğu dağıtmak yerine bazen birbirine daha sıkı bağlar; sabır, ortak bir hayat biçimine dönüşür."
+   },
+   {
+    "baslik": "Kuşatmayı Kıranlar: Gizli Yardımlar",
+    "tarih": "Şi'b yılları (yaklaşık 617-619)",
+    "metin": [
+     "Kuşatma ne kadar sıkı olursa olsun, kabile ve akrabalık bağlarının Mekke'de tamamen silinmesi mümkün değildi. Kaynaklarda, kuşatma altındakilere gizlice yiyecek ulaştıran birkaç kişinin adı geçer. Bunların başında Hz. Hatice'nin yeğeni Hakîm b. Hizâm gelir. Rivayete göre Hakîm, bir gün halasına buğday götürmek isterken Ebû Cehil tarafından yakalandı ve engellenmek istendi; Ebu'l-Bahterî b. Hişâm araya girerek Hakîm'e destek oldu ve ona yol verdi.",
+     "Aynı şekilde Hişâm b. Amr'ın geceleri yük taşıyan bir deveyi vadinin ağzına kadar getirip yüküyle birlikte şi'be doğru salıverdiği anlatılır. Bu yardımlar çok sınırlıydı ve her an yakalanma riski taşıyordu; ancak asıl önemi, Kureyş içinde bu boykota duyulan rahatsızlığın giderek büyüdüğünü göstermesidir.",
+     "Zira boykotun mağdurları arasında, ileride Kureyş'in öbür kollarına mensup birçok kişinin akrabası ve dostu vardı. Bir kadının yeğenine ulaşamaması, bir babanın kızını ve torununu göremeyip evine yemek gönderememesi, zamanla ahlâkî bir ağırlık yarattı. Kureyş'in cahiliye dönemindeki kabile onuru anlayışı, akrabaya yapılan bu denli sert bir uygulamayı içten içe hoş karşılamıyordu.",
+     "Ebû Tâlib de kabilenin ileri gelenlerine söylediği şiirlerde bu zulmü dile getirdi, onları insafa çağırdı. Böylece üç yıl boyunca süren kuşatmanın sonunu hazırlayan bir toplumsal vicdan yavaş yavaş oluşmaya başladı. Bu vicdan, önce birkaç cesur kişinin kalbinde filizlenecek, sonra da sahifenin yırtılmasıyla sonuçlanan gelişmeye zemin hazırlayacaktı."
+    ],
+    "ders": "Zulüm düzeni en güçlü göründüğü anda bile, içinden yükselen birkaç vicdanlı insan o düzenin çözülmesini başlatabilir."
+   },
+   {
+    "baslik": "Sahifenin Sonu: Boykotun Kalkması",
+    "tarih": "Nübüvvetin 10. yılı başı (yaklaşık 619)",
+    "metin": [
+     "Üç yıl kadar süren boykotun sona ermesinde, Kureyş içinden çıkan bir grubun vicdanî tepkisi belirleyici oldu. İbn Hişâm'ın aktardığına göre, Hişâm b. Amr ilk adımı attı. Önce Züheyr b. Ebî Ümeyye'ye gidip akrabalarının bu hâle düşmesini sorguladı; sonra Mut'im b. Adî, Ebu'l-Bahterî ve Zem'a b. el-Esved'i de aynı fikre ikna etti. Gece vakti Hacûn mevkiinde bir araya gelerek sahifeyi yırtma konusunda anlaştılar.",
+     "Ertesi sabah Züheyr, Kâbe'nin yanında Mekkelilere seslenip yedikleri ve giydiklerinden hoşnut olurken Haşimoğulları'nın açlıktan helak olmasının hakkını sordu. Ebû Cehil itiraz etti, ancak bu kişilerin arkasındaki birlik karşısında kalakaldı. Mut'im b. Adî sahifeyi yırtmak için ilerlediğinde, rivayete göre, sahifeyi güve yemişti; yalnızca Allah'ın adının yazılı olduğu yerler kalmıştı.",
+     "Rivayete göre Peygamber Efendimiz, Allah'ın kendisine vahyen bildirdiği bu durumu Ebû Tâlib'e haber vermiş, Ebû Tâlib de Kureyş'in önüne çıkıp bunun doğru çıkması hâlinde boykotu kaldırmalarını, yanlış çıkarsa Peygamber'i teslim edeceğini söylemişti. Sahife açılınca durumun anlatıldığı gibi olduğu görüldü. İbn İshak bunun, boykotun sona ermesine sebep olan olaylardan biri olarak anlatıldığını kaydeder.",
+     "Boykot böylece bitti ve Haşimoğulları ile Muttalibîler yurtlarına döndü. Ancak Kureyş'in İslâm'a olan düşmanlığı azalmadı; yalnızca bu özel baskı biçimi çöktü. Yine de bu olay, Mekke toplumundaki kimi insanların, hak ve akrabalık bilinci karşısında bile onurlu bir tavır alabildiğini göstermesi bakımından anlamlıdır."
+    ],
+    "ders": "Zulmün yasalaştırılmış hâli bile, vicdanlı birkaç cesur insanın birleşmesiyle kâğıt üzerindeki gücünü yitirir."
+   },
+   {
+    "baslik": "Ebû Tâlib'in Vefatı",
+    "tarih": "Nübüvvetin 10. yılı (yaklaşık 619)",
+    "metin": [
+     "Boykot yıllarının yıpratıcı etkisi, yaşlı Ebû Tâlib'in sağlığını da çökertti. Peygamber Efendimiz'in amcası, onu yaklaşık kırk yıl boyunca himayesinde tutmuş, çocukluğundan itibaren koruyup kollamıştı. Kaynaklar, vefatında seksen yaşını aştığını belirtir. Hastalığı ağırlaşınca Kureyş ileri gelenleri, Peygamber ile aralarında bir anlaşma yapılması için ona geldiler; çünkü amcası öldükten sonra Peygamber'e zarar vermeye kalkarlarsa 'ölünün arkasından saldırdılar' diye kınanmaktan çekinmişlerdi.",
+     "Buhârî ve Müslim'de geçen rivayete göre, Ebû Tâlib ölüm döşeğindeyken Peygamber ona gelip 'Amcacığım, Lâ ilâhe illallah de; bu kelimeyle Allah katında senin lehine şahitlik edeyim' dedi. Yanında Ebû Cehil ve Abdullah b. Ebî Ümeyye bulunuyordu ve 'Abdülmuttalib'in dininden mi döneceksin?' diye üstelediler. Ebû Tâlib son sözünü 'Abdülmuttalib'in dini üzere' diyerek bitirdi. Peygamber de 'Yasaklanmadıkça senin için bağışlanma dileyeceğim' dedi.",
+     "Bunun üzerine, mealen 'Sevdiğini sen doğru yola erdiremezsin; ancak Allah dilediğini doğru yola eriştirir' anlamındaki Kasas sûresi 56. âyet indi. Müşrikler için bağışlanma dilemeyi yasaklayan Tevbe sûresi 113. âyetin de bu olayla ilişkilendirildiği rivayet edilir. Ebû Tâlib'in imanı konusundaki tartışmalar, bu rivayetlerin yorumuna dayanır; ancak Peygamber'e yıllarca verdiği koruma tartışmasızdır.",
+     "Ebû Tâlib'in vefatı, Mekke'de Peygamber'in elinden korunmasını alan en büyük ve en görünür dayanak oldu. Artık Kureyş'in genç ve sert isimleri, daha önce amcasından çekindiği için yapamadığı şeyleri yapabilecekti. Nitekim kaynaklar, Peygamber'in 'Ebû Tâlib ölünceye kadar Kureyş bana hoşlanmadığım şeyi yapamadı' sözünü nakleder."
+    ],
+    "ders": "Hidayet Allah'ın elindedir; peygamber bile sevdiğini kendi gücüyle iman ettiremez, ama iyiliğin ve vefanın karşılığı unutulmaz."
+   },
+   {
+    "baslik": "Hz. Hatice'nin Vefatı",
+    "tarih": "Nübüvvetin 10. yılı, Ramazan (yaklaşık 619)",
+    "metin": [
+     "Ebû Tâlib'in ardından, rivayetlere göre kısa bir süre içinde, Peygamber Efendimiz'in hayat arkadaşı Hz. Hatice de vefat etti. Aradaki süre için üç gün ve otuz beş gün gibi farklı rivayetler vardır; bu yüzden kesin bir sayı vermek yerine, iki kaybın birbirini hemen takip ettiğini söylemek daha doğrudur. Vefatı Ramazan ayına rastlatan rivayetler yaygındır. Yaşının altmış beş civarında olduğu söylenir.",
+     "Hz. Hatice, Peygamber'in ilk vahiy anındaki titremesini 'Allah seni asla utandırmaz; sen akrabayı gözetir, fakirin yükünü taşır, misafiri ağırlarsın' sözleriyle teskin eden, ilk iman eden kişiydi. Servetini davaya harcamış, şi'b yıllarının açlığını ve yoksunluğunu yaşlı hâliyle çekmişti. Peygamber ile yaklaşık yirmi beş yıl evli kalmış; Kasım, Abdullah, Zeynep, Rukiyye, Ümmü Gülsüm ve Fâtıma ondan olan çocuklardı. İbrâhim dışında Peygamber'in tüm çocukları ondandır.",
+     "Hz. Hatice, Mekke'nin yukarı kesimindeki Hacûn'a defnedildi. Peygamber kabrine kendi eliyle indi. Henüz cenaze namazı farz kılınmadığı için kılınmamıştı. Peygamber, yıllar sonra bile Hatice'yi vefayla anar, kesilen koyunun etinden onun arkadaşlarına gönderirdi. Hz. Âişe, onu hiç görmediği hâlde Hatice kadar kıskandığı bir kadın olmadığını söyler; çünkü Peygamber'in ondan çokça ve sevgiyle bahsettiğini görürdü.",
+     "Buhârî'de, Cebrail'in Peygamber'e gelip 'Hatice'ye Rabbinden ve benden selâm söyle; ona cennette, içinde gürültü ve yorgunluk olmayan, inciden bir köşk müjdele' dediği rivayet edilir. Bu müjde, yıllarca gösterdiği sabır ve destekle ilgili ilâhî bir takdir olarak anlatılır."
+    ],
+    "ders": "İyi bir eş ve dost, bir davanın görünmeyen temelidir; onun değeri, ancak yokluğunda tam olarak anlaşılır."
+   },
+   {
+    "baslik": "Hüzün Yılı",
+    "tarih": "Nübüvvetin 10. yılı (yaklaşık 619)",
+    "metin": [
+     "Kaynaklarda Ebû Tâlib ve Hz. Hatice'nin vefatlarının yaşandığı yıl, 'Âmü'l-huzn', yani 'hüzün yılı' diye anılır. Bu adlandırma, İslâm tarihçilerinin Peygamber'in yaşadığı yalnızlığı ve kaybı özetlemek için kullandığı bir ifadedir. İki büyük dayanağını art arda kaybeden Peygamber, hem aile içinde hem toplumda destek bulduğu iki ayağı birden yitirmişti.",
+     "Hatice, evde sükûn, teselli ve maddî-manevî destek demekti; Ebû Tâlib ise Mekke'nin kabile hukukunda Peygamber'e dokunulmasını engelleyen siyasî koruma. Biri gönül ve inanç yoldaşıydı, diğeri sosyal bir kalkan. Bu iki dayanak çekilince Peygamber, İbn Sa'd'ın ve diğer kaynakların anlattığına göre Kureyş'ten daha önce görmediği ağırlıkta eziyetlerle karşılaştı. Yolda başına toprak atıldığı, bir gün eve bu hâlde girdiği ve kızının gözyaşlarıyla onu temizlediği anlatılır; Peygamber de kızına 'Ağlama kızım, Allah babanı koruyacaktır' dedi.",
+     "Bununla birlikte hüzün, çaresizlik anlamına gelmedi. Bu dönem, Peygamber'in tamamen Allah'a yöneldiği ve davetini Mekke'nin dışına taşımaya karar verdiği bir kırılma noktası oldu. Önce Tâif'e gitti, ardından hac mevsimlerinde kabileleri dolaştı. Aynı yılın sonunda İsrâ ve Mi'râc ile Allah, Peygamberini en yüce teselliyle ödüllendirdi.",
+     "Hüzün yılı, bir kayıp sayfası olduğu kadar bir yön değişikliğinin de ilk sayfasıdır. Mekke'de kapılar kapanırken, Tâif'te, kabilelerde, sonunda Medine'de yeni kapılar aranacaktı. Dolayısıyla bu yıl, davanın en dar ve en karanlık, ama aynı zamanda en yakın olduğu çıkışa uzanan dönemi olarak görülür."
+    ],
+    "ders": "Kayıplar insanı kırabilir de, yön değiştirmeye de zorlayabilir; imanla bakıldığında her daralma yeni bir genişlemenin kapısı olabilir."
+   },
+   {
+    "baslik": "Hz. Sevde ile Evlilik",
+    "tarih": "Nübüvvetin 10. yılı, Şevval (yaklaşık 619-620)",
+    "metin": [
+     "Hz. Hatice'nin vefatından sonra Peygamber Efendimiz'in evi yalnız kaldı; küçük kızları ve ev işleri için bir hanıma ihtiyaç vardı. Rivayetlere göre Osman b. Maz'ûn'un hanımı Havle bt. Hakîm, Peygamber'e bu konuda bir öneride bulundu ve evlenmek üzere iki aday gösterdi: dul Sevde bt. Zem'a ve Ebû Bekir'in küçük kızı Âişe.",
+     "Sevde, Kureyş'in Âmir b. Lüey koluna mensuptu. İlk kocası Sekrân b. Amr ile birlikte Müslüman olmuş, Habeşistan'a hicret edenler arasında yer almıştı. Mekke'ye dönüşte, kaynaklara göre Sekrân vefat etti ve Sevde dul kaldı. Müslüman olduğu için ailesinin baskısına maruz kalan ve ilerlemiş yaşta olan bu hanım, böylece hem himaye hem de şeref buldu. İbn Sa'd, Peygamber'in Hz. Hatice'nin vefatından sonra evlendiği ilk kadının Sevde olduğunu nakleder.",
+     "Babası ve ailesi bu evliliği kabul etti. Nikâh Şevval ayında kıyıldı ve Sevde, Peygamber'in evine geldi. Kaynaklarda Sevde'nin cömert, sevecen ve nüktedan bir hanım olarak anıldığı, Hz. Hatice'den kalan kızlara iyi baktığı belirtilir. Ayrıca yaşlandığında, Peygamber kendisini boşamak isteyecek olursa, kendi gününü Âişe'ye bağışlamaya razı olduğunu söylediği Buhârî'de rivayet edilir.",
+     "Bu evlilik, Peygamber'in yalnızlığını ve ev düzenini toparladığı gibi, kendi dininden dolayı kocasını kaybeden ve ailesinden uzaklaşan bir Müslüman hanıma sahip çıkma anlamı da taşır. Hicretten sonra da Peygamber'in hanımları arasında yerini korumuş, Hz. Ömer'in halifeliği döneminde, 22 (642) yıllarında vefat ettiği rivayet edilmiştir."
+    ],
+    "ders": "Merhamet ve vefa, bir yetim ve dul hanımın hayatını ihya edebilir; ilk evlilik gerekçeleri çoğu zaman ihtiyaç ve sorumluluktur."
+   },
+   {
+    "baslik": "Mekke'de Yalnızlık ve Artan Eziyet",
+    "tarih": "Nübüvvetin 10. yılı (yaklaşık 619-620)",
+    "metin": [
+     "İki büyük dayanağın kaybından sonra Peygamber Efendimiz, Mekke'de şimdiye kadar karşılaşmadığı bir baskıyla yüz yüze kaldı. Kureyş'in ileri gelenleri, yaşlı Ebû Tâlib'in himayesi çekilince, hiçbir saygı kaygısı gütmeden davranmaya başladılar. Peygamber'in yolunu kesiyor, namaz kılarken sataşıyor, evinin önüne pislik atıyorlardı. Kaynaklardaki rivayetlere göre bir gün sokakta kendisine toprak serpildi ve bu hâlde evine döndü.",
+     "Bu dönemde, Mekke'nin ortasında bile güvenliği kendi başına sağlamak zorundaydı. Kabile himayesi, o dönemin hukukunun temeliydi; himayesiz bir kişinin kanı heder olabilirdi. Müslümanların birçoğunun da ailelerinden baskı gördüğü, işkence ve ekonomik zorluk yaşadığı biliniyordu. Daha önce Habeşistan'a iki hicret yapılmıştı, ancak oradaki hayat şartlarının yeni bir toplumsal örgütlenmeye imkân vermeyeceği anlaşılmıştı.",
+     "Peygamber bu yalnızlık hissini yok saymadı; dua etti, ibadet etti ve yeni bir yurt, yeni bir koruma arayışına girdi. Davetinin Mekke'de tıkandığını görerek, Mekke'nin dışındaki toplulukların kapısını çalmaya karar verdi. Bu karar, ilerideki Tâif yolculuğunun ve kabilelere yapılan çağrıların gerekçesidir.",
+     "Ancak bu yalnızlık, çaresizlik anlamına gelmiyordu. Vahiy kesintisiz sürüyordu; Mekke'de inen sûreler, Peygamber'e önceki peygamberlerin sabrını anlatıyor ve zorluğun geçici olduğunu hatırlatıyordu. Dar bir zaman, geniş bir çıkışın ayak sesleri olarak yaşanıyordu. Peygamber, kendisini tam anlamıyla Allah'a teslim ettiği bu dönemde, davasını Mekke'nin sınırlarından taşırmak üzere adım atacaktı."
+    ],
+    "ders": "Tüm dünyevî dayanaklar çekildiğinde bile Allah'a tevekkül, insanı hareketsiz bırakmaz; yeni yollar aramaya ve davayı sürdürmeye götürür."
+   },
+   {
+    "baslik": "Tâif'e Doğru: Sakîf'e Çağrı",
+    "tarih": "Nübüvvetin 10. yılı, Şevval (yaklaşık 619-620)",
+    "metin": [
+     "Peygamber Efendimiz, Mekke'de tıkanan daveti için yeni bir kapı aramaya karar verdi. Kuzeydoğuda yaklaşık yetmiş kilometre (rivayetlere göre kabaca iki günlük yürüyüş) uzaklıktaki Tâif, serin iklimi, bağları ve bahçeleriyle bilinen, Sakîf kabilesinin yurduydu. Sakîf'in Kureyş ile akrabalık ve ticaret bağı vardı; bu yüzden Peygamber'in oradan bir destek bulabileceği düşünülmüştü. Yanına evlatlığı Zeyd b. Hârise'yi alarak yaya olarak yola çıktı. Yolda uğradığı kabilelere de İslâm'ı arz ettiği rivayet edilir.",
+     "Tâif'e varınca Sakîf'in ileri gelenlerinden üç kardeşle, Abdiyâlil, Mes'ûd ve Habîb b. Amr ile görüştü. Onlara Allah'a çağrıldığını, İslâm'a yardım etmelerini ve kendisini kavmine karşı korumalarını istedi. İbn İshak'ın nakline göre aldığı cevaplar acı ve alaycıydı. Biri 'Allah seni peygamber gönderdiyse Kâbe'nin örtüsünü yırtayım' dedi; öteki 'Allah seni göndermek için senden başkasını bulamadı mı?' diye sordu; üçüncüsü ise 'Ben seninle konuşmam; sen doğru söylüyorsan konuşmak benim için tehlikelidir, yalansa konuşmaya değmezsin' dedi.",
+     "Peygamber orada yaklaşık on gün kaldı, her ileri gelenle görüştü; fakat hiçbirinden olumlu bir cevap alamadı. Ayrılırken, bu konuşmaların Mekke'ye ulaşıp Kureyş'in elinde koz hâline gelmemesi için gizli tutulmasını istedi. Ancak Sakîf'in ileri gelenleri bunu da kabul etmedi.",
+     "Bu durum, davetin yalnızca Mekke'de değil, onun dışındaki güçlü kabilelerde de karşılık bulmadığını gösteriyordu. Fakat bu başarısızlık, bir dönüm noktasının hazırlayıcısıydı: Peygamber artık her fırsatta tüm Arap kabilelerine daveti götürmeyi yeni bir stratejik zorunluluk olarak görmeye başladı. Mekke'nin bağrından çıkan bu yol, sonunda Medine'ye varacaktı."
+    ],
+    "ders": "Davet, karşılık bulmasa da yapılması gereken bir sorumluluktur; reddedilmek, hakikatin hakkını vermeyi bırakmak için gerekçe değildir."
+   },
+   {
+    "baslik": "Tâif'te Taşlanma ve Dua",
+    "tarih": "Nübüvvetin 10. yılı, Şevval",
+    "metin": [
+     "Sakîf ileri gelenleri teklifi reddetmekle kalmadı, ayak takımını ve köleleri Peygamber'in üzerine saldı. İbn İshak'ın anlattığına göre insanlar yolun iki yanına dizilip ona hakaret etti ve taş attı. Zeyd b. Hârise, taşları kendi bedeniyle karşılamaya çalıştı; bu esnada başından yaralandı. Peygamber'in mübarek ayaklarının kanadığı, onu Rebîa oğulları Utbe ve Şeybe'ye ait bir bağa sığınmak zorunda kaldığı rivayet edilir.",
+     "Bağın duvarının gölgesine çekilip yaslanan Peygamber, rivayet edilen şu duayı yaptı: 'Allahım! Kuvvetimin zayıflığını, çaremin azlığını ve insanlar yanında küçük görülmemi sana şikâyet ederim. Ey merhametlilerin en merhametlisi! Sen zayıfların Rabbisin, benim de Rabbimsin. Beni kime bırakıyorsun? Bana yüzünü ekşiten uzak birine mi, yoksa işimi eline verdiğin bir düşmana mı? Eğer bana gazabın yoksa, hiç aldırmam. Yalnız senin afiyetin benim için daha geniştir.' Bu dua, bütün güçsüzlüğün ortasında Allah rızasını her şeyin üstünde tutan bir teslimiyeti dile getirir.",
+     "Dönüş yolunda Karnü's-Se'âlib mevkiinde, Hz. Âişe'nin Buhârî ve Müslim'de aktardığı rivayete göre Cebrail ve dağların melekleri geldi. Dağların meleği, istenirse iki dağı Mekkelilerin üzerine kapatabileceğini söyledi. Peygamber ise 'Hayır; ben, Allah'ın onların sulbünden yalnız Allah'a ibadet eden ve ona hiçbir şeyi ortak koşmayan kimseler çıkarmasını umarım' buyurdu. Hz. Âişe, Peygamber'e Uhud'dan daha zor bir gün yaşayıp yaşamadığını sordu; o, Tâif'teki o günü işaret etti.",
+     "Bu sahne, öfke ve intikam imkânı eline geçen bir peygamberin merhametle karşılık verdiğini gösterir. İslâm'ın davet anlayışı, kalpleri kazanmaya dayanır; kuvvet kullanarak veya intikam alarak değil."
+    ],
+    "ders": "Peygamber, en ağır hakareti bile dua ve merhametle karşıladı; güçlü olan, intikama gücü yettiği hâlde affedendir."
+   },
+   {
+    "baslik": "Mut'im b. Adî'nin Himayesi ve Addâs",
+    "tarih": "Nübüvvetin 10. yılı, Şevval",
+    "metin": [
+     "Tâif dönüşünde Bağdan ayrılan Peygamber Efendimiz, Utbe ve Şeybe'nin, kendisine acıyarak göndermiş olduğu üzüm tabağını taşıyan Hıristiyan kölenin, Addâs'ın yanına sığındı. Addâs, Ninova'lı bir Hıristiyan'dı. Peygamber üzümü yemeden önce 'Bismillah' deyince, Addâs bu sözün bu diyarın insanlarının söylemeyeceği bir söz olduğunu belirtti. Peygamber, ona hangi ülkeden olduğunu sordu; Ninova diyince 'Salih kul Yûnus b. Mettâ'nın memleketi' dedi. Addâs, 'Sen Yûnus'u nereden biliyorsun?' diye şaşırdı. Peygamber, 'O benim kardeşimdir; o da nebiydi, ben de nebiyim' cevabını verdi. Addâs, bunun üzerine eğilip Peygamber'in elini ve ayaklarını öptü. İbn İshak bu kıssayı aktarır.",
+     "Mekke'ye dönen Peygamber, Tâif'ten sonra Kureyş'in artan düşmanlığı karşısında şehre doğrudan giremeyeceğini anladı. Nahle'de kalıp bir müddet bekledikten sonra Hira'ya vardı ve Mekke'nin ileri gelenlerinden bazılarına haber göndererek himaye istedi. Ahnes b. Şerîk, kendisinin Kureyş'e sığınmış biri olduğunu belirterek himayeyi reddetti; Süheyl b. Amr, Âmir oğullarının Ka'b oğullarına karşı himaye veremeyeceğini söyledi.",
+     "Sonunda Mut'im b. Adî, himaye isteğini kabul etti. Rivayete göre oğullarına ve yakınlarına silahlarını kuşanıp Kâbe'nin köşelerine dizilmelerini emretti. Peygamber de Mescid-i Haram'a girdi, tavaf etti ve namaz kıldı. Ebû Süfyân'ın 'Himaye mi ediyorsun, yoksa sen de mi dinine girdin?' sorusuna Mut'im, 'Sadece himaye ediyorum' diye cevap verdi.",
+     "Peygamber bu iyiliği unutmadı. Bedir'de esir düşen müşrikler hakkında 'Mut'im b. Adî hayatta olsaydı ve bu pislikler için benimle konuşsaydı, onları ona bağışlardım' buyurdu. Bu söz, Buhârî'de rivayet edilir ve hayır ile karşılığın dinde ne kadar değerli olduğunu gösterir."
+    ],
+    "ders": "İyiliği, sahibi müşrik bile olsa unutmamak; ahlâkın kimlik ve inanç farkının üstünde bir değer olduğunu gösterir."
+   },
+   {
+    "baslik": "Nahle'de Cinlerin Kur'an Dinlemesi",
+    "tarih": "Tâif dönüşü, Nübüvvetin 10. yılı",
+    "metin": [
+     "Tâif'ten dönen Peygamber Efendimiz, Mekke'ye girmeden önce Nahle'de konakladı. Buhârî ve Müslim'in İbn Abbas'tan aktardığı rivayete göre Peygamber, birkaç sahâbîsiyle birlikte Ukaz Pazarı'na doğru giderken, şeytanların gökten haber almaktan engellendiği bir dönemde idi. Şeytanlar, bu engelin yeni bir hâdiseden kaynaklandığını anlayıp yeryüzünde onun sebebini aramaya koyuldular. Tihâme'ye yönelen bir grup Nahle'de Peygamber'in sabah namazında Kur'an okuduğunu duydu.",
+     "Bu cin grubu Kur'an'ı dinleyince 'Bu, bizi gökten engelleyen şeydir' dediler. Kavimlerine dönüp 'Biz gerçekten hayret verici bir Kur'an dinledik; o doğru yola iletiyor, biz de ona inandık' dediler. Bu olay Cin sûresinin ilk âyetlerinde anlatılır. Ahkâf sûresi 29-32. âyetleri de cinlerin Kur'an'ı dinleyip kavimlerini uyarmak üzere döndüklerini haber verir. Peygamber'in bu olaydan haberdar olmadığı, Allah'ın ona vahiyle bildirdiği ifade edilir.",
+     "Bu olay, Tâif'te insanlardan gördüğü sert reddedilmeye karşılık, bilinmeyen bir âlemden gelen bir teslimiyetin işareti olarak yorumlanır. Cinlerin Kur'an'ı dinleyerek iman etmeleri, Peygamber'e verilen mesajın bir toplulukla sınırlı olmadığını, insanlar kadar cinlere de hitap ettiğini gösterir.",
+     "Dönemin hüzün atmosferinde bu olay, Peygamber'e bir teselli ve manevî destek niteliği taşıdı. Ne insanlar ne de çevresi kendisine destek verirken, görünmeyen âlemlerden bir cemaat, vahyin tesirine kapılmıştı. Dolayısıyla Nahle olayı, Tâif'teki acının hemen arkasından gelen bir sığınma ve takdir olarak hatırlanır."
+    ],
+    "ders": "Kur'an'ın çağrısı yalnızca bir kavme değil, tüm yaratılmışlara yöneliktir; insanlar yüz çevirse bile hakikat kendine bir muhatap bulur."
+   },
+   {
+    "baslik": "Hac Mevsimlerinde Kabilelere Davet",
+    "tarih": "Nübüvvetin 10. yılından itibaren (yaklaşık 620)",
+    "metin": [
+     "Tâif dönüşü ve Mut'im'in himayesiyle Mekke'ye giren Peygamber Efendimiz, hac mevsimlerinde şehre gelen Arap kabilelerine yönelmeyi sürekli bir yöntem hâline getirdi. Ukaz, Mecenne ve Zülmecâz gibi panayırlarda, Mina'da ve konaklama yerlerinde kabile kabile dolaşarak onlara İslâm'ı anlattı, kendisini korumalarını ve Allah'ın mesajını yaymasına yardımcı olmalarını istedi. Bu, o dönemde bir kabile liderinin bir başka kabileden sığınma talep ettiği bir geleneğin parçasıydı.",
+     "İbn İshak ve İbn Sa'd, bu çağrıya muhatap olan birçok kabilenin adını sayar: Kinde, Kelb, Benî Hanîfe, Benî Âmir b. Sa'sa'a ve Benî Şeybân gibi. Benî Âmir'den Beyhara b. Firâs'ın, Peygamber'e 'Biz seni destekleyip arkandan Allah seni muzaffer kılarsa, emir bizden sonra bizde mi olacak?' diye sorduğu, Peygamber'in ise 'Emir Allah'ındır, dilediğine verir' cevabını verdiği anlatılır. Bunun üzerine 'Arapların darbelerine boyun eğeceğiz de kazancı başkası mı toplayacak?' diye reddedilmiştir.",
+     "Peygamber'in peşinden Ebû Leheb gidiyor, çağrının yapıldığı yerlerde 'Bu adama inanmayın, o sizi atalarınızın dininden saptırmak istiyor' diyordu. Buna rağmen Peygamber, çağrısını bırakmadı. Bazı yerlerde Hz. Ebû Bekir ona eşlik etti ve Arap soylarını bilme ilmiyle ona yardım etti; onların nesebini tanıyıp hangi kabileye nasıl hitap edeceğini bildirdi.",
+     "Bu uzun ve çoğu zaman sonuçsuz görünen temaslar, aslında Medine'nin kapısını aralayan sürecin ilk basamaklarıydı. Peygamber sürekli reddedilirken, bu çalışmanın içinde Evs ve Hazrec ile karşılaşma imkânı doğdu. Kabilelerin çoğu reddetmişti, ancak onlardan hiçbir şey kaybedilmemişti; çünkü davet, her seferinde bir tohumdu."
+    ],
+    "ders": "Sürekli yapılan, sonuç vermiyormuş gibi görünen ısrarlı çalışma, doğru zamanda bir kapıyı açan anahtar hâline gelebilir."
+   },
+   {
+    "baslik": "Tufeyl b. Amr ed-Devsî",
+    "tarih": "Nübüvvetin 10-11. yılı (yaklaşık 620)",
+    "metin": [
+     "Devs kabilesinin ileri gelenlerinden Tufeyl b. Amr, şair ve soylu bir adamdı. Mekke'ye geldiğinde Kureyş ileri gelenleri onu karşıladılar ve Muhammed'in büyücü olduğunu, sözünün aileleri ayırdığını, bu yüzden ne konuşmasını dinlemesini ne de yanına yaklaşmasını istediler. Tufeyl, onların ısrarı üzerine kulaklarına pamuk tıkadı. Bir gün Kâbe'ye girdiğinde, Peygamber'in namaz kılışını gördü ve duyduğu birkaç sözün güzelliği dikkatini çekti.",
+     "Kendi kendine 'Ben şairim, akıllı bir insanım; doğruyu yanlıştan ayırabilirim, neden dinlemeyeyim?' dedi. Peygamber'i evine kadar izledi ve ona anlatılanları aktardı. Peygamber ona İslâm'ı anlattı ve Kur'an okudu. Tufeyl, 'Bundan güzel söz ve bundan doğru iş işitmedim' diyerek Müslüman oldu. İbn İshak bu olayı kendi anlatısıyla nakleder.",
+     "Kavmine dönen Tufeyl, ilk önce babasını ve hanımını İslâm'a davet etti; kabul ettiler. Devs kabilesinin geri kalanı ise başta direndi. Tufeyl, Peygamber'e geri gelip kavminin helak olmasını istedi; fakat Peygamber ona 'Allahım, Devs'i hidayete erdir' diye dua etti ve 'Kavmine dön, onlara yumuşak davran, davetini sürdür' dedi. Tufeyl sabretti ve zamanla Devs'ten pek çok kişi İslâm'a girdi.",
+     "Hicretten sonra, Hayber'in fethi sıralarında, Tufeyl kavminden yetmiş kadar aileyle Medine'ye geldi. Rivayete göre, Ebû Hüreyre de Devs kabilesindendi. Tufeyl, Ebû Bekir'in halifeliği döneminde, Yemâme savaşında şehit düştü. Onun örneği, bir fikri duymadan yargılamamanın, merakla ve akılla dinlemenin doğruya ulaştırabileceğini gösterir."
+    ],
+    "ders": "Önyargıyı bir kenara bırakıp bizzat dinleyen bir akıl, hakikati peşin hükümlerin gölgesinde bırakmaz."
+   },
+   {
+    "baslik": "Dımâd el-Ezdî",
+    "tarih": "Nübüvvetin 10-11. yılı (yaklaşık 620)",
+    "metin": [
+     "Dımâd el-Ezdî, Yemen'deki Ezdüşenûe kabilesine mensup, cin ve akıl hastalıklarına karşı rukye yapan bir adamdı. Müslim'in İbn Abbas'tan aktardığı rivayete göre Dımâd Mekke'ye geldiğinde, Mekkelilerden bazılarının Muhammed'in cinli olduğunu söylediğini işitti. Bunun üzerine 'Şu adamı görsem belki Allah elimle onu iyileştirir' dedi ve Peygamber'in yanına gitti.",
+     "Dımâd, ona kendisinin rüzgârdan (cinlerden) şifa verdiğini, Allah'ın bu işte elleriyle şifa verdiğini söyleyerek 'Sana da yardım edeyim ister misin?' diye sordu. Peygamber ona şu hutbeyi okudu: 'Hamd Allah'a mahsustur. Ona hamd eder, ondan yardım dileriz. Allah kimi doğru yola iletirse onu saptıracak yoktur; kimi de saptırırsa ona yol gösterecek yoktur. Allah'tan başka ilâh olmadığına ve Muhammed'in onun kulu ve elçisi olduğuna şahitlik ederim.'",
+     "Dımâd, bu sözleri duyunca 'Bu sözleri bir daha söyle' dedi; Peygamber, onları tekrar etti. Üç kere tekrarlattıktan sonra Dımâd, 'Ben kâhinlerin, sihirbazların ve şairlerin sözlerini işittim; ama bunun gibisini işitmedim. Bu söz, derin denizin dibine ulaşmıştır. Elini uzat, seninle İslâm'a biat edeyim' dedi. Peygamber 'Kavmin adına da mı?' diye sorunca 'Kavmim adına da' diye cevap verdi.",
+     "Daha sonra Peygamber'in gönderdiği bir seriyye, Dımâd'ın kavminin yanından geçtiğinde, kavmin ona sığındığı, Dımâd'ın kavmi adına sözünün geçerli olduğu bildirilir. Bu olay, Kur'an'ın etkisinin, sağlam ve vurgulu bir üslubun, bir insanın önyargısını nasıl yıktığını göstermesi bakımından dikkat çekicidir. Peygamber'in iftiralara maruz kalmasına rağmen, onu bizzat dinleyenlerin çoğu, sözünün gücü karşısında etkilenmiştir."
+    ],
+    "ders": "Söz, doğruysa kendi kendini savunur; iftira ile karalananı bizzat dinleyen insan, çoğu zaman gerçeği görür."
+   },
+   {
+    "baslik": "Hz. Âişe ile Nikâh",
+    "tarih": "Nübüvvetin 10. yılı, Şevval (yaklaşık 620)",
+    "metin": [
+     "Peygamber Efendimiz, Hz. Hatice'nin vefatından sonra Hz. Sevde ile evlendiği sıralarda, en yakın dostu Ebû Bekir'in kızı Âişe ile de nikâhlandı. Buhârî ve Müslim'de Hz. Âişe'nin kendi rivayetine göre, nikâh kıyıldığında altı yaşında idi; zifaf ise Medine'de, dokuz yaşında yapıldı. Bu nikâhın tarihi Şevval ayı olarak aktarılır. Havle bt. Hakîm'in aracılık ettiği rivayetini daha önce de anmıştık.",
+     "Bu evliliğin bir özelliği, Hz. Âişe'nin daha önce Cübeyr b. Mut'im ile bir söz bağı olması ve bu bağın çözülmesi gerekmesiydi. Rivayete göre Mut'im'in ailesi, İslâm'a girmeyi doğru bulmadıklarından bu konuda ayak sürümediler ve sözlerini geri aldılar. Böylece nikâh engelsiz biçimde gerçekleşti. Evlilik, Peygamber ile Ebû Bekir arasındaki kardeşlik bağını daha da güçlendirdi.",
+     "Hz. Âişe, hicretten sonra Peygamber'in evinde büyüdü ve onun yanında geçen yaklaşık dokuz yıl içinde, hem hadis rivayeti hem de fıkıh bilgisi bakımından İslâm âleminin en önemli kadın âlimlerinden biri oldu. Bin ikiyüzden fazla hadis rivayet ettiği, sahâbenin pek çok meselede ona danıştığı kaynaklarda yer alır.",
+     "Bu nikâh, o dönemde Arap toplumunun alışılmış evlilik teamülleri içinde gerçekleşmiştir ve eleştirel değerlendirmelerin dönemin âdetleri ve kaynakların bağlamı içinde yapılması gerekir. Bununla birlikte Hz. Âişe'nin sonraki hayatı ve ilmî mirası, bu evliliğin İslâm tarihine bıraktığı kalıcı etki bakımından belirleyici olmuştur."
+    ],
+    "ders": "Bir evlilik, yalnızca iki kişinin değil, iki ailenin ve bir toplumun bağını güçlendirir; Hz. Âişe'nin ilmi, bu bağın en kalıcı meyvesidir."
+   },
+   {
+    "baslik": "İsrâ: Mescid-i Haram'dan Mescid-i Aksâ'ya",
+    "tarih": "Hicretten yaklaşık bir yıl önce (tarihi ihtilaflı)",
+    "metin": [
+     "Hüzün yılının ve Tâif'teki zorlukların ardından Peygamber Efendimiz'e, İsrâ sûresinin ilk âyetinde 'Kulunu bir gece Mescid-i Haram'dan çevresini mübarek kıldığımız Mescid-i Aksâ'ya götüren Allah'ın şanı yücedir' diye bildirilen yolculuk nasip oldu. Olayın tarihi konusunda kaynaklar arasında ihtilaf vardır. Receb ayının yirmi yedinci gecesi çok yaygın olarak anılsa da bu kesin değildir; hicretten bir yıl ya da on sekiz ay kadar önce olduğu rivayet edilir.",
+     "Buhârî ve Müslim'in nakline göre Peygamber, Kâbe'nin yanında, Hatîm'de ya da Hz. Ümmü Hânî'nin evinde uyku ile uyanıklık arasındayken Cebrail geldi. Göğsünü yardı, kalbini zemzemle yıkadı, içini îman ve hikmetle doldurdu. Sonra ona Burak adı verilen, katırdan küçük, eşekten büyük, beyaz bir binek getirildi. Burak, adımını gözünün erişebildiği son noktaya atıyordu.",
+     "Peygamber, Cebrail ile birlikte Mescid-i Aksâ'ya vardı, Burak'ı peygamberlerin bağladığı halkaya bağladı ve mescide girdi. Müslim'deki rivayete göre orada iki rekât namaz kıldı. Peygamberlerin imamlığını yaptığı ve ardından kendisine süt ve şarap kadehlerinin sunulduğu, onun sütü seçtiği, Cebrail'in 'Fıtratı seçtin' dediği nakledilir.",
+     "Bu yolculuk, Peygamber'e Mekke'nin darlığında bir ilâhî ikram ve tesellidir. Kâbe'den Kudüs'e uzanması, İslâm'ın önceki peygamberlerin mirasıyla bağını da gösterir. İsrâ, Kur'an'ın açıkça haber verdiği bir mucizedir; Allah'ın dilediğini dilediği kadar kısa bir sürede gerçekleştirmeye gücü yettiğine işaret eder. Bu hâdise, imanın akıl sınırlarını aşan yönünü hatırlatır."
+    ],
+    "ders": "Zorlukların en koyu anında Allah, kulunu yalnız bırakmaz; ona hem teselli hem de büyük bir görev bilinci verir."
+   },
+   {
+    "baslik": "Mi'râc: Göklere Yükseliş",
+    "tarih": "İsrâ gecesi, hicretten yaklaşık bir yıl önce",
+    "metin": [
+     "İsrâ'nın ardından Peygamber Efendimiz, Cebrail ile birlikte semâya yükseltildi. Buhârî ve Müslim'deki uzun rivayete göre, her göğün kapısında Cebrail'in izin istemesi ve 'Muhammed' denince kapının açılması anlatılır. Birinci gökte Hz. Âdem, ikinci gökte Hz. Îsâ ve Hz. Yahyâ, üçüncüde Hz. Yûsuf, dördüncüde Hz. İdrîs, beşincide Hz. Hârûn, altıncıda Hz. Mûsâ, yedincide ise Beyt-i Ma'mûr'a sırtını yaslamış Hz. İbrâhim ile karşılaştı. Her biri onu 'Salih peygambere merhaba' diye karşıladı.",
+     "Sonra Peygamber, Sidretü'l-müntehâ'ya çıkarıldı. Necm sûresinde, Peygamber'in bu yerde Cebrail'i asıl suretinde gördüğü ve gözünün şaşmadığı bildirilir. Kaynaklardaki rivayetlere göre burada ona üç şey verildi: beş vakit namaz, Bakara sûresinin son âyetleri ve Allah'a ortak koşmayanın günahlarının bağışlanacağı müjdesi. Müslim bu hususu aktarır.",
+     "Mi'râc, Peygamber'in vahiy ve görevinin zirvesidir. Burada gösterilen ibretlik manzaralar, cennet ve cehennem sahneleri, kalpteki imanı pekiştirmiştir. Peygamberlerin sıralanışı da her önceki peygamberin yaşadığı sıkıntıları hatırlatır: Hz. Îsâ ve Hz. Yahyâ'nın, Hz. Yûsuf'un, Hz. Mûsâ'nın yaşadığı sınavlar, Peygamber'in kendi durumuna ışık tutar.",
+     "Mi'râcın ruhla mı, bedenle mi, uyanıkken mi, rüyada mı gerçekleştiği hakkında âlimler arasında farklı görüşler olmuştur; ehl-i sünnet çoğunluğu, yolculuğun ruh ve bedenle, uyanıkken gerçekleştiği kanaatindedir. Ne olursa olsun mesele, bir mucize olarak imanın gereği şeklinde ele alınır ve Allah'ın kudretinin sınırı olmadığı bilinciyle yaşanır."
+    ],
+    "ders": "Mi'râc, kulun Rabbine en yakın hâlini ve namazın göklerde verilmiş bir armağan olduğunu gösterir."
+   },
+   {
+    "baslik": "Namazın Farz Kılınması",
+    "tarih": "Mi'râc gecesi, hicretten yaklaşık bir yıl önce",
+    "metin": [
+     "Beş vakit namaz, Mi'râc gecesinde Allah tarafından Peygamber'e ve ümmetine farz kılındı. Buhârî ve Müslim'in aktardığı rivayete göre ilk olarak günde elli vakit namaz emredildi. Dönüşte Hz. Mûsâ'ya uğrayan Peygamber'e Mûsâ, 'Ümmetin buna güç yetiremez; ben İsrâiloğulları'nı denedim; Rabbine dön ve hafifletmesini iste' dedi. Peygamber birkaç defa gidip geldi; her seferinde bir miktar azaltıldı ve sonunda beş vakte düştü.",
+     "Mûsâ yine de Peygamber'e geri dönüp daha fazla indirim istemesini önerdi; Peygamber ise 'Rabbimden utandım; razı oldum ve teslim oldum' dedi. Bunun üzerine Allah tarafından 'Farzımı yerine getirdim ve kullarıma hafiflettim; beş vakit sevap bakımından elli vakit gibidir' diye bildirildi. Bu rivayet, namazın hem sayısını hem değerini özetler.",
+     "Daha önce de Peygamber ve ashabı Mekke'de namaz kılıyordu; sabah ve akşam vakitlerinde ibadet edildiği bilinir. Ancak beş vaktin tamamı ve rekât sayıları, Mi'râc sonrasında belirlendi. Cebrail, ertesi gün Peygamber'e imamlık yaparak vakitleri gösterdi: ilk gün her namazı vaktin başında, ikinci gün sonunda kıldırdı ve 'Namaz vakti bu ikisinin arasıdır' dedi.",
+     "Namazın göklerde farz kılınması, onun, diğer ibadetlerden farklı olarak Allah ile kul arasında doğrudan bir bağ olduğunu gösterir. Hadiste 'Namaz müminin Mi'râcıdır' ifadesi yaygın olarak anılsa da, bunun sahih bir rivayet olmadığı belirtilir; ancak mana itibarıyla namazın bir yükseliş ve yakınlaşma vesilesi olması, âlimlerce kabul gören bir yorumdur."
+    ],
+    "ders": "Namaz, Allah'ın kuluna gökten hediye ettiği günlük bir buluşmadır; kolaylaştırılmış olması bir lütuf, devam etmesi bir şükürdür."
+   },
+   {
+    "baslik": "Sabahki Tepkiler: Kureyş'in Alayı",
+    "tarih": "İsrâ gecesini takip eden sabah",
+    "metin": [
+     "Peygamber Efendimiz sabaha çıkıp Mekke'de yaşadıklarını anlatmaya karar verdi; ancak insanların kendisini yalanlayacağını biliyordu. Kaynaklarda anlatıldığına göre, üzgün biçimde bir köşede oturuyordu. Ebû Cehil yanına gelip alaycı bir sesle 'Yeni bir şey mi var?' diye sordu. Peygamber de 'Evet; bu gece Beyt-i Makdis'e götürüldüm' dedi. Ebû Cehil, 'Sonra sabaha kadar aramızda mıydın?' diye sorunca 'Evet' cevabını verdi.",
+     "Ebû Cehil, insanları toplayıp bu sözü onların önünde de söylemesini istedi, çünkü bunun herkesçe yalanlanacağını umuyordu. Peygamber bunu tekrar etti. Kureyşliler kimi şaşkınlıkla ellerini başlarına götürdü, kimi alayla güldü. Mekke ile Şam arası, bir aylık bir kervan yoluydu; bu mesafeyi bir gecede gidip dönmek akıl almaz bir iddiaydı.",
+     "Bu tepkinin hedefi yalnızca Peygamber değil, onun mesajı ve ona inananlardı. Kureyş'in bazıları, Ebû Bekir'e koşup 'Arkadaşının dediğini duydun mu?' diyerek onu sarsmayı denedi. Bazı müminlerin imanında bir sarsıntı yaşandığı, hatta bu olayın ardından dinden dönenler olduğu da rivayet edilir. Bu, olayın bir imtihan boyutuna sahip olduğunu gösterir.",
+     "Ancak asıl sınav, hakikati tasdik etmekteydi: Peygamber her ne kadar görmediği şeyleri anlatsa da, güvenilir olduğu bilinen bir insandı. O güne kadar yalan söylemediği, bu sözlerin ardından da yalan söylemeyeceği düşünülmesi gereken biri olarak anılıyordu. Bu bağlamda sabahki alay, aslında iman edenlerle etmeyenlerin arasında ayırıcı bir eşik oldu."
+    ],
+    "ders": "Akıl almaz görünen bir haber karşısında insan, haberi getirenin güvenilirliğine bakmalıdır; iman bu güvenle başlar."
+   },
+   {
+    "baslik": "Ebû Bekir'in Tasdiki: Sıddîk",
+    "tarih": "İsrâ gecesini takip eden sabah",
+    "metin": [
+     "Kureyşliler, olayı Ebû Bekir'e haber verdiklerinde, onun Peygamber'e olan bağlılığını sarsmayı umuyorlardı. Ebû Bekir ise 'Eğer bunu o söylediyse doğru söylemiştir' diye cevap verdi. 'Bunu mu tasdik edeceksin?' diye şaşkınlıkla sordular. Ebû Bekir şöyle dedi: 'Evet, ben ondan bundan daha uzağını da tasdik ederim; sabah akşam ona gökten haber geldiğine inanıyorum.' Bu rivayeti Hâkim ve başka kaynaklar nakleder.",
+     "Bunun üzerine Ebû Bekir Mescid'e gelip Peygamber'e 'Ey Allah'ın Resûlü, bu söylenenleri sen mi söyledin?' diye sordu. Peygamber 'Evet' deyince, Ebû Bekir 'O hâlde doğru söylemişsindir. Ben şehadet ederim ki sen Allah'ın elçisisin' dedi. Kaynaklar, Peygamber'in ona Beyt-i Makdis'i tarif etmesini istediği ve Ebû Bekir'in oraya gidip gelmiş biri olarak ayrıntıları tasdik ettiğini anlatır.",
+     "Bu hâdiseden sonra Ebû Bekir'e 'es-Sıddîk' lakabı verildi. Sıddîk, doğruyu çok tasdik eden, sözü ve özü doğru olan kişi demektir. Hz. Ebû Bekir, bu lakabıyla İslâm tarihine geçmiş ve Peygamber'e olan teslimiyetiyle örnek olmuştur. Rivayetin senedi konusunda âlimlerin değerlendirmeleri farklı olsa da, 'Sıddîk' lakabının Ebû Bekir için yaygın bir kullanım olduğu bilinmektedir.",
+     "Ebû Bekir'in bu tavrı, imanın yalnızca bir kanaat değil, güvene dayalı bir ilişki olduğunu gösterir. Peygamber'i yıllarca yakından tanımış, onun hiç yalan söylemediğini görmüştü. Dolayısıyla, aklına sığmayan bir haber karşısında bile, haberi getireni tanıdığı için tereddüt etmedi. Bu, ilk müminlerin güven ve bağlılık ilişkisinin güçlü bir örneğidir."
+    ],
+    "ders": "Güven, aklın sınırını aşan haberlere de teslimiyeti kolaylaştırır; sağlam bir tanıklık, sahibini zirveye taşır."
+   },
+   {
+    "baslik": "Mescid-i Aksâ'nın Tarifi ve Kudüs'ün Anlamı",
+    "tarih": "İsrâ'nın ertesi günü",
+    "metin": [
+     "Kureyşliler Peygamber'i sınamak için, daha önce Beyt-i Makdis'i görmüş olanlarından bazılarını getirdiler ve o mescidi tarif etmesini istediler. Müslim'de Ebû Hüreyre'den gelen rivayete göre Peygamber, şöyle anlattı: 'Kureyş beni yalanladığında Hıcr'da duruyordum. Allah, Beyt-i Makdis'i gözümün önüne getirdi ve ben ona bakıp onlara alametlerini haber vermeye başladım.' Böylece sorulanları gördüğü gibi cevapladı. Kureyşliler 'Vallahi tarifi doğru' demek zorunda kaldı.",
+     "Kervan haberleri de Peygamber'in anlattıklarını teyit etti. Rivayete göre Peygamber, yolda gördüğü bir kervanın Mekke'ye ne zaman ulaşacağını ve deve sürüsünü anlattı; haber doğru çıktı. Yine de Kureyş'in çoğu, bunları görmeye rağmen inkârda direndi. Müşrikler için delil değil, bahane aramak önemliydi; zira Kur'an'da bildirildiği üzere onlar, mucizeyi gördükleri hâlde 'Bu apaçık bir büyüdür' dediler.",
+     "Mescid-i Aksâ, İslâm'da özel bir yere sahiptir. Kur'an'da çevresinin bereketli kılındığı bildirilir. Hz. İbrâhim, Hz. Dâvûd, Hz. Süleyman ve birçok peygamberin hatırasını taşıyan bu yer, İslâm'ın ilk kıblesiydi. Peygamber, hicretten sonra Medine'de yaklaşık on altı-on yedi ay Beyt-i Makdis'e yönelerek namaz kıldı, sonra kıble Kâbe'ye çevrildi.",
+     "Bu yüzden İsrâ, İslâm'ı önceki peygamberlerin mirasından kopuk olmayan, tevhid çizgisinin devamı olarak konumlandıran bir olaydır. Kâbe ile Mescid-i Aksâ arasındaki bu bağ, Müslümanların Kudüs'e olan yüksek bağlılığının başlangıç noktasıdır. Kudüs'ün korunması ve hatırlanması, bu mirasa sahip çıkmak anlamına gelir."
+    ],
+    "ders": "İslâm, tevhid davasını bütün peygamberlerin ortak mirası olarak görür; Mescid-i Aksâ bu sürekliliğin simgesidir."
+   },
+   {
+    "baslik": "Mekke Dönemi Sûrelerinin Ana Mesajları",
+    "tarih": "Nübüvvetin ilk on yılı (610-620 yılları arası)",
+    "metin": [
+     "Mekke'de inen sûreler, İslâm'ın temel inanç esaslarını kalplere yerleştirmeyi hedefler. İlk dönemde inen kısa ve vurucu sûreler, âhiret, kıyamet, hesap ve ceza konularını canlı bir üslupla anlatır; Takvir, İnfitâr, Kâria ve Zilzâl bunlara örnektir. İkinci dönemde, tevhid vurgusu öne çıkar ve putperestliğin kınanması, Allah'ın birliğinin kanıtlarla ortaya konması yer alır.",
+     "Mekke sûrelerinin bir diğer ana teması, nübüvvet ve vahiydir. Peygamber'in şair, kâhin veya mecnun olmadığı; Kur'an'ın Allah kelâmı olduğu vurgulanır. Ayrıca önceki peygamberlerin kıssaları, özellikle Nûh, Hûd, Sâlih, İbrâhim, Mûsâ gibi isimlerin mücadeleleri, ibret ve teselli olarak anlatılır. Yûsuf sûresinin ve Kehf sûresinin Mekke döneminde indiği ve Peygamber'in zorluklarında sabır ve umut verdiği bilinir.",
+     "Ahlâkî öğütler de Mekke'de başlar. İsrâ sûresindeki 22-39. âyetler, Allah'a ibadet, ana-babaya iyilik, akrabaya ve yoksula yardım, israftan kaçınma, cimri olmama, ahde vefa, ölçü ve tartıda adalet, kibirle yürümeme gibi temel ahlâkî ilkeleri sayar. Furkân sûresinin sonunda Rahmân'ın kullarının nitelikleri anlatılır.",
+     "Bu sûrelerin dili, Mekke toplumunun inanç ve ahlâk sorunlarına doğrudan hitap eder. Fıkhî hükümlerden çok, kalbin ve ahlâkın inşası hedeflenir. Kısa, güçlü ve ahenkli âyetler, Arap şiirine aşina bir toplumda etkili olmuştur. Medine döneminde inen hükümler, ancak bu sağlam inanç temeli üzerine bina edilecekti."
+    ],
+    "ders": "Önce inanç ve ahlâk, sonra hukuk: Kur'an, bir toplumu dönüştürmeye önce kalpten başlar."
+   },
+   {
+    "baslik": "Mekke'de Sabır ve Ahlâk Eğitimi",
+    "tarih": "Nübüvvetin 1-10. yılları arası",
+    "metin": [
+     "Mekke dönemi, Müslümanlar için bir sabır ve karakter inşası devriydi. İşkence gören Yâsir ailesi, Bilâl, Habbâb gibi sahâbîler, silâhla karşılık vermek yerine sabretmeleri emredildiği için direndiler. Nisâ sûresi 77. âyette, Müslümanların bir kısmının 'Ellerinizi tutun, namazı kılın, zekâtı verin' emrini aldıkları bildirilir. Bu emir, Mekke'de savaş yerine sabrın ve ibadetin önceliğini ortaya koyar.",
+     "Peygamber, ashabını Dâru'l-Erkam'da toplayarak Kur'an öğretti, onların manevî eğitimini sürdürdü. Sabır, yalnızca zulme katlanmak değil, öfkeye hâkim olmak, kötülüğe iyilikle karşılık vermek anlamına geliyordu. Fussılet sûresi 34. âyet 'Kötülüğü en güzel olanla sav; bir de bakarsın ki seninle arasında düşmanlık bulunan kimse sanki candan bir dost olmuştur' der. Bu, Mekke ahlâkının özünü özetler.",
+     "Peygamber'in kendisi de bu eğitimin canlı örneği idi. Hakaret edenlere dua etti, yolunu kesenlere karşı sabretti. Yâsir ailesinin işkence gördüğü bir sırada, 'Sabredin ey Yâsir ailesi; sizin buluşma yeriniz cennettir' dediği rivayet edilir. Böylece sabır, ahlâkî bir üstünlük ve iman ölçüsü olarak yerleşti.",
+     "Bu eğitimin sonuçları sadece bireysel değil, toplumsal oldu. Mekke'de karakteri oturmuş, güvenilir ve disiplinli bir topluluk yetişti. İlerleyen yıllarda Medine'de devlet kurma ve toplum yönetme aşamasında, bu insanların sahip olduğu sabır, sadakat ve ahlâk, belirleyici olacaktı. Mekke'nin zorlukları, bir dönemin yükü olduğu kadar, bir neslin okuluydu."
+    ],
+    "ders": "Sabır, pasif bir bekleyiş değil; karakteri olgunlaştıran ve toplumu geleceğe hazırlayan aktif bir eğitimdir."
+   },
+   {
+    "baslik": "Yesrib'in Durumu: Evs ve Hazrec",
+    "tarih": "Hicretten önceki yıllar (6. yüzyıl sonu - 620)",
+    "metin": [
+     "Yesrib, Mekke'nin yaklaşık 450 kilometre kuzeyinde, verimli toprakları ve hurmalıklarıyla bilinen bir vahaydı. Burada yaşayan Araplar, Yemen kökenli olduğu kabul edilen Evs ve Hazrec kabileleriydi. Bunların yanında Kaynukâ, Nadîr ve Kurayza gibi Yahudi kabileleri de bulunuyordu. Yahudiler daha önce yerleşmişler, tarım ve ticaretin bir kısmını ellerinde tutuyorlardı. Evs ve Hazrec ise sonradan gelip yerleşmiş ve sayıca çoğalmışlardı.",
+     "Evs ve Hazrec arasında uzun süredir devam eden bir düşmanlık vardı. Kaynaklarda anılan en önemli çatışma, hicretten yaklaşık beş yıl önce yaşandığı rivayet edilen Buâs savaşıdır. Bu savaşta iki taraf da büyük kayıplar verdi, Yahudi kabileleri de çeşitli ittifaklarla bu çatışmanın içinde yer aldı. Savaş sonunda tam bir üstünlük sağlanamadı; kabileler yorgun ve hırpalanmış bir hâlde kaldı.",
+     "Bu çatışma ortamında Yesrib'de bir liderlik boşluğu vardı. Hazrec'ten Abdullah b. Übey'e kral gibi taç giydirme planlarından söz edilir. Yesrib halkı, tarafsız bir hakem ve barış sağlayıcı arıyordu. Yahudiler ise Evs ve Hazrec'e karşı, yakında bir peygamberin geleceğini ve onunla birlikte onlara üstün gelecekleri tehdidini sıkça tekrarlıyorlardı. Bu söylem, Yesrib Araplarının bir peygamber fikrine yabancı kalmamasını sağladı.",
+     "Bu ortam, Peygamber'in daveti için hem fırsat hem de zorluk içeriyordu. Barış arayan, tevhid fikrine aşina olan ve Mekke'deki baskıdan uzak bir toplum, İslâm'ın yayılması için uygun bir zemin sunuyordu. Yesrib'in birbirine düşman kabilelerini birleştirme potansiyeli, Medine devletinin kuruluşunun toplumsal arka planını oluşturdu."
+    ],
+    "ders": "Bir toplumun yorgunluğu ve adalet arayışı, barış getirecek bir mesaja kulak vermesinin zeminidir."
+   },
+   {
+    "baslik": "Medineli İlk Altı Kişiyle Görüşme",
+    "tarih": "Nübüvvetin 11. yılı, hac mevsimi (yaklaşık 620)",
+    "metin": [
+     "Peygamber Efendimiz, hac mevsiminde Mina'da, Akabe denilen yerde bir grup insanla karşılaştı. İbn İshak'ın anlattığına göre, bunlar Hazrec kabilesinden altı kişiydi. Peygamber onlara kim olduklarını sordu; 'Hazrec'tenz' dediler. 'Yahudilerin dostları mısınız?' diye sorunca 'Evet' dediler. Onlarla oturup konuşmayı, Allah'a davet etmeyi, İslâm'ı anlatmayı ve Kur'an okumayı teklif etti. Gruptakilerin isimleri arasında Es'ad b. Zürâre, Avf b. Hâris, Râfi' b. Mâlik, Kutbe b. Âmir, Ukbe b. Âmir ve Câbir b. Abdullah b. Riâb sayılır.",
+     "Bu insanlar, Peygamber'in sözlerini dinlediklerinde birbirlerine 'Vallahi, bu, Yahudilerin sizi tehdit ettikleri peygamberdir; sakın sizi geçmesin' dediler. Böylece daveti kabul edip Müslüman oldular. Yahudilerden duydukları 'yakında bir peygamber gelecek' haberi, onların bu karara hazırlıklı olmasını kolaylaştırdı.",
+     "Onlar Peygamber'e, kavimlerinin arasında düşmanlık ve kin olduğunu, eğer Allah onları Peygamber vasıtasıyla birleştirirse, 'senden daha güçlü kimse olmayacağını' söylediler. Ertesi yıl hac mevsiminde yine buluşmak üzere sözleştiler. Medine'ye dönünce kavimlerine Peygamber'i ve İslâm'ı anlattılar; rivayetlere göre Yesrib'de Peygamber'in anılmadığı bir ev kalmadı.",
+     "Bu görüşme, uzun bir davet sürecinin ilk gerçek meyvesiydi. Yıllarca kabilelere yapılan çağrıların çoğu sonuçsuz kalmışken, tam da Hüzün yılının ve Tâif'teki zorlukların hemen ardından Allah, Peygamber'e yeni bir yurdun kapısını açmıştı. Bu altı kişi, Akabe biatları ve hicret sürecinin başlangıcı oldu; ancak onların ayrıntıları bir sonraki bölümün konusudur."
+    ],
+    "ders": "En karanlık dönemlerden sonra gelen küçük bir buluşma, tarihin akışını değiştirecek bir başlangıç olabilir."
+   },
+   {
+    "baslik": "Birinci Akabe Biati",
+    "tarih": "621, hac mevsimi",
+    "metin": [
+     "Nübüvvetin on ikinci yılında, hac mevsiminde Mina yakınlarındaki Akabe’de, daha önce Hz. Peygamber’le görüşmüş olan Yesribliler yeniden bir araya geldi. Bu defa sayıları on ikiydi. Önceki yıl tanışan altı kişiden bir kısmı yanlarında yeni arkadaşlar getirmişti. Aralarında Hazrec’in yanı sıra Evs kabilesinden de katılanlar vardı. Bu, iki kabilenin birlikte İslâm’a yöneldiğini gösteren ilk önemli işaretti. Uzun yıllardır süren iç savaşlarla yorulmuş bu insanlar, kendilerini bir araya getirecek bir hakikat arıyordu.",
+     "Hz. Peygamber onlardan biat aldı. Rivayetlere göre biatın şartları şunlardı: Allah’a hiçbir şeyi ortak koşmamak, hırsızlık yapmamak, zina etmemek, çocukları öldürmemek, bile bile iftira atmamak ve iyilik sayılan hiçbir işte Peygamber’e karşı gelmemek. Bu şartlar, kadınlara ilişkin sonraki âyetteki biat maddelerine benzediği için bu biata Kadınlar Biati da denir. Aralarındaki Ubâde b. Sâmit, biatı sonradan sık sık anlatan sahâbîlerdendir. Savaş hükmü bu biatta yoktu; ortada daha çok bir iman ve ahlâk sözleşmesi vardı.",
+     "Biat tamamlanınca Medineliler dönüşe hazırlandı. Elbette Peygamber’in yanlarına öğretici biri verilmesi gerekiyordu. Çünkü bu yeni Müslümanlar Kur’an’ı ve dinin esaslarını yeterince bilmiyordu. Kendileri de aynı isteği dile getirdi. Böylece Mekke’deki sıkıntılı günlerin ardından, Medine’de bir umut kapısı aralanmış oluyordu."
+    ],
+    "ders": "Büyük değişimler çoğu zaman az sayıda samimi insanın verdiği küçük sözlerle başlar."
+   },
+   {
+    "baslik": "Mus’ab b. Umeyr’in Gönderilmesi",
+    "tarih": "621, Akabe’den sonra",
+    "metin": [
+     "Hz. Peygamber, Medinelilere öğretmen olarak Mus’ab b. Umeyr’i seçti. Mus’ab, Mekke’nin en şık, en özenle yetiştirilmiş gençlerindendi. Anne babasının zenginliği içinde büyümüş, güzel giyinmesiyle tanınmıştı. İslâm’ı kabul ettikten sonra ailesinin baskısına uğramış, malını ve rahatını geride bırakmıştı. Kaynaklar, Habeşistan’a hicret edenler arasında da onun adını anar. Bu zorlu sınavlardan geçmiş olması, onu böyle bir göreve elverişli kıldı.",
+     "Seçimin ardında yalnızca ilim ve sadakat değil, üslup da vardı. Mus’ab yumuşak sözlü, ağırbaşlı ve sabırlı biriydi. Yabancı bir şehirde, birbiriyle uzun süre savaşmış kabileler arasında çalışacaktı. Kabilelerden birine taraf görünmesi çok sakıncalıydı. Bu yüzden gençliğine rağmen kendisine Mukri (okutan) lakabı takılan Mus’ab, Medine’de Kur’an’ı öğretti, namazı tanıttı ve insanlara İslâm’ı kendi hâliyle anlattı.",
+     "Mus’ab’ın hayatı, sonradan Bedir’de Müslümanların sancağını taşımasıyla, Uhud’da ise şehit düşmesiyle noktalanacaktır. Ama onun asıl hizmeti, Medine’yi Hz. Peygamber’in gelişine hazırlayan bu sessiz yılda görüldü. Medine’nin İslâm’la tanışması, büyük ölçüde bir gencin sakin ve kararlı çalışmasının sonucudur."
+    ],
+    "ders": "Doğru insan seçmek, işin yarısını görmektir; en güçlü etki ise güzel ahlâkla yapılan tebliğdedir."
+   },
+   {
+    "baslik": "Es’ad b. Zürâre’nin Evinde",
+    "tarih": "621-622, Medine",
+    "metin": [
+     "Mus’ab Medine’ye varınca Hazrec’in Neccâroğulları koluna mensup Es’ad b. Zürâre’nin evine misafir oldu. Es’ad, Birinci Akabe’de bulunan ve İslâm’ı ilk kabul eden Medinelilerdendi. Hem evini hem de çevresini Mus’ab’ın hizmetine açtı. İkisi birlikte mahalle mahalle dolaşıp insanlara Kur’an okudu, onlarla sohbet etti. Mus’ab, tebliğde Es’ad’ın nüfuzundan, Es’ad ise Mus’ab’ın ilminden faydalandı. Bu iş birliği, Medine’deki ilk İslâm çalışmasının omurgasını oluşturdu.",
+     "Kaynaklarda Medine’de İslâm’ın hâlâ gizlice anlatıldığı, herkesin evinde ya da Es’ad’ın bahçesinde toplanıldığı belirtilir. Mekke’deki baskıya benzer bir tehdit olmadığı için faaliyet daha rahat ilerliyordu. Yine de Evs ile Hazrec arasındaki hassas denge dikkatle gözetiliyordu.",
+     "Rivayetlere göre Es’ad b. Zürâre, Medine’de Müslümanlarla birlikte ilk Cuma toplantısını da yönetti. Bu, Hz. Peygamber’in henüz gelmediği bir şehirde, Müslüman topluluğun ortak ibadet düzenine kavuşmasının ilk adımıdır. Katılanların sayısı hakkında kırk gibi rakamlar anılsa da bu ayrıntı kesin değildir; asıl önemlisi, toplulukta ibadetin merkezî bir yer tutmaya başlamasıdır."
+    ],
+    "ders": "Tebliğ, yerel bir dostun güveniyle yabancı bir öğretmenin ilmi birleştiğinde kök salar."
+   },
+   {
+    "baslik": "Üseyd b. Hudayr ve Sa’d b. Muâz",
+    "tarih": "621-622, Medine",
+    "metin": [
+     "Mus’ab ve Es’ad, Medine’de Abdüleşhel oğullarının mahallesinde bir kuyunun yakınındaki bahçede otururken, kabilenin liderlerinden Sa’d b. Muâz, arkadaşı Üseyd b. Hudayr’a seslendi. Yabancı bir adamın zayıf insanları kandırdığını söyleyerek onları oradan uzaklaştırmasını istedi. Üseyd mızrağıyla gelip öfkeli sözler söyleyince Mus’ab sakin bir tavırla: Otur, dinle; hoşuna giderse kabul edersin, hoşlanmazsan sana istemediğin bir şey yapmayız, dedi.",
+     "Üseyd bu insaflı teklifi kabul etti, mızrağını yere dikip oturdu. Mus’ab ona İslâm’ı anlattı ve Kur’an’dan okudu. Rivayete göre Üseyd, yüzünde parlayan bir ışıkla: Ne güzel söz bu, dedi ve nasıl Müslüman olunacağını sordu. Yıkanıp temizlendi, şahadet getirdi ve namaz kıldı. Sonra Sa’d b. Muâz’ı da göndereceğini söyleyerek oradan ayrıldı.",
+     "Sa’d gelip aynı sabırlı karşılamayla karşılaştı; o da Kur’an’ı dinledi ve ikna oldu. Kavmine dönüp: Aranızda ben nasıl biriyim, diye sordu. Hepsi onun lider ve hayırlı olduğunu söyledi. Sa’d: Erkeğiniz de kadınınız da Allah’a ve Peygamber’ine iman etmedikçe sizinle konuşmam, dedi. Rivayete göre akşama kadar Abdüleşhel oğullarının neredeyse tamamı Müslüman oldu. Sa’d sonraki yıllarda Medine’de Müslümanların en güvenilir önderlerinden biri olacaktır."
+    ],
+    "ders": "Karşıdakini dinlemeye hazır olmak, en sert muhalifi bile hakikate yaklaştırabilir."
+   },
+   {
+    "baslik": "Medine’de İslâm’ın Yayılması",
+    "tarih": "621-622, bir yıl boyunca",
+    "metin": [
+     "Üseyd ile Sa’d’ın Müslüman olması bir dönüm noktası oldu. Evs kabilesinin önde gelen bir kolu Müslüman olunca, İslâm Medine’de yalnızca bir grup meselesi olmaktan çıkıp şehrin gündemine girdi. Kaynaklar, Medine’de Müslüman girmemiş ev kalmayacak kadar hızlı bir yayılmadan söz eder. Bu ifade bir ölçüde mübalağalı olabilir; zira şehirde hâlâ putperest, Yahudi ve kararsız kesimler vardı. Fakat yayılışın hızı tartışılmaz.",
+     "Bu hızın arkasında birkaç etken sayılabilir. Evs ve Hazrec arasındaki uzun savaşlar, özellikle Buâs günü, toplumu yormuştu. Yahudi kabileleriyle birlikte yaşayan Medineliler, onlardan bir peygamberin geleceğini duymuş, tek tanrı fikrine yabancı değillerdi. Ayrıca Mus’ab’ın yöntemi, kabile liderlerini ikna ederek bütün kavmin yönelmesini sağlıyordu. Tebliğ, adım adım ama sürekli ilerliyordu.",
+     "Yine de her şey sorunsuz değildi. Bazı insanlar eski dinlerine bağlı kaldı, bazıları ise sonradan Müslüman olarak anılacak olan ama yaşlılığı ya da geleneği yüzünden geç kalan kişilerdi. Fakat Medine, bir yıl içinde Mekke’deki on iki yılda bulamadığı bir kabul görmüştü. Böylece Hz. Peygamber ve Müslümanlar için yeni bir yurt zemini hazırlanıyordu."
+    ],
+    "ders": "Toplumsal barış arayan insanlara sunulan adil ve samimi bir davet, kısa sürede geniş karşılık bulur."
+   },
+   {
+    "baslik": "İkinci Akabe’ye Yolculuk",
+    "tarih": "622, hac mevsimi",
+    "metin": [
+     "Bir yıl sonra Mus’ab b. Umeyr Mekke’ye döndü ve Medine’deki gelişmeleri Hz. Peygamber’e anlattı. Aynı hac mevsiminde Medine’den bir kafile Mekke’ye hareket etti. Kaynaklarda bu kafilenin yaklaşık yetmiş üç erkek ve iki kadından oluştuğu belirtilir. Kafilede hâlâ müşrik olan hacılar da vardı; Müslümanlar bu sebeple gizli hareket etmek zorundaydı.",
+     "Bu yolculuğu en ayrıntılı anlatan sahâbî Ka’b b. Mâlik’tir. Ka’b’ın anlattığına göre Medineli Müslümanlar yolda birbirlerine Peygamber’i ne zamana kadar Mekke’nin dağlarında sürünür, korkutulurken bırakacaklarını soruyordu. Bu sorular onları artık kesin bir karara götürüyordu. Peygamber’i Medine’ye davet etmek ve onu korumayı üstlenmek istiyorlardı.",
+     "Mekke’ye ulaşınca Hz. Peygamber’le, hac günlerinin ortasında, gece Akabe’de buluşmak üzere sözleştiler. Buluşma yeri Mina’daki cemrenin yakınında, gözlerden uzak bir geçitti. Aralarındaki müşrik hacıların haberdar olmaması için kabilelerinin içindeki putperest arkadaşlarına bir şey söylemediler; gece herkes uyuyunca yataklarından sessizce kalkıp yola koyuldular."
+    ],
+    "ders": "Büyük kararlar çoğu zaman gizlilik, sabır ve sorumluluk duygusuyla verilir."
+   },
+   {
+    "baslik": "Akabe Gecesi ve Abbas’ın Konuşması",
+    "tarih": "622, Eyyâm-ı teşrik gecesi",
+    "metin": [
+     "Gecenin bir vaktinde Medineliler Akabe’de toplandı. Hz. Peygamber, amcası Abbas b. Abdülmuttalib’le birlikte geldi. Abbas o sırada henüz Müslüman değildi; fakat yeğenini korumak istiyordu. İlk sözü o aldı. Muhammed’in kendi kavmi içinde korunduğunu, ama ona Medine’ye gitmek istediğini söyledi. Eğer onu koruyabileceklerine güveniyorlarsa devam etsinler, yoksa şimdiden vazgeçsinler, dedi.",
+     "Medinelilerin cevabı kararlıydı. Bera b. Ma’rûr, Peygamber’e kendi ailelerini koruduklarını gibi onu da koruyacaklarını söyledi. Bu sözlere rağmen Abbas’ın uyarısı önemliydi; çünkü bu biat, bir savaşı kabullenmek anlamına gelecekti. Abbas, henüz müşrik olmasına rağmen yeğeninin yanında en güvenilir şahit konumundaydı.",
+     "Sonra Hz. Peygamber onlara Kur’an okudu, Allah’a davette bulundu ve İslâm’ı teşvik etti. Daha sonra biat yapılacak konular tek tek ele alındı. Bu konuşmaların tamamında Hz. Peygamber’in ne kadar dikkatli ve ölçülü olduğu görülür: İnsanları sürüklemek yerine, ne üstlendiklerini bilerek karar vermelerini istemişti."
+    ],
+    "ders": "Ağır bir sorumluluk, ancak bilerek ve isteyerek üstlenildiğinde gerçek bir bağlılığa dönüşür."
+   },
+   {
+    "baslik": "İkinci Akabe Biatının Şartları",
+    "tarih": "622, Akabe",
+    "metin": [
+     "Hz. Peygamber, biatın içeriğini şöyle özetledi: Hem zorlukta hem kolaylıkta dinlemek ve itaat etmek, hem darlıkta hem bolluk içinde infak etmek, iyiliği emredip kötülükten sakındırmak, Allah yolunda kimsenin kınamasından korkmadan hakkı söylemek ve Medine’ye geldiğinde kendi canlarını, kadınlarını ve çocuklarını koruduklarını gibi onu da korumak. Karşılığında cennet vardı.",
+     "Bu sırada Ebü’l-Heysem b. Teyyihân söz aldı. Yahudilerle eski dostluk bağları olduğunu, bu biatla o bağların kopacağını söyledi ve Peygamber’in Medineliler’i bırakıp kavmine dönmesinden endişe etti. Hz. Peygamber tebessüm etti ve şöyle cevap verdi: Hayır, kanınız benim kanım, yıkımınız benim yıkımım; ben sizdenim, siz bendensiniz. Sizinle savaşanla savaşır, sizinle barışanla barışırım.",
+     "Abbas b. Ubâde b. Nadle ise arkadaşlarına durumun ciddiyetini hatırlattı: Bu insana biat etmekle bütün insanlara karşı savaşmayı üstleniyorsunuz. Mallarınız yok olur, ileri gelenleriniz öldürülürse onu terk edecekseniz şimdiden bırakın. Cevap bir ağızdan çıktı: Biz bunu mallarımızın yok edilmesi ve ileri gelenlerimizin öldürülmesi pahasına kabul ediyoruz. Ardından tek tek biat edildi. Kaynaklara göre Bera b. Ma’rûr ilk biat eden olarak anılır."
+    ],
+    "ders": "Gerçek bağlılık, bedelini bilerek verilmiş sözdür."
+   },
+   {
+    "baslik": "On İki Temsilci",
+    "tarih": "622, Akabe",
+    "metin": [
+     "Biatın ardından Hz. Peygamber, Medinelilerden kendi kavimlerini temsil edecek on iki temsilci (nakîb) seçmelerini istedi. Temsilciler, kabilelerinin sorumlusu olarak biat sözünün yerine getirilmesini gözetecekti. Hz. Peygamber onlara hitap ederek, Havariler’in Meryemoğlu İsa adına sorumlu oldukları gibi sizler de kavimleriniz adına sorumlusunuz, buyurdu.",
+     "Temsilcilerin dokuzu Hazrec, üçü Evs kabilesindendi. Kaynaklarda Hazrec’ten Es’ad b. Zürâre, Sa’d b. Rebî’, Abdullah b. Revâha, Râfi’ b. Mâlik, Bera b. Ma’rûr, Abdullah b. Amr b. Harâm, Ubâde b. Sâmit, Sa’d b. Ubâde ve Münzir b. Amr; Evs’ten ise Üseyd b. Hudayr, Sa’d b. Hayseme ve Rifâa b. Abdülmünzir anılır. Sıralamada küçük farklar bulunabilir ama genel liste bu şekildedir.",
+     "Bu sistem, kabile yapısının ilk kez dinî bir düzene bağlanmasıdır. Her kabile kendi temsilcisini seçecek, böylece sorumluluk dağıtılacak ve Medine’de örgütlü bir topluluk oluşacaktı. Evs ve Hazrec’in birlikte temsil edilmesi de ayrı bir önem taşır; asırlık düşmanlıklar yeni bir kardeşlik anlayışına dönüşmeye başlıyordu."
+    ],
+    "ders": "Sorumluluğu paylaşan ve temsil eden bir yapı, toplulukların dayanıklılığını artırır."
+   },
+   {
+    "baslik": "Kureyş Haberi Alıyor",
+    "tarih": "622, Akabe sonrası",
+    "metin": [
+     "Akabe’de bir konuşma yapılırken, rivayete göre bir ses duyuldu. Bu, biatı fark eden şeytanın, yani bir kötülük kaynağının sesi olarak nitelendirilir. Hz. Peygamber de, bu Akabe şeytanıdır, dedi ve onun işini bitireceğini söyledi. Sonra Medinelilere acele etmeden kafilelerine dönmelerini söyledi. Savaş için henüz izin verilmemişti; Medineliler kılıçlarını çekmeyi teklif etseler de Hz. Peygamber bunu uygun görmedi.",
+     "Sabah olunca Kureyşli ileri gelenler Medineli hacıların konakladığı yere geldi. Peygamber’le anlaştıkları haberinin yayıldığını ve bu durumdan memnun olmadıklarını söylediler. Müşrik Medinelilerin çoğu böyle bir şeyden haberdar olmadığına yemin etti. Abdullah b. Übey gibi kişiler de uykusundan uyandırılmış gibi şaşırdığını söyledi; kaynaklara göre bu cevaplar Kureyş’i bir süre oyaladı.",
+     "Kafile ayrıldıktan sonra Kureyş soruşturmaya devam etti ve olayın doğru olduğunu öğrendi. Medineli Sa’d b. Ubâde’ye yetişip yakaladılar; saçından sürükleyip Mekke’ye getirdiler. Medine’den müşrik bir tanıdığı, Cübeyr b. Mut’im ve Hâris b. Harb, ticaret kervanlarına verdiği güvenceyi hatırlatarak onu kurtardı. Bu olay, Kureyş’in öfkesinin ilk somut işareti oldu."
+    ],
+    "ders": "Gizli yürütülen hazırlıklar bile en sonunda açığa çıkar; hazırlıklı olmak şarttır."
+   },
+   {
+    "baslik": "Ebû Seleme ve Ümmü Seleme",
+    "tarih": "622, hicretin başlangıcı",
+    "metin": [
+     "Akabe’den sonra Hz. Peygamber, Müslümanlara Medine’ye hicret etmelerini söyledi. Mekkeli Müslümanlar gruplar hâlinde yola çıkmaya başladı. Rivayetlere göre Medine’ye ilk ulaşanlardan biri Ebû Seleme’dir. Fakat onun hicreti kolay olmadı. Eşi Ümmü Seleme ve oğlu Seleme’yle birlikte yola çıkmak istediğinde, Ümmü Seleme’nin akrabaları engel oldu.",
+     "Ümmü Seleme’nin ailesi Benî Muğîre, kadını alıkoydu. Ebû Seleme’nin ailesi Benî Abdülesed ise çocuğu aldı. Ebû Seleme tek başına Medine’ye gitti. Ümmü Seleme ise bir yıla yakın bir süre her sabah Mekke’nin dışında bir yerde oturup ağladı. Sonunda bir akrabası merhamet ederek kadını bıraktı, Abdülesed’ler de çocuğu geri verdi.",
+     "Ümmü Seleme çocuğunu alıp devesine bindi; yalnız yola çıktı. Tenîm’de Kâbe’nin anahtardarı Osman b. Talha ile karşılaştı ve o, onu Medine yakınlarına kadar götürdü. Ümmü Seleme sonradan Osman’ın ne kadar ahlâklı davrandığını anlatacaktır. Bu olay, hicretin yalnızca yer değiştirmek değil, ailelerin ayrılığı ve ağır bedeller anlamına geldiğini gösterir."
+    ],
+    "ders": "Hicret, yalnızca mal ve yurttan değil, bazen aileden de vazgeçmeyi göze almaktır."
+   },
+   {
+    "baslik": "Suheyb, Hz. Ömer ve Ayyâş",
+    "tarih": "622, hicret dalgası",
+    "metin": [
+     "Hicret edenler arasında Suheyb b. Sinân da vardı. Rum asıllı bir tüccar olan Suheyb, Mekke’de servet edinmişti. Hicret etmek isteyince Kureyşliler yolunu kesti ve mallarını bırakmadıkça gitmesine izin vermeyeceklerini söyledi. Suheyb bütün servetini onlara bıraktı. Hz. Peygamber bunu duyunca, Suheyb kazandı, buyurdu. Bakara suresindeki, canını Allah rızası için satan kimse âyetinin onun için indiği rivayet edilir.",
+     "Hz. Ömer de yirmi kadar kişiyle Medine’ye gitti. Rivayete göre Ömer, Ayyâş b. Ebî Rebîa ve Hişam b. Âs’la Mekke dışında Serif denen bir yerde buluşmak üzere sözleşmişti. Hişam engellenip yolda kalınca, Ömer ve Ayyâş Medine’ye ulaştı. Ayyâş’ın amcaoğulları Ebû Cehil ve Hâris, Medine’ye gelip annesinin hasta olduğunu ve onu görmek istediğini söyleyerek onu kandırdı.",
+     "Ayyâş Mekke’ye döndüğünde bağlanıp hapsedildi. Müslümanlar ve Hz. Peygamber bu olaydan çok üzüldü. Hz. Peygamber, Ayyâş ve Hişam gibi hapsedilmiş müminler için dua etti. Bu olay, Mekke’de kalan zayıf müminlerin karşılaştığı tehlikeleri gösterir."
+    ],
+    "ders": "İmanı korumak uğruna fedakârlık yapanların kaybı yoktur; asıl kayıp, kandırılmaktır."
+   },
+   {
+    "baslik": "Medine’ye Akan Muhacirler",
+    "tarih": "622, Mekke’den Medine’ye",
+    "metin": [
+     "Bu dönemde Müslümanlar iki ya da üçer kişilik gruplar hâlinde Medine’ye akın etti. Mekke’den çıkmak, Kureyş’in gözetimi altındaki bir şehirden ayrılmak demekti; o yüzden çoğu gece ve gizlice yola çıktı. Bazıları, özellikle zayıf ve kimsesiz olanlar, Kureyş’in engellerine ve işkencesine rağmen ayrılmayı başardı. Mekke’de evlerin birçoğu boşaldı, bazıları kapılarını kilitleyerek gitti.",
+     "Medine’ye varanlar Ensâr’ın evlerinde misafir edildi. Ensâr, yani yardımcılar, kendi yurtlarını yeni gelenlerle paylaşmaktan çekinmedi. Muhacirler, kaynaklarda anlatıldığına göre çoğunlukla Kubâ ve çevresinde, Amr b. Avf oğullarının yanında kaldı; sonra Medine içindeki ailelere dağıldı. Hz. Ömer’in grubu da Kubâ’da konakladı.",
+     "Mekke’de ise Hz. Peygamber, Ebû Bekir ve Ali gibi birkaç kişi kalmıştı. Hz. Peygamber, Ebû Bekir’in hicret için izin istemesine yalnızca, acele etme, belki Allah sana bir arkadaş verir, diye cevap vermişti. Bu cevap, Ebû Bekir’in kalbinde, Hz. Peygamber’in kendisini yol arkadaşı seçeceği umudunu doğurdu. O günden itibaren hazırlıklarını sessizce sürdürdü."
+    ],
+    "ders": "Fedakârlığa karşılık fedakârlık, bir toplumu kardeşlikle kurar."
+   },
+   {
+    "baslik": "Dârünnedve Toplantısı",
+    "tarih": "622, Safer sonu",
+    "metin": [
+     "Kureyş, Müslümanların birbiri ardına Medine’ye gitmesinden büyük rahatsızlık duyuyordu. Çünkü Medine, Mekke’nin Şam ticaret yolu üzerindeydi; orada güçlenecek bir İslâm topluluğu ticaret hayatı için tehdit sayılırdı. Hz. Peygamber’in de gitmesi hâlinde kendisi ve Müslümanlar daha da güç kazanabilirdi. Bu yüzden Kureyş ileri gelenleri, Kusayy’ın kurduğu meşveret evi Dârünnedve’de toplandı.",
+     "Rivayete göre toplantıya, her kabileden ileri gelenler katıldı; Ebû Cehil, Utbe ve Şeybe, Ebû Süfyân gibi isimler anılır. Rivayetin devamında, ihtiyar bir Necidli şeyh kılığında şeytanın da aralarında olduğu anlatılır. Bu ayrıntı, kaynakların geleneksel anlatımıdır.",
+     "Toplantıda Hz. Peygamber hakkında çeşitli öneriler ortaya atıldı. Bir kısmı onu Mekke’den çıkarmayı, bir kısmı hapsetmeyi düşündü. Ancak bunların her birinin sakıncaları vardı: Sürgün edilirse başka yerde güçlenebilirdi, hapsedilirse taraftarları onu kurtarabilirdi. Kureyş, böylece daha kesin bir çözüm aramaya yöneldi."
+    ],
+    "ders": "Korku ve çıkar bir araya geldiğinde, insanlar hakikatin önünü kesmek için her yolu dener."
+   },
+   {
+    "baslik": "Suikast Kararı ve Vahiy",
+    "tarih": "622, Safer sonu",
+    "metin": [
+     "Toplantıda Ebû Cehil bir teklif sundu: Her kabileden genç, güçlü ve soylu birini seçeceklerdi. Hepsi birlikte kılıçlarıyla Hz. Peygamber’e bir vuruşta saldıracak, böylece kanı kabileler arasında paylaşılmış olacaktı. Hâşimoğulları bütün kabilelerle savaşamayacağı için diyet almak zorunda kalacaktı. Toplantıdakiler bu fikri benimsedi ve karar bu yönde alındı.",
+     "Rivayete göre Cebrail, Hz. Peygamber’e durumu haber verdi ve o gece kendi yatağında yatmamasını söyledi. Enfâl suresinin otuzuncu âyeti bu olaya işaret eder: Hani kâfirler seni tutuklamak, öldürmek ya da sürmek için tuzak kuruyorlardı; onlar tuzak kurarken Allah da tuzak kuruyordu. Allah, tuzak kuranların en hayırlısıdır. Müfessirlerin çoğu bu âyeti Dârünnedve toplantısıyla ilişkilendirir.",
+     "Hz. Peygamber bu haberden sonra hicret izninin geldiğini anladı. Durumu en güvendiği kişiye, Ebû Bekir’e bildirmeye gitti. Rivayete göre Hz. Peygamber, normalde sabah ya da akşam gelirken, o gün öğle vakti, yüzünü örtmüş olarak Ebû Bekir’in evine uğradı. Bu alışılmadık zaman, durumun ciddiyetini gösteriyordu."
+    ],
+    "ders": "Kötülüğün planı ne kadar ince olursa olsun, ilâhî takdir onu boşa çıkarabilir."
+   },
+   {
+    "baslik": "Ebû Bekir’in Hazırlığı",
+    "tarih": "622, Safer",
+    "metin": [
+     "Ebû Bekir, Hz. Peygamber’le yolculuğa çıkma ümidiyle aylar önce iki deve hazırlamıştı. Bunları dört ay kadar bir süre semur ağacının yapraklarıyla besledi. Hz. Peygamber’in gelip, hicret için izin geldi, dediğinde Ebû Bekir sevinçten ağlamıştı. Aişe, babasının bu anda ağladığını ve ondan önce kimsenin sevinçten böyle ağladığını görmediğini söyler.",
+     "Hz. Peygamber, yol arkadaşı olarak Ebû Bekir’i seçtiğini bildirdi. Plan dikkatle hazırlandı. Yolun Medine’ye çıkan alışılmış güzergâhı yerine, önce güneye, Yemen yönüne, Sevr dağına gidilecekti. Çünkü Kureyş, kaçaklar için kuzeye doğru arama yapacaktı. Yolu bilen bir rehber gerekiyordu. Bu iş için Abdullah b. Uraykıt tutuldu.",
+     "Abdullah b. Uraykıt, Benî Dîl koluna mensup, henüz müşrik olan ama güvenilir sayılan bir kişiydi. Rivayete göre çölü ve yolları çok iyi biliyordu. Ebû Bekir’in iki devesi ona emanet edildi; üç gün sonra Sevr’de buluşacaklardı. Böylece gizlilik ile tecrübe bir araya getirilmiş oldu. Hz. Peygamber’in düşmanlarına karşı gösterdiği ölçülü güven anlayışı, bu seçimde de görülür."
+    ],
+    "ders": "Tevekkül, hazırlığı bırakmak değil, hazırlığı yapıp sonucu Allah’a bırakmaktır."
+   },
+   {
+    "baslik": "Hicret Gecesi ve Hz. Ali’nin Yatağı",
+    "tarih": "622, Safer sonu gecesi",
+    "metin": [
+     "Gece olunca, Kureyşli gençler Hz. Peygamber’in evinin önüne toplandı ve uyumasını bekledi. Hz. Peygamber, Ali’ye kendi yeşil Hadramevt hırkasını örtünerek yatağında yatmasını, kendisine ise güvenle teslim edilmiş olan emanetleri sahiplerine geri vermesini söyledi. Mekkeliler Peygamber’e düşmanlık etseler bile ona emanet bırakırdı; Hz. Peygamber de bu emanetlere ihanet etmedi.",
+     "Hz. Ali’nin bu görevi kabul etmesi büyük bir cesaretti. Çünkü yatakta kendisi yatıyor, dışarıda kılıçlı gençler bekliyordu. Hz. Ali, yatakta Peygamber varmış gibi bıraktığı hâliyle sabaha kadar yattı. Müşrikler gece boyunca kapıdan baktıklarında yatakta birinin örtüsünü görerek Peygamber’in orada olduğunu sandı.",
+     "Sabaha doğru gençler içeri girmeye hazırlanırken, yatağın içinde Hz. Ali’yi gördüler. Hayretle Muhammed nerede, diye sordular. Ali bilmediğini söyledi. Bir süre dövüp sorguladılar, sonra bıraktılar. Hz. Ali bu görevi tamamladıktan sonra, emanetleri sahiplerine teslim edip kendisi de Medine’ye hicret etti."
+    ],
+    "ders": "Gerçek cesaret, başkasının emniyeti için kendi canını ortaya koyabilmektir."
+   },
+   {
+    "baslik": "Evden Çıkış",
+    "tarih": "622, gece yarısından sonra",
+    "metin": [
+     "Rivayetlere göre Hz. Peygamber, evin önündeki gençlerin arasından geçip çıktı. Elinden bir avuç toprak alıp Yâsîn suresinin ilk âyetlerini okuyarak onların başlarına serpti. Bu âyetlerde, Allah’ın onları önlerinden ve arkalarından bir engelle kuşattığı ve gözlerini örttüğü için görmedikleri anlatılır. Müşrikler onun geçtiğini fark etmedi. Bu olay, siyer kaynaklarında mucizevî bir koruma örneği olarak aktarılır.",
+     "Hz. Peygamber doğrudan Ebû Bekir’in evine gitti. Ebû Bekir’in evinin arka tarafında bir pencere vardı; ondan çıkıp gece vakti yola koyuldular. Güneye, Sevr dağına yürüdüler. Bu yol, Medine yönünün tam tersiydi. Mekke’den çıkarken Hz. Peygamber, Hazvere denen yerde durdu ve şehre dönerek şunları söylediği rivayet edilir: Allah’a yemin olsun ki sen Allah’ın yeryüzünde en sevdiği yersin; eğer halkın beni çıkarmasaydı ben senden çıkmazdım.",
+     "Bu sözler, Hz. Peygamber’in doğduğu, büyüdüğü, vahyi aldığı şehre duyduğu bağlılığı gösterir. Hicret bir kaçış değil, zorunlu bir ayrılıktı. Hz. Peygamber Mekke’den ayrılırken, yalnız Ebû Bekir ve Âmir b. Füheyre ile bir rehber vardı; kendisiyle gelen kalabalık bir koruma yoktu."
+    ],
+    "ders": "Vatanı sevmek ile hakikati seçmek arasında kalan insan, hicretin hüznünü en iyi anlar."
+   },
+   {
+    "baslik": "Sevr Mağarası",
+    "tarih": "622, üç gün üç gece",
+    "metin": [
+     "Hz. Peygamber ve Ebû Bekir, Mekke’nin güneyindeki Sevr dağında bir mağaraya girdi. Ebû Bekir, önce kendisi girip mağarayı temizledi, deliklerini giysisinden yırttığı parçalarla tıkadı. Bir delik kalınca ayağıyla kapattı; rivayete göre bu delikten bir yılan ya da böcek ayağını soktu. Hz. Peygamber de ona bu sıkıntıda eşlik etti. Aralarındaki bu bağ, Ebû Bekir’in Sıddîk lakabının ne kadar yerinde olduğunu gösterir.",
+     "Kureyş, sabah olunca aramaya çıkıp Sevr’in yakınlarına kadar geldi. Ebû Bekir, mağaranın ağzında bazı ayakların göründüğünü fark edip korktu ve: Ey Allah’ın Resûlü, biri eğilip ayaklarının altına baksa bizi görür, dedi. Hz. Peygamber: Ey Ebû Bekir, Allah’ın üçüncü olduğu iki kişi hakkında ne düşünüyorsun, buyurdu. Tevbe suresindeki, Üzülme, Allah bizimle beraberdir, âyeti bu ana işaret eder.",
+     "Örümcek ağı örmesi ve güvercinin yuva yapması gibi anlatılar da yaygındır, ancak bunlar sağlam senetlerle kesin olarak ispatlanamayan rivayetlerdir. Daha güvenilir kaynaklarda, Allah’ın onları gözlerden gizlemesi vurgulanır. Mağarada üç gün kalındı; Kureyş’in arama telaşı dinene kadar bekleyip yola devam edilecekti."
+    ],
+    "ders": "Zor anda en büyük güç, yalnız olmadığını bilmektir."
+   },
+   {
+    "baslik": "Esmâ bint Ebî Bekir ve Gizli Destek Ekibi",
+    "tarih": "622, Sevr’deki üç gün",
+    "metin": [
+     "Sevr’deki günlerde Hz. Peygamber ve Ebû Bekir yalnız değildi. Ebû Bekir’in ailesi sessiz bir destek hattı kurmuştu. Oğlu Abdullah, gün boyunca Mekke’de Kureyş’in konuşmalarını dinler, akşam mağaraya gelip haberleri verirdi. Çevik ve zeki bir gençti; sabah erkenden Mekke’ye dönerek yerinde yatmış gibi görünürdü. Ebû Bekir’in azatlısı Âmir b. Füheyre de koyunlarını gün boyu mağaranın yakınında otlatıp akşamları süt getirir, ayrıca Abdullah’ın bıraktığı izleri koyun sürüsüyle silerdi.",
+     "Azık işi ise Esmâ’ya düştü. Esmâ bint Ebî Bekir, yiyecek hazırlayıp mağaraya götürdü. Yiyeceği bağlayacak ip bulunamayınca kuşağını ikiye böldü; birini azık torbasını, diğerini su kabını bağlamak için kullandı. Bu olaydan dolayı ona zâtü’n-nitâkayn, yani iki kuşak sahibi lakabı verildi. Esmâ’nın o sırada hamile olduğu da rivayet edilir.",
+     "Ebû Bekir’in evine gelen Ebû Cehil, Esmâ’ya babasının yerini sorduğunda cevap alamayınca ona şiddetle tokat vurdu. Esmâ, genç yaşına rağmen sırrı vermedi. Ebû Bekir’in yaşlı, kör babası Ebû Kuhâfe de torunlarına, mal bırakmadığı için serzenişte bulununca, Esmâ ona taş doldurulmuş bir kese göstererek onu yatıştırdı. Bu aile, hicretin görünmeyen kahramanları olarak anılır."
+    ],
+    "ders": "Büyük işler, adı sanı bilinmeyen sessiz fedakârlıklarla yürür."
+   },
+   {
+    "baslik": "Kureyş’in Arayışı ve Ödül",
+    "tarih": "622, Mekke’de arama",
+    "metin": [
+     "Sabah olunca Kureyş, Hz. Peygamber’in yatağında Ali’yi buldu ve plan bozuldu. Öfkeyle Ebû Bekir’in evine gittiler, kapıyı vuruşları sonuçsuz kaldı. Kureyş, hemen etraftaki yolları kontrol ettirdi, izcileri gönderdi. İz sürmede mahir kişiler Sevr’e kadar geldi. Fakat mağaranın girişine yaklaşıp içeri bakmadılar. İz, buraya kadar sürülmüştü; fakat sonrası belirsizdi.",
+     "Rivayete göre Kureyş, Peygamber’i veya Ebû Bekir’i canlı ya da ölü getirene yüz deve ödül vaat etti. Yüz deve o dönemde büyük bir servetti. Mekke çevresindeki bütün kabilelere haber salındı. Çölde herkes yeni ödül uğruna gözünü yola dikti. Bu, hicretin tehlike boyutunu göstermektedir.",
+     "Üç gün geçtikten sonra Abdullah b. Uraykıt, sözleştikleri gibi iki deve ile Sevr’e geldi. Hz. Peygamber, ücretini ödeyerek develerden birini, Kasvâ’yı satın aldı; rivayete göre bedelini kendisi verdi. Gece yola çıkıldı. Rehber, Mekke’den uzak, deniz kıyısına yakın bir yol izledi. Bu yol bilinen güzergâhlardan farklıydı ve takip edilmeyi zorlaştırıyordu."
+    ],
+    "ders": "Karşılığı yüksek bir tehdit karşısında, hazırlık ve sabır en önemli silahlardır."
+   },
+   {
+    "baslik": "Sürâka b. Mâlik Olayı",
+    "tarih": "622, yolculuğun ikinci günü",
+    "metin": [
+     "Yüz deve ödülünü duyan Sürâka b. Mâlik el-Müdlicî, Peygamber’i yakalamak için atına binip yola çıktı. Yaklaşınca, Ebû Bekir sürekli arkasına bakıyordu. Hz. Peygamber ise hiç dönüp bakmıyor, Kur’an okuyordu. Sürâka tam yetişmek üzereyken atının ön ayakları yere gömüldü. Ata tekrar sürdü ama aynı şey bir daha oldu.",
+     "Sürâka bunun üzerine korkup eman diledi ve Hz. Peygamber’e yardım teklif etti. Bulunduklarını kimseye söylemeyeceğine söz verdi. Yazılı bir eman belgesi istedi; Âmir b. Füheyre bunu bir deri ya da kemik üzerine yazdı. Rivayete göre Hz. Peygamber Sürâka’ya, Kisra’nın bileziklerinin bir gün kendisine takılacağını müjdeledi. Bu söz, Hz. Ömer döneminde İran fethedildiğinde yerine gelmiş olarak anlatılır.",
+     "Sürâka geri dönerken kendisini arayanlara, Bu yönde kimse yok, diyerek onları saptırdı. Sürâka sonradan Mekke’nin fethi sonrası Müslüman oldu. Kendisi kısa süre önce Hz. Peygamber’i yakalamak isterken, sonra onun hizmetinde yer alması, hicretin düşman bir kalbi bile dönüştürebildiğini gösterir."
+    ],
+    "ders": "Allah’ın koruduğunu hiçbir güç yakalayamaz; düşmanlık, bazen hidayetin başlangıcı olur."
+   },
+   {
+    "baslik": "Ümmü Ma’bed’in Çadırı",
+    "tarih": "622, Kudeyd yakınları",
+    "metin": [
+     "Yolculuk sırasında Hz. Peygamber ve arkadaşları, Kudeyd mevkiinde Huzâa kabilesine mensup Ümmü Ma’bed adlı bir kadının çadırının önünde durdu. Kadın cömert ve misafirperver biriydi. Yolcular et, hurma ya da süt satın almak istedi; fakat kadının hiçbir şeyi kalmamıştı. Yoksulluk ve kuraklık dönemiydi.",
+     "Hz. Peygamber çadırın yanında zayıf, süt vermeyen bir koyun gördü ve onu sağmak için izin istedi. Kadın, koyunun hiç sütü olmadığını söyledi. Hz. Peygamber koyunun memesini sıvazlayıp dua etti ve sağdı. Süt kaplar dolusu aktı. Önce Ümmü Ma’bed’e ve ailesine içirdi, sonra kendileri içti. Rivayete göre kabı tekrar doldurup kadına bıraktı.",
+     "Kocası Ebû Ma’bed döndüğünde bu sütü görünce şaşırdı. Ümmü Ma’bed ona gelen yolcuyu çok güzel tasvir etti: Yüzü nurlu, ahlâkı güzel, sözü anlaşılır, ne çok konuşan ne az konuşan biriydi. Ebû Ma’bed, bu Kureyş’in aradığı kişi olmalı, dedi. Bu uzun tasvir, siyer kaynaklarında hilye anlatımlarının önemli bir örneğidir. Rivayetin senet açısından bazı tartışmaları vardır."
+    ],
+    "ders": "İyilik ve bereket, cömert kalplerin kapısını çalar; misafirperverlik bir nimete dönüşür."
+   },
+   {
+    "baslik": "Yol Boyunca ve Kubâ’ya Varış",
+    "tarih": "622, Rebîülevvel",
+    "metin": [
+     "Yolculuk kıyıya yakın ve uzun bir güzergâhta devam etti. Yolda Eslem kabilesinden Büreyde ve adamlarıyla karşılaşıldı. Rivayete göre Büreyde ve yanındakiler Müslüman oldu. Yol boyunca Hz. Peygamber ve Ebû Bekir gelen geçenlerle konuştu. Ebû Bekir tanınmış bir tüccar olduğundan, yanındaki kişiyi sorana, bana yol gösteren kişi, diyerek geçiştirirdi. Şam’dan dönen Zübeyr b. Avvâm da yolda onlara beyaz elbiseler hediye etti.",
+     "Medine’de Müslümanlar, Hz. Peygamber’in Mekke’den çıktığını duymuş ve her sabah şehir dışındaki Harre denen yere çıkıp bekliyordu. Sıcak bastırınca dönüyorlardı. Bir gün, Yahudi bir adam bir yüksek yerden, Ey Kayle’nin evlatları, beklediğiniz geldi, diye bağırdı. Hz. Peygamber, Kubâ’da Amr b. Avf oğullarının yanına ulaşmıştı. Tarihi, çoğu rivayete göre, Rebîülevvel ayının ikinci haftası, 12’si Pazartesi olarak anılır; ancak başka tarihler de nakledilir.",
+     "Ensâr coşkuyla karşılamaya koştu. Hz. Peygamber, ilk olarak Kubâ’da, Amr b. Avf oğullarının arasında konakladı. Rivayete göre Ebû Bekir ayakta bekleyip insanlarla ilgilenirken, Peygamber oturmuştu; yeni gelenler önce Ebû Bekir’i Peygamber sandı. Güneş Hz. Peygamber’in üzerine vurunca Ebû Bekir, rida ile ona gölge yaptı, o zaman insanlar kimin kim olduğunu anladı. Böylece on üç yıllık Mekke dönemi tamamlandı."
+    ],
+    "ders": "Sabırla beklenen kavuşma, yolun bütün zahmetini unutturur."
+   },
+   {
+    "baslik": "Hicretin Anlamı ve Hicrî Takvim",
+    "tarih": "622 ve 638-639",
+    "metin": [
+     "Hicret, yalnızca bir şehirden başka bir şehre gitmek değildi. Müslümanlar için Mekke’de baskı altında yaşayan bir topluluk olmaktan çıkıp özgürce ibadet eden, kendi hukukunu kuran bir toplum olma yolunda dönüm noktasıydı. İslâm, artık yalnızca bireysel bir inanç değil, toplumsal bir düzen kurmaya başlayacaktı. Hz. Peygamber’in sonraki yıllarda şehri düzenlemesi, kardeşlik ve sözleşme esasları, bu geçişin sonucudur.",
+     "Hicret, aynı zamanda imanın bedelini gösterdi. Muhacirler mallarını, evlerini, akrabalarını bırakıp gitti; Ensâr ise onlarla kardeş oldu. Kur’an hicret edenleri ve onlara yardım edenleri över. Peygamber’in, hicret kendinden öncekini siler, anlamında sözleri de bilinir. Hicret, aynı zamanda sadece fiziki bir yer değiştirme değil, kötülüğü terk etmek anlamında da kullanılır.",
+     "Hicri takvim ise hicretten yaklaşık on yedi yıl sonra, Hz. Ömer döneminde kuruldu. Resmî yazışmalarda tarih ihtiyacı doğunca sahâbe, takvim başlangıcı olarak Hz. Peygamber’in doğumunu, vahyin başlangıcını, vefatını ya da hicreti düşündü. Sonunda hicret esas alındı, çünkü o, İslâm toplumunun kuruluş anıydı. Yıl başı ise hicret yolculuğunun başladığı Rebîülevvel yerine Muharrem ayı olarak kabul edildi. Hicrî takvim, bugün de Müslümanların ortak zaman ölçüsüdür."
+    ],
+    "ders": "Hicret, bir sığınma hikâyesi değil; inanç uğruna yeni bir medeniyet kurma iradesidir."
+   }
+  ]
+ },
+ {
+  "id": "medine",
+  "ad": "Medine Hayatı",
+  "emoji": "🌴",
+  "alt": "Hicretten vefata (622-632)",
+  "tanitim": "Hicretten vefatına kadar geçen Medine dönemi: toplumun kuruluşu, savaşlar ve antlaşmalar, Mekke'nin fethi ve Veda Haccı.",
+  "sayfalar": [
+   {
+    "baslik": "Kubâ’ya Varış ve Kubâ Mescidi",
+    "tarih": "622, Rebîülevvel (Eylül)",
+    "metin": [
+     "Mekke’den çıkan, Sevr mağarasında üç gün bekleyen ve yol boyunca Kureyş’in ödüllü takipçilerinden kurtulan Hz. Peygamber ile Hz. Ebû Bekir, Rebîülevvel ayında Medine’nin güneyindeki Kubâ’ya ulaştı. Medineliler günlerdir sabahları şehrin dışına çıkıp Harre’ye kadar yürüyor, öğle sıcağı bastırınca evlerine dönüyorlardı. Rivayete göre bir gün bir Yahudi, surlarının tepesinden beklenen kafileyi görüp “Ey Kayle oğulları, beklediğiniz devlet işte geldi!” diye seslendi. Ensâr silahlarını kuşanıp yola döküldü; Kubâ’da tekbir sesleri yükseldi.",
+     "Hz. Peygamber Kubâ’da Amr b. Avf oğulları yurdunda, rivayetlere göre Kulsûm b. Hidm’in evinde misafir oldu. Burada kaldığı günlerin sayısı kaynaklarda dört ile on dört arasında farklı nakledilir. Bu sürede Hz. Ali de Mekke’de kendisine bırakılan emanetleri sahiplerine teslim ettikten sonra yaya olarak yolculuk edip Kubâ’da Peygamber’e kavuştu. Hz. Peygamber, Kubâ’da bir mescidin temelini attı. Bu mescid, İslâm tarihinde Müslümanların topluca inşa ettiği ilk mescid olarak anılır; Hz. Peygamber de taş taşıyarak çalışmaya katıldı.",
+     "Kur’ân’da “ilk günden takvâ üzerine kurulan mescid” (Tevbe, 108) ifadesi çoğunlukla Kubâ Mescidi ile açıklanır. Sonraki yıllarda Hz. Peygamber, çoğunlukla cumartesi günleri bazen yaya bazen binekle Kubâ’ya gelir, burada iki rek‘at namaz kılardı. Ayrıca evinde abdest alıp Kubâ’da namaz kılanın bir umre sevabı kazanacağını müjdelemiştir. Böylece Kubâ, Medine hayatının daha ilk gününde hem bir sığınak hem de bir ibadet merkezi oldu."
+    ],
+    "ders": "Yeni bir toplumun ilk adımı, herkesin omuz verdiği bir mescidle atılır; takvâ üzerine kurulan işin temeli sağlam olur."
+   },
+   {
+    "baslik": "Medine’ye Giriş ve Hz. Ebû Eyyûb’un Evi",
+    "tarih": "622, Rebîülevvel (Cuma)",
+    "metin": [
+     "Hz. Peygamber, Kubâ’dan ayrıldığı Cuma günü Benî Sâlim yurdundaki Ranûnâ vadisinde ilk Cuma namazını kıldı. Rivayetlere göre bu, kendisinin Medine’de topluca kıldırdığı ilk Cuma idi. Namazdan sonra deve Kasvâ’ya bindi; Medine’nin yolları, damları ve sokakları “Allah’ın Resûlü geldi!” diye karşılayan kadın, erkek ve çocuklarla doldu. Küçük kızların “Veda tepelerinden üzerimize ay doğdu” (Talaal-bedru aleynâ) diye türkü söylediği anlatılır; bu rivayetin senedi tartışmalı olsa da halkın sevincini yansıtır.",
+     "Her kabile, Peygamber’i kendi mahallesinde konuk etmek istiyor, devenin yularına sarılıyordu. Hz. Peygamber, “Bırakın onu, o emir altındadır” buyurarak devenin serbest bırakılmasını istedi. Kasvâ, bugün Mescid-i Nebevî’nin bulunduğu yere çöküp kalktı, biraz yürüyüp yeniden aynı yere dönerek çöktü. Hz. Peygamber, “İnşallah konak burasıdır” dedi. En yakın ev Hz. Ebû Eyyûb Hâlid b. Zeyd el-Ensârî’nin evi idi; eşyaları taşıyıp evine götürdü, Peygamber de onun konuğu oldu.",
+     "Ev iki katlıydı. Hz. Ebû Eyyûb Peygamber’in üzerinde yürümekten çekinerek üst katı teklif etti; ancak Peygamber, ziyaretçilere kolaylık olsun diye alt katta kalmayı tercih etti. Bir gece üst kattaki su kabı kırılınca Ebû Eyyûb ile eşi, aşağıya damlamasın diye üzerindeki kadifeyle suyu kuruttular. Peygamber yaklaşık yedi ay bu evde kaldı; yemekler ensâr tarafından gönderiliyordu. Hz. Ebû Eyyûb ömrünün sonunda İstanbul önlerinde vefat etti ve kabri bugün de Eyüpsultan’da ziyaret edilmektedir."
+    ],
+    "ders": "Misafirliğin kıymeti, ev sahibinin gösterdiği saygı ve fedakârlıkta, misafirin gösterdiği incelik ve kolaylıkta gizlidir."
+   },
+   {
+    "baslik": "Mescid-i Nebevî’nin İnşası",
+    "tarih": "622-623 (Hicrî 1)",
+    "metin": [
+     "Hz. Peygamber, devenin çöktüğü arsanın sahiplerini sordu. Arsa, Sehl ve Süheyl adlı iki yetim çocuğa aitti ve hurma kurutmak için kullanılan bir mirbed idi. Çocuklar bedelsiz vermek istedi, ancak Peygamber karşılığını ödemekte ısrar etti; bedelin Hz. Ebû Bekir tarafından verildiği rivayet edilir. Arsadaki eski mezarlar kaldırıldı, hurma ağaçları kesildi, harabeler düzlendi. Kıble, o sırada Beytülmakdis’e doğru çevrildi.",
+     "Yapı son derece sadeydi. Temel taşla örüldü, duvarlar kerpiçten yapıldı, hurma kütükleri direk olarak dikildi, çatı hurma dallarıyla örtüldü. Zemin çakıl dolu idi; yağmur yağınca çamura dönüyordu. Müslümanlar iki ayrı yöne harç ve kerpiç taşıyarak çalıştılar. Peygamber de bizzat tuğla taşıdı; Ammâr b. Yâsir iki kat yük taşırken Peygamber ona, onu bir azgın grubun öldüreceğini söyledi. İşçiler “Âhiret hayrından başka hayır yoktur, ensâr ve muhacirlere merhamet eyle” diye rec­ez okuyarak çalışırdı.",
+     "Mescid, namaz kılınan yer olmanın çok ötesinde bir merkezdi. Elçiler burada karşılandı, hükümler burada açıklandı, yoksullar burada barındırıldı, istişareler burada yapıldı, ilim burada öğretildi. Mescidin hemen yanına Peygamber’in eşleri için hücreler yapıldı. Yapının büyüklüğü rivayetlerde kabaca yüz arşın civarında verilir, ancak kesin ölçüler üzerinde kaynaklar ayrışır. Sade yapısına rağmen bu mescid, Medine’de kurulan yeni toplumun siyasî, hukukî ve ilmî kalbi oldu."
+    ],
+    "ders": "İslâm toplumunun merkezi, süslü bir saray değil; herkesin eşit biçimde bir araya geldiği sade bir mescid olmuştur."
+   },
+   {
+    "baslik": "Suffe ve Ashâb-ı Suffe",
+    "tarih": "623 ve sonrası (Hicrî 1-2)",
+    "metin": [
+     "Mescid tamamlanınca, kıbleyi Kâbe’ye çevirmeden önce kuzey tarafında bir bölüm gölgelik olarak örtüldü. Bu çatılı bölüme “suffe” adı verildi. Mekke’den evini barkını bırakıp gelen, Medine’de ne ev ne de akraba bulabilen yoksul muhacirlerin bir kısmı buraya yerleşti. Onlara “Ashâb-ı Suffe” veya “Suffe ehli” denildi. Sayıları zaman zaman değişmiş, kaynaklarda genellikle birkaç yüz kişiye kadar çıkan rakamlar anılmıştır.",
+     "Suffe ehli gündüz ilim öğrenir, Kur’ân okur, geceleri ibadet ederdi. Ellerindeki imkân çok azdı; birçoğunun tek bir giysisi vardı. Hz. Ebû Hüreyre bunların en meşhurlarındandır; Peygamber’in yanından ayrılmayarak çok sayıda hadis rivayet etmesi bu imkânla ilişkilidir. Hz. Peygamber, kendisine bir sadaka geldiğinde onu tamamen Suffe ehline gönderir, hediye geldiğinde ise onlardan da pay verip birlikte yerdi. Ensâr da hurma salkımlarını mescidin direklerine asarak yoksullar için bağışta bulunurdu.",
+     "Suffe, bir yönüyle sosyal yardım müessesesi, bir yönüyle ilk yatılı medrese sayılabilir. Bu mektepten çıkan kişiler zamanla ordulara komutan, bölgelere öğretmen, şehirlere kadı olarak gönderildi. Kur’ân’ın öğretilmesi için çeşitli kabilelere yollanan hafızlar da çoğunlukla bu çevreden seçildi. Dünyalık bakımından hiçbir şeyi olmayan bu insanlar, ilmin ve ibadetin kapısını bekleyerek, ümmetin ilk öğretmenlerinden biri hâline geldiler."
+    ],
+    "ders": "Yoksulluk bir engel değil, ilme ve ibadete sarılanlar için bir imtihandır; toplum da onların ihtiyacını gidermekle yükümlüdür."
+   },
+   {
+    "baslik": "Hz. Peygamber’in Evleri",
+    "tarih": "623 (Hicrî 1)",
+    "metin": [
+     "Mescid inşa edilirken onun doğu duvarına bitişik olarak Peygamber’in eşleri için küçük odalar yapıldı. İlk yapılan odalar, o sırada Peygamber’in nikâhı altında bulunan Hz. Sevde ve Hz. Âişe içindi. Daha sonra evlenilen eşler için de benzer odalar eklendi. Odalar taştan temel üzerine kerpiç ve hurma kütüğüyle yapılmış, tavanları hurma dalı ve deri ile örtülmüştü; kapılarına çoğu zaman kıl perdeler asılırdı.",
+     "Odaların boyutu, rivayetlere göre birkaç arşın uzunluğundaydı ve o kadar alçaktı ki, Hasan el-Basrî’nin çocukluğunda eliyle tavanına dokunabildiğini anlattığı nakledilir. İçlerinde süs yoktu; bir hasır, bir yatak, bir testi, birkaç eşya bulunurdu. Hz. Âişe’nin anlattığına göre bazen evde günlerce ocak yanmaz, hurma ve su ile yetinilirdi. Peygamber evde ailesine yardım eder, elbisesini yamar, ayakkabısını tamir eder, kendi işini görürdü.",
+     "Evlerin mescide bitişik olması, evin ve toplumun birbirinden kopuk olmadığını gösteriyordu. Vahiy çoğu zaman bu odalarda da gelirdi. Peygamber’in vefatından sonra Hz. Âişe’nin odası aynı zamanda Hz. Peygamber’in kabri oldu; sonraki dönemlerde odalar mescide katılarak bugünkü Mescid-i Nebevî’nin içinde kaldı. Bu sade evlerde yaşanan hayat, Müslüman ailenin örnek modeli olarak sonraki nesillere aktarılmıştır."
+    ],
+    "ders": "Büyüklük, geniş saraylarda değil, sade bir evde bile adaletli ve merhametli davranabilmekte görülür."
+   },
+   {
+    "baslik": "Muhacir-Ensâr Kardeşliği",
+    "tarih": "623 (Hicrî 1)",
+    "metin": [
+     "Muhacirler Mekke’de mallarını, evlerini ve kazanç kaynaklarını bırakıp gelmişlerdi. Medine’de çoğunun yaşayabileceği bir iş de, barınabileceği bir yer de yoktu. Hz. Peygamber bu sorunu hem ahlâkî hem hukukî bir çözümle ele aldı ve muhacirlerle ensâr arasında kardeşlik bağı kurdu. Kaynaklar bu işlemi genellikle Mescid’in yapılmasından sonra ve Enes b. Mâlik’in evinde gerçekleşen bir toplantı olarak aktarır; katılan kişi sayısı konusunda doksan kadar ve benzeri rakamlar anılsa da kesin sayı üzerinde ittifak yoktur.",
+     "Çiftler arasında Hz. Ebû Bekir ile Hârice b. Zeyd, Hz. Ömer ile İtbân b. Mâlik, Abdurrahman b. Avf ile Sa‘d b. Rebî‘ gibi isimler anılır. Sa‘d, Abdurrahman’a malının yarısını ve iki eşinden birini bırakmayı teklif etti; Abdurrahman ise “Allah, mallarında ve ailende sana bereket versin; bana çarşının yolunu göster” diyerek ticarete başladı. Kısa sürede kendi emeğiyle zenginleşti. Bu hâdise, kardeşliğin sadaka kültürü değil, üretime ortak olmak anlamına geldiğini gösterir.",
+     "Kardeşlik başlangıçta miras hakkını da kapsıyordu; ancak daha sonra akrabalık esasına dayanan miras âyetleriyle bu hüküm kaldırıldı, manevî kardeşlik ve yardımlaşma ise devam etti. Ensâr, hurmalıklarını muhacirlerle paylaşmak istediğini Peygamber’e söyleyince Peygamber onları, mülklerini ellerinde tutup muhacirleri işlerinde ortak yapmaya teşvik etti. Kur’ân da bu fedakârlığı överek, ensârın “kendi ihtiyaçları olsa bile onları kendilerine tercih ettiğini” bildirdi (Haşr, 9)."
+    ],
+    "ders": "Gerçek kardeşlik, paylaşmakla ve karşı tarafı onurlu bir şekilde ayağa kaldırmakla kurulur."
+   },
+   {
+    "baslik": "Medine Vesikası",
+    "tarih": "623 (Hicrî 1)",
+    "metin": [
+     "Medine, Evs ve Hazrec kabileleri arasında uzun süre süren Buâs savaşı gibi çatışmaların acısını yaşamıştı. Şehirde ayrıca Yahudi kabileleri, müşrik Araplar ve yeni gelen muhacirler vardı. Bu karma yapıyı barış içinde yürütmek için Hz. Peygamber, ilk dönem kaynaklarında “kitâb” veya “sahife” olarak geçen bir yazılı metin düzenledi. Günümüzde “Medine Vesikası” veya “Medine Sözleşmesi” olarak anılan bu belge, yazılı bir anayasa girişimi olarak değerlendirilir.",
+     "Metnin ana hükümlerine göre muhacirler, ensâr ve onlara katılanlar “diğer insanlardan ayrı tek bir ümmet” sayılıyordu. Kan diyeti ve esir fidyesi gibi konularda kabileler eski âdetleri çerçevesinde adil biçimde sorumluluk üstleniyordu. Yahudiler dinlerinde serbest idiler, ancak Medine’ye saldıracak düşmana karşı birlikte savunma yapacaklar, Kureyş’e ve müttefiklerine sığınma hakkı vermeyeceklerdi. Medine, haram, yani dokunulmaz bir şehir ilan edildi. Çıkacak anlaşmazlıklarda son hakem Allah ve Resûlü idi.",
+     "Vesikanın bazı maddelerinin hangi aşamada eklendiği ve metnin birden çok belgeden oluşup oluşmadığı, araştırmacılar arasında tartışılan konulardır; metin İbn İshâk ve onun yoluyla İbn Hişâm tarafından nakledilmiştir. Yine de belge, farklı din ve kabilelerden oluşan bir toplumun ortak güvenlik ve hukuk çerçevesinde bir arada yaşayabileceğini gösteren erken bir örnek olarak kabul edilir. Peygamber böylece yalnız bir dinî önder değil, aynı zamanda bir şehrin hakemi ve devlet başkanı olarak da sorumluluk üstlenmiştir."
+    ],
+    "ders": "Farklı inanç ve kabilelerden insanlar, adalet ve karşılıklı sorumluluk esasına dayalı ortak bir hukukla barış içinde yaşayabilir."
+   },
+   {
+    "baslik": "Medine’deki Yahudi Kabileleri",
+    "tarih": "623-624 (Hicrî 1-2)",
+    "metin": [
+     "Medine’de üç büyük Yahudi kabilesi yaşıyordu: Benî Kaynukâ, Benî Nadîr ve Benî Kureyzâ. Kaynukâ şehrin içinde, çarşı çevresinde otururdu ve kuyumculuk, demircilik gibi işlerle meşguldü. Nadîr ve Kureyzâ ise şehrin güney ve doğu kesimlerindeki hurmalıklarda, tahkimli kalelerde yaşardı. Bunlar Evs ve Hazrec ile müttefiklik ilişkileri kurmuş, bu iki Arap kabilesi arasındaki çekişmelerde zaman zaman taraf olmuşlardı.",
+     "Yahudiler ilâhî kitap sahibi olduklarından Peygamber başlangıçta onlarla iyi ilişkiler kurmayı umuyordu. Aşure orucunu Yahudilerle birlikte tutmasının, Beytülmakdis’e yönelerek namaz kılmasının bu yakınlaşmayla ilişkilendirildiği anlatılır. Bazı Yahudi âlimleri Müslüman oldu; bunların başında, bilgisi ve ahlâkıyla bilinen Abdullah b. Selâm gelir. Fakat önemli kısmı, peygamberliğin kendi soylarından çıkmamasını kabullenemedi; Müslümanları alaya aldılar, Kur’ân’la ilgili sorular sorarak Peygamber’i sınamaya çalıştılar.",
+     "Zamanla, Evs ve Hazrec’i yeniden birbirine düşürme girişimleri ve Kureyş ile gizli temaslar, Vesika’nın ruhuyla bağdaşmayan davranışlar olarak görüldü. Kur’ân’ın Bakara ve Âl-i İmrân sûrelerinde Yahudilerle ilgili çok sayıda âyet bu dönemin tartışmalarını yansıtır. Bununla birlikte kaynaklar, kabilelerin tamamının aynı tavır içinde olmadığını, bireysel olarak güvenilir ve adil davrananların da bulunduğunu belirtir. Sonraki sayfalarda göreceğimiz gelişmeler, bu sürecin Vesika ihlâllerine dayalı olarak ilerlediğini gösterir."
+    ],
+    "ders": "Birlikte yaşamanın şartı, hakların korunması ve verilen sözlere herkesin sadık kalmasıdır."
+   },
+   {
+    "baslik": "Münafıklar ve Abdullah b. Übey",
+    "tarih": "623-624 (Hicrî 1-2)",
+    "metin": [
+     "Medine’de Evs ve Hazrec arasındaki Buâs savaşından sonra, her iki kabilenin de üzerinde uzlaştığı bir lider arayışı vardı. Rivayetlere göre Hazrec’ten Abdullah b. Übey b. Selûl bu konuma en yakın kişi idi ve kendisine taç hazırlandığı anlatılır. Hz. Peygamber’in Medine’ye gelişi ve kısa sürede toplumun merkezi hâline gelmesiyle bu beklenti ortadan kalktı. Abdullah, açıktan karşı çıkmak yerine, kabilesinin çoğunun Müslüman olması üzerine görünüşte Müslümanlığı kabul etti.",
+     "İçlerinde iman bulunmadığı hâlde dışarıdan inanıyormuş gibi davrananlara Kur’ân “münafık” adını verir. Bakara sûresinin ilk âyetleri bu tipi tarif eder. Münafıklar Müslümanların arasındaki sırları Yahudilere ve Kureyş’e taşıyor, iç huzuru bozacak söylentiler yayıyordu. Peygamber ise onlarla ilgili olarak açık ve cezalandırıcı bir tavır takınmadı; zahirî duruma göre muamele etti. Abdullah b. Übey’in oğlu, Abdullah adında samimi bir Müslümandı.",
+     "Peygamber’in bu tutumundaki hikmet, sonraki yıllarda daha iyi anlaşılacaktır: Dışarıdan bakıldığında bir kısmı Müslümandı ve onlara karşı sert davranmak, “Muhammed ashabını öldürüyor” propagandasına zemin hazırlardı. Bu yüzden yönetim, içerideki bu çatlağı akıllı bir sabırla yönetti. Abdullah b. Übey, Bedir’den sonra durumun Müslümanlar lehine döndüğünü görünce, kendi deyişiyle “bu iş artık yürüdü” diyerek görünüşte İslâm’a girdiğini söyledi; Uhud, Hendek ve Benî Mustalık gibi dönemlerde ise yeni karışıklıklara sebep olacaktı."
+    ],
+    "ders": "İçerideki çatlak, bazen dış düşmandan daha zordur; bunu aşmak sabır, akıl ve adaletle mümkündür."
+   },
+   {
+    "baslik": "Ezanın Başlaması ve Bilâl-i Habeşî",
+    "tarih": "623 (Hicrî 1)",
+    "metin": [
+     "Müslümanlar Medine’de topluca namaz kılmaya başlayınca, vakti haber vermek için bir yöntem gerekti. Bazıları çan, bazıları boru, bazıları ateş yakmayı önerdi; Peygamber bunların hiçbirini diğer din mensuplarına benzediği için uygun görmedi. Bu sırada Abdullah b. Zeyd rüyasında bir kişinin ezan lafızlarını okuduğunu gördü ve Peygamber’e anlattı. Hz. Ömer’in de aynı rüyayı gördüğü rivayet edilir. Peygamber rüyayı doğru kabul etti.",
+     "Peygamber, Abdullah’a lafızları Bilâl’e öğretmesini, çünkü onun sesinin daha gür ve güzel olduğunu söyledi. Habeşistan asıllı Bilâl, Mekke’de Ümeyye b. Halef’in kölesi iken işkence görmüş, “Ehad! Ehad!” diyerek imanından vazgeçmemiş, Hz. Ebû Bekir tarafından satın alınarak azat edilmişti. Şimdi Medine’de ilk müezzin olarak mescidin yanındaki bir evin damına çıkıp ezanı okuyordu. Bir köle olarak eziyet gören adamın sesi şehrin üzerinde yükseliyordu; bu, İslâm’ın insan değerine dair getirdiği anlayışın sembollerinden biri oldu.",
+     "Sabah ezanında “namaz uykudan hayırlıdır” ifadesi de daha sonra eklenmiştir. Bilâl, Mekke’nin fethinde Kâbe’nin damına çıkarak ezan okudu. Peygamber’in vefatından sonra uzun süre ezan okumak istemedi, Şam’a taşınarak orada vefat etti. Ezan, geçen yüzyıllar boyunca dünyanın her yerinde aynı lafızlarla okunan, Müslümanları ortak bir çağrıda buluşturan bir ibadet çağrısı olarak devam etmiştir."
+    ],
+    "ders": "İslâm, insanı soyuna ve rengine göre değil, imanına ve ahlâkına göre yüceltir; bir köle, bu dinin çağrısını ilk haykıran kişi olmuştur."
+   },
+   {
+    "baslik": "Hz. Âişe ile Zifaf",
+    "tarih": "623, Şevval (Hicrî 1-2)",
+    "metin": [
+     "Hz. Hatice’nin vefatından sonra Peygamber, Hz. Âişe ile Mekke’de nikâhlanmıştı. Âişe, Hz. Ebû Bekir’in kızıydı ve Peygamber’in ailesine, onun bütün hayatına dair en çok bilgiyi sonraki nesillere aktaran kişilerden biri olacaktı. Nikâh, rivayetlere göre hicretten önce kıyılmış, evlilik Medine’de, hicretten sonra tamamlanmıştır. Zifafın zamanı, kaynaklarda Hicrî 1’in sonu veya 2’nin başı olarak, Şevval ayı çevresinde anılır.",
+     "Hz. Âişe’nin anlattığına göre, Medine’de hastalanmış, saçları dökülmüştü. Annesi Ümmü Rûmân, onu hazırlayıp Peygamber’in evine götürdü. Düğün çok sade yapıldı. Âişe, kendisine bir kâse süt ikram edildiğini anlatır; başka bir gösteriş yoktu. Bu evlilik, Ebû Bekir ile Peygamber arasında zaten çok güçlü olan bağı daha da pekiştirmiştir. Âişe, Peygamber’in evine geldiğinde genç yaşta bir kızdı; kaynaklarda genellikle dokuz yaşında olduğu nakledilir, ancak yaşıyla ilgili hesaplar konusunda tartışmalar mevcuttur.",
+     "Âişe, Peygamber’in yanında geçirdiği yıllarda, onun ev içindeki ahlâkına, ibadetine, aile hayatına ve hükümlerine tanık oldu. Vefatından sonra uzun yıllar yaşadı ve ilim, hadis ve fıkıh alanında Müslüman toplumun en önemli öğretmenlerinden biri oldu. Sahabenin birçok konuda ona başvurduğu bilinir. Bu yüzden, Peygamber’in ev hayatını Müslümanların ortak bilgisi hâline getirmede onun rolü benzersizdir."
+    ],
+    "ders": "Evin içindeki sade ve sevgi dolu hayat, bir ümmetin ahlâkını sonraki nesillere taşıyan en güçlü okuldur."
+   },
+   {
+    "baslik": "Çarşı Düzeni ve Ticaret Ahlâkı",
+    "tarih": "623-624 (Hicrî 1-2)",
+    "metin": [
+     "Medine’nin ekonomisi büyük ölçüde Yahudilerin elindeydi; çarşı Benî Kaynukâ çevresinde kurulmuştu. Muhacirler Mekke’de ticarete alışkın idiler, ancak kısıtlı sermayeleri vardı. Bu yüzden Müslümanlara ait, serbest bir çarşı arayışı önem kazandı. Rivayetlere göre Peygamber, Medine’de bir çarşı için yer belirledi ve “Bu sizin çarşınızdır; ne yer kiralanır, ne de buradan vergi alınır” anlamında bir ifade kullandı.",
+     "Çarşıya dair öğütlerinde dürüstlüğe özel önem verirdi. Bir keresinde bir yığın buğdayın içine elini daldırıp ıslak kısmı gördü ve satıcıya “Bunu neden üstte göstermedin? Bizi aldatan bizden değildir” buyurdu. Ölçü ve tartıda eksik yapılmaması, malın ayıbının saklanmaması, yalan yere yemin edilmemesi, fiyat artırmak için mal tutulmaması (ihtikâr) bu dönemde sıkça işlenen konulardır. Kur’ân da ölçü ve tartıyı tam yapmayı emreder.",
+     "Peygamber, çarşıyı denetlemek için görevlendirmeler yaptı; kaynaklar Hz. Ömer’in bu işle ilgilendiği ve sonraki dönemde buna benzer görevlilerin (muhtesib) atandığını aktarır. Faiz yasağı ve haksız kazanç yolları da kademeli olarak bu toplumun ekonomik hayatını şekillendirdi. Böylece Medine çarşısı yalnızca bir alışveriş yeri değil, ahlâkî ilkelerin uygulandığı bir mekân oldu. Abdurrahman b. Avf gibi kişilerin kısa sürede kazandığı servet, çalışkanlığın ve güvenilirliğin ödüllendirildiğini gösterir."
+    ],
+    "ders": "Ticarette dürüstlük, iman ile ahlâkın çarşıdaki yansımasıdır; aldatan, kazandığıyla değil kaybettiğiyle anılır."
+   },
+   {
+    "baslik": "Kıblenin Kâbe’ye Çevrilmesi",
+    "tarih": "624, Receb-Şaban (Hicrî 2)",
+    "metin": [
+     "Müslümanlar Mekke’de ve Medine’nin ilk aylarında Beytülmakdis’e doğru namaz kılıyordu. Bu uygulamanın Medine’de on altı veya on yedi ay sürdüğü rivayet edilir. Peygamber, atası İbrâhim’in Kâbe’sine yönelmeyi arzu ediyor, gökyüzüne bakıp bu yönde vahiy beklediyordu. Kur’ân bu hâli şöyle anar: “Yüzünün göğe doğru çevrildiğini görüyoruz; seni razı olacağın kıbleye çevireceğiz” (Bakara, 144).",
+     "Rivayete göre Peygamber, Benî Seleme yurdundaki Bişr b. Berâ’nın mescidinde öğle namazını kıldırırken âyet nâzil oldu ve namazın ortasında kıble Kâbe’ye çevrildi. Bu yüzden orası “Mescid-i Kıbleteyn”, yani “iki kıbleli mescid” olarak anılır. Kubâ’da sabah namazı kılanlara da haber ulaşınca, onlar da namaz içinde yön değiştirdiler. Bu olay, Müslümanların vahye ne kadar hızlı ve teslimiyetle uyduğunun örneği olarak anlatılır.",
+     "Kıble değişikliği, Medine’de çeşitli tepkilere yol açtı. Yahudiler ve münafıklar, “Bunları yönelmekte olduğu kıbleden çeviren nedir?” diye alay ettiler. Kur’ân buna, doğu ve batının Allah’a ait olduğunu bildirerek cevap verdi. Kıble, Müslümanların ayrı bir topluluk kimliğini belirginleştirdi, Kâbe’ye yönelen ümmet İbrâhim’in mirasına sahip çıktı. Hz. Peygamber ve ashâbı için bu, hem Mekke’ye duyulan özlemin hem de İbrâhim’in tevhid mirasına bağlılığın ifadesiydi."
+    ],
+    "ders": "Kıble bir yönden ibaret değildir; Allah’ın emrine teslimiyet ve ortak kimliğin ifadesidir."
+   },
+   {
+    "baslik": "Oruç ve Zekâtın Farz Kılınması",
+    "tarih": "624 (Hicrî 2)",
+    "metin": [
+     "Medine’ye geldiğinde Peygamber, Yahudilerin Aşure günü oruç tuttuğunu gördü ve kendisi de tuttu; Müslümanlara da bunu tavsiye etti. Hicretin ikinci yılında, Şaban ayında Ramazan orucu farz kılındı (Bakara, 183-185). Ramazan, Kur’ân’ın indirildiği ay olarak yüceltilmişti. Hz. Peygamber ilk Ramazan’ını Medine’de, Bedir seferinden hemen önce tutmuş ve bu aylık orucun toplumsal yaşantısında önemli bir yeri olmuştur. Bundan sonra Aşure orucu isteğe bağlı bir ibadet olarak kaldı.",
+     "Zekât ise Mekke’de genel bir infak ve yardım anlayışı olarak yer almıştı; Medine’de ise nisap ve oranlarıyla belirlenerek bir ibadet ve sosyal sorumluluk sistemine dönüştü. Zekâtın hicretin ikinci yılında farz kılındığı genel kabul görür, ancak mal zekâtının ayrıntılı düzenlemesi sonraki yıllara uzanır. Bedir’den önce, Ramazan bayramından önce verilmesi emredilen fıtır sadakası da bu dönemde başladı. Böylece ihtiyaç sahipleri bayram günü yoksulluk hissetmeden sevince ortak oldular.",
+     "Zekât, servetin belirli bir bölümünü yoksullara ve ihtiyaç sahiplerine yönelten bir sistemdir; Kur’ân, bu gelirin harcanacağı sekiz sınıfı belirtir (Tevbe, 60). Oruç ise nefsi terbiye eder, açlığı bizzat yaşatarak yoksulun halinden anlamayı öğretir. Medine’de bu iki ibadetin birlikte farz kılınması, hem bireysel olgunlaşmanın hem de toplumsal dayanışmanın birbirini tamamlayan iki yönünü gösterir."
+    ],
+    "ders": "Oruç nefsi, zekât malı arındırır; ikisi birlikte bireyi de toplumu da olgunlaştırır."
+   },
+   {
+    "baslik": "İlk Seriyyeler",
+    "tarih": "623-624 (Hicrî 1-2)",
+    "metin": [
+     "Medine’de güvenliği sağlamak ve Kureyş’in ticaret yolunu denetim altına almak amacıyla Hz. Peygamber, hicretin ilk aylarından itibaren küçük keşif ve gözetleme birlikleri çıkardı. Bunlardan Peygamber’in bizzat katılmadığı birliklere “seriyye”, bizzat katıldıklarına “gazve” denir. Kaynaklar bu ilk girişimleri genellikle şu sırayla verir: Hz. Hamza’nın komutasındaki Sîfülbahr seriyyesi, Ubeyde b. Hâris’in Rabığ seriyyesi ve Sa‘d b. Ebî Vakkās’ın Harrâr seriyyesi. Hz. Hamza’nın seriyyesinde otuz kişilik Müslüman birlik, Ebû Cehil’in üç yüz kişilik kervanıyla karşılaştı; Mecdî b. Amr’ın araya girmesiyle savaş çıkmadı.",
+     "Bu birliklerin hiçbirinde şiddetli bir çatışma yaşanmadı. Rabığ’da iki taraf arasında ok atışmaları oldu; rivayete göre Sa‘d b. Ebî Vakkâs bu sırada Allah yolunda ok atan ilk kişi oldu. Peygamber bizzat Ebvâ (Veddân), Buvât ve Üşeyre gibi bölgelere de çıkarak bazı kabilelerle anlaşmalar yaptı; Ebvâ’da Benî Damre ile antlaşma yapılması bunun örneğidir. Bu anlaşmalar, Kureyş’in Şam kervan yolundaki kabileleri Müslümanlara karşı kullanmasını zorlaştırdı.",
+     "Bu hareketlerin amacı, esas olarak Mekke’nin Şam’a giden ticaret yolunu psikolojik ve stratejik baskı altında tutmaktı. Kureyş Müslümanların mallarına el koymuş, onları yurtlarından çıkarmıştı; bu nedenle onların ticaret yolunu gözetlemek, meşru bir karşılık olarak görüldü. Seriyyeler aynı zamanda Medine çevresindeki kabilelerin tutumunu öğrenmek, orduyu tecrübe kazandırmak ve yeni bir caydırıcılık oluşturmak bakımından da önemliydi."
+    ],
+    "ders": "Güvenlik, hazırlıklı olmakla ve çevresini tanımakla sağlanır; barış bazen caydırıcı bir kudretin gölgesinde korunur."
+   },
+   {
+    "baslik": "Nahle Olayı",
+    "tarih": "624, Receb (Hicrî 2)",
+    "metin": [
+     "Peygamber, Receb ayında Abdullah b. Cahş’ı sekiz ya da on iki kişilik bir birlikle Mekke ile Tâif arasındaki Nahle bölgesine gönderdi; rivayetlerde adamların sayısı farklıdır. Komutana, iki gün yol aldıktan sonra açacağı bir mektup verildi. Mektupta, Nahle’ye gidip Kureyş’in kervanını gözetlemesi ve haberlerini getirmesi isteniyordu. Kimseyi yanına gitmeye zorlamamasını da yazmıştı; ancak yanındakiler devam etmeyi seçtiler.",
+     "Nahle’de Kureyş’e ait ve içinde Amr b. Hadramî’nin de bulunduğu küçük bir ticaret kervanıyla karşılaşıldı. Gün, Receb’in son günü idi; haram ayın içinde mi, yoksa Cemâziyelâhir’in sonunda mı olduğu belirsizdi. Müslümanlar kervanı basarak Amr b. Hadramî’yi öldürdüler, iki kişiyi esir alıp mallarla Medine’ye döndüler. Hz. Peygamber, “Ben size haram ayda savaşmanızı emretmedim” diyerek durumdan hoşnut olmadı ve ganimeti ve esirleri bekletti.",
+     "Kureyş, Müslümanların haram ayı çiğnediğini her yere yaydı. Bunun üzerine Bakara sûresi 217. âyet indi: Haram ayda savaşmak büyük bir günahtır; ancak Allah yolundan alıkoymak, O’nu inkâr etmek, Mescid-i Haram’dan insanları çıkarmak ve fitne çıkarmak Allah katında daha büyük bir günahtır. Bu âyetten sonra Peygamber ganimetin beşte birini ayırdı, esirler için fidye kabul etti. Bu olay, İslâm tarihinde ganimet ve esir hükümlerinin uygulandığı ilk örnek olarak anılır; aynı zamanda Bedir’e giden yolun hazırlayıcı halkalarından biridir."
+    ],
+    "ders": "Emrin sınırı aşıldığında bile hakikat gizlenmez; hata kabul edilir, vahyin ölçüsüne dönülür."
+   },
+   {
+    "baslik": "Kureyş Kervanı ve Bedir’e Gidiş",
+    "tarih": "624, Ramazan (Hicrî 2)",
+    "metin": [
+     "Ebû Sufyân başkanlığındaki büyük bir Kureyş kervanı Şam’dan Mekke’ye dönüyordu. Mekkelilerin bu kervanda büyük sermayesi vardı; rivayetlere göre bin deve ve elli bin dinar civarında bir mal anılır. Peygamber, bu kervanı yakalamak üzere Ramazan ayında Medine’den çıktı. Yanında üç yüz on üç ya da on beş kadar kişi, yetmiş civarında deve ve çok az sayıda at vardı. Bu sayılar kaynaklarda küçük farklılıklarla anlatılır. Medine’de Ebû Lübâbe’nin yerine Abdullah b. Ümmü Mektûm’u namaz için vekil bıraktı.",
+     "Ebû Sufyân Müslümanların gelişinden haberdar oldu. Damdam b. Amr adlı bir elçiyi Mekke’ye göndererek yardım istedi ve kendisi kıyı yoluna sapıp Bedir’i geçti. Kervan kurtulunca Mekkeli ordu dönmek istedi; ancak Ebû Cehil “Allah’a yemin olsun, Bedir’e varıp üç gün içki içmeden, deve boğazlamadan ve çalgı dinlemeden dönmeyeceğiz” diyerek ısrar etti. Böylece beklenmedik bir şekilde, ticaret kervanını yakalama niyeti, iki ordunun karşılaşmasına dönüştü.",
+     "Peygamber yolda, Rûhâ civarında ve Safrâ bölgesinde istihbarat topladı. Bedir’e yaklaştığında Hz. Ali ve diğerleri Kureyş’in su taşıyıcılarını yakalayıp sorguladılar. Buradan Kureyş ordusunun çok büyük olduğu, ilk planın kervan olmasına rağmen savaşın kaçınılmaz hâle geldiği anlaşıldı. Kur’ân bu durumu şöyle anlatır: Müslümanlar silahsız kervanı arzu ediyordu, Allah ise hakkı gerçekleştirmek istiyordu (Enfâl, 7). Böylece beklenmeyen ve kaçınılmaz bir yüzleşme kapıya dayanmıştı."
+    ],
+    "ders": "Planlarımız bazen değişir; asıl olan, ilâhî takdirin içinde hazırlıklı ve tevekküllü olabilmektir."
+   },
+   {
+    "baslik": "Bedir Öncesi İstişare",
+    "tarih": "624, Ramazan (Hicrî 2)",
+    "metin": [
+     "Kureyş ordusunun Mekke’den hareket ettiği ve büyük bir güçle geldiği haberi gelince, Peygamber ashâbıyla istişare etti. Önce Hz. Ebû Bekir ve Hz. Ömer güzel sözler söyledi. Ardından Mikdâd b. Amr kalktı ve şöyle dedi: “Ey Allah’ın Resûlü, Allah’ın sana gösterdiği yöne git; biz seninle beraberiz. İsrailoğulları Mûsâ’ya ‘Sen ve Rabbin gidin savaşın, biz burada oturuyoruz’ dedikleri gibi demeyeceğiz. Biz senin sağında, solunda, önünde ve arkanda savaşırız.” Peygamber’in yüzü bu sözle aydınlandı.",
+     "Peygamber’in aklında ise ensârın tutumu vardı; çünkü Akabe’de ensâr, yalnız Medine’yi savunmaya söz vermişti. Bunun üzerine “Ey insanlar, bana fikrinizi söyleyin” buyurdu. Ensârın sancaktarı Sa‘d b. Muâz kalkıp, “Sanki bizi kastediyorsun ey Allah’ın Resûlü?” dedi ve şöyle devam etti: “Sana iman ettik, seni doğruladık. Bu denizi bile yarmamızı istesen, seninle atlarız.” Bu cevap Peygamber’i çok memnun etti ve “Allah’ın adıyla yola koyulun, müjdeler olsun; Allah bana iki taraftan birini vaat etti” buyurdu.",
+     "Bedir’e varıldığında Hubâb b. Münzir, konakladıkları yerin vahiy mi yoksa harp stratejisi mi olduğunu sordu. Peygamber’in “Bu, bir fikir ve savaş hilesidir” cevabı üzerine Hubâb, kuyuların en yakınına yerleşip diğerlerini kapatmayı önerdi. Peygamber bunu kabul etti. Sa‘d b. Muâz da Peygamber için bir çardak kurmayı önerdi. İstişare kültürü, Peygamber’in yönetim tarzının temelini oluşturur; Kur’ân da onlara “işlerinde müşavere ederler” der (Şûrâ, 38)."
+    ],
+    "ders": "En yüksek makamda bulunan kişi bile istişareden vazgeçmez; doğru fikir kimden gelirse gelsin kabul edilir."
+   },
+   {
+    "baslik": "Bedir’de Ordular ve Hazırlıklar",
+    "tarih": "624, 16-17 Ramazan (Hicrî 2)",
+    "metin": [
+     "Bedir, Medine ile Mekke arasındaki kervan yolunda, kuyuları ve kum tepeleriyle bilinen bir yerdi. Müslümanlar, vadinin Medine’ye yakın tarafındaki kuyuların başında konakladılar. Kureyş ordusu vadinin öbür tarafında, Akankal tepesinin ardında kamp kurdu. Müslümanların sayısı üç yüz on üç civarında idi; Kureyş’in sayısı ise yaklaşık dokuz yüz elli ile bin arasında anlatılır. Müslümanlar, atlı sayısı bakımından da, silah ve araç gereç bakımından da geride idi. Savaştan önceki gece yağmur yağdı; bu yağmur Müslümanların bulunduğu yeri sertleştirirken, Kureyş’in yerini çamurlu hâle getirdi.",
+     "Bu gece, Peygamber geceyi dua ve namazla geçirdi. Ashâb ise güvenle uyudu; Kur’ân bu uykuyu bir “emniyet” olarak anar (Enfâl, 11). Sabaha karşı Peygamber, safları düzenledi, elindeki okla saflardan düzeni bozanı hafifçe dürterek sıraları düzeltti. Kureyş tarafında da bazı liderler arasında tereddütler vardı: Utbe b. Rebîa, akrabalarıyla savaşmak yerine dönmeyi önerdi; Ebû Cehil bu öneriyi “korkaklık” diye karşıladı ve ordunun dönmesini engelledi.",
+     "Savaş, Arap geleneğine uygun şekilde, mübârezeyle başladı. Utbe, kardeşi Şeybe ve oğlu Velîd meydana çıktı. Karşılarına ensârdan üç kişi çıkınca, onlar “Biz kendi dengimizi isteriz” dediler. Bunun üzerine Hz. Hamza, Hz. Ali ve Ubeyde b. Hâris karşılarına çıktı. Hz. Hamza ile Hz. Ali rakiplerini yendiler ve Ubeyde’ye yardım ettiler; Ubeyde ağır yaralandı ve sonradan vefat etti. Böylece savaşın ilk anları Müslümanların lehine gelişti."
+    ],
+    "ders": "Sayı ve silah tek başına belirleyici değildir; iman, disiplin ve doğru yer seçimi sonucu etkiler."
+   },
+   {
+    "baslik": "Bedir’de Dua ve Melekler",
+    "tarih": "624, 17 Ramazan (Hicrî 2)",
+    "metin": [
+     "Savaş kızışırken Peygamber, çardağına çekilip Allah’a dua etti. Rivayete göre ellerini kaldırıp şöyle yakardı: “Allah’ım, bana verdiğin sözü yerine getir! Allah’ım, bu küçük topluluk helâk olursa yeryüzünde sana ibadet edilmez.” Dua o kadar uzun sürdü ki, omzundan ridası düştü. Hz. Ebû Bekir ridayı alıp omzuna koydu ve “Ey Allah’ın Resûlü, Rabbine yaptığın bu yalvarış yeter; O sana verdiği sözü yerine getirecektir” dedi.",
+     "Kur’ân, bu dualara ilâhî bir cevap verildiğini bildirir: “Rabbinizden yardım istediğiniz zaman, size peşi sıra gelen bin melekle yardım edeceğim diye cevap verdi” (Enfâl, 9). Âl-i İmrân sûresinde ise üç bin ve beş bin melekten söz edilir (Âl-i İmrân, 124-125). Müfessirler bu farklı sayıları çeşitli şekillerde açıklar. Rivayetlere göre Peygamber çardaktan çıkarken “Bu topluluk yenilecek ve arkalarını dönüp kaçacaklar” âyetini okudu ve Cebrâil’in atının yularından tuttuğunu gördüğünü belirtti. Bazı sahabîler, beyaz sarıklı süvarileri gördüklerini, bazıları ise yalnızca bir kılıcın sebepsiz olarak düşmana vurduğunu anlattılar.",
+     "Peygamber bir avuç çakıl alıp Kureyş’e doğru savurdu ve “Yüzler çirkinleşsin” dedi; Kur’ân bu hareketi “Attığın zaman sen atmadın, fakat Allah attı” diyerek anlatır (Enfâl, 17). Bu olay, Müslümanların maddi sebeplere sarılırken sonucu Allah’tan beklemesi gerektiğini öğretir. Meleklerin savaştaki rolü, müfessirlerce kimi yerde bizzat savaşan, kimi yerde moral ve sebat veren varlıklar olarak anlaşılmıştır. Her hâlükârda, Müslümanlar bu zaferi kendi güçlerine değil, Allah’ın yardımına nispet ettiler."
+    ],
+    "ders": "Sebeplere sarıldıktan sonra yapılacak şey, Allah’a yalvarmak ve sonucu O’ndan beklemektir."
+   },
+   {
+    "baslik": "Bedir’in Sonucu",
+    "tarih": "624, 17 Ramazan (Hicrî 2)",
+    "metin": [
+     "Savaş kısa sürede Müslümanların lehine döndü. Kureyş safları dağıldı, kaçanlar arkada çok sayıda ölü ve esir bıraktı. Kaynaklarda genel kabul gören rakamlarla, Kureyş tarafından yetmiş kişi öldü, yetmiş kişi esir alındı; Müslümanlardan ise on dört kişi şehit düştü, bunların altısı muhacir, sekizi ensârdandı. Kureyş’in ileri gelenlerinden Utbe, Şeybe, Velîd, Ümeyye b. Halef ve Ebû Cehil gibi isimler ölenler arasındaydı.",
+     "Ebû Cehil’in ölümü hakkında şöyle anlatılır: İki genç ensârî, Muâz b. Amr ve Muâz b. Afrâ, Abdurrahman b. Avf’a Ebû Cehil’i sorup ona saldırdılar ve ağır yaraladılar; Abdullah b. Mes‘ûd de ardından onu bulup öldürdü. Bilâl, eski efendisi Ümeyye b. Halef’in öldürülmesine sebep olan olaylarda yer aldı. Savaştan sonra Peygamber, ölen Kureyşlilerin Bedir’deki bir kuyuya konulmasını emretti ve kuyunun başında onlara hitap etti; bu olay, rivayetlerde ölülerin duyup duymadığı konusunda tartışma konusu olmuştur.",
+     "Bedir, Kur’ân’da “Furkân günü” olarak anılır (Enfâl, 41); hak ile bâtılın arasının ayrıldığı gündür. Müslümanlar bu zaferle Arap yarımadasında dikkate alınan bir güç hâline geldiler, Kureyş’in itibarı ağır bir darbe aldı. Medine’de münafıklar ve Yahudiler bu yeni durum karşısında yeniden pozisyon almak zorunda kaldı. Şehitler Bedir’de defnedildi. Peygamber, zaferin müjdesini Medine’ye ulaştırmak için Zeyd b. Hârise ve Abdullah b. Revâha’yı gönderdi."
+    ],
+    "ders": "Zafer, sayıdan değil, Allah’a güvenen az bir topluluğun sabrından ve ilâhî yardımdan gelebilir."
+   },
+   {
+    "baslik": "Bedir Esirleri ve Fidye",
+    "tarih": "624, Ramazan-Şevval (Hicrî 2)",
+    "metin": [
+     "Bedir’den dönerken esirler Medine’ye getirildi. Peygamber, esirlerin ashâb arasında paylaştırılmasını ve onlara iyi davranılmasını emretti. Sahabîlerden Mus‘ab b. Umeyr’in kardeşi Ebû Azîz’in anlattığına göre, evlerinde ekmek bulunduğunda, Müslümanlar ekmeği esirlere verip kendileri hurmayla yetiniyordu. Bu uygulama, esirlere karşı gösterilen insani davranışın örneği olarak bilinir.",
+     "Esirlerin akıbeti konusunda Peygamber ashâbıyla istişare etti. Hz. Ebû Bekir fidye alınmasını ve esirlerin serbest bırakılmasını önerdi; Hz. Ömer ise hepsinin öldürülmesini istedi. Peygamber Hz. Ebû Bekir’in görüşünü benimsedi. Daha sonra Enfâl sûresinin 67-68. âyetleri inerek, yeryüzünde tam bir galibiyet sağlanmadan esir almanın yerinde olmadığını, fakat daha önce yazılmış bir hüküm bulunmasaydı bu yüzden bir azap dokunacağını bildirdi. Bu âyetler, Müslümanların dünyalık kazanç peşinde olmaması gerektiğini hatırlatır.",
+     "Fidye miktarı, esirlerin servetine göre bin ile dört bin dirhem arasında değişirdi. Okuma yazma bilen fakat parası olmayan bazı esirlerin, on Medineli çocuğa yazı öğretmesi karşılığında serbest bırakıldığı rivayet edilir. Peygamber’in damadı Ebü’l-Âs b. Rebî, eşi Zeynep’in Hz. Hatice’den kalma gerdanlığını fidye olarak gönderdi; Peygamber bunu görünce duygulanıp ashâbın rızasıyla iade etti, Ebü’l-Âs de Zeynep’i Medine’ye göndermeyi vaat etti. Nadr b. Hâris ve Ukbe b. Ebî Mu‘ayt gibi Müslümanlara eziyetleri ağır olan iki kişi ise öldürüldü."
+    ],
+    "ders": "Savaş meydanında bile merhamet esastır; esirlere iyi davranmak ve onlara bilgiyle özgürlük yolu açmak bu dinin ahlâkındandır."
+   },
+   {
+    "baslik": "Hz. Rukiyye’nin Vefatı",
+    "tarih": "624, Ramazan (Hicrî 2)",
+    "metin": [
+     "Hz. Rukiyye, Peygamber ile Hz. Hatice’nin kızıydı. Önce Ebû Leheb’in oğlu Utbe ile evlenmiş, ancak Peygamber’e karşı düşmanlık yüzünden boşanmıştı; ardından Hz. Osman ile evlendi. İkisi Habeşistan’a hicret eden ilk Müslüman çift arasındadır. Daha sonra Medine’ye gelmişlerdi. Peygamber’in bu kızı, Bedir Savaşı sırasında hasta idi; rivayetlere göre çiçek hastalığına yakalanmıştı, ancak hastalığın adı konusunda kesin bilgi yoktur.",
+     "Peygamber, Hz. Osman’ın Bedir’e katılmayıp eşinin bakımıyla ilgilenmesini istedi. Hz. Osman savaşa katılamadığı hâlde, Peygamber onu Bedir’e katılanlar arasında saydı ve ganimetten pay verdi, sevabından da yararlanacağını müjdeledi. Zafer müjdesini getiren Zeyd b. Hârise Medine’ye girdiğinde, Müslümanlar Hz. Rukiyye’yi defnetmekteydi. Genç hanım, Peygamber ve ailesi için büyük bir acı olarak ayrıldı.",
+     "Peygamber kızının mezarı başına geldi ve gözyaşı döktü. Hz. Ömer, ağlayan kadınları sustururken Peygamber, “Bırak ağlasınlar; fakat şeytanın feryadından sakının; gözden ve kalpten gelen ağlayış Allah’tandır” buyurdu. Rukiyye’nin vefatından sonra Peygamber, diğer kızı Ümmü Gülsüm’ü Hz. Osman ile evlendirdi. Bu yüzden Hz. Osman “Zinnûreyn”, yani iki nur sahibi olarak anılır. Ölümün acısı Peygamber’in ailesinde de mevcuttu; o bu zor zamanda da sabır ve teslimiyeti öğretti."
+    ],
+    "ders": "Peygamber evinde bile acı yaşanır; asıl olgunluk, ölüm karşısında merhametle sabrı bir arada göstermektir."
+   },
+   {
+    "baslik": "Hz. Fâtıma ile Hz. Ali’nin Evliliği",
+    "tarih": "624 (Hicrî 2)",
+    "metin": [
+     "Bedir’in ardından, hicretin ikinci yılında, Peygamber’in en küçük kızı Hz. Fâtıma ile amcasının oğlu Hz. Ali’nin evlilikleri gerçekleşti. Hz. Ali, Peygamber’in himayesinde büyümüş, genç yaştan itibaren onunla beraber olmuş, hicretin ilk gecesinde yatağında yatmıştı. Rivayetlere göre Hz. Ebû Bekir ve Hz. Ömer de Fâtıma ile evlenmek istemiş, Peygamber ise “Onun hakkında Rabbimin hükmünü bekliyorum” gibi cevaplar vermişti. Sonunda Hz. Ali konuyu açma cesaretini bulup Peygamber’e başvurdu.",
+     "Peygamber, Hz. Ali’ye mehir olarak verebileceği bir şey sordu. Hz. Ali’nin elinde bir kılıç, bir zırh ve bir deve vardı. Zırhını satmasını önerdi; zırh Hz. Osman tarafından dört yüz seksen dirhem civarında bir bedelle satın alındı, ancak miktar rivayetlere göre değişir. Peygamber parayı Hz. Ali’ye verip hazırlıkları yapmasını söyledi. Ev eşyası olarak bir yatak, bir yastık, öğütücü bir değirmen taşı ve bir su kırbası gibi son derece sade şeyler alındı. Düğün yemeği için de Müslümanlar katkıda bulundu.",
+     "Hz. Fâtıma ve Hz. Ali, aralarında zor bir geçim sürdüler. Fâtıma, değirmen taşını döndürmekten elleri nasırlaşmış, su taşımaktan sırtında iz kalmıştı. Bir hizmetçi isteyince Peygamber onlara hizmetçi yerine yatarken otuz üç kez sübhânallâh, otuz üç kez elhamdülillâh ve otuz dört kez Allâhu ekber demeyi öğretti. Hz. Hasan, Hz. Hüseyin ve Hz. Zeyneb, Ümmü Gülsüm gibi çocukları bu evlilikten dünyaya geldi. Peygamber soyu bu evlilikle devam etmiştir."
+    ],
+    "ders": "Evlilikte asıl servet, sadelik, karşılıklı sabır ve Allah’ın zikriyle bereketlenen bir yuvadır."
+   },
+   {
+    "baslik": "Benî Kaynukâ Olayı",
+    "tarih": "624, Şevval-Zilkade (Hicrî 2)",
+    "metin": [
+     "Bedir zaferinden sonra Medine’deki Yahudi kabilelerinden Benî Kaynukâ’nın tutumu değişti. Kaynukâ, Medine çarşısında önemli bir yere sahipti ve Vesika’ya taraf olan bir topluluktu. Rivayetlere göre Peygamber, Bedir’den dönüşünde onları toplayıp Kureyş’in başına gelenin kendilerine de gelebileceğini hatırlatmış; onlar ise “Sen savaşmayı bilmeyen bir kavimle karşılaştın; bizimle karşılaşırsan insanların nasıl olduğunu görürsün” gibi meydan okuyucu ifadelerle karşılık vermişlerdi. Âl-i İmrân 12-13. âyetlerin bu olayla ilişkili olduğu da rivayet edilir.",
+     "Olayın fitili ise çarşıda yaşanan bir hâdise ile ateşlendi. Anlatıldığına göre, Müslüman bir kadın Kaynukâ çarşısında bir kuyumcunun dükkânına oturmuş, bir adam kadının fark etmeden eteğini arkasından iliştirmiş ve kadın kalkınca açılmıştı; Yahudiler bu duruma güldü. Bir Müslüman bu hareketi yapan kuyumcuyu öldürdü, ardından Yahudiler de o Müslümanı öldürdü. Bu olay, Vesika’nın ihlâli olarak değerlendirildi. Peygamber kabileyi kalelerinde kuşattı. Kuşatma yaklaşık on beş gün sürdü.",
+     "Kaynukâ teslim olmak zorunda kaldı. Peygamber başlangıçta cezalarının ağır olmasını istedi; ancak Abdullah b. Übey araya girip ısrar etti: “Ey Muhammed, bunlara iyi davran!” Sonunda Peygamber bu isteği kabul etti ve onlara şehri terk etmeleri şartıyla canlarını bağışladı. Hz. Ubâde b. Sâmit, onlarla olan ittifakından açıkça vazgeçip Peygamber’in yanında yer aldı. Kaynukâ Şam bölgesine göç etti, mal ve silahlarına Müslümanlar el koydu. Bu olay, Medine’nin iç dengesinde yeni bir dönemin başlangıcı oldu."
+    ],
+    "ders": "Verilen sözü çiğneyen, hukukun karşısında kalır; adalet ise merhametle birlikte yürütüldüğünde toplumu korur."
+   },
+   {
+    "baslik": "Gatafan Seferleri: Necid’deki Tehdit",
+    "tarih": "Hicrî 3. yıl, Rebîülevvel",
+    "metin": [
+     "Bedir’in ardından Medine’nin etrafındaki kabileler, Müslümanların gücünü yakından izlemeye başlamıştı. Necid yaylalarında yaşayan Gatafan kolları, özellikle Sa’lebe ve Muhârib oymakları, Medine’ye baskın düzenlemek üzere toplandıkları haberiyle gündeme geldi. Peygamberimiz (s.a.s.) bu haberi alınca beklemeyi doğru bulmadı; tehdit kapıya dayanmadan karşılık vermenin, hem caydırıcı hem de Medine’yi emniyette tutmanın yolu olduğunu biliyordu. Kaynaklarda bu hareketler, Bedir’den sonra çevre kabilelerin gözünü korkutmak ve yol emniyetini sağlamak amacıyla yapılan seferler olarak anlatılır.",
+     "Siyer kaynaklarına göre dört yüz elli kadar sahâbîyle Medine’den çıkıldı ve Necid yönündeki Zü Emerr mevkiine ulaşıldı. Müslümanların üzerlerine geldiğini işiten kabile mensupları dağlara dağıldı; karşılaşma yaşanmadı. Rivayete göre Müslümanlar bir süre bölgede kaldı, bedevîler üzerinde caydırıcı bir etki bırakarak Medine’ye döndü. Bu sefer kaynaklarda Gatafan’ın bütününe değil, bazı kollarının hareketine karşı alınmış bir tedbir olarak geçer.",
+     "Seferle ilgili meşhur bir olay da rivayet edilir: Yağmura yakalanan Peygamberimiz ıslanan elbisesini kurutmak için bir ağacın altında dinlenirken bedevî biri onu yalnız bulup kılıcını çekmiş, “Seni benden kim kurtaracak?” demiş. Resûlullah’ın “Allah” cevabı üzerine adamın elinden kılıç düşmüş, Peygamberimiz kılıcı alıp aynı soruyu ona yöneltmiş, adam çaresiz kalınca onu bağışlamıştır. Râvilerin bu hâdiseyi hangi seferle ilişkilendirdiği konusunda ayrılığı vardır; biz de bunu rivayet olarak aktarıyoruz. Her hâlükârda bu seferler, Medine devletinin yalnız şehir içinde değil, çevresindeki göçebe dünyada da söz sahibi olma çabasının ilk işaretleridir. Birkaç ay sonra Uhud’da yaşanacak büyük sınavdan önce bu hareketlilik, Müslümanları hazırlıklı olmaya alıştırdı."
+    ],
+    "ders": "Tehdit büyümeden önce basiretle tedbir almak, kuvvetin caydırıcılığını ve Allah’a tevekkülün kalbe verdiği sükûneti birlikte gösterir."
+   },
+   {
+    "baslik": "Kureyş’in İntikam Hazırlığı ve Medine’de İstişare",
+    "tarih": "Hicrî 3. yıl, Şevval",
+    "metin": [
+     "Bedir’de yetmiş kadar adamını kaybeden Kureyş, yası uzun sürdürdü; Mekke’de ağıt yakmak bile bir süre yasaklandı. Ebû Süfyan’ın kurtardığı ticaret kervanının kârı, intikam savaşına ayrıldı. Kureyş; Kinâne, Tihâme ve diğer müttefik kabilelerle birlikte yaklaşık üç bin kişilik bir ordu hazırladı. Kaynaklarda üç bin deve, iki yüz at ve yedi yüz zırhlı savaşçıdan söz edilir. Ordunun içinde kadınlar da vardı; Ebû Süfyan’ın eşi Hind başta olmak üzere bu kadınlar, erkekleri cesaretlendirmek için def çalıp şiirler söylüyordu.",
+     "Peygamberimizin amcası Abbas, henüz Mekke’de bulunuyordu. Kureyş’in hareket ettiğini bildiren bir mektubu gizlice Medine’ye gönderdi; mektup Kubâ’da Übey b. Ka’b’a ulaştı. Peygamberimiz bu sırada bir rüya görmüştü: Kılıcının ucu kırılmış, bir sığır kesilmiş ve eli sağlam bir zırhın içine girmişti. Rüyayı, ashâbından bir kısmının şehit düşeceği, ailesinden birinin zarar göreceği ve Medine’nin bir zırh gibi korunacağı şeklinde yorumladığı rivayet edilir.",
+     "Resûlullah, sahâbeyi toplayıp istişare etti. Kendi görüşü, şehirde kalıp sokaklardan ve evlerin damlarından savunma yapmaktı. Ancak Bedir’i kaçıran, şehadete susamış gençler dışarıda savaşmak istedi; Hz. Hamza gibi tecrübeli isimler de aynı yöndeydi. Çoğunluğun görüşü böyle olunca Peygamberimiz evine girip zırhını giydi. Bu sırada pişmanlık duyanlar olunca, “Bir peygambere, zırhını giyip de savaşmadan çıkarması yaraşmaz” buyurdu. Cuma namazından sonra ordu yola çıktı. Yolda yaşı küçük bulunanlar geri çevrildi; Râfi’ b. Hadîc ve Semüre b. Cündeb gibi bazı gençlerin güç ve becerisi kabul edilerek orduda kalmasına izin verildi. Ordu geceyi Medine ile Uhud arasında geçirdi."
+    ],
+    "ders": "İstişare, çoğunluğun görüşüne uymayı ve verilen kararın arkasında durmayı öğretir; kararı yumuşatan değil, güçlendiren ortak sorumluluktur."
+   },
+   {
+    "baslik": "Abdullah b. Übey’in Ayrılışı ve Uhud’da Savaş Düzeni",
+    "tarih": "Hicrî 3. yıl, Şevval",
+    "metin": [
+     "Gece yürüyüşünün ardından ordu, Medine ile Uhud arasında Şevt denilen yerde konaklamıştı. Sabaha karşı Abdullah b. Übey, Peygamberimizin kendi görüşünü değil gençlerin görüşünü benimsediğini ileri sürerek yaklaşık üç yüz kişiyle ordudan ayrıldı. Müslüman ordusunun sayısı bin kişiden yedi yüze düştü. Ensâr’dan iki kabilenin de bir an için yalpaladığı, ancak Allah’ın onlara yardım ettiği Âl-i İmrân sûresinde hatırlatılır. Abdullah b. Amr b. Harâm gibi bazı sahâbîler, dönenleri bırakmamaları için onlara öğüt verdi; fakat sonuç alamadı.",
+     "Peygamberimiz Uhud Dağı’nı arkasına alacak şekilde ordusunu konumlandırdı. Sol yanda küçük bir tepe, daha sonra Cebel-i Rumât diye anılan yer, Kureyş atlılarının geçebileceği tek zayıf noktayı oluşturuyordu. Resûlullah, Abdullah b. Cübeyr komutasında elli okçuyu bu tepeye yerleştirdi. Rivayetlerde “Bizi kuşlar kapıp götürse bile siz yerinizden ayrılmayın” ve “Galip de olsak mağlup da olsak, ben size haber göndermedikçe yerinizi bırakmayın” mealindeki sözleri nakledilir. Sancağı Mus’ab b. Umeyr taşıyordu. Hz. Peygamber iki zırh giymişti.",
+     "Savaş başlamadan önce Ebû Âmir adında, Medine’den Mekke’ye kaçmış bir kişi Ensâr’a seslendi; ancak aldığı cevap sert oldu. Ardından Kureyş’in sancaktarı Talha b. Ebî Talha meydana çıkıp rakip aradı. Hz. Ali onun karşısına çıktı ve kısa sürede onu bertaraf etti. Böylece savaşın ilk anlarındaki cesaret ve nizam, Müslümanların lehine görünüyordu. Peygamberimizin bu tertibi, Uhud’un arazisini bir savunma hattına dönüştürmek üzere dikkatle düşündüğünü, okçuların konumunun savaşın kaderini belirleyecek kadar önemli olduğunu gösterir. Müslümanlar bu düzene güvenerek, sayıca üç kat fazla olan düşmanın karşısına çıktı."
+    ],
+    "ders": "Zaferin sırrı, sayıdan çok nizama ve emre bağlılıktadır; her görevli, verilen yeri en küçük ayrıntısına kadar korumakla sorumludur."
+   },
+   {
+    "baslik": "Çarpışmanın Başlaması ve Ebû Dücâne’nin Kılıcı",
+    "tarih": "Hicrî 3. yıl, 7 Şevval (Cumartesi)",
+    "metin": [
+     "Sancaktar Talha b. Ebî Talha’nın düşmesiyle Kureyş saflarında şaşkınlık başladı. Ardından genel çarpışma kızıştı. Peygamberimiz eline bir kılıç alarak ashâbına, “Bunu benden kim hakkıyla alır?” diye sordu. Birçok sahâbî uzandı, ancak Resûlullah kılıcı ilk önce kimseye vermedi. Sonra “Hakkı nedir, yâ Resûlallah?” diye soran Ebû Dücâne’ye, “Onunla düşmanın yüzüne vurmak, eğilinceye kadar vurmaktır” buyurarak verdi. Ebû Dücâne başına kırmızı bir sarık bağlayıp gururlu bir yürüyüşle ilerledi; Peygamberimiz böyle bir yürüyüşün ancak böyle bir yerde Allah’ın sevdiği bir yürüyüş olduğunu söyledi.",
+     "Müslümanlar ilk safhada üstünlük sağladı. Hz. Ali, Hz. Hamza, Hz. Zübeyr ve Ebû Dücâne düşman saflarını dağıttı; Kureyş askerleri gerilemeye, hatta kadınların bulunduğu yere doğru çekilmeye başladı. Kureyş’in sancağı elden ele düştükçe sancaktarlar birer birer yere serildi. İlk anlardaki bu üstünlük, savaşın Müslümanların lehine sona ereceği izlenimini verdi. Kimi Müslümanlar düşmanın geride bıraktıklarını toplamaya yöneldi.",
+     "İşte bu anda, tepede bekleyen okçuların bir bölümü, savaşın kazanıldığını sanarak ganimet toplamak üzere aşağıya inmeye hazırlandı. Komutanları Abdullah b. Cübeyr, Peygamberimizin emrini hatırlatarak onları engellemeye çalıştı; kaynaklara göre birkaç kişi dışında okçuların çoğu tepeden indi. Hâlid b. Velîd, bu boşluğu hemen fark etti. Atlılarıyla arkadan dönerek tepedeki az sayıdaki okçuyu geçti ve Müslüman saflarını arkadan vurdu. Kureyş’in dağılmış saflarının yeniden toplanmasıyla savaşın seyri bir anda değişti. Savaşın ilk yarısında kazanılan bu üstünlük, sahâbenin imanla ve disiplinle neler yapabileceğini gösterdi; fakat ardından yaşanacak olan, bu üstünlüğün nasıl kaybedilebileceğinin acı bir örneğidir."
+    ],
+    "ders": "Küçük görülen bir emir ihlali, büyük bir zaferin kapısını kapatabilir; itaat, kazanılmış olduğu sanılan anlarda bile bırakılmamalıdır."
+   },
+   {
+    "baslik": "Esedullah: Hz. Hamza’nın Şehadeti",
+    "tarih": "Hicrî 3. yıl, Şevval",
+    "metin": [
+     "Resûlullah’ın amcası ve süt kardeşi Hamza b. Abdülmuttalib, Bedir’de olduğu gibi Uhud’da da düşman safları içinde korku salan kahramanlardan biriydi. “Allah’ın ve Resûlü’nün arslanı” anlamında Esedullah diye anılırdı. Uhud’da onu hedef alan kişi, Cübeyr b. Mut’im’in Habeşli kölesi Vahşî’ydi. Vahşî’ye, efendisinin amcası Bedir’de öldürüldüğü için, Hamza’yı öldürürse hürriyetine kavuşacağı vaat edilmişti.",
+     "Vahşî’nin kendi anlatımına dayanan rivayete göre, mızrak atmakta usta olan Vahşî bir kayanın arkasında pusuya yattı. Hz. Hamza ilerlerken mızrağını fırlattı ve mızrak Hamza’yı yere devirdi. Hamza, Müslümanların en cesur yiğitlerinden biri olarak şehit düştü. Kureyş’in savaşta ölenlerin cesetlerine yaptığı müsleye ait rivayetler arasında, Ebû Süfyan’ın eşi Hind’in Hamza’nın ciğerini çiğnemeye kalkıştığı da anlatılır. Savaş sonrasında bunu gören Müslümanları derin bir üzüntü kapladı.",
+     "Resûlullah, amcasının cesedinin durumunu görünce derinden sarsıldı; bu yüzden büyük bir elem duyduğu nakledilir. Müsle, yani ölünün uzuvlarını kesmenin yasaklanması daha sonra İslâm hukukunda açıklığa kavuşmuştur. Peygamberimizin Hamza’yı “şehitlerin efendisi” diye andığı rivayet edilir. Vahşî ise yıllar sonra Müslüman oldu; Peygamberimiz onu bağışladı, yalnızca görünce acısı tazelendiği için gözüne görünmemesini istedi. Vahşî’nin, daha sonraki yıllarda Müseylime’nin öldürülmesine katıldığı, böylece geçmişinin telâfisine çalıştığı rivayet edilir. Hz. Hamza’nın şehadeti, Peygamberimizin ailesi ve bütün Müslümanlar için büyük bir kayıptı; amcasına duyduğu sevgi, onun vefatında gösterdiği derin üzüntüden anlaşılır. Medine’de şehitler için ağlayanlara Peygamberimizin ilk olarak Hamza’yı hatırlatıp ‘Hamza’ya ağlayanlar yok’ dediği de nakledilir."
+    ],
+    "ders": "Şehadet, en sevilenlerin bile feda edildiği bir yoldur; öfkenin yerini merhamet, intikamın yerini af alabildiğinde İslâm’ın ahlâkı görünür olur."
+   },
+   {
+    "baslik": "Mus’ab b. Umeyr’in Şehadeti ve Dağılan Saflar",
+    "tarih": "Hicrî 3. yıl, Şevval",
+    "metin": [
+     "Mekke’nin en şık, en nazlı gençlerinden biri olan Mus’ab b. Umeyr, İslâm’a girdikten sonra bütün rahatlığından vazgeçmişti. Medine’ye ilk muallim olarak gönderilen ve Akabe biatından sonra şehrin İslâm’a açılmasında büyük rolü bulunan Mus’ab, Uhud’da ordunun sancaktarıydı. Savaş çemberi daraldığında sancağı bırakmadı; bir elini kaybedince diğer eliyle, onu da kaybedince kollarının arasına alarak sancağı taşıdı, sonunda şehit düştü.",
+     "Onu İbn Kamia adlı bir düşman şehit etti. Mus’ab, Peygamberimize benzediği için İbn Kamia, Hz. Peygamber’i öldürdüğünü sandı ve bunu Kureyş’e ilan etti. Mus’ab şehit düşünce sancağı onun yerine bir başka sahâbî aldı. Haberin etkisiyle Müslümanların bir kısmı moral bozukluğuna kapıldı. Bazıları Medine’ye doğru kaçtı, bazıları dağın yamacına sığındı; kimi de “Peygamber öldüyse biz niçin savaşalım?” diye silâhı bırakacak hâle geldi.",
+     "Bu karışıklığın ortasında Enes b. Nadr gibi sahâbîler, “Muhammed öldüyse, O’ndan sonra yaşamanın ne anlamı var? Onun uğruna öldüğü yolda ölün” diyerek savaşa devam etti. Enes b. Nadr’ın bedeninde seksenden fazla yara izi bulunduğu, kız kardeşinin onu ancak parmak uçlarından tanıyabildiği rivayet edilir. Savaştan sonra Mus’ab’ı gömmek isteyen Müslümanlar, onu örtecek yeterli kefen bulamadı; başına örtülünce ayakları, ayaklarına örtülünce başı açıkta kalıyordu. Bu hâl, bir zamanlar en güzel elbiseleri giyen gencin, İslâm yolunda hiçbir servet bırakmadan ayrıldığını göstermesi bakımından anlatılır. Mus’ab’ın hayatı, rahatı ve serveti değil, imanı seçen bir neslin simgesi olarak anılır; Peygamberimiz onun cesedinin başında durup Ahzâb sûresindeki ‘Müminlerden öyle erkekler vardır ki Allah’a verdikleri sözde sadık kalmışlardır’ âyetini okuduğu rivayet edilir."
+    ],
+    "ders": "Davayı kişilere bağlamamak gerekir; Muhammed (s.a.s.) vefat etse bile Allah’ın dini baki kalır. Gerçek bağlılık, haberin acısında değil, davanın sürekliliğinde sınanır."
+   },
+   {
+    "baslik": "Peygamberimizin Yaralanması ve Hz. Talha’nın Fedakârlığı",
+    "tarih": "Hicrî 3. yıl, Şevval",
+    "metin": [
+     "Hâlid b. Velîd’in arkadan bastırması ve “Muhammed öldürüldü” haberinin yayılması üzerine Müslüman safları dağıldı. Resûlullah ise yanındaki küçük bir grupla yerinde kalıp Müslümanlara, “Bana gelin, ben Allah’ın Resûlüyüm” diye seslendi. Bu çağrıyı ilk fark edenlerden biri Ka’b b. Mâlik oldu ve Peygamberimizi tanıyıp “Müjde ey Müslümanlar, Resûlullah burada!” diye haykırdı. Düşman artık tek hedefe yönelmişti: Peygamberimiz. Bu sırada Resûlullah’ın alt dişlerinden biri kırıldı, dudağı ve yüzü yaralandı; başındaki miğferin iki halkası yanağına battı. Ebû Ubeyde b. Cerrâh o halkaları dişleriyle çıkardığında kendi ön dişlerinin de düştüğü rivayet edilir.",
+     "Hz. Talha b. Ubeydullah, Peygamberimizi korumak için canını ortaya koyan sahâbîlerin başında geliyordu. Kılıçları, okları kendi bedeninde karşıladı; vücudunda çok sayıda yara açıldı, bir elinin de zarar gördüğü anlatılır. Peygamberimiz yamaçta bir kayaya çıkamayınca Talha eğilip onu sırtına aldı ve yukarı çıkardı. Resûlullah ona, “Talha’ya cennet vacip oldu” buyurdu. Hz. Ebû Bekir de Resûlullah’ın yanına yetiştiğinde Talha’nın kanlar içinde yattığını görmüş, ona ilk yardımı yapmıştır.",
+     "Aynı sıralarda Sa’d b. Ebî Vakkâs, Resûlullah’ın kendisine “At, anam babam sana feda olsun” diyerek ok attırdığını anlatmıştır. Ebû Talha ve Ebû Dücâne de Peygamberimizi kendi bedenleriyle örttü. Ümmü Umâre (Nesîbe bint Ka’b) gibi kadın sahâbîler de bu anlarda Resûlullah’ı korumak için savaştı. Peygamberimizin kendisine eziyet edenlere beddua etmeye yöneldiğinde Âl-i İmrân 128. âyetin indiği, “Karar vermek sana ait değildir” buyurulduğu rivayet edilir. Resûlullah böylece onlara beddua yerine hidayet dilemiştir."
+    ],
+    "ders": "Gerçek sadakat, kolay günde değil, en zor anda dostun yanında durmaktır; peygamber ahlâkı, yaralıyken bile merhameti bırakmamayı öğretir."
+   },
+   {
+    "baslik": "Savaşın Sonu, Şehitlerin Defni ve Hamrâülesed",
+    "tarih": "Hicrî 3. yıl, 7-8 Şevval",
+    "metin": [
+     "Savaş, Peygamberimizin ve yanındaki sahâbilerin Uhud yamacındaki mevzilere çekilmesiyle yatıştı. Kureyş üstünlük sağlamış sayılsa bile işi bitirmedi. Ebû Süfyan, dağın eteğinden “İçinizde Muhammed var mı?” diye seslendi; Resûlullah ashâbına cevap vermemelerini söyledi. Ebû Bekir ve Ömer için de aynı soruyu sordu, cevap alamayınca “Hepsi öldü” sandı. Hz. Ömer dayanamayıp, “Yalan söylüyorsun, ey Allah’ın düşmanı! Hepsi hayatta” dedi. Ebû Süfyan, “Yüce ol ey Hübel!” deyince Peygamberimiz, “Allah daha yüce ve daha büyüktür” diye cevap vermelerini istedi.",
+     "Kureyş, bir sonraki yıl Bedir’de buluşmayı teklif ederek ayrıldı. Hz. Peygamber, Müslümanlardan birini ordunun nereye yöneldiğini izlemesi için gönderdi; develere binmişlerse Mekke’ye gidiyorlar, atları yedekliyorlarsa Medine’ye saldıracaklardı. Düşman Mekke’ye yöneldi. Sonrasında şehitler arandı; yetmiş kadar Müslümanın şehit düştüğü kaynaklarda anılır. Şehitler yıkanmadan, üzerlerindeki elbiselerle, bir kabre ikişer üçer kişi olarak defnedildi. Hz. Hamza ile Abdullah b. Cahş aynı kabre konuldu. Hz. Hamza’nın kız kardeşi Safiyye, ağabeyinin hâlini görünce sabırla dua etti.",
+     "Ertesi gün, Peygamberimiz yola çıkma emri verdi; ancak yalnızca önceki gün Uhud’a katılmış olanlar çıkabilecekti. Yaralı Müslümanlar, bedenlerindeki yaralara rağmen Medine’ye sekiz mil kadar uzaktaki Hamrâülesed’e kadar gitti. Hz. Peygamber, düşmana güç gösteriyordu. Huzâa kabilesinden Ma’bed, Mekke ordusuna Müslümanların yeniden toplandığını anlatınca Ebû Süfyan geri dönmeyi tercih etti. Âl-i İmrân 172. âyette bu hâl, “Yaralandıktan sonra bile Allah’a ve Resûlüne icabet edenler” diye övülür."
+    ],
+    "ders": "Yenilgi hâlinde bile moral ve azmin korunması, ikinci bir sınavda galibiyetin anahtarıdır; Hamrâülesed, yaralı bir ordunun imanla ayağa kalkışının adıdır."
+   },
+   {
+    "baslik": "Uhud’un Dersleri ve İnen Âyetler",
+    "tarih": "Hicrî 3. yıl",
+    "metin": [
+     "Uhud’dan sonra Âl-i İmrân sûresinin geniş bir bölümü, savaşın ardındaki hikmetleri ve Müslümanlara dönük uyarıları anlatır. Allah Teâlâ, yenilmiş gibi görünen cemaate, “Gevşemeyin, üzülmeyin; eğer inanıyorsanız en üstün sizsiniz” (Âl-i İmrân, 139) diyerek teselli verir. Bedir’de benzer bir acıyı düşmanlara yaşatmış olan Müslümanlara, günlerin insanlar arasında dolaştırıldığı hatırlatılır. Âyetler hem acıyı hem de bunun ardındaki ilâhî terbiyeyi açıkça anlatır.",
+     "Savaşın başlıca dersleri âyetlerde şöyle dile getirilir: Peygamberin emrine uyulmaması, bazılarının dünya ganimeti için gevşemesi, anlaşmazlığa düşmek ve Peygamberimizin ölüm haberiyle sarsılmak. “Muhammed ancak bir peygamberdir; ondan önce de peygamberler gelip geçmiştir. O ölür veya öldürülürse, topuklarınız üstünde gerisin geri mi döneceksiniz?” (Âl-i İmrân, 144) âyeti, Müslümanlara dinin kişilere değil, hakikate bağlı olduğunu öğretir.",
+     "Bununla birlikte, âyetler yalnızca kusurları sıralamaz; affı da müjdeler. “Andolsun ki Allah onları affetmiştir” (Âl-i İmrân, 155) hükmü, Uhud’da dağılanlara merhametin ifadesidir. Peygamberimize de, onlara karşı yumuşak davranması ve onlarla istişare etmesi emredilir. Şehitlerin ölü sayılmayıp Rableri katında diri oldukları, rızıklandırıldıkları belirtilir (Âl-i İmrân, 169). Müslümanlar, bu olaydan ordunun disiplini, liderin sözüne itaat, dünya sevgisinin zararı ve zorluklar karşısında sabır gibi dersler çıkardı. Ayrıca münafıkların safları da bu olayla belirginleşti; kimin gerçekten sadık, kimin yalnızca görünüşte Müslüman olduğu ortaya çıktı. Bu âyetler, sonraki nesiller için de yenilginin ardından nasıl davranılacağına dair bir rehber oldu; hata edenlere umut, sabredenlere müjde, gevşeyenlere uyarı taşıdı."
+    ],
+    "ders": "Yenilgi, doğru okunduğunda bir mektebe dönüşür; Kur’an, hatayı gizlemez fakat umudu da söndürmez."
+   },
+   {
+    "baslik": "Racî’ ve Bi’r-i Maûne: Davetçilerin Şehadeti",
+    "tarih": "Hicrî 4. yıl, Safer",
+    "metin": [
+     "Uhud’un ardından Arap kabileleri Müslümanları zayıflamış sanıyor, yeni fırsatlar arıyordu. Adal ve Kâre kabilelerinden bir heyet Peygamberimize gelerek kendi kavimlerine İslâm’ı öğretecek kişiler istedi. Resûlullah, Âsım b. Sâbit’in komutasında on kadar sahâbîyi (sayıda rivayetler farklıdır) onlarla gönderdi. Mekke ile Usfân arasındaki Racî’ suyunda Hüzeyl’in bir kolu olan Benî Lihyân, heyetin vefasızlığıyla Müslümanları kuşattı. Âsım, “Ben bir kâfirin güvencesine girmem” diyerek savaştı ve şehit düştü; Hubeyb b. Adî ile Zeyd b. Desinne esir alınıp Mekke’de satıldı.",
+     "Hubeyb, öldürülmeden önce iki rekât namaz kılmak istedi ve namazı tamamladı. Ona dinini bırakması teklif edildi, reddetti. Zeyd b. Desinne’ye, “Muhammed’in senin yerinde olmasını ister miydin?” diye sorulunca, “Vallahi, onun bulunduğu yerde bir diken batmasını bile istemem” dediği rivayet edilir. Ebû Süfyan’ın, “Hiç kimsenin arkadaşını Muhammed’in ashâbı kadar sevdiğini görmedim” dediği nakledilir.",
+     "Aynı ay içinde bir başka acı yaşandı. Âmir b. Mâlik (Mülâibü’l-esinne), Necid halkına muallimler gönderilmesini isteyip güvence verince Peygamberimiz yetmiş kadar sahâbîyi, çoğu Kur’an okuyan ve okutan kişiler olduğundan Kurrâ diye anılan bir heyetle Necid’e gönderdi. Bi’r-i Maûne’de Âmir b. Tufeyl, mektubu götüren Haram b. Milhân’ı öldürttü; Haram, “Kâbe’nin Rabbine yemin olsun ki kurtuldum” demiştir. Ardından Ri’l, Zekvân ve Usayye kabileleri Müslümanları kuşattı ve birkaç kişi dışında hepsi şehit edildi. Resûlullah’ın bir ay boyunca sabah namazında bu kabilelere beddua ettiği rivayet edilir."
+    ],
+    "ders": "Güvenilmez sözler karşısında tedbiri elden bırakmamak gerekir; şehit kanları ise Kur’an’ı taşıyan neslin kıymetini artırır."
+   },
+   {
+    "baslik": "Benî Nadîr’in Medine’den Çıkarılması",
+    "tarih": "Hicrî 4. yıl, Rebîülevvel",
+    "metin": [
+     "Medine’deki Yahudi kabilelerden Benî Nadîr, Medine sözleşmesinin tarafıydı. Amr b. Ümeyye’nin yanlışlıkla öldürdüğü iki Âmirli’nin diyetine katkıda bulunmaları için Peygamberimiz, bir grup sahâbîyle onların mahallesine gitti; Benî Nadîr yardımı kabul ettiğini söyledi. Resûlullah, evlerinden birinin duvarının dibinde otururken, kaynaklara göre, üzerine yukarıdan büyük bir taş atarak onu öldürmeyi tasarladılar. Durumun kendisine bildirilmesi üzerine Peygamberimiz hemen kalkıp Medine’ye döndü.",
+     "Muhammed b. Mesleme elçi olarak gönderildi ve Benî Nadîr’e on gün içinde Medine’den ayrılmaları bildirildi. Nadîroğulları başta bu emre uymaya hazırlandı; fakat Abdullah b. Übey, “Direnin, iki bin kişiyle size yardım ederiz” diye haber gönderince direnmeye karar verdiler. Peygamberimiz onların kalelerini kuşattı. Kuşatma süresi rivayetlerde altı günden on beş güne kadar değişir. Yardım gelmedi. Müslümanlar, hurmalıklarının bir kısmını kesti ya da yaktı; Haşr sûresinde bu durumun Allah’ın izniyle olduğu bildirilir.",
+     "Sonunda Benî Nadîr, canlarına dokunulmamak, silâhlar dışında develerin taşıyabildiği eşyayı götürmek şartıyla Medine’yi terk etti. Büyük kısmı Hayber’e, bir kısmı Şam’a gitti. Geride kalan arazi ve mallar savaşla elde edilmediği için “fey” sayıldı ve Resûlullah’ın tasarrufuna bırakıldı; çoğu muhacirlere dağıtıldı. Haşr sûresi bu olayı anlatır; “Ey basiret sahipleri, ibret alın” (Haşr, 2) buyurur. Bu olay, Medine sözleşmesine ihanetin sonuçlarını net biçimde gösterdi ve şehrin güvenliği açısından önemli bir adım oldu. Nadîroğulları’nın bu olayla Medine’den çıkarılması, şehirdeki iç güvenliğin sağlanmasında Uhud ve Racî’ sonrası sarsılan itibarın yeniden kazanılmasına da katkı sağladı; çevre kabileler, Müslümanların hâlâ ayakta ve kararlı olduğunu gördü."
+    ],
+    "ders": "Antlaşmalar, tarafların karşılıklı sadakatiyle yaşar; ihanet, bir toplumun emniyetini tehdit ettiğinde kararlılık adaletin gereğidir."
+   },
+   {
+    "baslik": "Zâtürrikâ’ Seferi ve Havf Namazı",
+    "tarih": "Hicrî 4-5. yıl (rivayetlerde farklılık vardır)",
+    "metin": [
+     "Benî Nadîr’in sürülmesinden sonra Necid taraflarından Gatafan’ın Muhârib ve Sa’lebe kolları yeniden Müslümanlara karşı hazırlık yapıyordu. Peygamberimiz yaklaşık yedi yüz kişilik bir kuvvetle Necid’e doğru yola çıktı. Seferin tarihi konusunda kaynaklar ayrılır; kimi rivayet Hayber’den sonrasına, kimi Hicrî dördüncü yıla yerleştirir. Biz, siyer kaynaklarındaki bu ihtilâfı not ederek olayı anlatıyoruz. Müslümanlar Nahl denen yerde Gatafan’la karşılaştı; iki taraf da savaşmadan ayrıldı.",
+     "Seferin adı, Zâtürrikâ’ yani “yamalar sahibi”dir. Ebû Mûsâ el-Eş’arî’den gelen rivayete göre Müslümanların çok az bineği vardı, altı kişi bir deveyi nöbetleşe kullanıyordu; ayakları yara olup tırnakları döküldüğü için ayaklarına bez parçaları sardılar. Bu nedenle sefere bu ad verildi. Ebû Mûsâ, sonradan bu zorluğu anlatmış olmaktan pişman olduğunu, çünkü amelini böyle açıklamak istemediğini söylemiştir. Bu sefer sırasında Peygamberimiz, düşmanın saldırı ihtimaline karşı Müslümanları iki gruba ayırarak havf (korku) namazını kıldırdı.",
+     "Savaş hâlinde namazın nasıl eda edileceği Nisâ 102. âyette bildirilmişti. Bir grup Peygamberimizle namaz kılarken diğer grup düşmana karşı nöbet tuttu; sonra yer değiştirdiler. İbadetin savaş meydanında bile terk edilmemesi, İslâm’ın hayatın her anını kuşatan niteliğini gösterir. Bu seferde Cabir b. Abdullah’ın anlattığı bir olay da meşhurdur: Resûlullah bir ağacın altında kılıcını asıp dinlenirken bir müşrik kılıcı alıp, “Seni benden kim kurtaracak?” demiş, Peygamberimiz “Allah” deyince kılıç adamın elinden düşmüştür. Resûlullah kılıcı alıp adamı bağışlamış, adam da gidip kavmine bundan söz etmiştir. Bu rivayet kimi kaynaklarda Gatafan seferiyle de ilişkilendirilir."
+    ],
+    "ders": "Zorluk içinde bile ibadet terk edilmez; Müslümanın gücü silâhından çok Allah’a bağlılığındadır."
+   },
+   {
+    "baslik": "Aile Hayatı: Zeyneb bint Huzeyme, Ümmü Seleme, Hasan ve Hüseyin",
+    "tarih": "Hicrî 3-4. yıllar",
+    "metin": [
+     "Uhud ve sonrasındaki yıllar, Peygamberimizin evinde de değişimlerin yaşandığı dönemdir. Fakirlerin annesi anlamında “Ümmü’l-Mesâkîn” diye anılan Zeyneb bint Huzeyme, Uhud’da şehit düşen Ubeyde b. Hâris’in (bazı rivayetlerde Abdullah b. Cahş’ın) eşiydi. Dul kalınca Peygamberimiz onunla evlendi; ancak Zeyneb bir iki ay sonra vefat etti ve Hz. Hatice’den sonra vefat eden ilk eşi oldu. Kaynaklarda evliliğin Hicrî 3 veya 4. yılda gerçekleştiği, tarihin ihtilaflı olduğu not edilir.",
+     "Ümmü Seleme (Hind bint Ebî Ümeyye) ise Ebû Seleme’nin eşiydi. Ebû Seleme, Uhud’da aldığı yaranın ardından vefat edince dört çocuğuyla dul ve yardımsız kalmıştı. Hz. Peygamber’in öğrettiği “Allah’ım, musibetimde bana ecir ver, bana ondan daha hayırlısını ver” duasını okudu. Sonra Hz. Ebû Bekir ve Hz. Ömer’in evlenme teklifini reddeden Ümmü Seleme, Peygamberimizin teklifini kabul etti. Evlilik, rivayete göre Hicrî 4. yılın Şevval ayında, bir görüşe göre ise biraz daha sonra gerçekleşti. Ümmü Seleme, hem akıllı yorumları hem de Hudeybiye’deki isabetli önerisiyle tarihe geçen bir sahâbiyedir.",
+     "Bu dönemde Hz. Fâtıma ve Hz. Ali’nin evinde iki torun dünyaya geldi. Hz. Hasan’ın Hicrî 3. yılın Ramazan ayında, Hz. Hüseyin’in ise Hicrî 4. yılın Şaban ayında doğduğu rivayet edilir. Peygamberimiz onların kulaklarına ezan okudu, onlara ad koydu ve aqîka kesti. Onları kucağına alır, öper, omuzlarına bindirirdi. “Hasan ve Hüseyin cennet gençlerinin efendileridir” hadisi bu sevgiyi ifade eder. Mü’minlerin anneleri olan hanımlar ise hem dini öğretmeye hem ümmetin dul ve yetimlerine kapı açmaya yardımcı oldu."
+    ],
+    "ders": "Peygamber evi, şefkatin ve merhametin mektebidir; dulu ve yetimi himaye etmek, onlara kapı açmak bu evin ilk örneğidir."
+   },
+   {
+    "baslik": "Benî Mustalik Seferi",
+    "tarih": "Hicrî 5. yıl, Şaban (bir görüşe göre Hicrî 6. yıl)",
+    "metin": [
+     "Huzâa kabilesinin bir kolu olan Benî Mustalik, reisleri Hâris b. Ebî Dırâr’ın önderliğinde Müslümanlara karşı düşmanlık planlıyordu; çevre kabileleri toplamaya başladıkları haberi Medine’ye ulaştı. Peygamberimiz bu haberi yerinde doğrulamak için Büreyde b. Husayb’ı gönderdi, sonra bizzat sefere çıktı. Kaynaklarda seferin tarihi hakkında Hicrî 5 ile 6. yıl arasında ihtilaf vardır. Çıkışta Eşleri arasında yapılan kurada Hz. Âişe’nin adı çıktı ve o Resûlullah’ın yanında yola çıktı.",
+     "Müslümanlar, Müreysî’ denen su başında düşmanı yakaladı. Kısa süren bir çarpışmadan sonra Benî Mustalik yenildi, çok sayıda esir ve ganimet alındı. Müslümanlardan bir kişi yanlışlıkla vurulup şehit oldu. Esirler arasında Hâris b. Ebî Dırâr’ın kızı Cüveyriye bulunuyordu. Cüveyriye, bedel karşılığı hürriyet için Resûlullah’tan yardım istedi; Peygamberimiz onun bedelini ödeyip onunla evlenmeyi teklif etti, o da kabul etti. Bu evlilik üzerine Müslümanlar, “Bunlar artık Resûlullah’ın akrabaları” diyerek ellerindeki Mustalik esirlerini serbest bıraktı; Hz. Âişe, Cüveyriye’nin kavmi için bu kadar uğurlu bir kadın görmediğini söylemiştir. Yüz kadar ailenin hürriyetine kavuştuğu rivayet edilir.",
+     "Dönüşte bir su kuyusu başında Muhacir ve Ensâr’dan iki kişi kavga etti ve her biri kendi grubunu çağırdı. Peygamberimiz, “Cahiliye davası mı bu? Bırakın onu, kokmuş bir şeydir” diyerek durumu yatıştırdı. Münafıkların başı Abdullah b. Übey ise, “Medine’ye dönersek, güçlü olan zayıf olanı oradan çıkaracak” dedi. Münâfikûn sûresi bu sözü nakleder ve gerçek izzetin Allah’a, Resûlü’ne ve müminlere ait olduğunu bildirir. Abdullah’ın oğlu da babasının bu sözüne tepki gösterdi; Peygamberimiz ise babasına iyi davranmasını tavsiye etti."
+    ],
+    "ders": "Kabileciliğin tutuşturduğu bir kıvılcım, hikmetle ve kardeşlik şuuruyla söndürülür; ganimetin en değerlisi, insanların hürriyeti ve gönülleridir."
+   },
+   {
+    "baslik": "İfk Olayı: Hz. Âişe’ye İftira ve Berâet",
+    "tarih": "Hicrî 5-6. yıl",
+    "metin": [
+     "Benî Mustalik dönüşünde ordu bir menzilde mola vermişti. Hz. Âişe, ihtiyaç için kervandan uzaklaşmış, dönerken kolyesinin düştüğünü fark edip onu aramaya gitmişti. Bu sırada kervan hareket etti; hevdeci taşıyanlar Âişe’nin içinde olduğunu sanıp deveyi yürüttü. Âişe, aradığını bulup döndüğünde kimseyi bulamadı ve beklemeye koyuldu. Kervanın ardında kalmış eşyayı toplamakla görevli Safvân b. Muattal, onu görünce “İnnâ lillâh” dedi, devesini çöktürdü, Âişe bindi ve kendisi yaya olarak deveyi çekerek orduya yetiştirdi.",
+     "Bu manzara, Abdullah b. Übey’in öncülüğünde bir iftiraya dönüştü. Hassân b. Sâbit, Mistah b. Üsâse ve Hamne bint Cahş’ın da bu söylentilere katıldığı rivayet edilir. Hz. Âişe, Medine’ye döndüğünde hastalandı; söylentiyi bir ay boyunca bilmedi. Peygamberimizin eski şefkatli tavrını göremeyince duruma şüphelendi. Sonra annesinden durumu öğrenince günlerce ağladı. Peygamberimiz, vahiy gelmediği için bir süre sustu; Hz. Ali, Üsâme b. Zeyd ve Berîre gibi isimlerle istişare etti. Berîre, Âişe’de ayıp olarak ancak hamur yoğururken uyuyakalmasını söyledi. Zeyneb bint Cahş da Âişe için hayırdan başka bir şey bilmediğini söyledi.",
+     "Nihayet Nûr sûresinin on ayeti (11-20) inerek Hz. Âişe’nin tertemiz olduğunu ilân etti. Peygamberimiz sevinçle, “Müjde ey Âişe, Allah senin berâetini indirdi” dedi. Annesi, “Kalk ona git” deyince Âişe, “Hayır, sadece Allah’a şükrederim” cevabını verdi. Hz. Ebû Bekir, söylentiye katılan akrabası Mistah’a yaptığı yardımı kesmeye karar vermişti; Nûr 22. âyetle affetmeye teşvik edilince yardıma yeniden başladı. İftiracılara had cezası uygulandığı rivayet edilir. Abdullah b. Übey ise bu hadisede cezadan kurtuldu, ancak halkın gözünde itibarını yitirdi."
+    ],
+    "ders": "İftira, bir toplumun ahlâk dokusuna yapılan saldırıdır; sabr-ı cemîl ve Allah’a güven, iftiraya uğrayanın en güçlü dayanağıdır, ibret ise ümmetindir."
+   },
+   {
+    "baslik": "Hendek’e Hazırlık: Selmân’ın Fikri ve Siperin Kazılması",
+    "tarih": "Hicrî 5. yıl, Şevval (rivayet: Zilkâde)",
+    "metin": [
+     "Benî Nadîr’in Hayber’e çekilmesinden sonra liderlerinden Huyey b. Ahtab ve diğer bazı Yahudi önderler Mekke’ye giderek Kureyş’i Müslümanlara karşı genel bir ittifaka çağırdı; sonra Gatafan ve çevre kabilelerle de görüştüler. Ebû Süfyan komutasında Kureyş, Gatafan, Esed, Süleym ve diğer müttefikleriyle toplamda on bin kadar asker Medine’ye yöneldi. Peygamberimiz bu haberi alınca sahâbeyi istişareye çağırdı. Medine’nin etrafı surlarla çevrili değildi; savunma stratejisi acilen belirlenmeliydi.",
+     "Bu istişarede Fars asıllı Selmân, “Biz Fars diyarında düşman gelince etrafımıza hendek kazardık” diyerek şehrin açık kalan kuzey tarafına hendek kazılmasını önerdi. Medine’nin diğer yönleri ev ve hurmalıklarla bir ölçüde korunuyordu. Peygamberimiz öneriyi uygun gördü. Kazı işi bölümlendi; her on kişiye kırk zira (yaklaşık yirmi metre) civarında bir bölüm düştü. Kaynaklarda hendeğin altı gün veya on gün gibi farklı sürelerde, yaklaşık beş bin zira uzunluğunda kazıldığı rivayet edilir.",
+     "Muhacirler ile Ensâr, Selmân’ı kendi saflarına çekmek istedi; Resûlullah, “Selmân bizdendir, Ehl-i Beyt’tendir” buyurdu. Peygamberimiz bizzat çalışmaya katıldı, toprak taşıdı; Berâ b. Âzib, toprağın karnını ve göğsünü kapladığını, Resûlullah’ın “Allah’ım, hayat ancak âhiret hayatıdır; Ensâr’a ve Muhacirlere mağfiret buyur” diye şiir mırıldandığını anlatır. Sahâbe, açlık nedeniyle karınlarına taş bağlıyor, ellerinde arpa ekmeği ile yağlı yiyecek bulamadan çalışıyordu. Hendek, Araplarca bilinmeyen bir savunma yöntemiydi ve Mekkeliler gördüklerinde, “Bu Arapların bildiği bir hile değil” diye şaşırdı."
+    ],
+    "ders": "İstişare ve ortak emek, yabancı bir fikir bile olsa hakikate hizmet ediyorsa kabul edilir; lider en zor işte ilk çalışandır."
+   },
+   {
+    "baslik": "Hendek’te Mucizeler: Kaya, Yemek ve Müjdeler",
+    "tarih": "Hicrî 5. yıl",
+    "metin": [
+     "Hendek kazımı sırasında sahâbenin açlığı ve yorgunluğu büyüktü. Bir yerde kazmaların kıramadığı sert bir kaya çıktı. Sahâbe durumu Peygamberimize bildirince Resûlullah, hendeğe indi; karnında açlıktan bağlı taşlar vardı. Eline kazmayı alıp kayaya vurdu, kaya kum yığınına dönüştü. Rivayetlere göre her darbede bir ışık çaktı. Salmân, bunun ne olduğunu sorunca Peygamberimiz, bu ışıklarda Yemen, Şam ve Doğu’nun fethinin bana gösterildiğini söylediği nakledilir. Münafıklar ise, “Biz kendi karnımızı doyuramazken size Kisrâ ve Kayser’in hazineleri vaat ediliyor” diye alay etti.",
+     "Bir başka mucize, Câbir b. Abdullah’ın anlattığı yemek olayıdır. Cabir, Peygamberimizin açlıktan karnına taş bağladığını görünce evine gidip karısına bir miktar arpa ve küçük bir oğlak hazırlamasını söyledi. Hz. Peygamber’i yalnızca birkaç kişiyle davet etmek istedi; fakat Resûlullah, hendekteki sahâbeyi toplu halde çağırdı. Cabir telâşlandı. Peygamberimiz, hamurun ve yemeğin üzerine bereket duasında bulundu; rivayetlere göre yüze yakın hatta bin kadar kişi doyduğu hâlde kazandaki yemek eksilmedi, hamur da aynı kaldı. Nu’mân b. Beşîr’in kız kardeşinin getirdiği az miktardaki hurmanın Resûlullah’ın elinde çoğaldığı ve bütün hendekteki sahâbeye yettiği de rivayet edilir.",
+     "Bu mucizeler, Müslümanlara en sıkıntılı anlarda bile ilâhî yardımın yakın olduğunu ve Peygamberimizin getirdiği müjdelerin gerçek olduğunu hatırlattı. İlerleyen yıllarda Fars, Bizans ve Yemen’in fethiyle bu müjdeler tahakkuk etti. Hendekteki Müslümanların sayısı yaklaşık üç bin kadardı; karşılarındaki ordu ise bunların üç katından fazlaydı. Yine de iman ve tevekkül, kahramanlıktan çok sabırla ölçülen bu dönemde onları ayakta tuttu. Allah Teâlâ, Ahzâb sûresinde gözlerin kaydığı, yüreklerin gırtlaklara dayandığı bu günleri ve müminlerin sarsıldığını anlatır."
+    ],
+    "ders": "Açlık ve korku içinde bile sabreden topluluğa Allah’ın bereketi ve müjdesi yetişir; büyük hedefler, küçük görünen ama ihlâsla yapılan işlerle başlar."
+   },
+   {
+    "baslik": "Amr b. Abdüved ve Hz. Ali’nin Mübârezesi",
+    "tarih": "Hicrî 5. yıl",
+    "metin": [
+     "Kureyş ve müttefikleri, hendeği aşamayacaklarını görünce şaşkına döndü. Aylarca süren kuşatmanın başlarında keşif yapan bazı atlılar, hendeğin en dar noktasını buldu. Amr b. Abdüved, İkrime b. Ebî Cehil, Dırâr b. Hattâb ve birkaç kişi atlarını hendeğin öbür yakasına sıçrattı. Amr, Arapların en tanınmış pehlivanlarındandı; Bedir’de yaralandığı için o güne kadar saçına yağ sürmeyeceğine dair yemin ettiği rivayet edilir. Yaşlı olmasına rağmen kuvveti hâlâ korkulacak durumdaydı.",
+     "Amr, meydan okuyarak Müslümanlardan çıkacak bir rakibe seslendi. Müslümanların sessizliği karşısında Hz. Ali ayağa kalktı. Peygamberimiz önce onun yaşının küçüklüğünü hatırlatarak oturmasını istedi; Amr tekrar çağırınca Hz. Ali yine kalktı, bu kez izin verildi. Resûlullah ona kendi kılıcını verdi ve dua etti. Ali, Amr’a, “Ben seni Allah’a ve İslâm’a davet ediyorum” dedi; Amr reddedince, “O halde seninle savaşmaya çağırıyorum” cevabını verdi. Amr, atından inip atının ayaklarını kesti ve çarpışma başladı.",
+     "Kısa bir mücadele sonrasında Hz. Ali, Amr’ı öldürdü. Toz yatışınca Müslümanlar, Resûlullah’ın yüzünün sevinçten parladığını gördü ve tekbir getirdi. Amr’ın ölümü üzerine diğer atlılar geri çekilmek zorunda kaldı. Nevfel b. Abdullah adlı bir atlı hendeğe düşüp orada can verdi; Müşrikler cesedi satın almak istedi ama Peygamberimiz parasız vermelerini söyledi. Bu olay, hendeğin aşılamazlığını gösterdi ve Kureyş’in morali ağır biçimde sarsıldı. Bu hadise, hendek savaşının tek büyük mübârezesi olarak hafızalara kazındı; Müslümanlar için moral kaynağı, düşman için ise ağır bir tokat oldu."
+    ],
+    "ders": "Cesaret, gösteriş değil iman ve sorumluluk bilincidir; en güçlü pehlivanı bile yenen, Allah’a dayanan gönül gücüdür."
+   },
+   {
+    "baslik": "Nuaym b. Mes’ûd’un Hilesi ve Hendek’te Fırtına",
+    "tarih": "Hicrî 5. yıl",
+    "metin": [
+     "Kuşatma uzadıkça Müslümanlar yorgunluk, soğuk ve kıtlıkla boğuştu. Medine’nin güneyinde oturan Benî Kurayza, Huyey b. Ahtab’ın ikna çabaları üzerine Medine sözleşmesini bozdu; bu durum Müslümanları arkadan da tehdit altına soktu. Peygamberimiz Sa’d b. Muâz ve Sa’d b. Ubâde’yi Kurayza’ya gönderip durumu araştırdı; Kurayza’nın anlaşmayı inkâr ettiği anlaşıldı. Müslümanların kalpleri sıkıştı; Ahzâb sûresi, bu anı “gözler kaydı, yürekler gırtlağa dayandı” diye tarif eder.",
+     "Gatafan’dan olup gizlice Müslüman olan Nuaym b. Mes’ûd, Peygamberimize gelerek durumu anlattı ve kendi kavmi bilmediği için serbestçe hareket edebileceğini söyledi. Resûlullah, “Sen bizim yanımızda yalnız bir kişisin; elinden geleni yap, savaş hiledir” buyurdu. Nuaym, Kurayza’ya gidip Kureyş’in güvenilmez olduğunu ve onlardan rehin almalarını önerdi; Kureyş’e de Kurayza’nın Müslümanlarla anlaşma yapabileceğini ima etti. Bunun üzerine Kurayza ve Kureyş arasında güvensizlik doğdu; Kureyş, cumartesi günü ortak saldırı teklifinde bulununca Kurayza, “Cumartesi savaşmayız ve rehin vermeden sizinle çıkmayız” cevabı verdi.",
+     "Bu çatlak üzerine Allah, müşrik ordusunun başına şiddetli bir rüzgâr ve soğuk gönderdi. Ahzâb 9. âyette, “Üzerlerine bir rüzgâr ve sizin görmediğiniz ordular gönderdik” buyrulur. Çadırlar söküldü, ateşler söndü, kazanlar devrildi. Peygamberimiz, Huzeyfe b. Yemân’ı düşman ordugâhına gözcü olarak gönderdi. Huzeyfe, Ebû Süfyan’ın, develerin ve atların telef olduğunu, Kurayza’nın güvenilmez çıktığını söyleyerek herkese yanındakinin kim olduğuna bakmasını emrettiğini duydu. Ebû Süfyan geri dönüş emri verdi, Gatafan da peşinden gitti. Sabah olunca kuşatma bitmişti. Peygamberimiz, “Bundan sonra biz onlara saldıracağız, onlar bize saldıramayacak” buyurdu."
+    ],
+    "ders": "Allah’a yönelen ve tedbirini alan topluluğun yardımına, bazen görünmeyen ordular yetişir; ittifaklar, hakka karşı bile olsa, çıkar çatışmasında dağılır."
+   },
+   {
+    "baslik": "Benî Kurayza’nın Cezalandırılması",
+    "tarih": "Hicrî 5. yıl, Zilkâde-Zilhicce",
+    "metin": [
+     "Hendek kuşatması kalkınca Peygamberimiz Medine’ye döndü ve silâhını bıraktı. Öğle vakti Cebrâil’in gelerek, “Melekler silâhını bırakmadı; Allah sana Kurayza üzerine yürümeni emrediyor” dediği rivayet edilir. Resûlullah, “Hiçbiriniz ikindiyi Benî Kurayza’da kılmadan kılmasın” diye çağrı yaptı. Müslümanlar yola düştü; bu emir, sahâbe arasında farklı anlaşıldı. Bir kısmı vakit çıkacağı için namazı yolda kıldı, bir kısmı ise emri lafzen alıp namazı Kurayza yurdunda kıldı; Peygamberimiz hiçbir tarafı kınamadı.",
+     "Hz. Ali sancağı taşıyarak öne geçti. Kuşatma yaklaşık yirmi beş gün sürdü. Kurayza, kalelerine kapanmıştı. Zorluk çekince, Evs kabilesinden müttefik oldukları Ebû Lübâbe’nin görüşünü sordular. Ebû Lübâbe, boğazına elini götürerek kendilerini bekleyen sonu ima etti; derhal bunun Allah ve Resûlü’ne ihanet olduğunu fark etti, mescide gidip kendini bir direğe bağladı. Tövbesinin kabul edildiğini bildiren âyet inene kadar bu hâlde kaldı. Sonunda Kurayza, Evs’ten Sa’d b. Muâz’ın hakemliğine razı olarak kalelerinden indi.",
+     "Sa’d b. Muâz, hendekte aldığı ok yarası sebebiyle yatalaktı; bir merkebe bindirilerek getirildi. Sa’d, Tevrat’a göre hüküm vermelerinden hareketle, savaşabilecek erkeklerin öldürülmesine, kadın ve çocukların esir alınmasına, mallarının dağıtılmasına hükmetti. Resûlullah, “Allah’ın hükmü ile hükmettin” buyurdu. Hüküm uygulandı. Öldürülenlerin sayısı kaynaklarda dört yüzle dokuz yüz arasında farklı verilir; bu nedenle kesin sayı belirtmek doğru olmaz. Kurayza’dan bazıları Müslüman olarak kurtuldu. Bu olay, ihanet ve savaş hâlinde yapılan antlaşma bozmanın karşılığını, kendi kitaplarındaki hükümle gösterdi."
+    ],
+    "ders": "Savaş hâlinde ihanet, bir toplumun varlığını tehlikeye atar; adaletin, hakemin tarafsızlığı ve kişilerin kendi hukukuna göre uygulanmasıyla sağlanması esas alınmıştır."
+   },
+   {
+    "baslik": "Sa’d b. Muâz’ın Vefatı",
+    "tarih": "Hicrî 5. yıl, Zilhicce",
+    "metin": [
+     "Evs kabilesinin reisi Sa’d b. Muâz, Medine’de İslâm’ın yayılmasında Mus’ab’la birlikte en etkili isimlerden biriydi. Müslüman olduğunda kavmine, “İslâm’a girmediğiniz sürece sizinle konuşmam” dedi ve Abdüleşhel oğullarının tamamı o gün Müslüman oldu. Bedir ve Uhud’da yer aldı. Hendek’te kolundaki damarına isabet eden ok, onu yatağa düşürdü. Yaralıyken Mescid-i Nebevî’nin yanında Rufeyde adlı bir kadın sahâbînin çadırında tedavi edildi, Resûlullah onu sık sık ziyaret etti.",
+     "Sa’d, rivayete göre şöyle dua etti: “Allah’ım, Kureyş’le savaşın devam edeceğini biliyorsan beni onlar için yaşat; savaşı bitirdiysen beni şehit olarak al; ancak Kurayza’dan intikamımı görmeden canımı alma.” Kurayza hükmünden sonra yarası yeniden açıldı ve vefat etti. Peygamberimiz, “Bu salih kulun ölümü ile Rahman’ın arşı sarsıldı” buyurdu. Cenazesinde yetmiş bin melek hazır bulunduğu rivayet edilir. Sahâbe, cenazesinin hafif olmasına şaşırınca Peygamberimiz, onu taşıyan çok sayıda meleğin bulunduğunu söyledi.",
+     "Sa’d b. Muâz Bakî’de defnedildi. Annesi Kübeşe (bazı rivayetlerde Kebşe), onun için ağladığında Peygamberimiz, “Ağlayanlar yalan söylüyor, ama Sa’d’ın annesi hariç” diye teselli etti. Sa’d’ın vefatı, Evs kabilesi için derin bir kayıp, Medine toplumu içinde ise bir kahramanın ve hakemin vefatıydı. Kurayza hükmü ve Sa’d’ın ölümü, ilk Medine dönemindeki iç tehditlerin tasfiyesinin tamamlanması anlamına geliyordu. Peygamberimizin bu dönemde yitirdiği değerli sahâbîler arasında Sa’d’ın yeri ayrıdır; Medine’nin yeni düzeninde sözün, adaletin ve sadakatin temsilcisi olarak hatırlanmıştır."
+    ],
+    "ders": "İslâm’ı kabul etmek, kabilenin önderi için kavmini de doğru yola çağırma sorumluluğudur; imanla ölen dostun arkasından Allah’ın rahmeti kuşatır."
+   },
+   {
+    "baslik": "Zeyneb bint Cahş ile Evlilik ve Hicâb Âyetleri",
+    "tarih": "Hicrî 5. yıl",
+    "metin": [
+     "Zeyneb bint Cahş, Peygamberimizin halası Ümeyme’nin kızıydı. Resûlullah, Zeyneb’i, evlatlığı Zeyd b. Hârise ile evlendirmişti. Zeyneb, soylu bir aileden gelen biri olarak azatlı bir köle ile evlenmeyi başta istemedi; ancak Resûlullah’ın isteği üzerine Ahzâb 36. âyetin hükmüyle kabul etti. Evlilik, mizaç farklılıkları nedeniyle zamanla huzursuz oldu; Zeyd, Peygamberimize şikâyet etti. Resûlullah, “Eşini yanında tut, Allah’tan kork” dedi. Sonunda Zeyd, Zeyneb’i boşadı.",
+     "Ahzâb 37. âyette Allah Teâlâ, Zeyneb’in Peygamberimizle evlendirildiğini bildirir. Bu evlilikle, Cahiliyede evlatlığın gerçek evlat sayılması geleneğinin ortadan kaldırılması hedeflenmiştir. Zeyneb, diğer hanımlara, “Sizi aileleriniz evlendirdi, beni ise Allah yedi kat semânın üstünden evlendirdi” diyerek iftihar ederdi. Zeyd b. Hârise, ismi Kur’an’da açıkça geçen tek sahâbîdir. Evlilik ziyafeti için Peygamberimiz davet etti; bazı misafirler yemekten sonra uzun süre oturdu. Peygamberimiz hayâsından bunu söylemekte güçlük çekti.",
+     "Bunun üzerine Ahzâb 53. âyet indi: Peygamber’in evlerine izinsiz girilmemesi, davet edilmedikçe yemek vakti beklenmemesi, hanımlarından bir şey istenirse perde arkasından istenmesi hükmü getirildi. Bu âyet “hicâb âyeti” diye bilinir. Ardından Ahzâb 59. âyette, mümin kadınların dışarı çıkarken örtülerine bürünmeleri, böylece tanınıp rahatsız edilmemeleri bildirildi. Ahzâb 33. âyetle Peygamber hanımlarına evlerinde vakarla oturmaları ve cahiliye süslenmesinden kaçınmaları emredildi. Peygamberimizin hanımları “Mü’minlerin anneleri” oldu ve onlarla başkalarının evlenmesi haram kılındı. Bu hükümler, toplumun ahlâkî düzenini koruyan ve aile mahremiyetini güvence altına alan düzenlemeler olarak anlaşıldı."
+    ],
+    "ders": "Allah’ın emri, geleneğin ve nefsin üstündedir; hayâ ve edep, toplumun güvenliğini koruyan bir kalkandır."
+   },
+   {
+    "baslik": "Hudeybiye Yolculuğu: Umre Niyetiyle Mekke’ye",
+    "tarih": "Hicrî 6. yıl, Zilkâde",
+    "metin": [
+     "Hendek ve Kurayza’dan sonra Müslümanlar, Mekke ile savaşın uzayacağı bir dönemde bile hasret kaldıkları Kâbe’yi ziyaret etmeyi arzuladı. Peygamberimiz bir rüyasında Mescid-i Haram’a güven içinde, saçlarını tıraş etmiş veya kısaltmış olarak girdiğini gördü ve umre niyetiyle yola çıkmaya karar verdi. Zilkâde ayı, Arapların savaşı haram saydığı aylardandı. Bin dört yüz kadar kişinin yola çıktığı rivayet edilir; sayı kaynaklarda bin dört yüz ile bin beş yüz arasında değişir. Kılıçlardan başka silâh alınmadı, kurbanlık develer sürüldü; Zülhuleyfe’de ihrama girildi.",
+     "Kureyş, Müslümanların geldiğini öğrenince onların Mekke’ye girmesini engellemeye kararlıydı. Hâlid b. Velîd, iki yüz kadar süvariyle Küraü’l-Gamîm’e kadar geldi. Peygamberimiz, kılavuz Büsr b. Süfyân’ın haberiyle bu yoldan sapıp zor bir vadiden geçerek Mekke’nin aşağı tarafına, Hudeybiye’ye yöneldi. Hudeybiye’ye varınca Resûlullah’ın devesi Kasvâ çöktü ve kalkmadı. Sahâbe, “Kasvâ huysuzlandı” dedi; Peygamberimiz, “Kasvâ huysuzlanmadı; onu Fil’i alıkoyan Allah alıkoydu” buyurdu. Ardından, Kureyş’in akrabalık hakkını gözeterek önerdiği her şeyi kabul edeceğini söyledi.",
+     "Hudeybiye’de suyu az bir kuyu vardı; Müslümanlar kuyunun suyunu tüketti. Peygamberimiz, ok kılıfından bir ok alınmasını emretti, ok kuyuya konunca su kabarıp herkese yetti; bu da rivayet edilen mucizelerdendir. Huzâa kabilesinden Büdeyl b. Verkâ, Mekke ile Müslümanlar arasında haber taşıdı. Kureyş’in gönderdiği Urve b. Mes’ûd, müzakere sırasında Müslümanların Peygamberimize olan bağlılığını gözlemleyip kavmine, “Kisrâ ve Kayser’in huzurunda bulundum; hiçbir hükümdarın arkadaşlarının ona gösterdiği saygıyı görmedim” dedi. Resûlullah, Hz. Ömer’i elçi göndermek isterken Hz. Osman’ı görevlendirdi, çünkü Mekke’de kabilesi vardı."
+    ],
+    "ders": "Barış umudu taşıyan yolculuk, niyet ve sabırla yapılan bir sınavdır; hedefe hemen ulaşılamasa da doğru yol, Allah’ın hükmüne teslimiyetten geçer."
+   },
+   {
+    "baslik": "Rıdvan Biatı ve Hudeybiye Antlaşması",
+    "tarih": "Hicrî 6. yıl, Zilkâde",
+    "metin": [
+     "Hz. Osman’ın Mekke’de öldürüldüğü yönünde bir haber yayıldı. Peygamberimiz, “Bu topluluğu savaşmadan bırakmayız” diyerek ashâbını bir ağacın altında biate çağırdı. Sahâbe, savaş hâlinde ayrılmamak ve canlarını vermek üzere Resûlullah’a bağlılık verdi. Resûlullah kendi bir elini diğerinin üzerine koyarak, “Bu Osman’ın biatıdır” buyurdu. Fetih sûresi 18. âyette, ağaç altında biat edenlerden Allah’ın razı olduğu bildirildi; bu yüzden olaya Rıdvan (Allah’ın rızası) biatı denir. Münafık Cedd b. Kays hariç, kimsenin bu biattan geri kalmadığı rivayet edilir.",
+     "Haberin asılsız olduğu anlaşılınca Kureyş, Süheyl b. Amr’ı müzakereye gönderdi. Antlaşma metni yazılırken Hz. Ali’ye, “Bismillahirrahmanirrahim” yazması söylenince Süheyl, “Rahman’ı bilmem, Bismikellahümme yaz” dedi; Resûlullah kabul etti. Sonra “Muhammedün Resûlullah” ibaresine Süheyl itiraz edince Peygamberimiz silinmesini istedi; Ali buna gönlü razı olmadığından silemedi, Resûlullah ibareyi kendi eliyle sildi. Ana maddeler şöyleydi: On yıl savaşılmayacak, Müslümanlar bu yıl geri dönecek ve gelecek yıl üç gün Mekke’de kalabilecek, Mekke’den Müslümanlara kaçanlar iade edilecek, Medine’den Mekke’ye gidenler iade edilmeyecek, kabileler her iki taraf arasında ittifak yapmakta serbest olacaktı.",
+     "Bu şartlar sahâbeyi çok üzdü; Hz. Ömer, “Biz hak üzere değil miyiz?” diye itiraz etti. Peygamberimiz, “Ben Allah’ın kuluyum, ona asla karşı gelmem; o beni zayi etmez” buyurdu. Antlaşmadan sonra Resûlullah kurbanlarını kesip tıraş olmalarını emretti; ilk anda hiç kimse kalkmadı. Ümmü Seleme’nin tavsiyesiyle Peygamberimiz konuşmadan çıkıp kurbanını kesti ve tıraş oldu; sahâbe hemen onu takip etti. Dönüşte Fetih sûresi indi ve “Biz sana apaçık bir fetih verdik” buyruldu. Antlaşma görünürde bir geri adım gibi görünse de ilerleyen iki yıl içinde İslâm’ın yayılmasının önünü açtı; Hâlid b. Velîd ve Amr b. Âs gibi isimler bu dönemde Müslüman oldu."
+    ],
+    "ders": "Görünürde kayıp, uzun vadede en büyük zaferin zeminini hazırlayabilir; sabır ve Peygamber’e teslimiyet, aklın ilk anda kavrayamadığı hikmetlere ulaştırır."
+   },
+   {
+    "baslik": "Ebû Basîr Olayı ve Antlaşmanın Hikmeti",
+    "tarih": "Hicrî 6. yıl, Zilhicce-Hicrî 7. yıl",
+    "metin": [
+     "Antlaşmanın imzasının hemen ardından, Süheyl b. Amr’ın oğlu Ebû Cendel zincirlerini sürüyerek Müslümanların arasına kaçıp geldi ve Resûlullah’a sığındı. Süheyl, antlaşmanın ilk uygulaması olarak oğlunun iadesini istedi. Peygamberimiz, “Ey Ebû Cendel, sabret; Allah sana ve senin gibi zayıflara bir çıkış yolu açacak” dedi ve onu iade etti. Müslümanlar, bu manzara karşısında gözyaşlarını tutamadı. Ancak Peygamberimiz, verdiği sözü bozmayı doğru bulmadı.",
+     "Medine’ye dönüldükten sonra Mekke’den Utbe b. Üseyd (Ebû Basîr) Müslüman olarak Resûlullah’a geldi. Kureyş, iki kişi göndererek onun iadesini istedi. Peygamberimiz şartlar gereği onu iade etti. Yolda Zülhuleyfe’de Ebû Basîr, muhafızlarından birinin kılıcını eline alıp onu öldürdü; diğeri kaçarak Medine’ye sığındı. Ebû Basîr de geldi ve, “Sen sözünü yerine getirdin, Allah beni onlardan kurtardı” dedi. Peygamberimiz, “Savaş ateşini tutuşturacak, yanında birkaç adam olsa!” buyurdu. Bunu anlayan Ebû Basîr, Medine’den çıkıp Kızıldeniz sahilindeki Îs (Sîfülbahr) denen bölgeye gitti.",
+     "Mekke’den kaçan diğer Müslümanlar da Ebû Basîr’in yanına katıldı; Ebû Cendel de onlardan biriydi. Yetmişe kadar insanın bu grupta toplandığı rivayet edilir. Bu topluluk, Kureyş’in Şam’a giden ticaret kervanlarını kesmeye başladı. Sıkışan Kureyş, antlaşmanın bu maddesini kaldırması için Peygamberimize başvurdu ve bu kişilerin Medine’ye alınmasını rica etti. Resûlullah da onları çağırdı. Ebû Basîr, Resûlullah’ın mektubu elindeyken vefat etti; ona mescit yapıldığı rivayet edilir. Böylece Hudeybiye’deki sabrın hikmeti ortaya çıktı: Kimse Allah’ın Resûlü’nün sözünden dışarı çıkmadan, hem zayıflar kurtuldu hem de şart kendiliğinden kalktı."
+    ],
+    "ders": "Sözünde durmak, kısa vadede kayıp gibi görünse de sonunda Allah’ın izniyle hem hakkı hem de kurtuluşu getirir; sabır ve teslimiyet, ilâhî planın en güzel tecellisidir."
+   },
+   {
+    "baslik": "Hayber'e Yürüyüş ve Kuşatma",
+    "tarih": "Muharrem 7 / Mayıs-Haziran 628",
+    "metin": [
+     "Hudeybiye dönüşünde Fetih sûresiyle yakın bir zaferin müjdesini alan Hz. Peygamber, Medine'de uzun süre kalmadan Hayber üzerine yürüdü. Hayber, Medine'nin kuzeyinde, Şam yoluna doğru uzanan, hurmalıkları ve sağlam kaleleriyle ünlü bir Yahudi yerleşim bölgesiydi. Medine'den sürülen Nadîroğulları'nın önde gelenleri de buraya yerleşmiş, Hendek'te Arap kabilelerini Müslümanlara karşı birleştirmenin başlıca sebeplerinden biri olmuşlardı. Hayber'in Gatafân kabilesiyle ittifakı da Medine için sürekli bir tehdit sayılıyordu.",
+     "Kaynaklarda Müslüman ordunun yaklaşık bin dört yüz yaya ve iki yüz kadar atlıdan oluştuğu rivayet edilir. Hudeybiye'ye katılanlardan başka kimsenin sefere alınmaması istenmişti. Ordu geceleyin Hayber'e yaklaştı ve sabah erkenden, kapılarını açıp bağlarına çıkan halkın şaşkınlığıyla karşılaştı. Hz. Peygamber, bir yere vardığında sabahı bekleme âdetine uyarak, gün ağarmadan saldırı emri vermedi. Hayber halkı güneşin doğuşunda ellerinde kazma ve küreklerle çıkıp ordunun karşısında kalınca telaşla kalelerine kaçtı.",
+     "Hayber tek bir kale değil, birbirinden ayrı birkaç kale kümesinden oluşuyordu; Nâim, Kamûs, Sa'b b. Muâz, Vatîh ve Sülâlim bunların bilinenleriydi. Müslümanlar kaleleri tek tek kuşattı. Gatafân'ın yardıma gelmek üzere yola çıktığı, ancak geride bıraktıkları mallar ve aileleri için endişelenerek geri döndüğü rivayet edilir. Böylece Hayber halkı yalnız bırakıldı ve kuşatma günlerce sürdü."
+    ],
+    "ders": "Güvenliği tehdit eden ittifakı dağıtmak, sabır ve doğru zamanlamayla mümkün olur; Hz. Peygamber hazırlıksız bir saldırı yerine planlı ve tedbirli bir kuşatmayı seçmiştir."
+   },
+   {
+    "baslik": "Hayber'in Fethi ve Ortakçılık Anlaşması",
+    "tarih": "Hayber, 628",
+    "metin": [
+     "Kuşatma uzadıkça Müslümanların zorlandığı bir dönemde Hz. Peygamber sancağı ilk gün Hz. Ebû Bekir'e, ertesi gün Hz. Ömer'e verdi; ikisi de kaleyi açmadan geri döndü. Ardından Hz. Peygamber, yarın sancağı Allah'ı ve Resûlü'nü seven, Allah ve Resûlü'nün de sevdiği birine vereceğini, fethin onun eliyle olacağını söyledi. Sahâbîler geceyi bu sözün kime işaret ettiğini düşünerek geçirdiler. Sabah sancak, gözleri ağrıdığı için ordudan geri kalmış olan Hz. Ali'ye verildi; Hz. Peygamber onun gözlerine mübarek tükürüğünü sürdü ve şifa buldu.",
+     "Hz. Ali'nin kale önünde Yahudi pehlivan Merhab ile karşılaştığı, onu yendiği ve kalenin fethedildiği güvenilir rivayetlerde anlatılır. Kalelerin düşmesiyle Hayber'in büyük bölümü Müslümanların eline geçti. Son kaleler olan Vatîh ve Sülâlim, kan dökülmemesi karşılığında teslim oldu. Halk, silahlarını bırakıp topraklarında kalma isteğini bildirdi.",
+     "Hz. Peygamber, bu isteği kabul ederek ortakçılık (müsâkât) esasına dayanan bir anlaşma yaptı. Hayber halkı hurmalıkları ve tarlaları işlemeye devam edecek, ürünün yarısını Müslümanlara verecekti. Ürünü tahmin etmek için Abdullah b. Revâha her yıl bölgeye gönderilirdi. Anlaşma, Müslümanları toprağı bizzat işleme külfetinden kurtarırken Yahudilere de geçimlerini sürdürme imkânı tanıyordu. Hayber ganimetleri, Hudeybiye'ye katılanlar arasında paylaştırıldı; böylece Müslümanların uzun süren maddî sıkıntısı bir ölçüde hafifledi."
+    ],
+    "ders": "Güç, onu kullanan kişinin ahlâkıyla anlam kazanır; zafer sonrasında bile adaletli ve karşılıklı çıkara dayalı bir düzen kurmak, Hz. Peygamber'in siyasetinin ayırt edici yönüdür."
+   },
+   {
+    "baslik": "Hz. Safiyye ile Evlilik",
+    "tarih": "Hayber dönüşü, 628",
+    "metin": [
+     "Hayber esirleri arasında, Nadîroğulları'nın reisi Huyey b. Ahtab'ın kızı Safiyye de vardı. Genç yaşta dul kalmış, Kinâne b. Rebî' ile evlenmiş, bu da savaşta ölmüştü. Önce sahâbîlerden Dıhye b. Halîfe el-Kelbî'ye verilmişti. Ancak onun, Nadîr ve Kureyza kabilelerinin ileri gelen bir ailesinin kızı olması sebebiyle konumunun gözetilmesi gerektiği dile getirilince Hz. Peygamber, Dıhye'ye karşılık olarak başka bir cariye vererek Safiyye'yi aldı.",
+     "Hz. Peygamber ona iki yol sundu: isterse azat edilip kendi kavmine dönecek, isterse Müslüman olup onunla evlenecekti. Safiyye, Allah'ı ve Resûlü'nü seçtiğini söyledi. Hz. Peygamber onu azat etti ve azat edilmesini mehir kabul ederek nikâhladı. Düğün, Hayber dönüşünde konaklanan Sedd es-Sahbâ' denilen yerde yapıldı. Rivayete göre Hz. Peygamber'in çadırı etrafında, ona bir kötülük yapılmasından endişe eden Ebû Eyyûb el-Ensârî geceyi kılıcıyla nöbet tutarak geçirdi.",
+     "Hz. Safiyye'nin Medine'deki ilk dönemi bazı zorluklar içerdi; Yahudi kökeni yüzünden kimi hanımlarından dokunaklı sözler işittiği, Hz. Peygamber'in ise onu teselli ettiği rivayet edilir. O sabır ve ahlâkıyla Müminlerin annesi olarak saygı gördü. Bu evlilik, hem esir düşmüş bir kadının itibarını korumuş hem de Yahudi toplumuyla barışçıl bir köprü kurma ihtimali taşımıştır."
+    ],
+    "ders": "Savaşın acısını yaşamış bir insana şeref ve seçme hürriyeti tanımak, insan onurunu gözeten bir merhamet örneğidir."
+   },
+   {
+    "baslik": "Zehirli Koyun Olayı",
+    "tarih": "Hayber, 628",
+    "metin": [
+     "Hayber'in fethinden sonra Hz. Peygamber, birkaç gün bölgede kaldı. Bu sırada Sellâm b. Mişkem'in eşi Zeynep bint el-Hâris, kızartılmış bir koyun hazırlayıp Hz. Peygamber'e hediye etti. Kadın önceden Hz. Peygamber'in en çok hangi uzvu sevdiğini sormuş, kol ve kürek kısmını öğrenince oraya daha çok zehir koymuştu. Böylece Hz. Peygamber'in bir peygamber mi yoksa bir hükümdar mı olduğunu sınamayı da kafasına koymuştu.",
+     "Yemek sofraya geldiğinde Hz. Peygamber kolundan bir lokma alıp çiğnedi ama yutmadan tükürdü ve sahâbîlere elini çekmelerini söyledi; bu et ona zehirli olduğunu haber veriyordu. Yanında yemeğe başlayan Bişr b. el-Berâ' ise lokmayı yutmuş ve bir süre sonra vefat etmişti. Kadın getirilip sorgulandı ve zehirlediğini itiraf etti. Sebebini, kavmine yaptıkları yüzünden intikam almak olarak söyledi; peygamberse zarar vermeyeceğini, değilse kurtulunacağını düşündüğünü ekledi.",
+     "Kadının sonunda nasıl bir cezaya çarptırıldığı konusunda rivayetler farklıdır; bir kısmı onu affedildiğini, bir kısmı Bişr'in hakkı sebebiyle kısas edildiğini nakleder. Hz. Peygamber'in sonraki yıllarda ağır hastalığında bu zehrin etkisinin sürdüğünü hissettiği de rivayet edilir. Âlimler bu olayı, Allah'ın Peygamber'ini koruduğunun işareti sayar; aynı zamanda onun, savaş sonrasında bile düşmanlıkla karşılaştığını gösteren bir olay olarak anlatırlar."
+    ],
+    "ders": "Hediye adı altında bile kötülük gelebilir; Peygamber'in uyanıklığı ve Allah'ın koruması, ümmete tedbirli olmayı öğretir."
+   },
+   {
+    "baslik": "Habeşistan Muhâcirlerinin Dönüşü",
+    "tarih": "7/628",
+    "metin": [
+     "Mekke'de müşriklerin baskısı artınca Hz. Peygamber, bir kısım sahâbîye Habeşistan'a hicret etmelerini tavsiye etmişti. Orada Necâşî'nin himayesinde yıllarca huzurla yaşayan bu topluluğun başında Hz. Ca'fer b. Ebî Tâlib vardı. Ca'fer, Necâşî'nin sarayında Meryem sûresinden âyetler okuyarak Müslümanların inancını anlatmış, Mekkeli elçilerin hile ve hediyelerine rağmen onları korumayı başarmıştı.",
+     "Hayber'in fethi günlerinde bu muhacirler Medine'ye doğru yola çıktı. Necâşî'nin hazırladığı iki gemiyle Kızıldeniz'i geçerek Hz. Peygamber'in yanına, tam Hayber'in fethedildiği sırada geldiler. Hz. Peygamber, Ca'fer'i görünce alnından öptü ve ‘Hayber'in fethine mi, yoksa Ca'fer'in gelişine mi daha çok sevineceğimi bilemiyorum’ buyurdu. Bu söz, rivayetlerde bu buluşmanın sevinç yönünü anlatır.",
+     "Dönenler arasında Hz. Ca'fer'in eşi Esmâ bint Umeys gibi hanımlar da vardı. Esmâ'nın Hz. Ömer ile hicret şerefi üzerine konuşması da rivayet edilir; Hz. Peygamber ise Habeşistan muhacirlerine ‘iki hicret’ sevabı müjdelemiştir. Aynı sırada Ebû Mûsâ el-Eş'arî ve Yemenli bir grup da Medine'ye ulaşmıştı. Hayber ganimetlerinden bu kimselere de pay ayrıldı. Böylece uzun yıllar gurbette kalmış Müslümanlar, topluluğa yeniden kavuşmuş oldu."
+    ],
+    "ders": "Din uğruna vatanını terk edenlerin fedakârlığı unutulmaz; Hz. Peygamber, gurbetten dönenlere şefkat ve ikramla karşılık verdi."
+   },
+   {
+    "baslik": "Devlet Başkanlarına Mektuplar",
+    "tarih": "Hudeybiye sonrası, 6-7/628",
+    "metin": [
+     "Hudeybiye Antlaşması ile Mekke tehdidi geçici olarak hafiflemiş, Hz. Peygamber de İslâm'ın evrensel çağrısını dünyaya duyurma imkânı bulmuştu. Bu dönemde Bizans, İran, Habeşistan ve Mısır başta olmak üzere çevredeki hükümdarlara ve bazı Arap emirlerine elçilerle mektuplar gönderdi. Mektuplar kısa, açık ve davetkâr bir üslupla yazılmıştı; muhataplarını tek Allah'a inanmaya, İslâm'ı kabul etmeye çağırıyor, kabul etmemeleri hâlinde halkın günahının kendilerine ait olacağını hatırlatıyordu.",
+     "Elçilik için seçilen sahâbîler, o bölgeyi tanıyan veya diplomasiye yatkın kimselerdi. Rivayetlere göre Amr b. Ümeyye ed-Damrî Habeşistan'a, Dıhye b. Halîfe el-Kelbî Bizans'a, Abdullah b. Hüzâfe es-Sehmî İran'a, Hâtıb b. Ebî Belte'a ise Mısır'a gönderildi. Bu sırada Hz. Peygamber'e, resmî mektupların mühürsüz kabul edilmeyeceği hatırlatılmış, o da bir mühür yaptırmıştı.",
+     "Mühür, gümüş bir yüzüktü. Üzerine üç satır hâlinde ‘Muhammed Resûlullah’ yazılmıştı. ‘Allah’ lafzı en üstte, ‘Resûl’ ortada, ‘Muhammed’ ise en altta yer alıyordu. Hz. Peygamber, bu yüzüğü devlet yazışmalarında kullandı. Vefatından sonra sırasıyla Hz. Ebû Bekir, Hz. Ömer ve Hz. Osman'ın elinde kaldı; Hz. Osman'ın hilafetinin ilk yıllarında Medine yakınındaki Eris kuyusuna düştü ve bulunamadı. Bu olay, kaynaklarda ilerideki karışıklıkların habercisi sayılarak anlatılır."
+    ],
+    "ders": "İslâm'ın daveti sadece Arap Yarımadası'na değil, tüm insanlığadır; Peygamber bunu diplomatik nezaket ve resmî usulle duyurmuştur."
+   },
+   {
+    "baslik": "Necâşî'ye Mektup ve Cevabı",
+    "tarih": "7/628",
+    "metin": [
+     "Habeşistan Kralı Necâşî (Ashame), Mekke'nin ilk yıllarında Müslümanlara kucak açmış, onları himaye etmişti. Hz. Peygamber, Amr b. Ümeyye ed-Damrî eliyle ona bir mektup gönderdi. Mektupta Necâşî'yi İslâm'a davet ediyor, Hz. Ca'fer ve arkadaşlarının kendisine emanet edilmiş olduğunu hatırlatıyor, onları Medine'ye göndermesini istiyordu.",
+     "Rivayete göre Necâşî mektubu aldığında saygıyla gözlerine sürdü, tahtından inip yere oturdu ve İslâm'ı kabul ettiğini bildirdi. Ca'fer'in huzurunda Hz. Peygamber'e biat etti; Ca'fer'in da onun yanında Müslüman olduğunu söylediği aktarılır. Necâşî, Müslümanları iki gemiyle Hz. Peygamber'e gönderdi; Hayber'e ulaşan muhacirler böyle döndü.",
+     "Bu sırada Necâşî'nin bir başka hizmeti daha vardı. Hz. Peygamber, Mekke'de ilk Müslümanlardan Ubeydullah b. Cahş'ın Habeşistan'da Hıristiyan olup ölmesi üzerine dul kalan Ümmü Habîbe bint Ebî Süfyân'a talip olmuş; nikâhı Necâşî kıymış, mehrini kendisi ödemiş, Hz. Ümmü Habîbe'yi hediyelerle birlikte Medine'ye uğurlamıştı. Necâşî vefat ettiğinde (rivayetlere göre 9/630'da) Hz. Peygamber, haberi vahyle aldığını söyleyerek sahâbîlerle Medine'de onun için gıyabî cenaze namazı kıldı."
+    ],
+    "ders": "İyiliğe karşılık iyilikle mukabele etmek, Hz. Peygamber'in vefâ anlayışındandır; ona sığınanlara iyilik yapan hükümdarı hiçbir zaman unutmamıştır."
+   },
+   {
+    "baslik": "Heraklius'a Mektup",
+    "tarih": "7/628",
+    "metin": [
+     "Bizans İmparatoru Heraklius, İran'la uzun bir savaşı kazanmış ve Kutsal Haç'ı geri getirmek için Kudüs'e yürüyordu. Hz. Peygamber'in mektubu, Dıhye b. Halîfe el-Kelbî eliyle Busrâ valisi aracılığıyla ona ulaştırıldı. Mektupta Heraklius'a ‘Bizans'ın büyüğü’ diye hitap ediliyor, İslâm'ı kabul etmesi hâlinde iki kat sevap alacağı, aksi hâlde halkının günahının da kendisine ait olacağı bildiriliyordu.",
+     "Heraklius, Hz. Peygamber'i araştırmak istedi; bu sırada ticaret için Şam'da bulunan Ebû Süfyân ve beraberindeki Kureyşlileri huzuruna çağırdı. Sahih rivayette anlatıldığına göre ona soru sordu: Soyu nasıldı, ona ilk kimler inanmıştı, taraftarları artıyor muydu, yalan söylediği görülmüş müydü, ahdini bozar mıydı, savaşları nasıl sonuçlanıyordu, ne emrediyordu? Ebû Süfyân'ın, düşmanlığına rağmen kusur bulamadığı cevaplarını dinleyen Heraklius, bunların bir peygamberin vasıfları olduğunu söyledi.",
+     "Heraklius, o peygamberin topraklarının kendi ayaklarının altına kadar yayılacağını da ekledi. Ancak çevresindeki din adamları ve komutanlar buna şiddetle itiraz etti, saraydan öfkeli sesler yükseldi. Heraklius, hükümdarlığını yitirmekten korkarak İslâm'ı açıkça kabul etmedi. Kaynaklarda ona ilişkin yorumlar farklıdır; bir kısmı onun gönlünde Müslüman olduğunu, çoğu ise bunu doğrulamayıp açık bir kabulün olmadığını belirtir. Mektup, Hz. Peygamber'in Bizans'la ilk resmî temasıydı ve sonraki karşılaşmaların habercisi oldu."
+    ],
+    "ders": "Hakikati bilmek ile ona teslim olmak ayrı şeylerdir; makam ve çıkar endişesi, birçok kişiyi apaçık gerçeği kabul etmekten alıkoyar."
+   },
+   {
+    "baslik": "Kisrâ'ya Mektup",
+    "tarih": "7/628",
+    "metin": [
+     "İran Sasani hükümdarı II. Hüsrev (Kisrâ Perviz), dönemin iki büyük gücünden biriydi. Hz. Peygamber, Abdullah b. Hüzâfe es-Sehmî'yi mektupla ona gönderdi. Mektup Bahreyn valisi aracılığıyla Kisrâ'ya ulaştı. İçinde Kisrâ'yı İslâm'a davet ediliyor, kabul etmezse Mecûsîlerin günahının da kendisine ait olacağı belirtiliyordu.",
+     "Kisrâ, mektubun başında kendi adının değil, Muhammed'in adının yazılı olmasına öfkelendi. Mektubu okutmadan, rivayetlere göre, parçaladı. Hz. Peygamber, bunu haber alınca ‘Allah da onun mülkünü parçalasın’ diye dua etti. Kisrâ'nın bu tepkisiyle yetinmediği, Yemen valisi Bâzân'a Hz. Peygamber'i yakalayıp getirmesi için emir verdiği de rivayet edilir.",
+     "Bâzân'ın gönderdiği iki kişi Medine'ye geldiğinde Hz. Peygamber, onlara bir gün bekleyin dedi, ertesi gün Kisrâ'nın oğlu Şîrûye tarafından öldürüldüğünü haber verdi. Gerçekten de Kisrâ, kısa süre sonra oğlu tarafından öldürülmüştü. Bu haberi alan Bâzân ve Yemen'deki Farslılar, Müslüman oldular. Sasani Devleti ise iç karışıklıklarla zayıfladı ve birkaç yıl sonra Müslümanlar karşısında yıkılışa doğru gitti. Bu, Hz. Peygamber'in verdiği haberin sonraki tarihte doğrulanması olarak aktarılır."
+    ],
+    "ders": "Hakikat karşısında kibirle davranan güçler yıkılır; ilahî mesajı hafife alan iktidarlar, geçici gücü ebedî sanmanın bedelini öder."
+   },
+   {
+    "baslik": "Mukavkıs'a Mektup ve Mısır'dan Hediyeler",
+    "tarih": "7/628",
+    "metin": [
+     "İskenderiye'de, Bizans adına Mısır'ı yöneten Kıpti yönetici Cüreyc b. Mînâ, Arap kaynaklarında ‘Mukavkıs’ diye anılır. Hz. Peygamber, ona Hâtıb b. Ebî Belte'a'yı mektupla gönderdi. Mektupta Mukavkıs'ı İslâm'a davet ediyor, kabul etmezse Kıptîlerin günahının da ona ait olacağı belirtiliyordu.",
+     "Mukavkıs, elçiyi kibarca karşıladı, ona Hz. Peygamber'in vasıflarını ve öğretisini sordu. Aldığı cevaplardan etkilendi. Hâtıb'ın aktardığına göre Mukavkıs, gelecek bir peygamber beklediğini, ancak onun Şam'dan çıkacağını sandığını söyledi. Mektubu fildişinden bir kutuya koydu, mühürledi. Müslüman olmadı, çünkü yönetimin kaybedileceği korkusu ağır basıyordu. Fakat Hz. Peygamber'e saygı dolu bir cevap yazdı.",
+     "Mukavkıs, hediye olarak iki cariye, bir katır, bir at, elbiseler ve ince Mısır kumaşları gönderdi. Bu cariyeler Mâriye ve kız kardeşi Sîrîn'di. Hâtıb, yolda Mâriye'ye İslâm'ı anlattı ve Mâriye Müslüman oldu. Hz. Peygamber, Mâriye'yi hanımlarından ayrı bir evde yerleştirdi; Sîrîn'i ise şair Hassân b. Sâbit'e verdi. Katır, Düldül adıyla tanındı ve Hz. Peygamber'in en bilinen bineklerinden biri oldu. Mâriye'den, birkaç ay sonra İbrâhim dünyaya gelecekti."
+    ],
+    "ders": "Güzel ahlâk ve nezaket, düşmanı olmayan kimselerle bile iyi ilişkilerin temelidir; Hz. Peygamber hediyeleri hoşnutlukla karşılamış ve karşılıksız bırakmamıştır."
+   },
+   {
+    "baslik": "Umretü'l-Kazâ",
+    "tarih": "Zilkade 7 / Mart 629",
+    "metin": [
+     "Hudeybiye Antlaşması'nın şartlarına göre Müslümanlar o yıl umre yapmadan dönmüş, ertesi yıl Mekke'ye girip üç gün kalabileceklerdi. Hz. Peygamber, bu yüzden Zilkade'de Hudeybiye'ye katılanlarla birlikte yaklaşık iki bin kişilik bir kafileyle Mekke'ye hareket etti. Kurbanlıklar götürüldü, silahlar ise sadece güvenlik için taşındı ve şehre girerken Hıtta vadisinde saklandı. Bu umre, kaçırılan umrenin yerine geçtiği için ‘kazâ’, anlaşmaya dayandığı için de ‘kazıyye’ umresi denir.",
+     "Kureyşliler, kendi sözlerine uyarak şehri boşalttılar ve Hendek dağlarına çekilip Müslümanları uzaktan izlediler. Hz. Peygamber, devesi Kasvâ üzerinde şehre girerken Abdullah b. Revâha, devenin yularını tutarak şiir okuyordu. Ömer ona engel olmak isteyince Hz. Peygamber bırakmasını söyledi ve bu sözlerin onlar için ok gibi olduğunu belirtti. Müşrikler, Medine humması yüzünden zayıf düştüğünü düşündükleri Müslümanları görünce ‘ramel’ yani omuz silkerek hızlı yürümeyi emretti; ilk üç turda ramel yapılması bu olaydan sonra sünnet oldu.",
+     "Hz. Peygamber, bu fırsatta Hz. Abbas'ın aracılığıyla Meymûne bint el-Hâris ile evlendi. Mekkelilerin, üç günün bitiminde çıkmaları yönündeki talebine uyarak şehri terk etti. Bu üç günde Mekkelilerin birçoğu, Müslümanların disiplinini, Kâbe'ye saygısını ve birlik ruhunu yakından gördü. Rivayetlere göre bu, birçok kişinin kalbinde İslâm'a ısınmanın başlangıcı oldu."
+    ],
+    "ders": "Verilen söze sadakat, en zor şartlarda bile güveni ve itibarı artırır; Müslümanların ahde vefası, gönülleri fethetmiştir."
+   },
+   {
+    "baslik": "Hâlid b. Velîd ve Amr b. Âs'ın Müslüman Olması",
+    "tarih": "Safer 8 / Mayıs 629",
+    "metin": [
+     "Umretü'l-Kazâ'dan sonra Mekke'nin gençleri ve ileri gelenleri arasında bir düşünce değişimi başlamıştı. Bunların en ünlüleri Hâlid b. Velîd, Amr b. Âs ve Osman b. Talha idi. Hâlid, Uhud'da Müslümanların yenilgisinde belirleyici rol oynamış, Kureyş'in en yetenekli komutanlarındandı. Kardeşi Velîd b. Velîd ise çoktan Müslüman olmuş, umre sırasında Hâlid'in İslâm'a yakın durmasını tavsiye etmişti.",
+     "Hâlid, kendi anlatımında, İslâm'ın artık üstün gelmekte olduğunu ve yolun ne olduğunu iyice düşündüğünü, sonunda Medine'ye gitmeye karar verdiğini söyler. Yolda Amr b. Âs ve Osman b. Talha ile karşılaştı; üçü birlikte Safer ayında Medine'ye ulaştı. Amr b. Âs, Habeşistan'da Necâşî'nin yanında Müslüman olmuş, orada Hz. Peygamber'in hak peygamber olduğunu kabul etmişti.",
+     "Hz. Peygamber, bu üç ismi görünce ‘Mekke size ciğerparelerini attı’ buyurdu. Hâlid, geçmişteki günahlarının bağışlanması için dua etmesini istedi. Hz. Peygamber, İslâm'ın önceki kötülükleri sildiğini söyledi. Hâlid bundan sonra İslâm ordusunun en büyük komutanlarından biri oldu; Mûte'de ‘Seyfullah’ yani Allah'ın kılıcı unvanını alacaktı. Amr b. Âs da sonraki yıllarda Umman'a elçi olarak gönderildi ve Mısır'ın fethinde başrol oynadı."
+    ],
+    "ders": "Geçmişte ne kadar karşı durulmuş olursa olsun, hakikate dönüş kapısı herkese açıktır; samimi tövbe, tüm geçmiş günahları siler."
+   },
+   {
+    "baslik": "Mûte Savaşı",
+    "tarih": "Cemâziyelevvel 8 / Eylül 629",
+    "metin": [
+     "Hz. Peygamber, Busrâ hâkimine mektup götürmekte olan elçisi Hâris b. Umeyr el-Ezdî'nin, Mûte bölgesinde Gassânî emiri Şurahbîl b. Amr tarafından öldürüldüğünü öğrenince derin bir üzüntü duydu. Elçilerin dokunulmazlığı, dönemin yazılı olmayan en önemli kurallarından biriydi ve bu cinayet, ağır bir ihlâl sayıldı. Bu olay üzerine üç bin kişilik bir ordu hazırlandı; bu, Hendek'ten beri toplanan en büyük Müslüman ordusuydu. Ordu kuzeye doğru ilerleyip Ma'ân'a vardığında Bizans'ın ve müttefiki Arap kabilelerinin çok büyük bir kuvvetle beklediği haberi geldi. Kaynaklarda sayı yüz bin ve ikiyüz bin gibi büyük rakamlarla verilir; bunların abartı olması muhtemeldir, ancak Müslüman ordusundan kat kat fazla olduğu kesindir. Komutanlar iki gece durup durumu görüştü. Hz. Hz. Abdullah b. Revâha, sayıya bakmadan, ‘Biz sayı ve güçle değil, bu din için savaşırız; ya zafer ya şehadet’ diyerek herkesi ikna etti.",
+     "İki ordu, Karak yakınlarındaki Mûte köyünde karşı karşıya geldi. Zeyd b. Hârise, sancağı elinde ileri atıldı ve şehit düştü. Sancağı Ca'fer b. Ebî Tâlib aldı; rivayete göre atından inip atının ayaklarını kesti, savaşırken sağ elini sonra sol elini kaybetti, sancağı gövdesiyle sıkıp tuttu ve sonunda şehit oldu. Hz. Peygamber onun için ‘Cennette iki kanatla uçuyor’ buyurdu; bu yüzden ‘Ca'fer-i Tayyâr’ diye anıldı. Üçüncü komutan Abdullah b. Revâha da şiirler okuyarak savaştı ve şehit düştü. Bunun üzerine Sâbit b. Akram sancağı alıp Müslümanların seçeceği birine verilmesini istedi; ordu Hâlid b. Velîd üzerinde birleşti. Hâlid bir gün boyunca dokuz kılıç kırdığı anlatılan şiddetli bir mücadele yürüttü. Ertesi gün ordunun yerlerini değiştirerek düşmana yeni bir kuvvet geldiği izlenimini verdi; düşman temkinli davrandı ve Hâlid, ordusunu büyük zayiat vermeden geri çekmeyi başardı.",
+     "Bütün bunlar olurken Hz. Peygamber, Medine'de vahiyle savaşın seyrini sahâbîlere anlatıyor, komutanların birer birer şehit düştüğünü haber veriyordu. Gözleri yaşlı bir hâlde, ‘Sonra sancağı Allah'ın kılıçlarından bir kılıç aldı ve Allah ona fetih nasip etti’ buyurdu. Hâlid'in ordusu Medine'ye döndüğünde bazı kimseler onlara ‘kaçaklar’ diye seslendi. Hz. Peygamber ise bunlara ‘Hayır, bunlar tekrar saldıracak olanlardır’ diyerek onları savundu. Ca'fer'in ailesine yemek gönderilmesini de buyurdu."
+    ],
+    "ders": "Savaşın ölçüsü sadece galibiyet değildir; ordusunu kurtarmak ve ilkelerinden taviz vermemek de büyük başarıdır."
+   },
+   {
+    "baslik": "Hudeybiye'nin Bozulması",
+    "tarih": "Şaban-Ramazan 8 / Ocak 630",
+    "metin": [
+     "Hudeybiye Antlaşması'na göre Arap kabileleri ister Hz. Peygamber'in, ister Kureyş'in müttefiki olabilecekti. Huzâa kabilesi Müslümanlara, Bekir kabilesi ise Kureyş'e yaklaşmıştı. Eski kan davaları yüzünden Bekir'in kolu Benî Nüfâse, Huzâa'ya gece baskını yaptı; Kureyşliler bazı adam ve silahlarla Bekir'e yardım etti. Huzâalılar sığındıkları Harem bölgesinde bile öldürüldü. Bu, anlaşmanın açık bir ihlâliydi.",
+     "Huzâa'dan Amr b. Sâlim, Medine'ye gelip mescitte Hz. Peygamber'e yardım istedi. Hz. Peygamber, ‘Yardım göreceksin, ey Amr b. Sâlim’ buyurdu. Kureyş, olayın ağırlığını anlayarak Ebû Süfyân'ı Medine'ye gönderdi. Ebû Süfyân, antlaşmayı yenileyip süresini uzatmak istiyordu. Kızı Ümmü Habîbe'nin evine gittiğinde Hz. Peygamber'in yatağına oturmak isteyince kızı onu engelledi; müşrik olan babasının, Resûlullah'ın yatağına oturmasını uygun görmediğini söyledi.",
+     "Ebû Süfyân, sırasıyla Hz. Ebû Bekir, Hz. Ömer ve Hz. Ali ile görüştü, hiçbiri yardım etmedi. Hz. Fâtıma'ya ve küçük Hasan'a da başvurdu, ancak bir cevap alamadı. Sonunda mescidde, kendi sorumluluğunda olmak üzere anlaşmayı yeniden onayladığını ilan edip Mekke'ye döndü. Bu sözün Kureyş'i bağlamadığı açıktı. Hz. Peygamber ise artık gizlice hazırlığa başlamıştı; Kureyş'in bu hâlini Mekke'ye ulaşmayacak biçimde gizli tutmak istiyordu."
+    ],
+    "ders": "Antlaşmaya sadakat sadece yazıda değil, davranışta da gösterilmelidir; sözleşmeyi ihlal eden taraf, sonuçlarına katlanmak zorundadır."
+   },
+   {
+    "baslik": "Mekke'ye Hazırlık ve Ebû Süfyân'ın Müslüman Olması",
+    "tarih": "Ramazan 8 / Ocak 630",
+    "metin": [
+     "Hz. Peygamber, hazırlıkları son derece gizli yürüttü; Mekkelilere haber ulaşmasın diye yolları tuttu, hedefi kimseye açıklamadı. Bedir gazisi Hâtıb b. Ebî Belte', Mekke'deki ailesinin durumunu düşünerek Kureyş'e giden bir kadın aracılığıyla gizlice mektup gönderdi. Vahiy bu durumu Hz. Peygamber'e bildirdi; Hz. Ali, Hz. Zübeyr ve Hz. Mikdâd kadını yakalayıp mektubu geri aldı. Hâtıb, niyetinin İslâm'dan dönmek olmadığını anlattı ve Bedir'e katılmış olması sebebiyle bağışlandı.",
+     "Yaklaşık on bin kişilik ordu 10 Ramazan'da Medine'den hareket etti. Müslümanlar Mekke'ye yakın Merrüzzahrân vadisine ulaşınca herkes ayrı ateş yaktı ve vadi on binlerce ateşle doldu. Mekke'den haber toplamaya çıkan Ebû Süfyân, Hakîm b. Hizâm ve Büdeyl b. Verkâ, bu manzarayı görünce hayrete düştü. Hz. Abbas, Ebû Süfyân'ı yakalayıp Hz. Peygamber'in huzuruna götürdü.",
+     "Hz. Ömer, Ebû Süfyân'ın boynunun vurulmasını istedi, ancak Hz. Abbas ona aman verdiğini söyledi. Hz. Peygamber ertesi sabaha kadar beklemesini söyledi. Ebû Süfyân, kendisine anlatılan şeyler ve gördüğü güç karşısında Müslüman oldu. Hz. Abbas'ın önerisiyle Hz. Peygamber, ona bir ayrıcalık tanıdı: Ebû Süfyân'ın evine giren, silahını bırakan ve Mescid-i Haram'a giren güvende olacaktı. Böylece Mekke'nin direnmeden teslim olabilmesi için zemin hazırlandı."
+    ],
+    "ders": "Gizlilik ve ince tedbir, kan dökülmesini önlemenin aracıdır; Hz. Peygamber, Mekke'yi savaşla değil, ikna ve güvence yoluyla almak istemiştir."
+   },
+   {
+    "baslik": "Mekke'ye Giriş",
+    "tarih": "20 Ramazan 8 / 11 Ocak 630",
+    "metin": [
+     "Ordu, sabah Mekke'ye yaklaşırken Hz. Peygamber, Ebû Süfyân'ı yol kenarında durdurup Müslümanları geçerken seyretmesini sağladı. Ordu kabile kabile geçti; Ebû Süfyân, böyle bir gücün karşısında durulamayacağını bir kez daha anladı. Ensâr'ın sancağını taşıyan Sa'd b. Ubâde'nin ‘Bugün savaş günüdür’ dediği haberi geldiğinde Hz. Peygamber, ‘Hayır, bugün merhamet günüdür’ buyurdu ve sancağı Sa'd'ın oğluna devretti.",
+     "Ordu dört koldan şehre girdi. Hâlid b. Velîd'in komuta ettiği güney kolu, İkrime b. Ebî Cehil ve Safvân b. Ümeyye'nin küçük bir direnişiyle karşılaştı. Burada birkaç Müslüman şehit oldu, Mekkelilerden on iki kadar kişinin öldüğü rivayet edilir; diğer kollar ise hiçbir engelle karşılaşmadı. Hz. Peygamber, devesi üzerinde Fetih sûresini okuyarak şehre girerken şükrün ve tevazunun işareti olarak başını öyle öne eğmişti ki sakalı devenin semerine değecek gibiydi.",
+     "Yıllarca eziyet gören, evinden barkından çıkarılan Peygamber, aynı şehre artık fatih olarak giriyordu, ama zafer sarhoşluğundan eser yoktu. Hz. Hatice'nin kabri yakınında çadırı kurdu; Mekke'nin tam kontrolü hızla sağlandı ve şehirde yağma, tecavüz ya da öç alma olayı yaşanmadı. Bu, tarihte görülmüş en sakin şehir fethi olarak anılır."
+    ],
+    "ders": "Güçlü olduğu anda affedebilmek, gerçek büyüklüktür; Hz. Peygamber zaferi intikamla değil, tevazu ve merhametle taçlandırmıştır."
+   },
+   {
+    "baslik": "Kâbe'nin Putlardan Temizlenmesi ve Bilâl'in Ezanı",
+    "tarih": "20-21 Ramazan 8 / Ocak 630",
+    "metin": [
+     "Hz. Peygamber şehre girdikten sonra doğruca Kâbe'ye gitti, devesinden inmeden Hacer-i Esved'i selamladı ve Kâbe'yi tavaf etti. Kâbe'nin çevresinde ve içinde yüzlerce put vardı; rivayetlere göre üç yüz altmış kadar put bulunuyordu. Elindeki asayla bunlara işaret ederken ‘Hak geldi, bâtıl yok oldu; bâtıl zaten yok olmaya mahkûmdur’ (İsrâ 81) âyetini okuyordu ve putlar yüzüstü yere devrildi.",
+     "Kâbe'nin içinde, İbrâhim ve İsmâîl'in fal oklarıyla tasvir edildiği resimler ve duvarlara çizilmiş figürler vardı. Hz. Peygamber, bunların silinmesini emretti; Kâbe'nin içinde namaz kıldı ve dua etti. Daha sonra Kâbe'nin anahtarını Osman b. Talha'ya verip, ‘Bu anahtar sana ve soyuna ebediyen aittir’ diyerek görevi emanet kıldı. Çevre bölgedeki Uzzâ, Süvâ ve Menât gibi putlar da ayrı birliklerce yıkıldı.",
+     "Namaz vakti geldiğinde Hz. Bilâl-i Habeşî, Hz. Peygamber'in emriyle Kâbe'nin damına çıkıp ezan okudu. Yıllarca Mekke'de ağır işkencelere uğramış, ‘Ahad, Ahad’ diye inleyen eski köle, şimdi Kâbe'nin üstünde tevhid çağrısı yapıyordu. Bazı Kureyşliler bu manzara karşısında hislerini gizleyemedi. Bu an, Mekke'de şirkin yenildiğini ve tevhidin onurlu zaferini en çarpıcı biçimde gösterdi."
+    ],
+    "ders": "Kâbe, tevhidin merkezi olarak yeniden kurulurken, ezanı okuyan sesin bir eski köleye ait oluşu, İslâm'ın üstünlüğü ırk ve statüyle değil takvâyla ölçtüğünü gösterir."
+   },
+   {
+    "baslik": "Genel Af ve İkrime ile Safvân'ın Affı",
+    "tarih": "Ramazan 8 / Ocak 630",
+    "metin": [
+     "Kâbe'nin etrafında toplanan Mekkeliler, yıllarca kendilerine eziyet eden Müslümanlara ne yapılacağını endişeyle bekliyordu. Hz. Peygamber onlara, ‘Ey Kureyş topluluğu, sizce size ne yapacağım?’ diye sordu. ‘Hayır bekleriz; sen kerem sahibi bir kardeşsin, kerem sahibi bir kardeşin oğlusun’ dediler. Hz. Peygamber de Hz. Yûsuf'un kardeşlerine söylediği sözleri tekrarladı: ‘Bugün size kınama yok; gidin, hepiniz serbestsiniz.’",
+     "Bu genel affın dışında, Müslümanlara ve Hz. Peygamber'e karşı özellikle ağır suçlar işlediği için kan akıtılması emredilen birkaç kişi vardı. Bunların birçoğu, sonradan tövbe ederek bağışlandı. Hz. Hamza'nın ciğerini çiğnemekle bilinen Hind de aman diledi ve Müslüman oldu. Ebû Cehil'in oğlu İkrime, Yemen'e kaçmıştı; eşi Ümmü Hakîm, Hz. Peygamber'den aman alıp kocasını denizin kıyısında buldu ve geri getirdi. Hz. Peygamber onu ‘Hoş geldin ey muhacir süvari’ diyerek karşıladı.",
+     "Ümeyye'nin oğlu Safvân da Cidde'ye kaçmak istedi. Amcasının oğlu Umeyr b. Vehb, Hz. Peygamber'den onun için aman aldı ve emân işareti olarak Hz. Peygamber'in sarığını götürdü. Safvân henüz Müslüman olmamıştı; dört ay süre istedi ve verildi. Daha sonra Huneyn'e Müslümanlarla birlikte katıldı ve sonra İslâm'ı kabul etti. Böylece Mekke'nin en inatçı muhaliflerinin bile büyük bölümü, Hz. Peygamber'in merhameti sayesinde saflara katıldı."
+    ],
+    "ders": "Affetmek, sadece güçlüyken anlam kazanır; Hz. Peygamber'in merhameti, düşmanları dostlara çevirmiştir."
+   },
+   {
+    "baslik": "Mekke'de Biatlar ve Fetih Sonrası Düzen",
+    "tarih": "Ramazan-Şevval 8 / Ocak 630",
+    "metin": [
+     "Mekkeliler topluca Hz. Peygamber'e biat etmek üzere Safâ tepesine gelmeye başladı. Hz. Peygamber, Safâ'da oturdu, Hz. Ömer de altında durarak insanlardan biat aldı. Erkekler, dinleyip itaat etme, şirkten uzak durma ve Allah'ın hükümlerine uyma konusunda söz verdi. Hz. Peygamber, fetihten sonra artık Mekke'den Medine'ye hicretin devam etmeyeceğini, ancak cihad ve niyetin süreceğini söyledi.",
+     "Kadınlar da Mümtehine sûresinin 12. âyetinde belirtilen şartlar üzere biat etti: Allah'a hiçbir şeyi ortak koşmamak, hırsızlık ve zina yapmamak, çocuklarını öldürmemek, iftira atmamak ve iyi işlerde karşı gelmemek. Hz. Peygamber kadınlara elini vermemiş, sözlü biat almıştır. Ebû Süfyân'ın karısı Hind, çekinerek yüzünü örtmüş, sorulara cesurca ve nüktedan cevaplar vermiş, sonunda Müslüman olmuştu.",
+     "Hz. Peygamber, yaklaşık iki hafta Mekke'de kaldı; halkı İslâm'ı öğretti, Kâbe çevresindeki putlar tamamen kaldırıldı ve ev ev gezilip kalan putlar kırıldı. Bu arada Hâlid b. Velîd'in gönderildiği Cezîme kabilesi olayında bazı kişiler hatalı biçimde öldürüldü; Hz. Peygamber, ‘Allah'ım, Hâlid'in yaptığından sana sığınırım’ dedi ve Hz. Ali'yi göndererek diyetlerini ödedi. Mekke'ye Attâb b. Esîd vali, Muâz b. Cebel ise İslâm'ı öğretmek üzere bırakıldı."
+    ],
+    "ders": "Fetih sonrası asıl iş, kalpleri kazanmaktır; Hz. Peygamber, hataları bile adalet ve diyet yoluyla telafi etmiştir."
+   },
+   {
+    "baslik": "Huneyn Savaşı",
+    "tarih": "Şevval 8 / Ocak-Şubat 630",
+    "metin": [
+     "Mekke'nin fethiyle tehlikeye giren Hevâzin ve Sakîf kabileleri, Mâlik b. Avf en-Nasrî önderliğinde Müslümanlara saldırmak üzere toplandı. Mâlik, askerlerin cesaretini artırsın diye aileleri, malları ve hayvanları da ordugâha getirtmişti. Tecrübeli yaşlı Düreyd b. es-Simme bu fikre karşı çıktı, ama Mâlik dinlemedi. Hz. Peygamber, bu haberi alınca on bin kişilik fetih ordusu ve Mekke'den katılan iki bin kişiyle, toplam yaklaşık on iki bin kişiyle yola çıktı.",
+     "Müslümanlar, Huneyn vadisine sabahın karanlığında girerken, Hevâzin okçuları vadinin yamaçlarında pusu kurmuştu. Ani bir ok yağmuru ve saldırı ile ordunun ön safları dağıldı. Kimi Müslümanlar, kalabalık oluşlarıyla övünmüştü; Tevbe sûresi bunu hatırlatır: ‘Çokluğunuz sizi böbürlendirmişti, fakat size bir yarar sağlamadı.’ Bu şaşkınlık anında Hz. Peygamber, birkaç sahâbî ile yerinde sabitti.",
+     "Hz. Peygamber, ‘Ben peygamberim, yalan yok; ben Abdülmuttalib'in oğluyum’ diye haykırdı. Hz. Abbas'a seslendirmesi için Ensâr'ı ve Bey'at-i Rıdvân sahiplerini çağırttı. Dağılan askerler ses üzerine toplandı ve karşı saldırı başladı. Hz. Peygamber bir avuç toprağı düşmana savurdu. Kur'ân, Allah'ın bu sırada kalplere sekîne indirdiğini ve gözle görülmeyen ordular gönderdiğini bildirir. Hevâzin bozguna uğradı; çok miktarda ganimet ve esir alındı. Düşmanın bir kısmı Evtâs'a, bir kısmı Tâif'e kaçtı."
+    ],
+    "ders": "Çokluğa güvenmek yenilgiye götürür; zafer ancak Allah'a tevekkül, sabır ve liderin metanetiyle kazanılır."
+   },
+   {
+    "baslik": "Tâif Kuşatması ve Cirâne'de Ganimetlerin Taksimi",
+    "tarih": "Şevval-Zilkade 8 / Şubat-Mart 630",
+    "metin": [
+     "Huneyn'de yenilen Sakîf kabilesinin bir bölümü, Tâif'teki surlu şehre çekilmişti. Tâif, verimli bağları, suları ve ticaret yollarıyla ünlü, sağlam surlarla çevrili bir yerleşimdi. Hz. Peygamber, ordusuyla Tâif'e yürüdü. On yıl önce, Mekke'nin sıkıntılı döneminde Zeyd b. Hârise ile bu şehre gelmiş, halkın saldırısına uğrayıp taşlanarak kanlar içinde dönmüştü. O gün ‘Tâif günü’ diye hatırlanır ve en ağır yaşadıkları günlerden sayılır.",
+     "Müslümanlar, Tâif'in surları önünde kuşatma kurdu; kaleden yağan oklar nedeniyle bazı Müslümanlar şehit oldu. Rivayetlere göre mancınık ve benzeri araçlar kullanıldı, bazı bağlar kesildi. Kuşatma, rivayetlere göre yirmi ila kırk gün arasında sürdü. Surların aşılamadığı anlaşılınca Hz. Peygamber, geri dönmeye karar verdi. Bazı sahâbîler, Sakîf aleyhine beddua etmesini istedi; o ise ‘Allah'ım, Sakîf'e hidayet ver ve onları bize getir’ diye dua etti.",
+     "Hz. Peygamber, ‘Mallarınız mı, yoksa esirleriniz mi daha sevgili?’ diye sordu. Onlar esirleri seçti. Hz. Peygamber, kendi payı ve Abdülmuttalib oğullarının payını verdi; Müslümanlar da gönüllü olarak esirleri serbest bıraktı. Mallar ise, İslâm'a yeni girmiş ve kalpleri ısındırılması gereken (müellefe-i kulûb) Ebû Süfyân, Hakîm b. Hizâm, Safvân ve Mâlik b. Avf gibi kişilere ağırlıklı olarak dağıtıldı; bazılarına yüz deve verildi. Bu durum Ensâr'ın bir kısmında gönül kırıklığı yarattı. Hz. Peygamber onları topladı ve ‘Ey Ensâr! Sizi dalâlette bulmadım mı, Allah beni vesile ederek sizi hidayete erdirmedi mi?’ diyerek hatırlattı. ‘İnsanlar deve ve koyunla dönerken, siz Resûlullah'la dönmeye razı değil misiniz?’ deyince Ensâr hıçkırarak ağladı ve ‘Razıyız’ dedi. Hz. Peygamber, bu görüşmenin ardından Cirâne'den umre yaptı ve Medine'ye döndü."
+    ],
+    "ders": "Liderlik, gönülleri gözetmeyi gerektirir; Peygamber, dünyalık payı yeni Müslümanlara, ebedî payı ise Ensâr'a bırakmıştır."
+   },
+   {
+    "baslik": "Hz. İbrâhim'in Doğumu ve Hz. Zeyneb'in Vefatı",
+    "tarih": "Zilhicce 8 / Mart-Nisan 630",
+    "metin": [
+     "Hz. Peygamber'in en büyük kızı Zeyneb, Ebü'l-Âs b. er-Rebî' ile evliydi. Ebü'l-Âs, Bedir'de esir düşünce Zeyneb, annesi Hz. Hatice'den hatıra kalan gerdanlığını fidye olarak göndermişti. Hz. Peygamber de bunu görünce duygulanmış, sahâbîlerin rızasıyla fidyesiz bırakılmasını sağlamıştı. Bu evlilikte Zeyneb'in Ali ve Umâme adlı çocukları oldu. Ebü'l-Âs sonradan Müslüman oldu ve eşi ile yeniden bir araya geldi. Hz. Zeyneb, Mekke'den hicret yolunda yaşadığı bir düşme ve sonrasında uzun süre çektiği rahatsızlıklar sebebiyle sağlığını kaybetmiş, 8 senesinde vefat etmiştir.",
+     "Hz. Peygamber, kızının cenazesi için Ümmü Eymen, Sevde, Ümmü Atiyye ve başkalarını görevlendirdi. Yıkama hakkında talimatlarını verdi: ‘Sağ taraftan başlayın, abdest yerlerinden yıkayın; kâfur veya bir miktar kâfur kullanın.’ Kefen olarak kendi izârını verdi. Cenaze namazını kıldırdı.",
+     "Aynı yıl içinde sevindirici bir gelişme oldu: Mâriye, Medine yakınlarında bir evde Hz. Peygamber'in oğlu İbrâhim'i dünyaya getirdi. Müjdeyi Ebû Râfi' verdi ve Hz. Peygamber, ona bir köle azat etti. Çocuğa dedesi İbrâhim'in adı verildi; yedinci gün akîka kurbanı kesildi, saçı kesilip ağırlığınca gümüş sadaka verildi. Hz. Peygamber, onu sık sık ziyaret edip kucağına alırdı. İbrâhim yaklaşık bir buçuk yaşında vefat edecekti."
+    ],
+    "ders": "Evlat acısı ve evlat sevinci, peygamberlerin bile hayatından çıkmaz; Hz. Peygamber her ikisinde de şefkat ve teslimiyetin örneğidir."
+   },
+   {
+    "baslik": "Tebük Seferi Hazırlığı ve Hz. Osman'ın İnfakı",
+    "tarih": "Receb 9 / Ekim 630",
+    "metin": [
+     "Mekke'nin fethinden sonra Müslümanların kuzeyde, Şam sınırında karşı karşıya geldiği Bizans'ın Mûte'deki yenilgisinin intikamını almak için büyük bir ordu topladığı haberi geldi. Hz. Peygamber, bu kez ilk defa hedefi açıkça söyledi, çünkü yol uzun, sıcak şiddetliydi ve düşman güçlüydü. Medine'de kıtlık vardı, hurma hasat zamanıydı ve gölge insanlara cazip geliyordu. Bu şartlara rağmen seferin ‘usret ordusu’ yani sıkıntı ordusu diye anılması bundandır.",
+     "Hz. Peygamber, mallarıyla ve canlarıyla Allah yolunda harcamaya çağırdı. Hz. Ebû Bekir malının tamamını getirdi; Hz. Ömer malının yarısını verdi, Abdurrahmân b. Avf iki yüz ukıyye gümüş verdi. Hz. Osman, rivayetlere göre üç yüz deve ve çok miktarda para getirdi; bazı rivayetler bin dinar verdiğini bildirir. Hz. Peygamber, bu infak karşısında ‘Bundan sonra Osman ne yaparsa yapsın ona zarar vermez’ buyurdu. Kadınlar da takılarını getirdi.",
+     "Binek bulamayıp gözyaşları içinde geri dönen yoksul sahâbîler, ‘Bekkâîn’ yani ağlayanlar diye anıldı; onların üzüntüsü Tevbe sûresinde yer alır. Münafıklar ise çeşitli bahanelerle katılmadı. Hz. Peygamber, Medine'de vekil bıraktı, Hz. Ali'yi de ailesinin başına koydu; Hz. Ali'nin üzülmesi üzerine ‘Sen bana Mûsâ'ya Hârûn gibi değil misin?’ buyurdu. Yaklaşık otuz bin kişilik ordu yola çıktı."
+    ],
+    "ders": "Davası için malını esirgemeyenler, tarihe not düşer; samimi infak, imanın sınavıdır."
+   },
+   {
+    "baslik": "Tebük'e Yürüyüş ve Mescid-i Dırâr",
+    "tarih": "Receb-Ramazan 9 / Ekim-Aralık 630",
+    "metin": [
+     "Ordu, kavurucu çölde, su ve bineğin yetersizliği içinde kuzeye yürüdü. Semûd kavminin yurdu olan Hıcr'dan geçerken Hz. Peygamber, o kavmin uğradığı azabı hatırlatıp ağlayarak geçilmesini söyledi ve kuyulardaki suyun kullanılmamasını istedi. Geri kalan Ebû Zerr el-Gıfârî, devesi yürüyemeyince yükünü sırtlanıp tek başına geldi. Tebük'e varıldığında Bizans'ın sınırdan çekildiği, ordusunu toplayıp saldırmaktan vazgeçtiği anlaşıldı.",
+     "Hz. Peygamber, Tebük'te yirmi gün kadar kaldı. Eyle hâkimi Yuhannâ b. Ru'be ile anlaşıp cizye karşılığında güvenlik sağladı; Cerbâ ve Ezruh halkları da benzer anlaşmalar yaptı. Hâlid b. Velîd, Dûmetü'l-Cendel hâkimi Ukeydir'e gönderildi ve onu yakalayıp getirdi. Böylece Şam sınırı Müslümanlar için güvence altına alındı.",
+     "Medine'ye dönüş yolunda, Zî Evân denilen yerde Hz. Peygamber'e Mescid-i Dırâr'ın durumu bildirildi. Bu mescit, Kuba mescidine karşı bir ayrılık yeri olmak, Ebû Âmir er-Râhib için bir üs oluşturmak üzere münafıklar tarafından yapılmıştı. Tevbe sûresindeki âyetler bu yapıyı kınadı; Hz. Peygamber de Mâlik b. Duhşum ve Ma'n b. Adî'yi göndererek yıktırdı. Kimi rivayetler onun yıkılıp yakıldığını bildirir. Medine'de ise bu seferden dönüşte halkın coşkulu bir şekilde karşıladığı rivayet edilir."
+    ],
+    "ders": "İbadet adı altında fitne çıkarmak bile mümkündür; mescit, birlik ve ihlâs üzerine kurulmalıdır."
+   },
+   {
+    "baslik": "Geri Kalan Üç Sahâbî ve Tövbeleri",
+    "tarih": "Ramazan 9 / Aralık 630",
+    "metin": [
+     "Tebük'ten dönen Hz. Peygamber, seferden geri kalanlardan hesap sordu. Seksen küsur münafık, mazeretler uydurup yemin etti; Hz. Peygamber de onların zâhirini kabul edip içlerini Allah'a bıraktı. Ancak Ka'b b. Mâlik, Mürâre b. er-Rebî' ve Hilâl b. Ümeyye, samimi sahâbîler olup mazeret uydurmayarak gerçeği söylediler. Ka'b, kendi anlatımında, hiçbir engeli olmadığını, sadece ağırdan aldığı için kaldığını açıkça itiraf ettiğini nakleder.",
+     "Hz. Peygamber, Müslümanlara bu üç kişiyle konuşmamasını emretti. Elli gün boyunca selâm almadılar; yer kendilerine dar geldi. Ka'b, Gassân kralının kendisini sarayına davet eden mektubunu da imtihan sayıp yaktı. Elli günün sonunda üçüncü bölümde, Ka'b evinin damında sabah namazından sonra otururken, bir ses ‘Ey Ka'b, müjde!’ diye bağırdı. Allah, Tevbe sûresinde üç kişinin tövbesinin kabul edildiğini bildirmişti.",
+     "Ka'b, Hz. Peygamber'in huzuruna gittiğinde mübarek yüzü ay gibi parlıyordu. Ka'b, malının bir kısmını sadaka olarak vermek istedi; Hz. Peygamber, bir kısmını elinde tutmasını tavsiye etti. Ka'b, ‘Beni kurtaran doğruluğumdur; ömrüm boyunca ancak doğruyu söyleyeceğim’ dedi. Bu olay, Tebük'ün en öğretici sonucu oldu ve Tevbe sûresindeki ‘Ey iman edenler, Allah'tan korkun ve doğrularla beraber olun’ âyetinin tefsiri sayıldı."
+    ],
+    "ders": "Doğruluk, kısa vadede ağır görünse de sonunda kurtuluş getirir; samimi tövbe, en zor imtihanı bile aşar."
+   },
+   {
+    "baslik": "Heyetler Yılı",
+    "tarih": "9. yıl (Tebük dönüşü sonrası), 630-631",
+    "metin": [
+     "Mekke'nin fethi ve Huneyn'in ardından Arabistan'daki güç dengesi kesin biçimde değişmişti. Kureyş'in teslim olması, Arap kabilelerinin gözünde İslâm'ı yenilmez bir gerçek hâline getirdi. Tebük seferinden dönüldükten sonra yarımadanın dört bir yanından kabile heyetleri Medine'ye akın etmeye başladı. Kaynaklar bu yılı, “Senetü'l-vüfûd”, yani Heyetler Yılı diye anar. Bu isim, o yıl Medine'nin adeta bir diplomasi ve davet merkezine dönüştüğünü gösterir.",
+     "Gelenler yalnızca siyasî bir ittifak peşinde değildi; birçoğu Kur'an'ı dinlemek, namazı ve zekâtı öğrenmek, kabilesine bir muallim götürmek istiyordu. Peygamberimiz heyetleri Mescid-i Nebevî'nin çevresinde karşılar, kimini kendi evinde ağırlar, kimine hediyeler verirdi. Rivayete göre Bilâl-i Habeşî ve diğer sahâbîler misafirlerin ihtiyaçlarıyla ilgilenir, Peygamberimiz de her kabileyi kendi örfüne ve gelenek sahibi önderlerine saygı göstererek karşılardı.",
+     "Bu yıl, Medine devletinin idarî yapısının da şekillendiği bir dönemdir. Müslüman olan kabilelere yazılı ahidler verildi, zekât ve vergilerin nasıl toplanacağı belirlendi, öğretmenler ve valiler gönderildi. Böylece İslâm, bir şehir cemaatinden yarımadanın tamamına yayılan bir düzen hâline gelmeye başladı. Sonraki sayfalarda bu heyetlerin en bilinenlerini, kendi hikâyeleriyle göreceğiz."
+    ],
+    "ders": "Kalpler zorla değil, güzel ahlâk ve adaletle fethedilir; Heyetler Yılı bunun açık bir örneğidir."
+   },
+   {
+    "baslik": "Sakîf Heyeti ve Tâif'in Teslimi",
+    "tarih": "Ramazan, 9. yıl (630)",
+    "metin": [
+     "Tâif, Huneyn dönüşündeki kuşatmanın ardından uzun süre direnmişti. Sakîf kabilesinin ileri gelenlerinden Urve b. Mes'ûd, Peygamberimizden izin alarak halkını İslâm'a çağırmak üzere Tâif'e döndü; fakat kavmi onu bir yerde okla vurarak öldürdü. Rivayete göre Urve şehit düşerken bile kendisini öldürenleri bağışladığını söylemiştir. Ne var ki Sakîf, çevresindeki kabilelerin müslüman olduğunu görünce yalnız kalmanın mümkün olmadığını anladı ve Medine'ye heyet göndermeye karar verdi.",
+     "Heyet, Tebük dönüşü Ramazan ayında Medine'ye geldi. Peygamberimiz onlara Mescid'in yakınında bir çadır kurdurdu; Müslümanların namazını, Kur'an okuyuşunu ve Ramazan orucunu yakından gözlemelerini sağladı. Heyet, putları Lât'ın hemen yıkılmamasını, kısa bir süre bırakılmasını, hatta namaz ve bazı yükümlülüklerden muaf tutulmayı istedi. Peygamberimiz bu isteklerin hiçbirini kabul etmedi; “Namazsız bir dinde hayır yoktur” buyurduğu rivayet edilir. Sonunda Lât'ın yıkılması kabul edildi ve bu görev Mugîre b. Şu'be ile Ebû Süfyân'a verildi.",
+     "Heyetin içindeki en genç üye olan Osman b. Ebi'l-Âs, dine olan ilgisi ve Kur'an'ı öğrenme isteği sebebiyle Tâif'e vali tayin edildi. Rivayetlere göre Peygamberimiz ona, namazı cemaatin en zayıfını gözeterek kıldırmasını tavsiye etti. Böylece Arabistan'ın en inatçı şehirlerinden biri, silahla değil diyalog ve sabırla İslâm'a girmiş oldu."
+    ],
+    "ders": "Peygamberimiz ilkelerde taviz vermez, ama muhatabına sabır ve saygı gösterirdi; esneklik, ilkelerden vazgeçmek demek değildir."
+   },
+   {
+    "baslik": "Temîm Heyeti ve Hucurât Âyetleri",
+    "tarih": "9. yıl (630-631)",
+    "metin": [
+     "Temîm, Arabistan'ın kalabalık ve güçlü kabilelerinden biriydi. Heyetin başında Akra' b. Hâbis, Zibrikân b. Bedr ve Utârid b. Hâcib gibi isimler yer alıyordu. Medine'ye girdiklerinde Peygamberimizin Mescid yanındaki odalarına yaklaştılar ve edep kurallarını gözetmeden, dışarıdan yüksek sesle “Ey Muhammed, bize çık!” diye seslendiler. Bu davranış, bedevî âdetlerine göre pek tuhaf sayılmazdı; ancak Kur'an bu hâli terbiye edici bir dille ele aldı.",
+     "Peygamberimiz dışarı çıktıktan sonra, Temîmliler kendi şairleri ve hatipleriyle bir övünme müsabakası yapmak istediler. Rivayete göre Peygamberimiz Sâbit b. Kays'ı hatip, Hassân b. Sâbit'i şair olarak görevlendirdi. Sonunda Temîmliler, karşılarındaki hatibin ve şairin üstünlüğünü kabul ettiler; hatta içlerinden biri “Bu zâtın hatibi bizimkinden, şairi bizimkinden üstün” dedi ve müslüman oldular. Peygamberimiz onlara hediyeler verdi, esirlerini serbest bıraktı.",
+     "Bu olay vesilesiyle Hucurât sûresinin ilk âyetleri indi. Müminlere Allah ve Resûlü'nün önüne geçmemeleri, seslerini Peygamber'in sesinden fazla yükseltmemeleri, odaların dışından seslenmemeleri bildirildi. Âyetler, Peygamberimize saygının bir nezaket gösterisi değil, ümmetin birlik ve ahlâk düzeninin ayrılmaz bir parçası olduğunu gösterir. Bu sûre, sonraki yüzyıllarda İslâm toplum ahlâkının temel metinlerinden biri sayıldı."
+    ],
+    "ders": "Kabalık, bilgisizlikten doğabilir; Kur'an, hatayı kırıcı değil terbiye edici bir dille düzeltir."
+   },
+   {
+    "baslik": "Necrân Hıristiyanları ve Mübâhele",
+    "tarih": "9-10. yıl (631-632)",
+    "metin": [
+     "Yemen sınırındaki Necrân, Hıristiyan nüfusuyla önemli bir merkezdi. Peygamberimiz buraya bir mektup göndererek halkı İslâm'a, aksi hâlde cizye ödemeye çağırdı. Necrânlılar da altmış kişi kadar bir heyetle Medine'ye geldiler. Rivayete göre heyet, Mescid-i Nebevî'de ibadetlerini yapmak istediğinde Peygamberimiz buna engel olmadı. Bu, dinî çoğulculuk bakımından dikkat çekici bir uygulamadır.",
+     "Görüşmelerde en çok tartışılan konu Hz. Îsâ'nın mahiyetiydi. Âl-i İmrân sûresi, Îsâ'nın Âdem gibi topraktan yaratıldığını beyan etti. Heyet, tartışmayı sürdürünce, Âl-i İmrân 61. âyette bildirilen mübâhele teklifi geldi: Her iki taraf da âilesini getirip yalan söyleyenin üzerine Allah'ın lânetini istemek. Rivayete göre Peygamberimiz Hz. Ali, Hz. Fâtıma, Hasan ve Hüseyin'i yanına alarak çıktı. Necrân heyeti mübâhele yapmaktan çekindi ve bunun yerine barış istedi.",
+     "Sonunda bir anlaşma yapıldı. Necrân halkı, dinlerinde serbest bırakıldı; karşılığında yıllık bir vergi ödemeyi kabul ettiler ve can, mal ve ibadet güvenceleri verildi. Peygamberimiz onların istediği üzere, güvenilir bir kişi olarak Ebû Ubeyde b. Cerrâh'ı onlarla birlikte gönderdi. Bu anlaşma, gayrimüslimlerin İslâm devleti içindeki haklarının ilk örneklerinden biri olarak kabul edilir."
+    ],
+    "ders": "Hak olduğuna güvenen, hesaplaşmaktan korkmaz; İslâm, inançları zorla değil, delil ve güvenceyle yaşatır."
+   },
+   {
+    "baslik": "Adî b. Hâtim'in İslâm'a Gelişi",
+    "tarih": "9. yıl (630-631)",
+    "metin": [
+     "Adî b. Hâtim, cömertliğiyle ün yapmış Hâtim et-Tâî'nin oğlu ve Tayy kabilesinin reisiydi. Hıristiyan olan Adî, Peygamberimizin gücünün arttığını duyunca Şam'a kaçmıştı. Bu sırada Hz. Ali komutasında Tayy yurduna gönderilen bir birlik, kabileye ait mallarla birlikte Adî'nin kız kardeşini de esir aldı. Rivayete göre Peygamberimiz bu hanımı hürmetle serbest bıraktı ve yol masrafını da karşıladı.",
+     "Kız kardeşinin başına gelenleri anlatması üzerine Adî, Medine'ye geldi. Mescidde Peygamberimiz onu evine götürdü ve ona bir minder uzattı; kendisi yere oturdu. Adî bu davranıştan, bu zâtın dünyalık bir kral olmadığını anladığını nakleder. Peygamberimiz Adî'ye, İslâm'ın kendi şahsına ve inançlarına dair bazı şüphelerine cevap verdi. Adî'nin yoksulluk ve düşmanlık yüzünden kaçınma korkusuna karşılık Peygamberimiz, Allah'ın bu dini mutlaka güçlendireceğini söyledi.",
+     "Buhârî'de aktarılan meşhur bir rivayete göre Peygamberimiz Adî'ye, yakında Hîre'den yola çıkan bir kadının Allah'tan başkasından korkmadan Kâbe'yi tavaf edeceğini müjdeledi. Adî, ilerleyen yıllarda bu müjdenin gerçekleştiğini bizzat görenlerden olduğunu anlatır. Müslüman olduktan sonra Adî, Tayy kabilesinin irtidat dalgasında bile İslâm'a bağlı kalmasında etkili oldu."
+    ],
+    "ders": "Tevâzu ve güzel muamele, en inatçı kalpleri bile yumuşatır; Peygamberimiz yönetici olduğu hâlde yere oturmayı bilirdi."
+   },
+   {
+    "baslik": "Benî Hanîfe ve Müseylime",
+    "tarih": "9-10. yıl (631-632)",
+    "metin": [
+     "Yemâme bölgesinde yaşayan Benî Hanîfe kabilesi, Medine'ye gönderdiği heyetle müslüman oldu. Heyetin içinde, yaşı ilerlemiş ve nüfuzlu bir kişi olan Müseylime b. Habîb de vardı. Rivayete göre Müseylime heyetle birlikte Peygamberimizin huzuruna çıkmamış, eşyaların başında kalmıştı; yine de Peygamberimiz onun payını da vermiştir. Bu cömert muamele, sonradan Müseylime'nin ihanetini daha da çarpıcı kılacaktı.",
+     "Kabilesine döndükten sonra Müseylime peygamberlik iddiasında bulundu. Rivayetlere göre Peygamberimize, kendisinin de peygamberlikte ortak olduğunu bildiren bir mektup yazdı. Peygamberimizin cevabı kısa ve kesindi: yeryüzünün Allah'a ait olduğunu, onu kullarından dilediğine miras bırakacağını ve nihaî sonucun Allah'tan korkanların olduğunu bildirdi. Buhârî'de, Peygamberimizin rüyada gördüğü iki altın bileziğin, kendisinden sonra çıkacak iki yalancıya yorumlandığı aktarılır; bunlardan biri Müseylime, diğeri Yemen'deki Esved el-Ansî'dir.",
+     "Müseylime'nin fitnesi Peygamberimiz hayattayken tamamen bastırılamadı. Daha sonra Hz. Ebû Bekir döneminde Yemâme'de büyük bir savaşla ortadan kaldırıldı. Bu hadise, yalan peygamberlik iddialarının bile İslâm toplumunu sarsmasını engelleyen şeyin, Kur'an'a ve sahih peygamber öğretisine dayanan iman olduğunu gösterir. Siyer kaynakları ayrıntılarda ayrılsa da Müseylime'nin hikâyesi, Peygamberimizin vefatından önceki son dönemin en önemli iç tehditlerinden biri olarak bilinir."
+    ],
+    "ders": "Nimet içinde ihanet eden, kendi iç kuruntusuna aldanır; hakikat, yalanı sonunda mutlaka yener."
+   },
+   {
+    "baslik": "Valiler ve Zekât Memurları",
+    "tarih": "9-10. yıl (631-632)",
+    "metin": [
+     "Heyetlerin ardından müslüman olan bölgelerin idaresi ve zekâtın toplanması için düzenli bir yapı gerekiyordu. Peygamberimiz, ilim, güvenilirlik ve kabiliyeti dikkate alarak çeşitli bölgelere vali ve memur gönderdi. Rivayete göre Yemen'e Muâz b. Cebel ve Ebû Mûsâ el-Eş'arî, Bahreyn'e Alâ b. el-Hadramî, Umman'a Amr b. el-Âs, Necrân'a ise Hz. Ali ve Hâlid b. el-Velîd gibi sahâbîler gönderildi. Her birinin görevleri farklıydı: kimi öğretmen, kimi kadı, kimi tahsildar olarak çalışıyordu.",
+     "Zekât memurları, kabilelere gönderilirken öğüt ve talimat verilirdi. Peygamberimiz onlara, insanlardan malların en değerlilerini değil, orta hâlli olanı almalarını; mazlumun bedduasından korkmalarını tembih ederdi. Zekât ve sadaka memurlarının adaletle davranması, kabileler arasında güveni artıran bir unsur oldu. Rivayetlere göre bu memurlara önceden bir yazılı talimat veya zekât nisabı hakkında yazı da verilmiştir.",
+     "Bu idare modeli, merkezî bir otoriteyle yerel örfün dengelendiği bir sistemdi. Valiler sadece vergi toplamaz, aynı zamanda Kur'an öğretir, namaz kıldırır ve hüküm verirdi. Peygamberimizin vefatından sonra bu bölgelerde meydana gelen irtidat hareketleri, işte bu idarî ağın ne kadar hayatî olduğunu bir kez daha ortaya koydu. Bu yapı, daha sonra Raşid halifelerin kuracağı geniş devlet teşkilâtının temelini oluşturdu."
+    ],
+    "ders": "Güvenilir ve ehil insanlara görev vermek, adaletli bir düzenin ilk şartıdır."
+   },
+   {
+    "baslik": "Muâz ve Ebû Mûsâ Yemen'de",
+    "tarih": "10. yıl (631-632)",
+    "metin": [
+     "Yemen, İslâm'ın ulaştığı en uzak ve kültürel bakımdan en zengin bölgelerden biriydi. Burada Yahudi ve Hıristiyan topluluklar da yaşıyordu. Peygamberimiz, bu bölgeye genç ve bilgili iki sahâbîyi, Muâz b. Cebel ile Ebû Mûsâ el-Eş'arî'yi gönderdi. Rivayete göre onlara şu öğüdü verdi: “Kolaylaştırın, güçleştirmeyin; müjdeleyin, nefret ettirmeyin; birbirinizle uyum içinde olun.” Buhârî ve Müslim'de aktarılan bu tavsiye, İslâm tebliğinin üslûbunu özetler.",
+     "Muâz'a ayrıca Ehl-i kitap bir topluluğa gideceği hatırlatıldı; onları önce Allah'ın birliğine, sonra namaza, sonra zekâta çağırması bildirildi. Mazlumun bedduasından sakınması da tembih edildi, çünkü onunla Allah arasında perde yoktur. Meşhur “içtihat” rivayetinde, Peygamberimiz Muâz'a nasıl hüküm vereceğini sormuş; o da sırasıyla Kitab'a, Sünnet'e, bulamazsa kendi içtihadına başvuracağını söylemiş, Peygamberimiz de bu cevaptan memnun kalmıştır. Bu rivayetin senedi hadisçilerce tartışılsa da, içtihat anlayışının özeti olarak ilmî geleneğe yerleşmiştir.",
+     "Muâz uzun süre Yemen'de kalarak halkı eğitti; Ebû Mûsâ ise güzel Kur'an okuyuşuyla tanınırdı. Peygamberimizin vefatını haber aldığında Muâz hâlâ Yemen'deydi. Bu iki sahâbînin görevi, İslâm'ın uzak ülkelere sadece askerî güçle değil, ilim ve ahlâkla ulaştığını gösteren canlı bir örnektir."
+    ],
+    "ders": "Dini anlatırken kolaylık ve müjde esas olmalı; nefret ettiren bir üslûp insanları uzaklaştırır."
+   },
+   {
+    "baslik": "Ebû Bekir'in Haccı ve Berâe Âyetleri",
+    "tarih": "Zilhicce, 9. yıl (631)",
+    "metin": [
+     "Hicretin 9. yılında hac farizası eda edilecekti; ancak Peygamberimiz, Mekke'de müşriklerin çıplak tavaf gibi bazı câhiliye âdetlerini sürdürmesi nedeniyle bu yıl kendisi gitmedi. Hz. Ebû Bekir'i hac emîri tayin etti ve üç yüz kişi kadar bir kafileyle yola çıkardı. Kafile Medine'den ayrıldıktan kısa süre sonra Tevbe sûresinin ilk âyetleri, yani Berâe âyetleri nâzil oldu.",
+     "Rivayete göre Peygamberimiz bu âyetleri müşriklere ilân etmek üzere Hz. Ali'yi yola çıkardı. Hz. Ali, Ebû Bekir'e yetişti ve Mina'da kurban bayramı günü bu hükümleri halka okudu. Bildirilen esaslar şunlardı: Bu yıldan sonra hiçbir müşrik hacca gelmeyecek, kimse çıplak olarak Kâbe'yi tavaf etmeyecek, ve Peygamberimizle belirli süreli anlaşması olanlar, anlaşmanın bitimine kadar korunacaktı. Bu duyuru, Arap yarımadasında putperestliğe resmen son veren adımların en önemlilerinden biridir.",
+     "Rivayetler, Ebû Bekir'in bu haccı hâlâ bir başlangıç olarak taşıdığını, ertesi yıl da Peygamberimizin kendi Veda haccını yapacağını gösterir. Ebû Bekir'in hac emîri olarak seçilmesi, ileride Peygamberimizin ardından ümmetin başına geçecek olan kişinin, toplumun gözünde bir hazırlık dönemi yaşamasına da işaret eder. Ancak kaynaklarda bunun açık bir tayin olarak anlaşılması konusunda farklı yorumlar vardır; bu nedenle ihtiyatla anılması gerekir."
+    ],
+    "ders": "Hakikatin ilanı, zamanında ve ölçülü yapılınca toplumu ıslah eder; Berâe, hem açık hem de ahde vefâyı gözeten bir ilandır."
+   },
+   {
+    "baslik": "Hz. Mâriye, İbrâhim'in Vefatı ve Güneş Tutulması",
+    "tarih": "10. yıl başı (632)",
+    "metin": [
+     "Peygamberimizin oğulları arasında Hz. Hatice'den olanlar çocuk yaşta vefat etmişti. Sonradan Mısır Mukavkısı'nın armağan ettiği Mâriye'den bir oğlu daha dünyaya geldi ve ona atası İbrâhim'in adı verildi. Bu çocuk Peygamberimizin hayatına yeni bir sevinç getirdi; sütanneye teslim edilmişti ve Peygamberimiz onu sık sık ziyaret ederdi. Ancak İbrâhim, bir buçuk yaş civarında hastalanıp vefat etti.",
+     "Peygamberimiz, oğlunun başında gözyaşı döktü. Abdurrahman b. Avf'ın şaşkınlığına karşılık, “Bu, merhamettir” buyurdu ve şu meşhur sözü söyledi: “Gözler yaşarır, kalp hüzünlenir; fakat Rabbimizi razı etmeyecek söz söylemeyiz. Ey İbrâhim, senin ayrılığınla biz mahzunuz.” Bu söz, acıyı yaşamanın ve yine de teslimiyeti korumanın nasıl mümkün olduğunu gösterir.",
+     "İbrâhim'in vefat ettiği gün güneş tutuldu. Halk arasında, güneşin Peygamberimizin oğlunun ölümü sebebiyle tutulduğu söylentisi yayıldı. Peygamberimiz bu inanışı hemen düzeltti: Güneş ve ay, Allah'ın âyetlerindendir; hiç kimsenin ölümü veya doğumu için tutulmaz. Onları gördüğünüzde namaz kılın ve dua edin, buyurdu. Böylece hem bir batıl inancı ortadan kaldırdı, hem de tutulmayı ibadet ve tefekkür vesilesi hâline getirdi. Bu hadise, Peygamberimizin hiçbir mucize iddiasını şahsî çıkarına çevirmediğinin açık bir göstergesidir."
+    ],
+    "ders": "Gözyaşı zayıflık değil, merhamettir; peygamber olmak, acıyı hissetmemek değil, isyan etmemektir."
+   },
+   {
+    "baslik": "Hz. Fâtıma'nın Evi ve Torunlar",
+    "tarih": "Medine yılları boyunca, özellikle son dönem",
+    "metin": [
+     "Peygamberimizin kızlarından Hz. Fâtıma, Hz. Ali ile evliydi ve Mescid-i Nebevî'ye yakın mütevazı bir evde yaşıyorlardı. Peygamberimiz onu çok severdi; “Fâtıma benden bir parçadır, onu üzen beni üzmüş olur” buyurduğu Buhârî'de geçer. Kızı yanına geldiğinde ayağa kalkar, onu öper ve yanına oturturdu. Evlerinin sadeliği, ağır ev işlerinin yükü bu yeni ailenin hayatını yansıtır.",
+     "Hz. Fâtıma ile Hz. Ali'nin çocukları Hasan, Hüseyin, Zeyneb ve Ümmü Gülsüm'dü. Peygamberimiz Hasan ve Hüseyin'i çok sever, onları omuzlarında taşır, kucağına alıp öperdi. Rivayetlere göre bir gün mimberde hutbe verirken Hasan'ı göstererek, bu oğlumun seyyid olduğunu ve Allah'ın onun vasıtasıyla müslümanların iki büyük topluluğu arasını düzelteceğini haber verdi. Torunlarla olan yakınlığı, Peygamberimizin şefkatinin canlı örneklerinden biridir.",
+     "Ehl-i beyt kavramı, Ahzâb sûresindeki ayetle ve Peygamberimizin kişisel duaları ve sözleriyle ilgili çeşitli rivayetlerle ilişkilendirilir. Peygamberimiz, ailesine iyi davranılmasını ümmete tavsiye etmiştir. Hz. Fâtıma, babasının vefatından yaklaşık altı ay sonra aramızdan ayrıldı; bu, babasından sonra yalnızca kısa bir süre hayatta kaldığını gösterir. Hz. Hasan ve Hz. Hüseyin ise ümmetin sevgi ve saygısını sonraki yüzyıllarda da korudular."
+    ],
+    "ders": "Aile, büyük davaların da en sıcak sığınağıdır; peygamberlik görevi, evdeki sevgiyi eksiltmez."
+   },
+   {
+    "baslik": "Veda Haccı Yolculuğu",
+    "tarih": "25 Zilkade - 4 Zilhicce, 10. yıl (632)",
+    "metin": [
+     "Hicretin 10. yılında Peygamberimiz, hacca gideceğini ilân etti. Haberi duyan Müslümanlar, Arabistan'ın dört bir yanından Medine'ye ve yol üzerindeki duraklara akın etti. Rivayetlere göre Peygamberimiz, Zilkâde'nin sonlarında Medine'den ayrıldı; Zülhuleyfe'de ihrama girdi ve telbiyeye başladı. Kaynaklarda kafilenin büyüklüğü için on binlerle ifade edilen farklı sayılar verilir; bunlar kesin değil, kalabalığı anlatan yaklaşık ifadelerdir.",
+     "Yol boyunca Peygamberimiz, hacıların sorularını cevaplar, hac menâsikini öğretirdi. Hz. Âişe'nin âdet hâli, Yemen'den dönen Hz. Ali'nin yola katılması gibi olaylar bu yolculuğun ayrıntılarındandır. Mekke'ye vardıklarında Peygamberimiz Kâbe'yi tavaf etti, Hacerülesved'i istilâm etti, Safâ ile Merve arasında sa'y yaptı. Zilhicce'nin sekizinde Mina'ya çıkıldı.",
+     "Bu hac, Peygamberimizin yaşamında tek “hacc-ı ekber” oldu ve bu yüzden “Veda haccı” adıyla bilinir. Çünkü orada ümmete bir vedâ niteliğinde sözler söyledi ve “Belki bu seneden sonra sizinle bir daha buluşamam” buyurdu. Bu yolculuk, yalnızca bir ibadet değil, aynı zamanda İslâm'ın temel ilkelerinin topluca ilân edildiği ve ümmetin birliğinin görüldüğü bir toplantıdır. Müslümanlar, Peygamberimizin yaptığı her hareketi dikkatle izleyip kendilerine örnek aldılar; hac menâsikinin büyük kısmı bu sebeple bu hacdan öğrenildi."
+    ],
+    "ders": "İbadeti öğretmenin en iyi yolu, onu bizzat yaşayıp göstermektir."
+   },
+   {
+    "baslik": "Arafat'ta Veda Hutbesi",
+    "tarih": "9 Zilhicce, 10. yıl (632)",
+    "metin": [
+     "Zilhicce'nin dokuzunda Peygamberimiz, Arafat'ta Urane vadisinde Kusvâ adlı devesinin üzerinde hutbesini irad etti. Sesinin herkese ulaşması için Rebîa b. Ümeyye b. Halef gibi sahâbîler sözlerini tekrarlayarak kalabalığa duyurdu. Rivayetlere göre hutbenin başında şöyle buyurdu: Sizin canlarınız ve mallarınız, bu günün, bu ayın ve bu beldenin dokunulmazlığı gibi, Rabbinize kavuşuncaya dek birbirinize haramdır.",
+     "Hutbenin başlıca maddeleri şunlardır: Câhiliye âdetleri kaldırılmıştır; câhiliye dönemine ait kan davaları ve faizler iptal edilmiştir, işe amcası Abbas'ın faizinden başladı. Kadınlar konusunda Allah'tan korkulmalı, onlara iyi davranılmalıdır. İnsanların hepsi Âdem'dendir; Arabın Arap olmayana, beyazın siyaha üstünlüğü yoktur, üstünlük ancak takvâ iledir. Müslüman müslümanın kardeşidir. Ve, “Size iki şey bırakıyorum; onlara sarıldıkça asla sapmazsınız: Allah'ın Kitabı ve Peygamberinin sünneti” buyurdu.",
+     "Hutbenin sonunda Peygamberimiz, “Ben size tebliğ ettim mi?” diye sordu. Kalabalık “Evet” cevabı verince, parmağını göğe doğru kaldırıp “Allah'ım, şahit ol” dedi. Hazır olanın, olmayana tebliğ etmesini istedi. Bu hutbe, insan hakları, kadın hakları, mal ve can dokunulmazlığı ve eşitlik gibi evrensel ilkelerin İslâm'daki temel kaynağı sayılır. Cümlelerin sırası ve ayrıntıları farklı rivayetlerde birleşik bir hutbe olarak değil, çeşitli kaynaklardan derlenen bütünün parçaları olarak aktarılır."
+    ],
+    "ders": "Üstünlük soy ve renkte değil, takvâdadır; can, mal ve namus dokunulmazdır."
+   },
+   {
+    "baslik": "“Bugün Dininizi Kemâle Erdirdim”",
+    "tarih": "Arafat, 9 Zilhicce, 10. yıl (632)",
+    "metin": [
+     "Peygamberimiz Arafat'ta vakfe yaparken, Mâide sûresinin 3. âyeti nâzil oldu: “Bugün size dininizi kemâle erdirdim, üzerinizdeki nimetimi tamamladım ve size din olarak İslâm'ı seçtim.” Buhârî ve Müslim'in aktardığı bir rivayete göre bir Yahudi, Hz. Ömer'e, bu âyetin kendilerine inseydi o günü bayram edineceklerini söyledi. Hz. Ömer, âyetin nerede ve ne zaman indiğini bildiğini, Arafat'ta ve Cuma günü olduğunu cevap verdi.",
+     "Bu âyetin inişi, İslâm'ın temel hükümlerinin ve ilkelerinin tamamlandığına işaret eder. Rivayetlere göre bazı sahâbîler bu âyette Peygamberimizin görevinin artık sona yaklaştığına dair bir işaret sezdiler; Hz. Ebû Bekir'in bu âyet üzerine ağladığı aktarılır. Çünkü bir şey tamamlandığında, ardından eksilme başlar diye düşünmüşlerdi. Bu yorum kesin olarak tarihî veri değildir; sahâbenin dönemin atmosferini nasıl yaşadığına dair bir kavrayıştır.",
+     "Âyetin ifade ettiği tamamlanma, İslâm'ın sonradan ilâve edilecek bir hükme ihtiyaç duymadığı anlamına gelir. Müslümanlar için bu, hem sevinç hem de sorumluluk demektir: Din artık bütündür ve onu korumak ve yaşamak ümmete düşer. Böylece Arafat'taki o gün, dinin sadece bir hukuk düzeni değil, bir hayat tarzı olarak kemâle erdiği gün olarak hafızalara yazıldı."
+    ],
+    "ders": "Din tamamlanmıştır; bizim görevimiz ona bir şey katmak değil, onu doğru yaşamaktır."
+   },
+   {
+    "baslik": "Gadîr-i Hum Dönüşü",
+    "tarih": "18 Zilhicce, 10. yıl (632)",
+    "metin": [
+     "Hac tamamlandıktan sonra Peygamberimiz, kafilesiyle Medine'ye doğru yola çıktı. Mekke ile Medine arasında, Cuhfe yakınlarında bulunan Gadîr-i Hum denilen yerde konakladı. Rivayetlere göre bu konaklama, 18 Zilhicce'de gerçekleşti. Burada bir hutbe irad edildi. Bu hutbenin bağlamı, kaynaklarda Hz. Ali'nin Yemen'deki görevi sırasında bazı kişilerin ona yönelttiği şikâyetlerle de ilişkilendirilir.",
+     "Hutbede geçen meşhur cümle şudur: “Ben kimin mevlâsıysam, Ali de onun mevlâsıdır.” Bu hadis Tirmizî ve Ahmed b. Hanbel gibi kaynaklarda yer alır. Ayrıca Müslim'de, Peygamberimizin Ehl-i beyti hakkında Allah'ı hatırlattığı ve Kitap ile Ehl-i beyti emanet bıraktığı aktarılır. “Mevlâ” kelimesi Arapçada dost, yardımcı, sevgi ve yakınlık sahibi gibi birçok anlam taşır.",
+     "Sünnî ve Şiî gelenekler, bu hadisin anlamını farklı yorumlamışlardır. Sünnî âlimler genellikle bunu Hz. Ali'ye duyulan sevgi ve dostluğun teşvik edilmesi, bazı şikâyetlerin giderilmesi olarak anlarken; Şiî gelenek bunu Hz. Ali'nin hilâfetine bir nass olarak yorumlar. Bu kitap, tarihî olayın akışını ve rivayetin metnini aktarmakla yetinmekte, mezhebî tartışmaya girmeden onun, sahâbe arasında Hz. Ali'nin yüksek yerini gösterdiğini hatırlatmaktadır."
+    ],
+    "ders": "Sevgi ve dostluk, ümmeti bir arada tutar; yorum farkları bile saygı ve ihtiyatla ele alınmalıdır."
+   },
+   {
+    "baslik": "Üsâme Ordusu",
+    "tarih": "Safer, 11. yıl (632)",
+    "metin": [
+     "Hicretin 11. yılının Safer ayında Peygamberimiz, Mûte'de şehit düşen Zeyd b. Hârise'nin oğlu Üsâme'yi komutan tayin ederek Suriye sınırına doğru bir ordu hazırlanmasını emretti. Bu ordu, babasının ve Mûte şehitlerinin intikamı ve Bizans sınırında İslâm'ın varlığını göstermek amacıyla düzenlenecekti. Üsâme'nin yaşı henüz çok gençti; rivayetlerde on sekiz, yirmi gibi farklı yaşlar anılır.",
+     "Bazı kimseler, bu kadar genç birinin, kıdemli sahâbîlere komutan olmasını eleştirdi. Peygamberimiz bu eleştiriye karşı, daha önce Üsâme'nin babası Zeyd'in komutanlığına yöneltilen itirazları hatırlatarak, ikisinin de bu göreve lâyık olduğunu belirtti. Bu olay Buhârî'de zikredilir. Ordu, Medine yakınlarındaki Cürf mevkiinde toplandı; ancak Peygamberimizin hastalanması üzerine yola çıkma gecikti.",
+     "Peygamberimizin vefatından sonra Hz. Ebû Bekir, bu ordunun gönderilmesinde ısrarlı davrandı ve Hz. Peygamber'in verdiği emrin yerine getirilmesini istedi. Bazı sahâbîler, irtidat tehlikesi yüzünden ordunun beklemesini önerdiler; Hz. Ebû Bekir ise Peygamberimizin bağladığı bayrağı çözmeyeceğini söyledi. Ordu daha sonra yola çıktı ve görevini tamamlayarak döndü. Bu olay, Peygamberimizin gençlere güven duyduğunu ve Hz. Ebû Bekir'in azim ve sadakatini gösterir."
+    ],
+    "ders": "Liyakat yaşta değil, ehliyettedir; verilen emre sadakat, en zor zamanlarda bile terk edilmez."
+   },
+   {
+    "baslik": "Son Hastalık",
+    "tarih": "Safer sonu - Rebîülevvel başı, 11. yıl (632)",
+    "metin": [
+     "Safer ayının sonlarında Peygamberimiz bir gece Bakî' kabristanına giderek orada yatanlar için dua etti. Dönüşünde Hz. Âişe'nin “Ah başım!” demesine karşılık, “Hayır, asıl benim başım ağrıyor” buyurduğu rivayet edilir. Böylece son hastalığı başladı. Ateş giderek yükseldi; hastalığı yaklaşık iki hafta sürdü.",
+     "Önceleri hanımlarının odalarında dönüşümlü kalıyordu; hastalığı ağırlaşınca diğer eşlerinden izin alarak Hz. Âişe'nin odasına yerleşti. Hz. Ali ve Hz. Abbas'ın koluna girerek odaya gitti. Ateşinin şiddetini azaltmak için üzerine çeşitli kuyulardan yedi kırba su dökülmesini istedi; biraz toparlanınca mescide çıkıp cemaate hitap etti. Bir gün kâğıt ve kalem istemesi, Ashâb arasında hâlâ tartışılan bir olay olarak kaynaklarda yer alır.",
+     "Hz. Fâtıma'nın babasını ziyaret ettiği ve Peygamberimizin ona fısıldadığı rivayet edilir: İlk söylediğinde Fâtıma ağladı, ikincisinde gülümsedi. Sonradan Hz. Âişe'ye, ilkinde babasının ölümünü haber verdiğini, ikincisinde ise ailesinden kendisine ilk kavuşacak olanın Fâtıma olduğunu söylediğini anlattı. Bu rivayet Buhârî ve Müslim'de geçer. Hastalık boyunca Peygamberimiz ibadeti ve ümmetinin geleceğini düşünmeyi bırakmadı."
+    ],
+    "ders": "Hastalık anında bile ümmeti düşünmek, liderliğin en saf hâlidir."
+   },
+   {
+    "baslik": "Ebû Bekir'in İmamlığı",
+    "tarih": "Rebîülevvel, 11. yıl (632)",
+    "metin": [
+     "Hastalığı iyice ağırlaşan Peygamberimiz, mescide çıkıp cemaate namaz kıldıramaz hâle geldi. Bir gün namaz vakti gelince, “Ebû Bekir'e söyleyin, insanlara namaz kıldırsın” buyurdu. Hz. Âişe, babasının çok yumuşak kalpli biri olduğunu, yerinde durduğunda ağlamaktan Kur'an'ı duyuramayacağını, bu görevin Hz. Ömer'e verilmesini önerdi. Peygamberimiz emri tekrarladı ve “Siz, Yûsuf'un yanındaki kadınlar gibisiniz” diyerek ısrar etti. Bu rivayet Buhârî ve Müslim'de geçer.",
+     "Böylece Hz. Ebû Bekir, hayatta olan Peygamberimizin hastalığı boyunca günlerce namaz kıldırdı. Bu uygulama, ilerleyen günlerde Ashâb'ın Ebû Bekir'in hilâfet konusundaki konumunu değerlendirirken başvurdukları önemli delillerden biri oldu: “Peygamberimizin dinimiz için seçtiği kişiyi, dünyamız için de seçeriz.” Bu, daha sonraki Sakîfe konuşmalarında zikredilecek bir akıl yürütmedir.",
+     "Rivayetlere göre bir gün Peygamberimiz biraz iyileşip iki kişinin yardımıyla mescide geldi. Ebû Bekir geriye çekilmek isteyince onu işaretle yerinde bıraktı ve yanına oturdu. Ebû Bekir Peygamberimize uyarak, cemaat de Ebû Bekir'e uyarak namaz kıldı. Pazartesi sabahı ise, Enes b. Mâlik'in anlattığına göre, Peygamberimiz odasının perdesini kaldırıp mescidde saf tutan cemaate gülümseyerek baktı; cemaat sevinçten namazlarını bozacak gibi oldu. Peygamberimiz ise işaretle namazlarına devam etmelerini bildirdi ve perdeyi indirdi."
+    ],
+    "ders": "Liderliğin işareti, ona duyulan güven ve sorumluluğu taşıyabilme yeteneğidir."
+   },
+   {
+    "baslik": "Son Vasiyetler",
+    "tarih": "Rebîülevvel'in ilk günleri, 11. yıl (632)",
+    "metin": [
+     "Peygamberimizin hastalığının son günlerinde söyledikleri, ümmete bıraktığı en önemli vasiyetler olarak aktarılır. Kaynaklarda en çok vurgulanan söz şudur: “Namaz, namaz! Ve ellerinizin altında bulunanlar!” Bu, hem ibadet hem de köle ve hizmetçilere adil davranma emridir. Ayrıca Yahudi ve Hıristiyanların, peygamberlerinin kabirlerini mescit edindiği için lânetlendiğini söylemiş; böylece ümmetini aşırılıktan sakındırmıştır.",
+     "Ensâr'a dair vasiyeti de çok bilinir: “Ensâr benim sırrım ve güvendiğim kişilerdir; sizden iyilerinin iyiliğini kabul edin, hata edenlerini bağışlayın.” Bir de Arap yarımadasında iki dinin bir arada kalmaması hususunda bir vasiyeti rivayet edilir. Üsâme ordusunun gönderilmesini de tekrar etti. Hastalığın ağırlaştığı günlerde, mescide çıkıp bir hutbe vererek, Allah'ın bir kulunu dünya ile ahiret arasında muhayyer bıraktığını, onun ise ahireti seçtiğini söyledi; bu sözün manasını anlayan ilk kişi Ebû Bekir oldu ve ağladı.",
+     "Maddî mirasa gelince, Peygamberimiz vefat ettiğinde dinar ve dirhem bırakmamıştı. Zırhı, bir Yahudi'ye otuz sâ' arpa karşılığı rehin bırakılmıştı. Silahını, binek hayvanını ve bir miktar arazisini sadaka olarak bırakmıştı. Kendisinden sonra ümmetin, Kitab'a ve sünnete uymasını istedi. Bu vasiyetler, Peygamberimizin son nefesine kadar ibadet, adalet ve ümmetin birliğini gözettiğini gösterir."
+    ],
+    "ders": "En büyük miras, mal değil, doğruyu öğretmek ve ümmeti birlikte yaşamaya çağırmaktır."
+   },
+   {
+    "baslik": "Vefat",
+    "tarih": "Pazartesi, 12 Rebîülevvel 11 (8 Haziran 632)",
+    "metin": [
+     "Pazartesi günü sabah namazında Peygamberimizin hâli bir an için düzelmiş gibi göründü; bu durum Ashâb'ı rahatlattı ve bazıları evlerine döndü. Hz. Ebû Bekir de iyi olduğunu düşünerek Sunh'taki ailesinin yanına gitmek için izin aldı. Ancak öğleden önce Peygamberimiz, Hz. Âişe'nin odasında, onun göğsüne yaslanmış hâlde ağırlaştı. Hz. Âişe, kardeşi Abdurrahman'ın getirdiği misvakı dişleriyle yumuşatıp Peygamberimize verdi; o da dişlerini temizledi.",
+     "Önünde bir kap su vardı; elini suya daldırıp yüzüne sürerken “Lâ ilâhe illallah, ölümün de sarhoşlukları vardır” dediği rivayet edilir. Son anlarında parmağını kaldırıp “Allâhümme'r-refîka'l-a'lâ”, yani “Allah'ım, yüce dostlarla beraber olmak istiyorum” dedi. Bu, Buhârî ve Müslim'de geçen en meşhur son sözlerdendir. Sonra eli düştü; ruhunu teslim etti.",
+     "Peygamberimiz altmış üç yaşında vefat etti. Tarih olarak Rebîülevvel'in on ikisi, Pazartesi günü kabul edilir; Miladî karşılığı 8 Haziran 632 olarak hesaplanır. Hz. Fâtıma'nın babasının hastalığında “Babamın acısı!” dediğinde, Peygamberimizin “Babanın bugünden sonra acısı yoktur” buyurduğu aktarılır. Vefatı haberi Medine'ye yayıldığında şehir bir anda sarsıldı; bu, Müslümanlar için tarihin en ağır günüydü."
+    ],
+    "ders": "Ölüm, her insan için kaçınılmazdır; mühim olan, geriye bıraktığımız iyilik ve hayırdır."
+   },
+   {
+    "baslik": "Hz. Ömer'in Şaşkınlığı ve Hz. Ebû Bekir'in Konuşması",
+    "tarih": "12 Rebîülevvel 11 (632)",
+    "metin": [
+     "Peygamberimizin vefat haberi yayıldığında Medine'de bir hayret ve inkâr dalgası yükseldi. Hz. Ömer, mescide çıkarak kılıcı elinde, “Kim Peygamber öldü derse, boynunu vururum! O ölmedi, Mûsâ'nın Rabbine gittiği gibi gitti ve geri dönecek” diye bağırdı. Bu, sevginin ve acının yarattığı bir şaşkınlıktı. Bu hâl, kaynaklarda Hz. Ömer'in sonradan “Ayaklarım beni taşımadı, yere yığıldım” diyerek anlattığı bir sarsıntıyla tarif edilir.",
+     "Sunh'tan hızla gelen Hz. Ebû Bekir, doğruca Hz. Âişe'nin odasına girdi, Peygamberimizin yüzündeki örtüyü kaldırıp alnından öptü ve “Anam babam sana feda olsun, Allah sana iki ölümü tattırmayacak” dedi. Sonra mescide çıktı, Hz. Ömer'i oturmaya çağırdı; o dinlemeyince, halk Ebû Bekir'e yöneldi. Ebû Bekir şöyle konuştu: “Kim Muhammed'e tapıyorsa bilsin ki Muhammed öldü; kim Allah'a tapıyorsa bilsin ki Allah diridir, ölmez.”",
+     "Sonra Âl-i İmrân sûresinin 144. âyetini okudu: “Muhammed ancak bir peygamberdir; ondan önce de peygamberler gelip geçmiştir. Şimdi o ölür veya öldürülürse, topuklarınız üzerinde geri mi döneceksiniz?” Ashâb, bu âyeti daha önce hiç duymamış gibi, sanki yeni inmiş gibi okuduğunu söylemiştir. Hz. Ömer ise yere yığıldı. Ebû Bekir'in bu sağlam ve sakin konuşması, ümmetin dağılmasını önleyen ilk adım oldu."
+    ],
+    "ders": "İman, şahsa değil, Allah'a bağlanmaktır; en ağır sarsıntıda bile akıl ve imanı korumak büyük bir erdemdir."
+   },
+   {
+    "baslik": "Cenaze ve Defin",
+    "tarih": "Rebîülevvel, 11. yıl (632)",
+    "metin": [
+     "Peygamberimizin cenazesinin hazırlanması, Sakîfe'deki hilâfet görüşmelerinin gölgesinde gecikti. Yıkama işini Hz. Ali, Hz. Abbas, Fadl b. Abbas, Kusem b. Abbas, Üsâme b. Zeyd ve Şükrân gibi yakınları üstlendi. Rivayetlere göre cenaze ilk önce, kimseyi çıplak görmemek düşüncesiyle gömleğiyle yıkandı. Hz. Ali yıkama işini yaptı, diğerleri su döktü ve yardımcı oldu.",
+     "Kefen için Yemen yapımı, üç beyaz pamuklu bez kullanıldı; içinde gömlek ve sarık yoktu. Cenaze namazı, bilinen rivayetlere göre imamsız ve gruplar hâlinde, önce erkekler, sonra kadınlar, sonra çocuklar olmak üzere kılındı. Böylece herkes Peygamberimize ayrı ayrı dua etme imkânı buldu.",
+     "Defin yeri konusunda, Hz. Ebû Bekir'in, “Peygamber hangi yerde vefat ederse orada gömülür” diye bir hadis rivayet ettiği aktarılır. Bu sebeple Hz. Âişe'nin odasında, vefat ettiği yerde bir kabir kazıldı. Ebû Talha lahit açan kişiydi. Defin işlemi, rivayetlere göre Salı gününü Çarşamba'ya bağlayan gece sona erdi; ancak bu konudaki ayrıntılar farklı kaynaklarda değişiklik gösterir. Bugün Mescid-i Nebevî'nin içinde bulunan Ravza-i Mutahhara, bu odanın yerindedir."
+    ],
+    "ders": "Peygamberimiz sade bir kefenle, sade bir mezara girdi; büyüklük görkemde değil, hakikatte aranır."
+   },
+   {
+    "baslik": "Sakîfe ve Hilâfet",
+    "tarih": "12 Rebîülevvel 11 (632) ve sonrası",
+    "metin": [
+     "Peygamberimiz henüz defnedilmemişti ki Ensâr, Sakîfe-i Benî Sâide denilen gölgelikte toplandı. Hazrec reisi Sa'd b. Ubâde'nin başkanlığında yapılan bu toplantıda, kendi içlerinden bir halife seçme fikri gündeme geldi. Haberi alan Hz. Ebû Bekir, Hz. Ömer ve Ebû Ubeyde b. Cerrâh hızla oraya gittiler. Ensârdan Hubâb b. Münzir, “Bizden bir emîr, sizden bir emîr olsun” teklifini ortaya attı.",
+     "Hz. Ebû Bekir ise Muhâcirlerin İslâm'daki öncelik ve Kureyş'in Arap kabileleri arasındaki yerini hatırlattı; Ensâr'ın fazilet ve hizmetlerini de takdir etti. Kendisi Hz. Ömer veya Ebû Ubeyde'yi önerdi. Hz. Ömer ise Ebû Bekir'in elini tutarak ona biat etti, Ensâr'dan Beşîr b. Sa'd ve diğerleri de onu izledi. Ertesi gün mescidde umumi biat yapıldı. Hz. Ebû Bekir'in hutbesinde şu sözlerin yer aldığı rivayet edilir: “Ben sizin en hayırlınız olmadığım hâlde başınıza getirildim. Doğru yaparsam bana yardım edin, yanlış yaparsam beni düzeltin.”",
+     "Bazı rivayetlere göre Hz. Ali ve Zübeyr bir süre biat etmeyi geciktirdiler; kaynaklarda bunun süresi ve sebepleri hakkında farklı bilgiler bulunur. Sa'd b. Ubâde ise biat etmedi. Sonuçta ümmet, hilâfet etrafında birleşti ve irtidat tehlikesine karşı güçlü bir önderlik elde etti. Böylece Peygamberimizden sonra ümmetin yönetimi, istişare ve rıza ilkesiyle şekillenen bir düzen olarak başlamış oldu."
+    ],
+    "ders": "Ayrılığın eşiğinde bile istişare ve fedakârlık, ümmeti bir arada tutan en güçlü ipucudur."
+   },
+   {
+    "baslik": "Peygamberimizin Şemâili ve Ahlâkı",
+    "tarih": "Medine ve Mekke yıllarının tamamı",
+    "metin": [
+     "Tirmizî'nin Şemâil-i Muhammediyye'sinde ve diğer kaynaklarda Peygamberimizin görünüşü şöyle tarif edilir: Ne çok uzun ne kısa, orta boylu idi. Teni beyaz ve kırmızıya çalan bir renkteydi; saçları ne tamamen düz ne de bütünüyle kıvırcıktı, kulak memelerine kadar uzanırdı. Omuzları genişti, sakalı gürdü. Enes b. Mâlik, yüzünü anlatırken “parlak” diye vasıflandırır; Câbir b. Semüre ise onu ay gibi gördüğünü bildirir. Yürüyüşü, yokuştan iner gibi dik ve hızlıydı.",
+     "Ahlâkı ise bu görünüşten daha çarpıcıydı. Hz. Âişe, ona ahlâkının nasıl olduğu sorulduğunda, “Onun ahlâkı Kur'an'dı” demiştir. Enes b. Mâlik on yıl boyunca hizmetinde bulunmuş ve Peygamberimizin ona hiç “öf” demediğini, bir yaptığı işin sebebini sormadığını anlatmıştır. Öfkesi kişisel değil, Allah'ın hudutları çiğnendiği zaman ortaya çıkardı; kendisi için asla intikam almazdı.",
+     "Fazla konuşmaz, konuştuğunda sözlerini net ve anlaşılır biçimde söylerdi. Gülüşü çoğunlukla tebessümdü. Yoksulla oturur, köleyi ve hizmetçiyi hor görmezdi. Kur'an, onu Kalem sûresinde “Sen elbette büyük bir ahlâk üzeresin” diye över. Bu tasvirler, Peygamberimizi uzak bir kahraman değil, yakın bir örnek olarak gösterir."
+    ],
+    "ders": "Güzel görünüşten daha değerli olan, güzel ahlâktır; Peygamberimizin en büyük mucizesi örnek hayatıdır."
+   },
+   {
+    "baslik": "İbadet, Şefkat, Aile ve Miras: Kitabın Kapanışı",
+    "tarih": "Peygamberimizin tüm hayatı",
+    "metin": [
+     "Peygamberimiz geceleri ayakları şişinceye kadar namaz kılardı. Hz. Âişe sebebini sorunca, “Şükreden bir kul olmayayım mı?” diye cevap verdi (Buhârî, Müslim). Namazı “gözümün nuru” olarak niteledi. Çocuklara selam verir, torunlarını öper, Ümâme'yi namazda omzunda taşırdı. Çocuklarını hiç öpmediğini söyleyen Akra' b. Hâbis'e, “Merhamet etmeyene merhamet olunmaz” buyurdu. Hayvanlara şefkati de bilinir: Susuz bir köpeği sulayan kadının bağışlandığı, bir kediyi aç bırakan kadının cezalandırıldığı rivayet edilir.",
+     "Evinde ailesine yardım eder, elbisesini yamar, ayakkabısını tamir ederdi. “Sizin en hayırlınız, ailesine en hayırlı olanınızdır” buyurdu (Tirmizî). Ashâb ile ilişkisi, dostluk, istişare ve karşılıklı saygıya dayanıyordu; “Ashâbıma sövmeyin” uyarısı da bu bağın bir ifadesidir. Dinar ve dirhem bırakmadı; mirası, Kitap ve sünnetti.",
+     "Böylece Medine yılları, bir şehir devletinin kuruluşundan bir ümmetin doğuşuna uzandı. Mekke'de başlayan davet, Medine'de bir toplum düzeni hâline geldi; Veda haccında tamamlandı ve Rebîülevvel'in o Pazartesi gününde son buldu. Fakat Peygamberimizin getirdiği mesaj ve örnek hayat, vefatıyla bitmedi. Ümmet, onun bıraktığı emâneti, yani Kur'an ve sünneti, nesilden nesile taşımaya devam etti. Bu kitap burada biter; ama o hayatın bize sunduğu örnek, her okuyucu için yeniden başlayan bir yolculuktur. Salât ve selâm, ona ve âline ashâbına olsun."
+    ],
+    "ders": "Siyer, bir geçmiş hikâyesi değil, her gün yeniden yaşanacak bir örnektir; onu okumak, ona benzemeye çalışmaktır."
+   }
+  ]
+ }
 ]
 
 
