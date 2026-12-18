@@ -611,7 +611,7 @@ function tavaf() { savt("tavaf"); }
 function say() { savt("say"); }
 /* ---------- Tesbihat / Kıssalar / Anlıyorum ---------- */
 function tesbihat() {
-  bas.textContent = "Namaz Tesbihatı"; P.tc = P.tc || {};
+  bas.textContent = "Namaz Tesbihatı"; if (P.tcg !== bugunStr()) { P.tc = {}; P.tcg = bugunStr(); kaydet(); } P.tc = P.tc || {};
   var T = V.tesbihat, n = 0;
   T.forEach(function (a, i) { if ((P.tc[i] || 0) >= a.adet) { n++; aKaydet("tesbihat", i); } });
   var h = geri() + '<div class="tbu"><div class="tbh" style="--o:' + Math.round(100 * n / T.length) + '%"><b>' + n + "</b><small>/ " + T.length + '</small></div><div><div class="tbb">' +
@@ -626,7 +626,7 @@ function tesbihat() {
   });
   el(h);
 }
-function tbSay(i) { P.tc = P.tc || {}; var a = V.tesbihat[i]; P.tc[i] = Math.min((P.tc[i] || 0) + 1, a.adet); kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); if (navigator.vibrate) try { navigator.vibrate(P.tc[i] >= a.adet ? 60 : 12); } catch (e) {} }
+function tbSay(i) { if (P.tcg !== bugunStr()) { P.tc = {}; P.tcg = bugunStr(); } P.tc = P.tc || {}; var a = V.tesbihat[i]; P.tc[i] = Math.min((P.tc[i] || 0) + 1, a.adet); kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); if (navigator.vibrate) try { navigator.vibrate(P.tc[i] >= a.adet ? 60 : 12); } catch (e) {} }
 function tbSet(i, v) { P.tc = P.tc || {}; P.tc[i] = v; kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); }
 /* ---------- Etkinlik günlüğü ve profil ---------- */
 var AKT = [["kuran", "📖", "Kur'an sayfası"], ["elifba", "🔤", "Elifba sayfası"], ["siyer", "🕌", "Siyer sayfası"], ["sahabe", "🌟", "Sahâbe sayfası"], ["kissa", "📚", "Kıssa ve hikâyeler"], ["dua", "🤲", "Dua"], ["tesbihat", "🧎", "Tesbihat adımı"]];

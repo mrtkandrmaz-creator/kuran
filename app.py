@@ -208,8 +208,13 @@ def set_prog(key: str, value) -> None:
     kaydet_bulut()
 
 
+def bugun_tr() -> date:
+    """Sunucu UTC'de çalışsa da gün, Türkiye saatine göre değişir."""
+    return datetime.now(ZoneInfo("Europe/Istanbul")).date()
+
+
 def today() -> str:
-    return date.today().isoformat()
+    return bugun_tr().isoformat()
 
 
 # ---------- Etkinlik günlüğü (profil istatistikleri) ----------
@@ -234,7 +239,7 @@ def aktivite_kaydet(tur, kimlik):
     if k in liste:
         return
     liste.append(k)
-    sinir = (date.today() - timedelta(days=45)).isoformat()
+    sinir = (bugun_tr() - timedelta(days=45)).isoformat()
     for g, v in veri.items():  # eski günler yalnızca sayı olarak saklanır, dosya küçük kalır
         if g < sinir:
             for t in list(v):
@@ -272,7 +277,7 @@ def aktivite_seri():
         iso = g.isoformat()
         return any(_say(v) for v in veri.get(iso, {}).values()) or any(zik.get(iso, {}).values())
 
-    g = date.today()
+    g = bugun_tr()
     if not var(g):
         g -= timedelta(days=1)
     n = 0
@@ -6042,6 +6047,10 @@ def render_tesbihat():
     st.title("🧎 Namaz Tesbihatı")
     st.caption("Farz namazlardan sonra yaygın olarak okunan sıra. Okunuşlar yaklaşık yazılmıştır.")
     ss = st.session_state
+    if ss.get("tbc_gun") != today():  # her takvim günü işaretler sıfırlanır
+        for k in [k for k in ss if str(k).startswith("tbc_")]:
+            del ss[k]
+        ss["tbc_gun"] = today()
     adimlar = d.TESBIHAT
     yapildi = [ss.get(f"tbc_{i}", 0) >= a["adet"] for i, a in enumerate(adimlar)]
     n = sum(yapildi)
@@ -6230,7 +6239,7 @@ def profil_bilgi():
 
 def _pf_seri(donem):
     """Seçili dönemin sütun grafiği için (etiket, etkinlik) listesi ve dönem sınırları."""
-    bugun = date.today()
+    bugun = bugun_tr()
     gun_ad = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
     ay_ad = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"]
     if donem == "Günlük":
@@ -6287,7 +6296,7 @@ def render_profil():
         f'<div class="pf-c{" son" if i == len(degerler) - 1 else ""}"><em>{v}</em><i style="height:{max(4, round(100 * v / mx))}%"></i><span>{et}</span></div>'
         for i, (et, v) in enumerate(degerler))
     st.markdown(f'<div class="pf-bas">Etkinlik grafiği</div><div class="pf-gr">{cubuk}</div>', unsafe_allow_html=True)
-    tum = aktivite_toplam(date(2000, 1, 1), date.today())
+    tum = aktivite_toplam(date(2000, 1, 1), bugun_tr())
     st.caption(f"Tüm zamanlar: {aktivite_etkinlik(tum)} etkinlik, {tum['zikir']} zikir. Etkinlik, o gün açılan benzersiz sayfa, kıssa, dua, sûre ve tesbihat adımı sayısıdır (aynı öğe bir günde bir kez sayılır).")
     with st.expander("Tür tür tüm zamanlar"):
         for t, ic, ad_ in AK_TURLER:
@@ -6658,7 +6667,7 @@ def _ozet():
 
 def _profil_seridi():
     b = profil_bilgi()
-    bugun = aktivite_toplam(date.today(), date.today())
+    bugun = aktivite_toplam(bugun_tr(), bugun_tr())
     seri = aktivite_seri()
     selam = f"Merhaba, {b['ad']}" if b["ad"] else "Profilini oluştur"
     with st.container(key="kart_profil"):
