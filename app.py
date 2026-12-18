@@ -6822,6 +6822,12 @@ def render_zikir():
         if bugun:
             with st.expander("Bugünün özeti"):
                 st.table({"Zikir": list(bugun.keys()), "Sayı": list(bugun.values())})
+        gunler = sorted(((g, v) for g, v in veri.items() if isinstance(v, dict) and sum(x for x in v.values() if isinstance(x, (int, float)))), reverse=True)[:30]
+        if gunler:
+            with st.expander("📅 Günlere göre zikir"):
+                st.table({"Gün": [f"{g[8:10]}.{g[5:7]}.{g[:4]}" + (" (bugün)" if g == gun else "") for g, _ in gunler],
+                          "Toplam": [int(sum(x for x in v.values() if isinstance(x, (int, float)))) for _, v in gunler],
+                          "Farklı zikir": [sum(1 for x in v.values() if x) for _, v in gunler]})
         st.info("Namazdan sonra tesbihat için ana sayfadaki **Namaz Tesbihatı** kartına bakın.")
         return
 

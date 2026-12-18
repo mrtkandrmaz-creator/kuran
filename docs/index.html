@@ -523,6 +523,8 @@ function zikir() {
     var hh = zHedef(x), n = b[x[0]] || 0, d = n >= hh ? "✓ " + n + "/" + hh : (n ? n + "/" + hh : "hedef " + hh);
     h += '<button class="kart kz' + (n >= hh ? " kz-ok" : "") + '" data-q="' + esc((x[0] + " " + x[2] + " " + x[3]).toLowerCase()) + '" style="--c:' + c[2] + '" onclick="zAc(' + i + ')"><i>' + c[1] + "</i><b>" + esc(x[0]) + '</b><span class="kz-o">' + esc(x[2]) + '</span><div class="kz-bar"><u style="width:' + Math.min(100, Math.round(100 * n / hh)) + '%"></u></div><em>' + d + "</em></button>";
   });
+  var gl = Object.keys(P.zc || {}).map(function (g) { var p = g.split("-"), t = 0, f = 0, v = P.zc[g]; for (var q in v) { t += +v[q] || 0; if (v[q]) f++; } return { k: +p[0] * 10000 + +p[1] * 100 + +p[2], s: ("0" + p[2]).slice(-2) + "." + ("0" + p[1]).slice(-2) + "." + p[0], g: g, t: t, f: f }; }).filter(function (x) { return x.t > 0; }).sort(function (x, y) { return y.k - x.k; }).slice(0, 30);
+  if (gl.length) h += "<details><summary><b>📅 Günlere göre zikir</b></summary><table style='width:100%;border-collapse:collapse;margin-top:6px'><tr><th align=left>Gün</th><th align=right>Toplam</th><th align=right>Farklı zikir</th></tr>" + gl.map(function (x) { return "<tr><td>" + x.s + (x.g === bugunStr() ? " (bugün)" : "") + "</td><td align=right>" + x.t + "</td><td align=right>" + x.f + "</td></tr>"; }).join("") + "</table></details>";
   el(h + "</div>");
 }
 function zSec(b) { zkat = b.textContent; P.zk = zkat; kaydet(); zikir(); var o = document.querySelector(".tb .on"); if (o) o.scrollIntoView({ inline: "center", block: "nearest" }); }
