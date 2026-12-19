@@ -146,7 +146,9 @@
     "1_0",
     "1_1"
   ],
-  "esma_ezber": [],
+  "esma_ezber": [
+    1
+  ],
   "cuz_son": 1,
   "hatim_ilerleme": {
     "1": 3,
