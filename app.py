@@ -6963,9 +6963,32 @@ def render_zikir():
 GOREV_HEDEF = 1000
 
 
+def _gorev_bilgi(x: str):
+    """Görev öğesinin (ad, arapça, okunuş, anlam, simge, renk) bilgisi. x: zikir adı ya da 'sure:NO'."""
+    if x.startswith("sure:"):
+        no = int(x[5:])
+        k = _kuran_metni()
+        return (f"{KISA_SURELER[no]} Sûresi", " ".join(k["ay"][no - 1]), "", "", "🌙", "#0f766e")
+    z = next(z for z in ZIKIRLER if z[0] == x)
+    _, simge, renk = _zikir_kat(x)
+    return (x, z[1], z[2], z[3], simge, renk)
+
+
+def _gorev_gecerli(x) -> bool:
+    if isinstance(x, str) and x.startswith("sure:"):
+        try:
+            return int(x[5:]) in KISA_SURELER
+        except ValueError:
+            return False
+    return any(z[0] == x for z in ZIKIRLER)
+
+
 def _gorev_adlari() -> list:
-    gecerli = {z[0] for z in ZIKIRLER}
-    return [x for x in get_prog("gorev_liste", []) if x in gecerli]
+    return [x for x in get_prog("gorev_liste", []) if _gorev_gecerli(x)]
+
+
+def _gorev_etiket(x: str) -> str:
+    return f"🌙 {KISA_SURELER[int(x[5:])]} Sûresi" if x.startswith("sure:") else x
 
 
 def _gorev_kaydet():
@@ -7030,47 +7053,50 @@ def render_gorevler():
     say = get_prog("gorev_say", {}).get(today(), {})
     ac = ss.get("gv_ac")
     if ac in liste:
-        i = next(k for k, z in enumerate(ZIKIRLER) if z[0] == ac)
-        ad, ar, ok, an, _ = ZIKIRLER[i]
-        k_ad, simge, renk = _zikir_kat(ad)
+        ad, ar, ok, an, simge, renk = _gorev_bilgi(ac)
         st.button("← Görevlerim", on_click=_gorev_kapat, key="gv_geri")
         st.markdown(f"### {simge} {ad}")
         st.caption(f"Günlük görev hedefi {GOREV_HEDEF}. Sayaç her gün sıfırdan başlar.")
         with st.container(border=True):
-            arabic(ar, 1.7, center=True)
-            st.markdown(f"<div style='text-align:center;font-size:.92rem'><i>{ok}</i><br><span style='opacity:.75'>{an}</span></div>", unsafe_allow_html=True)
-        _gorev_sayac(ad, renk)
-        st.button("Bu görevi listeden çıkar", key="gv_cikar", on_click=_gorev_cikar, args=(ad,), use_container_width=True)
+            if ac.startswith("sure:"):
+                arabic(ar, 1.4, center=True)
+            else:
+                arabic(ar, 1.7, center=True)
+                st.markdown(f"<div style='text-align:center;font-size:.92rem'><i>{ok}</i><br><span style='opacity:.75'>{an}</span></div>", unsafe_allow_html=True)
+        _gorev_sayac(ac, renk)
+        st.button("Bu görevi listeden çıkar", key="gv_cikar", on_click=_gorev_cikar, args=(ac,), use_container_width=True)
         return
 
     ss.setdefault("gv_secim", liste)
     tamam = sum(1 for x in liste if say.get(x, 0) >= GOREV_HEDEF)
-    st.caption(f"Günlük Zikir listesinden istediğin zikirleri seç. Her görevin hedefi {GOREV_HEDEF}, sayaçlar her gün sıfırlanır.")
+    st.caption(f"Günlük Zikir listesinden ve Kısa Sûreler'den istediklerini seç. Her görevin hedefi {GOREV_HEDEF}, sayaçlar her gün sıfırlanır.")
     if liste:
         st.markdown(f'<div class="eys"><b>{tamam}</b> / {len(liste)} görev tamam · bugün <b>{sum(say.get(x, 0) for x in liste)}</b> zikir</div>', unsafe_allow_html=True)
+    secenekler = [z[0] for z in ZIKIRLER] + [f"sure:{n}" for n in KISA_SURELER]
     with st.expander("➕ Görev ekle / çıkar", expanded=not liste):
-        st.multiselect("Günlük zikirlerden seç", [z[0] for z in ZIKIRLER], key="gv_secim", on_change=_gorev_kaydet,
-                       placeholder="Zikir ara ve seç")
+        st.multiselect("Zikir ve sûrelerden seç", secenekler, key="gv_secim", on_change=_gorev_kaydet,
+                       format_func=_gorev_etiket, placeholder="Ara ve seç")
     if not liste:
-        st.info("Henüz görev yok. Yukarıdan bir zikir seçince burada kart olarak görünür.")
+        st.info("Henüz görev yok. Yukarıdan seçince burada kart olarak görünür.")
         return
-    idx = [next(k for k, z in enumerate(ZIKIRLER) if z[0] == x) for x in liste]
-    css = "".join(f".st-key-kart_zkg{i}{{--c:{_zikir_kat(ZIKIRLER[i][0])[2]}}}" for i in idx)
+    css = "".join(f".st-key-kart_zkg{j}{{--c:{_gorev_bilgi(x)[5]}}}" for j, x in enumerate(liste))
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
-    for j in range(0, len(idx), 2):
+    for j0 in range(0, len(liste), 2):
         cols = st.columns(2)
-        for col, i in zip(cols, idx[j:j + 2]):
-            ad, ar, ok, an, _ = ZIKIRLER[i]
-            n = int(say.get(ad, 0))
+        for col, j in zip(cols, range(j0, min(j0 + 2, len(liste)))):
+            x = liste[j]
+            ad, ar, ok, an, simge, renk = _gorev_bilgi(x)
+            n = int(say.get(x, 0))
             durum = f"✓ {n}/{GOREV_HEDEF}" if n >= GOREV_HEDEF else (f"{n}/{GOREV_HEDEF}" if n else f"hedef {GOREV_HEDEF}")
             yuzde = min(100, int(100 * n / GOREV_HEDEF))
-            with col, st.container(key=f"kart_zkg{i}"):
+            alt = ok if ok else ("Kısa sûre" if x.startswith("sure:") else "")
+            with col, st.container(key=f"kart_zkg{j}"):
                 st.markdown(
-                    f'<div class="kz{" kz-ok" if n >= GOREV_HEDEF else ""}"><div class="kz-ic">{_zikir_kat(ad)[1]}</div>'
-                    f'<div class="kz-t">{ad}</div><div class="kz-o">{ok}</div>'
+                    f'<div class="kz{" kz-ok" if n >= GOREV_HEDEF else ""}"><div class="kz-ic">{simge}</div>'
+                    f'<div class="kz-t">{ad}</div><div class="kz-o">{alt}</div>'
                     f'<div class="kz-bar"><i style="width:{yuzde}%"></i></div><div class="kz-d">{durum}</div></div>',
                     unsafe_allow_html=True)
-                st.button(ad, key=f"git_gv{i}", on_click=_gorev_ac, args=(ad,))
+                st.button(ad, key=f"git_gv{j}", on_click=_gorev_ac, args=(x,))
     if say:
         st.button("↺ Bugünün görev sayılarını sıfırla", key="gv_sifir", on_click=_gorev_bugun_sifirla, use_container_width=True)
 
@@ -7223,6 +7249,8 @@ def render_sureler():
         ezber.discard(no)
         set_prog("ezber", sorted(ezber))
     st.progress(len(ezber) / len(KISA_SURELER), text=f"Ezberlenen sûre: {len(ezber)}/{len(KISA_SURELER)}")
+    st.button(("✅ Günlük görevlerde (çıkarmak için dokun)" if f"sure:{no}" in _gorev_adlari() else "➕ Günlük göreve ekle"),
+              key="sr_gorev", on_click=_gorev_degistir, args=(f"sure:{no}",), use_container_width=True)
 
     kari = kari_sec()
     k = _kuran_metni()
@@ -7666,6 +7694,9 @@ CSS = """
 .hero{background:linear-gradient(135deg,#0f5c3f 0%,#1b7f5a 60%,#2a9a72 100%);color:#fff;border-radius:20px;padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
 .hero::after{content:"﷽";position:absolute;right:18px;top:-6px;font-family:'Amiri',serif;font-size:5.5rem;opacity:.13;line-height:1.3;pointer-events:none}
 .hero h1{margin:0;color:#fff;font-size:1.9rem;padding:0}
+[data-testid="stHeading"] h1,.stApp h1:not(.hero h1){font-size:clamp(1.3rem,5.6vw,1.65rem)!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.015em;padding:.25rem 0 .55rem!important;margin:0!important;text-wrap:balance;position:relative}
+[data-testid="stHeading"] h1::after{content:"";display:block;width:2.2rem;height:3px;border-radius:3px;background:var(--primary-color,#0f6b4c);opacity:.55;margin-top:.45rem}
+[data-testid="stHeading"] h2,[data-testid="stHeading"] h3{text-wrap:balance;letter-spacing:-.01em}
 .hero p{margin:6px 0 0;opacity:.92;font-size:1rem}
 
 /* ilerleme özeti */

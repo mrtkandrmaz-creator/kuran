@@ -11,6 +11,7 @@
     { no: 36, ad: "Yâsîn", ayet: 83, g: DIGER }, { no: 48, ad: "Fetih", ayet: 29, g: DIGER },
     { no: 67, ad: "Mülk (Tebâreke)", ayet: 30, g: DIGER }, { no: 78, ad: "Nebe", ayet: 40, g: DIGER }, { no: 56, ad: "Vâkıa", ayet: 96, g: DIGER }, { no: 62, ad: "Cuma", ayet: 11, g: DIGER }
   ];
+  window.SURE_AD = {}; SURELER.forEach(function (s) { window.SURE_AD[s.no] = s.ad; });
   var dbp = null, audio = null, cur = -1, sirali = false, curUrl = null, S = null, meta = null, sesli = {};
   // Yâsîn eski sürümde önek olmadan kaydedildi; telefondaki kayıt kaybolmasın diye aynı biçimi koruyoruz.
   function pre(no) { return no === 36 ? "" : no + ":"; }
@@ -145,7 +146,7 @@
 
   function okuyucu() {
     P.ys = P.ys || { o: true, m: true };
-    var no = S.no, n = meta.ar.length, say = Object.keys(sesli).length, h = "";
+    var no = S.no, n = meta.ar.length, say = Object.keys(sesli).length, h = '<p><button class="btn alt" id="gvb" style="width:100%" onclick="gvSureTog(' + no + ')">' + (gvListe().indexOf("sure:" + no) >= 0 ? "✅ Günlük görevlerde (çıkarmak için dokun)" : "➕ Günlük göreve ekle") + "</button></p>";
     h += '<div class="box"><b>İndirildi</b> · ' + n + " ayet, " + say + " ses dosyası" + (say < n ? ' <span class="mut">(eksik ses var)</span>' : "") + '<div class="row" style="border:0">' +
       '<label class="chk"><input type="checkbox" id="yo" ' + (P.ys.o ? "checked" : "") + ' onchange="sureAyar()"> Okunuş</label>' +
       '<label class="chk"><input type="checkbox" id="ym" ' + (P.ys.m ? "checked" : "") + ' onchange="sureAyar()"> Meal</label></div>' +
