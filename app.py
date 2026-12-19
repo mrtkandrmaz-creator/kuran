@@ -875,12 +875,14 @@ _AMENE = ("آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَي�
 
 def _zk(ad, adet, tur, kaynak, not_=""):
     z = next(x for x in ZIKIRLER if x[0] == ad)
-    return {"ad": ad, "ar": z[1], "ok": z[2], "an": z[3], "adet": adet, "tur": tur, "kaynak": kaynak, "not": not_}
+    no = {"İhlâs Sûresi": 112, "Felak Sûresi": 113, "Nâs Sûresi": 114}.get(ad)
+    return {"ad": ad, "ar": z[1], "ok": z[2], "an": z[3], "adet": adet, "tur": tur, "kaynak": kaynak, "not": not_,
+            "ses": [no, 1, None] if no else None}
 
 
 def _sr(no, ad, adet, tur, kaynak, not_=""):
     return {"ad": ad, "ar": "", "ok": "", "an": "", "adet": adet, "tur": tur, "kaynak": kaynak,
-            "not": not_ or f"Kur'an'dan veya Kısa Sûreler bölümünden oku ({no}. sûre)."}
+            "not": not_ or f"Kur'an'dan veya Kısa Sûreler bölümünden oku ({no}. sûre).", "ses": [no, 1, None]}
 
 
 NAMAZ_SONRASI = [
@@ -889,7 +891,7 @@ NAMAZ_SONRASI = [
          _zk("İhlâs Sûresi", "3 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât (sabah ve akşam üçer kez)"),
          _zk("Felak Sûresi", "3 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât (sabah ve akşam üçer kez)"),
          _zk("Nâs Sûresi", "3 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât (sabah ve akşam üçer kez)"),
-         {"ad": "Haşr sûresi son üç ayet", "ar": _HASR[0], "ok": _HASR[1], "an": _HASR[2], "adet": "1 kez", "tur": "hadis",
+         {"ad": "Haşr sûresi son üç ayet", "ar": _HASR[0], "ok": _HASR[1], "an": _HASR[2], "adet": "1 kez", "tur": "hadis", "ses": [59, 22, 24],
           "kaynak": "Tirmizî, Fezâilü'l-Kur'ân: sabah okuyana melekler akşama kadar dua eder. Rivayetin senedi hakkında tartışma vardır.", "not": "Rivayette önce “Eûzü billâhis-semîil alîmi mineş-şeytânir racîm” denmesi bildirilir."},
          _sr(36, "Yâsîn sûresi", "1 kez", "örf", "Sabah okunması yaygın uygulamadır (Dârimî'de zayıf bir rivayet vardır)."),
      ]},
@@ -917,7 +919,7 @@ NAMAZ_SONRASI = [
      ]},
     {"id": "yatsi", "ad": "Yatsı", "emoji": "🌙", "saat": "Yatsıdan imsağa kadar",
      "liste": [
-         {"ad": "Âmenerrasûlü (Bakara 285-286)", "ar": _AMENE[0], "ok": _AMENE[1], "an": _AMENE[2], "adet": "1 kez", "tur": "hadis",
+         {"ad": "Âmenerrasûlü (Bakara 285-286)", "ar": _AMENE[0], "ok": _AMENE[1], "an": _AMENE[2], "adet": "1 kez", "tur": "hadis", "ses": [2, 285, 286],
           "kaynak": "Buhârî, Fezâilü'l-Kur'ân; Müslim, Salâtü'l-Müsâfirîn: geceleyin bu iki ayeti okuyana yeter.", "not": ""},
          _sr(67, "Mülk sûresi", "1 kez", "hadis", "Tirmizî, Deavât ve Fezâilü'l-Kur'ân: Hz. Peygamber'in yatmadan önce Mülk sûresini okuduğu bildirilir.", "Kur'an'dan veya Kısa Sûreler bölümünden oku (67. sûre)."),
          _sr(109, "Kâfirûn sûresi", "1 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât: yatmadan önce okunması bildirilir."),
@@ -8023,6 +8025,20 @@ def _simdiki_vakit() -> str:
     return "yatsi" if h < 5.5 else "sabah" if h < 12 else "ogle" if h < 15.5 else "ikindi" if h < 18 else "aksam" if h < 19.5 else "yatsi"
 
 
+def _tb_ses(sno: int, bas_: int, son_, kari: str):
+    """Seçilen ayetleri imam sesiyle sırayla çalar (çevrimiçi)."""
+    try:
+        k = _kuran_metni()
+        g = sum(len(k["ay"][i]) for i in range(sno - 1))
+        son = son_ or len(k["ay"][sno - 1])
+        br = _KARI_BITRATE.get(kari, 128)
+        urls = [f"https://cdn.islamic.network/quran/audio/{br}/{kari}/{g + an}.mp3" for an in range(bas_, son + 1)]
+        etik = [f"{k['tr'][sno - 1]} {an}" for an in range(bas_, son + 1)]
+        oynatici(urls, etik, 0)
+    except Exception:
+        st.caption("Ses şu an yüklenemedi, internet bağlantını kontrol et.")
+
+
 def _tb_vakit_bolumu():
     ss = st.session_state
     st.markdown("### 🕰️ Vakte göre okunanlar")
@@ -8033,6 +8049,7 @@ def _tb_vakit_bolumu():
     sec = st.radio("Vakit", list(vakitler), format_func=lambda x: f"{vakitler[x]['emoji']} {vakitler[x]['ad']}", key="tb_vakit",
                    horizontal=True, label_visibility="collapsed")
     v = vakitler[sec]
+    kari = kari_sec()
     st.caption(f"{v['ad']} namazı sonrası · {v['saat']} · liste vakit seçimine göre açıldı, değiştirebilirsin.")
     for i, it in enumerate(v["liste"]):
         etiket = "Hadis" if it["tur"] == "hadis" else "Örf"
@@ -8042,7 +8059,15 @@ def _tb_vakit_bolumu():
         html += f'<div class="tb-not">{it["kaynak"]}' + (f' {it["not"]}' if it["not"] else "") + "</div>"
         with st.container(key=f"tbopen-v{sec}{i}"):
             st.markdown(html, unsafe_allow_html=True)
-            st.checkbox("Okudum", key=f"tbc_v{sec}{i}")
+            c1, c2 = st.columns(2)
+            c1.checkbox("Okudum", key=f"tbc_v{sec}{i}")
+            if it.get("ses"):
+                dinle = c2.checkbox("🔊 Dinle", key=f"tbc_s{sec}{i}")
+            else:
+                dinle = False
+            if dinle:
+                sno, bas_, son_ = it["ses"]
+                _tb_ses(sno, bas_, son_, kari)
 
 
 def render_tesbihat():
