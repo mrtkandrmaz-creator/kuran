@@ -201,7 +201,7 @@ def set_prog(key: str, value) -> None:
     except Exception:
         pass
     ss["_prog_kirli"] = True
-    if key in ("zikir", "hatim_ilerleme", "aktivite"):
+    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
         return
@@ -251,6 +251,7 @@ def aktivite_toplam(bas, bit):
     """[bas, bit] günleri arasında tür başına adet ve zikir toplamı."""
     veri = get_prog("aktivite", {})
     zik = get_prog("zikir", {})
+    gor = get_prog("gorev_say", {})
     sonuc = {t[0]: 0 for t in AK_TURLER}
     sonuc["zikir"] = 0
     g = bas
@@ -260,6 +261,7 @@ def aktivite_toplam(bas, bit):
             if t in sonuc:
                 sonuc[t] += _say(v)
         sonuc["zikir"] += sum(int(x) for x in zik.get(iso, {}).values() if isinstance(x, (int, float)))
+        sonuc["zikir"] += sum(int(x) for x in gor.get(iso, {}).values() if isinstance(x, (int, float)))
         g += timedelta(days=1)
     return sonuc
 
@@ -272,10 +274,11 @@ def aktivite_seri():
     """Üst üste kaç gündür bir şey yapıldı (bugün henüz yapılmadıysa dünden sayılır)."""
     veri = get_prog("aktivite", {})
     zik = get_prog("zikir", {})
+    gor = get_prog("gorev_say", {})
 
     def var(g):
         iso = g.isoformat()
-        return any(_say(v) for v in veri.get(iso, {}).values()) or any(zik.get(iso, {}).values())
+        return any(_say(v) for v in veri.get(iso, {}).values()) or any(zik.get(iso, {}).values()) or any(gor.get(iso, {}).values())
 
     g = bugun_tr()
     if not var(g):
@@ -6860,6 +6863,114 @@ def render_zikir():
 
 
 # ======================================================================
+# Günlük Görevler: günlük zikirlerden seçilenler, sabit 1000 hedefli sayaçla
+# ======================================================================
+GOREV_HEDEF = 1000
+
+
+def _gorev_adlari() -> list:
+    gecerli = {z[0] for z in ZIKIRLER}
+    return [x for x in get_prog("gorev_liste", []) if x in gecerli]
+
+
+def _gorev_kaydet():
+    set_prog("gorev_liste", list(st.session_state.get("gv_secim", [])))
+
+
+def _gorev_ac(ad):
+    st.session_state["gv_ac"] = ad
+
+
+def _gorev_kapat():
+    st.session_state.pop("gv_ac", None)
+
+
+def _gorev_cikar(ad):
+    liste = [x for x in _gorev_adlari() if x != ad]
+    set_prog("gorev_liste", liste)
+    st.session_state["gv_secim"] = liste
+    st.session_state.pop("gv_ac", None)
+
+
+def _gorev_bugun_sifirla():
+    v = get_prog("gorev_say", {})
+    v.pop(today(), None)
+    set_prog("gorev_say", v)
+
+
+@st.fragment
+def _gorev_sayac(ad: str, renk: str):
+    def degis(delta):
+        g = today()
+        v = get_prog("gorev_say", {})
+        b = v.get(g, {})
+        b[ad] = max(0, int(b.get(ad, 0)) + delta)
+        v[g] = b
+        set_prog("gorev_say", v)
+
+    sayi = int(get_prog("gorev_say", {}).get(today(), {}).get(ad, 0))
+    with st.container(key="zk_halka"):
+        st.markdown(_zikir_halka(sayi, GOREV_HEDEF, renk), unsafe_allow_html=True)
+        st.button("Say", key="zk_art", on_click=degis, args=(1,))
+    st.caption("Saymak için daireye dokunun")
+    if sayi >= GOREV_HEDEF:
+        st.success("Bugünün görevi tamam, Allah kabul etsin! 🤲")
+    st.button("↶ Geri al", key="zk_geri_al", on_click=degis, args=(-1,), disabled=sayi == 0, use_container_width=True)
+
+
+def render_gorevler():
+    st.title("✅ Günlük Görevler")
+    ss = st.session_state
+    liste = _gorev_adlari()
+    say = get_prog("gorev_say", {}).get(today(), {})
+    ac = ss.get("gv_ac")
+    if ac in liste:
+        i = next(k for k, z in enumerate(ZIKIRLER) if z[0] == ac)
+        ad, ar, ok, an, _ = ZIKIRLER[i]
+        k_ad, simge, renk = _zikir_kat(ad)
+        st.button("← Görevlerim", on_click=_gorev_kapat, key="gv_geri")
+        st.markdown(f"### {simge} {ad}")
+        st.caption(f"Günlük görev hedefi {GOREV_HEDEF}. Sayaç her gün sıfırdan başlar.")
+        with st.container(border=True):
+            arabic(ar, 1.7, center=True)
+            st.markdown(f"<div style='text-align:center;font-size:.92rem'><i>{ok}</i><br><span style='opacity:.75'>{an}</span></div>", unsafe_allow_html=True)
+        _gorev_sayac(ad, renk)
+        st.button("Bu görevi listeden çıkar", key="gv_cikar", on_click=_gorev_cikar, args=(ad,), use_container_width=True)
+        return
+
+    ss.setdefault("gv_secim", liste)
+    tamam = sum(1 for x in liste if say.get(x, 0) >= GOREV_HEDEF)
+    st.caption(f"Günlük Zikir listesinden istediğin zikirleri seç. Her görevin hedefi {GOREV_HEDEF}, sayaçlar her gün sıfırlanır.")
+    if liste:
+        st.markdown(f'<div class="eys"><b>{tamam}</b> / {len(liste)} görev tamam · bugün <b>{sum(say.get(x, 0) for x in liste)}</b> zikir</div>', unsafe_allow_html=True)
+    with st.expander("➕ Görev ekle / çıkar", expanded=not liste):
+        st.multiselect("Günlük zikirlerden seç", [z[0] for z in ZIKIRLER], key="gv_secim", on_change=_gorev_kaydet,
+                       placeholder="Zikir ara ve seç")
+    if not liste:
+        st.info("Henüz görev yok. Yukarıdan bir zikir seçince burada kart olarak görünür.")
+        return
+    idx = [next(k for k, z in enumerate(ZIKIRLER) if z[0] == x) for x in liste]
+    css = "".join(f".st-key-kart_zkg{i}{{--c:{_zikir_kat(ZIKIRLER[i][0])[2]}}}" for i in idx)
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    for j in range(0, len(idx), 2):
+        cols = st.columns(2)
+        for col, i in zip(cols, idx[j:j + 2]):
+            ad, ar, ok, an, _ = ZIKIRLER[i]
+            n = int(say.get(ad, 0))
+            durum = f"✓ {n}/{GOREV_HEDEF}" if n >= GOREV_HEDEF else (f"{n}/{GOREV_HEDEF}" if n else f"hedef {GOREV_HEDEF}")
+            yuzde = min(100, int(100 * n / GOREV_HEDEF))
+            with col, st.container(key=f"kart_zkg{i}"):
+                st.markdown(
+                    f'<div class="kz{" kz-ok" if n >= GOREV_HEDEF else ""}"><div class="kz-ic">{_zikir_kat(ad)[1]}</div>'
+                    f'<div class="kz-t">{ad}</div><div class="kz-o">{ok}</div>'
+                    f'<div class="kz-bar"><i style="width:{yuzde}%"></i></div><div class="kz-d">{durum}</div></div>',
+                    unsafe_allow_html=True)
+                st.button(ad, key=f"git_gv{i}", on_click=_gorev_ac, args=(ad,))
+    if say:
+        st.button("↺ Bugünün görev sayılarını sıfırla", key="gv_sifir", on_click=_gorev_bugun_sifirla, use_container_width=True)
+
+
+# ======================================================================
 # modules/umre.py
 # ======================================================================
 def render_umre():
@@ -8249,6 +8360,7 @@ KARTLAR = {
     "tesbihat": ("🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "render_tesbihat"),
     "esma": ("✨", "Esmâ-ül Hüsnâ", "99 isim, kartlar ve test", "render_esma"),
     "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
+    "gorevler": ("✅", "Günlük Görevler", "Seçtiğin zikirler, her biri 1000 hedefli", "render_gorevler"),
     "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
     "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
     "umre": ("🕋", "Umre", "Tavaf ve sa'y, şavt şavt dualar", "render_umre"),
@@ -8259,7 +8371,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "sahabe", "tecvid", "sureler", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["namaz", "tesbihat", "esma", "zikir", "dualar", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre", "mekke", "medine"]),
 ]
 
@@ -8286,7 +8398,7 @@ def _gezinti(anahtar):
 def _ozet():
     hatim = len(get_prog("hatim", []))
     esma = len(get_prog("esma_ezber", []))
-    zikir = sum(get_prog("zikir", {}).get(today(), {}).values())
+    zikir = sum(get_prog("zikir", {}).get(today(), {}).values()) + sum(get_prog("gorev_say", {}).get(today(), {}).values())
     sure = len(get_prog("ezber", []))
     kutular = [
         ("Hatim", f"{hatim}/30", "cüz okundu"),

@@ -225,6 +225,7 @@ var KARTLAR = [
   ["🔤", "Elifba", "Diyanet kitabının sırasıyla 25 sayfa", "elifba()", "#1b7f5a"],
   ["✨", "Esma-ül Hüsna", "99 isim", "esma()", "#b8860b"],
   ["📿", "Zikirmatik", "Sayaç ve zikirler", "zBas()", "#7a4fb3"],
+  ["✅", "Günlük Görevler", "Seçtiğin zikirler, her biri 1000 hedefli", "gvListeAc()", "#2b70c9"],
   ["📖", "Kur'an-ı Kerîm", "30 cüz, internetsiz oku", "kuran()", "#0f6b4c"],
   ["✅", "Hatim Takibi", "Her cüzün içi okudukça dolar", "hatim()", "#1b7f5a"],
   ["🤲", "Günlük dualar", "Gün içinde okunacaklar", "dualar()", "#2b70c9"],
@@ -562,6 +563,66 @@ function zekle(d) {
 function zart(ev) { if (ev && ev.preventDefault) ev.preventDefault(); zekle(1); }
 function zsifir() { zBugun()[V.zikir[P.zi][0]] = 0; kaydet(); zguncelle(); }
 
+/* ---------- Günlük Görevler ---------- */
+var GVH = 1000, gvAcik = null;
+function gvBugun() { P.gs = P.gs || {}; var g = bugunStr(); P.gs[g] = P.gs[g] || {}; return P.gs[g]; }
+function gvListe() { var ad = V.zikir.map(function (x) { return x[0]; }); return (P.gl || []).filter(function (x) { return ad.indexOf(x) >= 0; }); }
+function gvIdx(ad) { for (var i = 0; i < V.zikir.length; i++) if (V.zikir[i][0] === ad) return i; return -1; }
+function gvListeAc() { gvAcik = null; gorevler(); }
+function gvKartlar() {
+  var L = gvListe(), b = gvBugun(), tamam = 0, top = 0;
+  L.forEach(function (ad) { var n = b[ad] || 0; top += n; if (n >= GVH) tamam++; });
+  var h = L.length ? '<div class="mut"><b>' + tamam + "</b> / " + L.length + " görev tamam · bugün <b>" + top + "</b> zikir</div>" : '<div class="msg">Henüz görev yok. Yukarıdan bir zikir seçince burada kart olarak görünür.</div>';
+  h += '<div class="eg" style="margin-top:8px">' + L.map(function (ad) {
+    var i = gvIdx(ad), x = V.zikir[i], c = zKat(ad), n = b[ad] || 0, d = n >= GVH ? "✓ " + n + "/" + GVH : (n ? n + "/" + GVH : "hedef " + GVH);
+    return '<button class="kart kz' + (n >= GVH ? " kz-ok" : "") + '" style="--c:' + c[2] + '" onclick="gvAc(' + i + ')"><i>' + c[1] + "</i><b>" + esc(ad) + '</b><span class="kz-o">' + esc(x[2]) + '</span><div class="bar" style="margin:6px 0"><div style="width:' + Math.min(100, Math.round(100 * n / GVH)) + '%"></div></div><span class="kz-d">' + d + "</span></button>";
+  }).join("") + "</div>";
+  if (L.length && top) h += '<p><button class="btn alt" onclick="gvSifir()">↺ Bugünün görev sayılarını sıfırla</button></p>';
+  return h;
+}
+function gorevler() {
+  bas.textContent = "Günlük Görevler";
+  if (gvAcik != null && gvListe().indexOf((V.zikir[gvAcik] || [])[0]) >= 0) return gvSayac();
+  gvAcik = null;
+  var L = gvListe();
+  var h = geri() + '<div class="mut">Günlük Zikir listesinden istediğin zikirleri seç. Her görevin hedefi ' + GVH + ", sayaçlar her gün sıfırlanır.</div>" +
+    '<details' + (L.length ? "" : " open") + '><summary><b>➕ Görev ekle / çıkar</b></summary><input id="gvq" type="search" placeholder="🔍 Zikir ara" oninput="gvAra(this.value)" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin:8px 0"><div id="gvs" style="max-height:260px;overflow:auto">' +
+    V.zikir.map(function (x, i) { var on = L.indexOf(x[0]) >= 0; return '<button class="btn alt' + (on ? " act" : "") + '" data-q="' + esc((x[0] + " " + x[2]).toLowerCase()) + '" style="width:100%;text-align:left;margin:3px 0" onclick="gvTog(' + i + ',this)">' + (on ? "✓ " : "＋ ") + esc(x[0]) + "</button>"; }).join("") +
+    '</div></details><div id="gvc">' + gvKartlar() + "</div>";
+  el(h);
+}
+function gvAra(q) { q = q.trim().toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll("#gvs button"), function (k) { k.hidden = q && k.getAttribute("data-q").indexOf(q) < 0; }); }
+function gvTog(i, b) {
+  var ad = V.zikir[i][0]; P.gl = gvListe(); var k = P.gl.indexOf(ad), on = k < 0;
+  if (on) P.gl.push(ad); else P.gl.splice(k, 1);
+  kaydet(); b.className = "btn alt" + (on ? " act" : ""); b.textContent = (on ? "✓ " : "＋ ") + ad;
+  document.getElementById("gvc").innerHTML = gvKartlar();
+}
+function gvSifir() { if (P.gs) delete P.gs[bugunStr()]; kaydet(); gorevler(); }
+function gvAc(i) { gvAcik = i; gorevler(); scrollTo(0, 0); }
+function gvKapat() { gvAcik = null; gorevler(); }
+function gvCikar() { var ad = V.zikir[gvAcik][0]; P.gl = gvListe().filter(function (x) { return x !== ad; }); kaydet(); gvKapat(); }
+function gvSayac() {
+  var s = V.zikir[gvAcik], c = zKat(s[0]);
+  el(geri("gvKapat()") + "<h3>" + c[1] + " " + esc(s[0]) + '</h3><div class="mut">Günlük görev hedefi ' + GVH + '. Sayaç her gün sıfırdan başlar.</div><div class="box c">' + ar(s[1], 1.7, "c") + "<div><b>" + esc(s[2]) + '</b></div><div class="mut">' + esc(s[3]) + '</div></div><div class="box c">' +
+    '<button class="ring" id="zring" onpointerdown="gvArt(event)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();gvEkle(1)}" aria-label="Say"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="zr" style="stroke:' + c[2] + '" cx="60" cy="60" r="52" stroke-dasharray="' + RC.toFixed(1) + '" stroke-dashoffset="' + RC.toFixed(1) + '"/></svg>' +
+    '<div class="rc"><div class="zk" id="zn">0</div><div class="mut" id="zh"></div></div></button><div class="mut" style="text-align:center">Saymak için daireye dokun</div>' +
+    '<button class="btn alt" style="width:100%;margin-top:10px" onclick="gvEkle(-1)">↶ Geri al</button></div><p><button class="btn alt" onclick="gvCikar()">Bu görevi listeden çıkar</button></p>');
+  gvGuncelle();
+}
+function gvGuncelle() {
+  var n = gvBugun()[V.zikir[gvAcik][0]] || 0;
+  document.getElementById("zn").textContent = n;
+  document.getElementById("zr").setAttribute("stroke-dashoffset", (RC * (1 - Math.min(n / GVH, 1))).toFixed(1));
+  document.getElementById("zh").textContent = n >= GVH ? "hedef tamam ✓" : "hedef " + GVH + " · kalan " + (GVH - n);
+}
+function gvEkle(d) {
+  var ad = V.zikir[gvAcik][0], b = gvBugun(); b[ad] = Math.max(0, (b[ad] || 0) + d); kaydet(); gvGuncelle();
+  if (d > 0) { var r = document.getElementById("zring"); if (r) { r.classList.remove("tap"); void r.offsetWidth; r.classList.add("tap"); } }
+  if (d > 0 && navigator.vibrate) { try { navigator.vibrate(b[ad] === GVH ? 200 : 12); } catch (e) {} }
+}
+function gvArt(ev) { if (ev && ev.preventDefault) ev.preventDefault(); gvEkle(1); }
+
 /* ---------- Kıble ---------- */
 function kibAci(la, lo) { var r = Math.PI / 180, k1 = 21.4225 * r, k2 = 39.8262 * r, p = la * r, dl = k2 - lo * r;
   return (Math.atan2(Math.sin(dl) * Math.cos(k1), Math.cos(p) * Math.sin(k1) - Math.sin(p) * Math.cos(k1) * Math.cos(dl)) / r + 360) % 360; }
@@ -651,6 +712,7 @@ function aToplam(b, e) {
   while (d <= son) {
     var g = P.ak[aIso(d)] || {}; for (var t in g) if (t in r) r[t] += aSay(g[t]);
     var z = P.zc[d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate()] || {}; for (var n in z) r.zikir += +z[n] || 0;
+    var zg = (P.gs || {})[d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate()] || {}; for (var n2 in zg) r.zikir += +zg[n2] || 0;
     d.setDate(d.getDate() + 1);
   }
   return r;
