@@ -6911,6 +6911,24 @@ def _zikir_bugun_sifirla():
     set_prog("zikir", v)
 
 
+def _daha_cok(anahtar: str, sayi: int = 24):
+    st.session_state[anahtar] = st.session_state.get(anahtar, sayi) + sayi
+
+
+def _sinir(anahtar: str, imza, toplam: int, adim: int = 24) -> int:
+    """Kart listelerini adım adım gösterir: ilk açılışta az kart çizildiği için sayfa takılmadan açılır."""
+    ss = st.session_state
+    if ss.get(anahtar + "_imza") != imza:
+        ss[anahtar + "_imza"] = imza
+        ss[anahtar] = adim
+    return min(ss.get(anahtar, adim), toplam)
+
+
+def _daha_cok_dugme(anahtar: str, goster: int, toplam: int, adim: int = 24):
+    if goster < toplam:
+        st.button(f"⬇ Daha fazla göster ({toplam - goster} kaldı)", key=anahtar + "_btn", on_click=_daha_cok, args=(anahtar, adim), use_container_width=True)
+
+
 def render_zikir():
     st.title("📿 Günlük Zikir")
     gun = today()
@@ -6946,6 +6964,8 @@ def render_zikir():
             idx.append(i)
         if not idx:
             st.info("Eşleşen zikir yok.")
+        toplam_k = len(idx)
+        idx = idx[:_sinir("zk_lim", (kat, q), toplam_k)]
         css = "".join(f".st-key-kart_zk{i}{{--c:{_zikir_kat(ZIKIRLER[i][0], kat)[2]}}}" for i in idx)
         st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
         for j in range(0, len(idx), 2):
@@ -6964,6 +6984,7 @@ def render_zikir():
                         unsafe_allow_html=True,
                     )
                     st.button(ad, key=f"git_zk{i}", on_click=_zikir_ac, args=(i,))
+        _daha_cok_dugme("zk_lim", len(idx), toplam_k)
         if bugun:
             with st.expander("Bugünün özeti"):
                 st.table({"Zikir": list(bugun.keys()), "Sayı": list(bugun.values())})
@@ -7246,6 +7267,8 @@ def render_dualar():
              if (secili is None or d[0] in secili[3]) and (not ara or ara in (d[0] + " " + d[2] + " " + d[3]).lower())]
     if not liste:
         st.info("Sonuç bulunamadı.")
+    toplam_d = len(liste)
+    liste = liste[:_sinir("dk_lim", (kat, ara), toplam_d)]
     css = "".join(f".st-key-kart_zkd{i}{{--c:{_dua_tema(d[0])[2]}}}" for i, d in liste)
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
     for j in range(0, len(liste), 2):
@@ -7258,6 +7281,7 @@ def render_dualar():
                     f'<div class="kz"><div class="kz-ic">{t[1]}</div><div class="kz-t">{baslik}</div>'
                     f'<div class="kz-o">{kisa}</div><div class="kz-d">{t[0]}</div></div>', unsafe_allow_html=True)
                 st.button(baslik, key=f"git_dk{i}", on_click=_dua_ac, args=(i,))
+    _daha_cok_dugme("dk_lim", len(liste), toplam_d)
 
 
 # ======================================================================
