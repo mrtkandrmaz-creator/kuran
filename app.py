@@ -1284,6 +1284,41 @@ DUALAR = [
 _DUA_ONCE = ["Ezandan sonra", "Yemekten önce", "Yemekten sonra"]
 DUALAR = [x for n in _DUA_ONCE for x in DUALAR if x[0] == n] + [x for x in DUALAR if x[0] not in _DUA_ONCE]
 
+DUA_TEMALARI = [
+    ("Sabah, akşam ve günlük hayat", "🌅", "#d97706", ["Uykudan uyanınca", "Uyumadan önce", "Uyumadan önce (kıyamet günü için)", "Sabah dualarından", "Akşam dualarından",
+        "Giyinirken", "Aynaya bakarken", "Tuvalete girerken", "Tuvaletten çıkarken", "Hapşırınca", "Hapşıranı duyunca", "Selamlaşırken", "Öfkelenince", "Yeni ayı görünce"]),
+    ("Yemek ve oruç", "🍽️", "#b45309", ["Yemekten önce", "Yemekten sonra", "Yemek ikram edene", "Orucu açarken", "Orucu açtıktan sonra", "İyilik edene"]),
+    ("Namaz ve mescit", "🕌", "#0f766e", ["Ezandan sonra", "Camiye girerken", "Camiden çıkarken", "Abdestten sonra (şehadet)", "Abdestten sonra (temizlenenlerden olmak)",
+        "Rükûda", "Secdede", "Rükûdan kalkarken", "İki secde arasında", "Namazdan sonra", "Namaz ve soyu için", "Salavat"]),
+    ("Ev ve yolculuk", "🧳", "#2563eb", ["Evden çıkarken", "Eve girerken", "Araca binerken", "Yolculuğa çıkarken", "Girişin ve çıkışın hayırlı olması için", "Yağmur yağarken", "Yağmurdan sonra"]),
+    ("Aile", "👨‍👩‍👧", "#db2777", ["Anne baba için", "Anne baba ve müminler için", "Eş ve çocuklar için", "Çocukların salih olması için", "Evlenenlere",
+        "Aile ve müminler için bağışlanma", "Teslimiyet ve nesil için", "Yalnızlıktan ve nesilsizlikten sığınma", "Kardeşlik ve kalp temizliği için"]),
+    ("Bağışlanma ve tövbe", "🤲", "#7c3aed", ["Bağışlanma için", "İman ve bağışlanma için", "Hatalarımızın affı ve sebat için", "Hatadan sonra tevbe için", "Unutma ve yanılma için",
+        "Kötülüklerin örtülmesi için", "Merhamet ve bağışlanma için", "Af ve afiyet için", "Ağır yüklerden korunmak için", "Güç yetmeyeni yüklememesi için"]),
+    ("Korunma ve sığınma", "🛡️", "#475569", ["Şeytanın vesvesesinden korunmak için", "Cehennem azabından korunmak için", "Zalimlerin fitnesinden korunmak için",
+        "Bilmediğimiz şeyi istemekten korunmak için", "Kederden ve borçtan sığınma", "Cennet ve cehennemden sığınma", "Faydasız ilimden sığınma",
+        "Nazardan ve zararlılardan korunmak için", "Düşmanın şerrinden korunmak için", "İnkârcılara fitne olmamak için", "Bozguncuklara karşı yardım için"]),
+    ("Şifa, sabır ve sıkıntı", "🌿", "#16a34a", ["Hasta için şifa duası", "Hastayı ziyaret ederken", "Sağlık için", "Musibet anında", "Sıkıntıda kolaylık için",
+        "Sıkıntıdan kurtulmak için (Yûnus duası)", "Sabır için", "Allah'a dayanmak için", "Dünya ve âhirette afiyet için", "Konuşmanın kolaylaşması için", "İşlerin kolaylaşması için"]),
+    ("İlim ve hidayet", "📚", "#1d4ed8", ["İlim artması için", "Faydalı ilim için", "Hikmet ve salihlerle olmak için", "Hidayette sabit kalmak için", "Kalbin dinde sabit kalması için",
+        "Yalnız Allah'a kulluk ve doğru yol", "Rahmet ve doğruluk için", "Güzel ahlâk için", "Nûrun tamamlanması için", "Amellerin kabulü için"]),
+    ("Hamd ve şükür", "💎", "#0891b2", ["Hamd için", "Nimete şükretmek için", "Zikir, şükür ve güzel ibadet için", "Helâl rızık için", "Dünya ve âhiret iyiliği için"]),
+    ("Âhiret", "🌙", "#4338ca", ["Müslüman olarak ölmek için", "İyilerle birlikte olmak için", "İnanıp şahitlerle olmak için", "Kabir ziyaretinde", "Cenaze duası"]),
+]
+_dua_adlari = {x[0] for x in DUALAR}
+_dua_tema_adlari = [n for t in DUA_TEMALARI for n in t[3]]
+assert all(n in _dua_adlari for n in _dua_tema_adlari), [n for n in _dua_tema_adlari if n not in _dua_adlari]
+_kalan = [x[0] for x in DUALAR if x[0] not in _dua_tema_adlari]
+if _kalan:
+    DUA_TEMALARI.append(("Diğer", "📿", "#64748b", _kalan))
+
+
+def _dua_tema(ad: str):
+    for t in DUA_TEMALARI:
+        if ad in t[3]:
+            return t
+    return ("Diğer", "📿", "#64748b", [])
+
 # ---------- Umre ----------
 UMRE_ADIMLAR = [
     ("İhram", "Miykat sınırına gelmeden ya da orada boy abdesti alınır, erkekler dikişsiz iki parça ihram giyer, kadınlar normal İslami kıyafetlerini giyer. İki rekât ihram namazı kılınır ve umre niyeti yapılır."),
@@ -7188,26 +7223,41 @@ def render_dualar():
     if ac is not None and 0 <= ac < len(DUALAR):
         st.button("◀ Tüm dualar", key="dua_geri", on_click=_dua_ac, args=(None,))
         aktivite_kaydet("dua", ac)
+        _t = _dua_tema(DUALAR[ac][0])
+        st.caption(f"{_t[1]} {_t[0]} · {ac + 1}/{len(DUALAR)}")
         dua_block(*DUALAR[ac])
         c1, c2 = st.columns(2)
         c1.button("◀ Önceki", key="duan_onc", on_click=_dua_ac, args=((ac - 1) % len(DUALAR),), use_container_width=True)
         c2.button("Sonraki ▶", key="duan_snr", on_click=_dua_ac, args=((ac + 1) % len(DUALAR),), use_container_width=True)
         return
-    st.write("Günlük hayatta sık okunan dualar. Kartlara dokunarak okunuşunu ve anlamını açın.")
-    ara = st.text_input("Ara")
-    liste = [(i, d) for i, d in enumerate(DUALAR) if not ara or ara.lower() in (d[0] + d[2] + d[3]).lower()]
+    st.caption("Günlük hayatta sık okunan dualar. Temaya göre süz, karta dokunarak okunuşunu ve anlamını aç.")
+    ss = st.session_state
+    kats = [f"Tümü · {len(DUALAR)}"] + [f"{t[1]} {t[0]} · {len(t[3])}" for t in DUA_TEMALARI]
+    if "dk_kat" not in ss:
+        ss["dk_kat"] = ss.get("dk_kat_s") if ss.get("dk_kat_s") in kats else kats[0]
+    if "dk_ara" not in ss:
+        ss["dk_ara"] = ss.get("dk_ara_s", "")
+    kat = st.radio("Tema", kats, key="dk_kat", horizontal=True, label_visibility="collapsed") or kats[0]
+    ara = st.text_input("Ara", key="dk_ara", placeholder="🔍 Dua ara", label_visibility="collapsed") or ""
+    ss["dk_kat_s"], ss["dk_ara_s"] = kat, ara
+    ara = ara.strip().lower()
+    secili = None if kat.startswith("Tümü") else next((t for t in DUA_TEMALARI if kat.startswith(f"{t[1]} {t[0]} ·")), None)
+    liste = [(i, d) for i, d in enumerate(DUALAR)
+             if (secili is None or d[0] in secili[3]) and (not ara or ara in (d[0] + " " + d[2] + " " + d[3]).lower())]
     if not liste:
         st.info("Sonuç bulunamadı.")
-    for r in range(0, len(liste), 2):
-        with st.container(key=f"dkrow_{r}"):
-            for kol, (i, (baslik, ar, ok, an)) in zip(st.columns(2), liste[r:r + 2]):
-                with kol:
-                    with st.container(key=f"kart_dk{i}"):
-                        st.markdown(
-                            f'<div class="dk-k"><span class="es-no">{i + 1}</span>'
-                            f'<div class="ar dk-ar">{ar}</div><div class="es-ok-ad">{baslik}</div></div>',
-                            unsafe_allow_html=True)
-                        st.button("Aç", key=f"git_dk{i}", on_click=_dua_ac, args=(i,))
+    css = "".join(f".st-key-kart_zkd{i}{{--c:{_dua_tema(d[0])[2]}}}" for i, d in liste)
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    for j in range(0, len(liste), 2):
+        cols = st.columns(2)
+        for col, (i, (baslik, ar, ok, an)) in zip(cols, liste[j:j + 2]):
+            t = _dua_tema(baslik)
+            kisa = (ok[:46] + "…") if len(ok) > 48 else ok
+            with col, st.container(key=f"kart_zkd{i}"):
+                st.markdown(
+                    f'<div class="kz"><div class="kz-ic">{t[1]}</div><div class="kz-t">{baslik}</div>'
+                    f'<div class="kz-o">{kisa}</div><div class="kz-d">{t[0]}</div></div>', unsafe_allow_html=True)
+                st.button(baslik, key=f"git_dk{i}", on_click=_dua_ac, args=(i,))
 
 
 # ======================================================================
