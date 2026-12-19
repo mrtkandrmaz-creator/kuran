@@ -7829,16 +7829,16 @@ CSS = """
 .kz-bar i{display:block;height:100%;background:var(--c);border-radius:9px}
 .kz-d{font-size:.78rem;font-weight:700;color:var(--c)}
 html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stMainBlockContainer"]{overflow-x:hidden!important;max-width:100vw}
-:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]),:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) [data-testid="stRadio"]{max-width:100%!important;min-width:0!important;overflow:hidden}
-:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) label{position:relative;overflow:hidden}
-:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) label input{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;opacity:0}
-:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) [role="radiogroup"]{width:100%;margin:0!important;padding-right:0!important;touch-action:pan-x}
-:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) [role="radiogroup"]>label:last-child{margin-right:0!important}
-:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) [role="radiogroup"]{max-width:100%;overscroll-behavior-x:contain}
-:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) [role="radiogroup"]{flex-wrap:nowrap!important;overflow-x:auto;gap:.4rem!important;padding-bottom:.35rem;scrollbar-width:none}
-:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) [role="radiogroup"]::-webkit-scrollbar{display:none}
-:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) label{flex:none;white-space:nowrap;border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:.3rem .75rem!important;margin:0!important;background:rgba(128,128,128,.07);cursor:pointer}
-:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) label>div:first-child{display:none!important}
+:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]),:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) [data-testid="stRadio"]{max-width:100%!important;min-width:0!important;overflow:hidden}
+:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) label{position:relative;overflow:hidden}
+:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) label input{position:absolute!important;left:0!important;top:0!important;width:100%!important;height:100%!important;margin:0!important;opacity:0}
+:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) [role="radiogroup"]{width:100%;margin:0!important;padding-right:0!important;touch-action:pan-x}
+:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) [role="radiogroup"]>label:last-child{margin-right:0!important}
+:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) [role="radiogroup"]{max-width:100%;overscroll-behavior-x:contain}
+:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) [role="radiogroup"]{flex-wrap:nowrap!important;overflow-x:auto;gap:.4rem!important;padding-bottom:.35rem;scrollbar-width:none}
+:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) [role="radiogroup"]::-webkit-scrollbar{display:none}
+:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) label{flex:none;white-space:nowrap;border:1px solid rgba(128,128,128,.35);border-radius:12px;padding:.3rem .75rem!important;margin:0!important;background:rgba(128,128,128,.07);cursor:pointer}
+:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) label>div:first-child{display:none!important}
 [class*="st-key-zk_kat"] label:has(input:checked){background:#1b7f5a;border-color:#1b7f5a}
 [class*="st-key-zk_kat"] label:has(input:checked) p{color:#fff!important}
 [class*="st-key-zk_kat"] label p{font-size:.85rem;font-weight:600;margin:0}
@@ -7878,23 +7878,31 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 [data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-tbs_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-tbs_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-tbs_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
-[class*="st-key-tbopen-"],[class*="st-key-tbdone-"]{border:1px solid rgba(184,150,62,.45)!important;border-radius:22px!important;padding:.9rem .9rem .8rem!important;margin-bottom:.7rem;background:linear-gradient(165deg,rgba(43,112,201,.08),rgba(184,150,62,.10))!important;box-shadow:0 3px 12px rgba(0,0,0,.06)}
-[class*="st-key-tbdone-"]{border-color:rgba(27,127,90,.6)!important;background:linear-gradient(165deg,rgba(27,127,90,.14),rgba(27,127,90,.05))!important}
-.tb-ust{display:flex;align-items:center;gap:.9rem;padding:.8rem 1rem;border-radius:22px;border:1px solid rgba(43,112,201,.35);background:linear-gradient(135deg,rgba(43,112,201,.14),rgba(184,150,62,.12));margin:.3rem 0 .8rem}
-.tb-halka{flex:0 0 auto;width:62px;height:62px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--background-color,Canvas) 76%,transparent 78%),conic-gradient(#2b70c9 var(--o),rgba(128,128,128,.25) 0)}
-.tb-halka b{font-size:1.2rem;line-height:1}.tb-halka small{font-size:.62rem;opacity:.7}
-.tb-bas{font-weight:800;font-size:1.02rem}.tb-alt{font-size:.82rem;opacity:.75;margin-top:2px}
+[class*="st-key-tbopen-"],[class*="st-key-tbdone-"]{border:1px solid rgba(94,234,212,.38)!important;border-radius:24px!important;padding:1rem 1rem .9rem!important;margin-bottom:.8rem;background:radial-gradient(120% 90% at 0% 0%,rgba(99,102,241,.22),transparent 55%),linear-gradient(160deg,#080f2b,#0f1b43 62%,#0a1736)!important;color:#e6efff;box-shadow:0 0 0 1px rgba(94,234,212,.07) inset,0 10px 30px rgba(5,12,40,.4),0 0 26px rgba(34,211,238,.10)}
+[class*="st-key-tbdone-"]{border-color:rgba(52,211,153,.75)!important;box-shadow:0 0 0 1px rgba(52,211,153,.12) inset,0 10px 30px rgba(5,12,40,.4),0 0 28px rgba(52,211,153,.22)}
+:is([class*="st-key-tbopen-"],[class*="st-key-tbdone-"]) :is(label,p,span,div){color:inherit}
+:is([class*="st-key-tbopen-"],[class*="st-key-tbdone-"]) button[kind="secondary"]{background:rgba(255,255,255,.07)!important;color:#e6efff!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:14px}
+:is([class*="st-key-tbopen-"],[class*="st-key-tbdone-"]) button[kind="primary"]{background:linear-gradient(135deg,#22d3ee,#6366f1)!important;color:#041022!important;border:0!important;border-radius:16px;font-weight:800;box-shadow:0 0 20px rgba(34,211,238,.35)}
+.tb-ust{display:flex;align-items:center;gap:1rem;padding:.9rem 1.1rem;border-radius:26px;border:1px solid rgba(94,234,212,.4);background:radial-gradient(100% 140% at 0% 0%,rgba(34,211,238,.2),transparent 60%),linear-gradient(135deg,#080f2b,#12214d);color:#e6efff;margin:.3rem 0 .9rem;box-shadow:0 10px 30px rgba(5,12,40,.35),0 0 30px rgba(34,211,238,.12)}
+.tb-halka{flex:0 0 auto;width:68px;height:68px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;background:radial-gradient(closest-side,#0a1230 77%,transparent 79%),conic-gradient(from 0deg,#22d3ee,#6366f1 calc(var(--o)*.6),#a78bfa var(--o),rgba(255,255,255,.12) 0);box-shadow:0 0 22px rgba(34,211,238,.5)}
+.tb-halka b{font-size:1.3rem;line-height:1}.tb-halka small{font-size:.62rem;opacity:.7}
+.tb-bas{font-weight:800;font-size:1.02rem;letter-spacing:.01em}.tb-alt{font-size:.82rem;opacity:.72;margin-top:2px}
 .tb-h{display:flex;align-items:center;gap:.6rem}
-.tb-n{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.88rem;background:#2b70c9;color:#fff}
-.tb-t{flex:1;min-width:0;font-weight:800;line-height:1.25}
-.tb-p{flex:0 0 auto;padding:.15rem .6rem;border-radius:999px;background:#b8963e;color:#fff;font-weight:800;font-size:.82rem}
-[class*="st-key-tbdone-"] .tb-n{background:#1b7f5a}
-.tb-ar{font-size:1.75rem;text-align:center;margin:.7rem 0 .4rem;padding:.6rem .5rem;border-radius:16px;background:rgba(128,128,128,.10);line-height:2.1}
-.tb-ok{font-style:italic;text-align:center;font-size:.95rem;margin:.2rem 0 .35rem}
-.tb-an{text-align:center;font-size:.88rem;opacity:.8;margin-bottom:.35rem}
-.tb-not{font-size:.8rem;opacity:.7;text-align:center;margin-bottom:.35rem}
-.tb-bar{height:6px;border-radius:6px;background:rgba(128,128,128,.22);margin:.5rem 0 .2rem;overflow:hidden}
-.tb-bar i{display:block;height:100%;background:linear-gradient(90deg,#2b70c9,#b8963e);border-radius:6px}
+.tb-n{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.88rem;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#041022;box-shadow:0 0 14px rgba(34,211,238,.55)}
+.tb-t{flex:1;min-width:0;font-weight:800;line-height:1.25;color:#f1f6ff}
+.tb-p{flex:0 0 auto;padding:.15rem .65rem;border-radius:999px;background:rgba(250,204,21,.12);border:1px solid rgba(250,204,21,.5);color:#facc15;font-weight:800;font-size:.8rem}
+[class*="st-key-tbdone-"] .tb-n{background:linear-gradient(135deg,#34d399,#10b981);box-shadow:0 0 14px rgba(52,211,153,.6)}
+.tb-ar{font-size:1.8rem;text-align:center;margin:.75rem 0 .45rem;padding:.7rem .5rem;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#fff;line-height:2.1;text-shadow:0 0 18px rgba(125,211,252,.45)}
+.tb-ok{font-style:italic;text-align:center;font-size:.95rem;margin:.2rem 0 .35rem;color:#9fe9dc}
+.tb-an{text-align:center;font-size:.88rem;color:#b8c6e6;margin-bottom:.35rem}
+.tb-not{font-size:.8rem;color:#8fa0c8;text-align:center;margin-bottom:.35rem}
+.tb-bar{height:7px;border-radius:7px;background:rgba(255,255,255,.12);margin:.5rem 0 .3rem;overflow:hidden}
+.tb-bar i{display:block;height:100%;background:linear-gradient(90deg,#22d3ee,#a78bfa);border-radius:7px;box-shadow:0 0 12px rgba(34,211,238,.7)}
+.tb-dots{display:flex;gap:6px;justify-content:center;margin:0 0 .7rem}.tb-dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}.tb-dots i.ok{background:#34d399;box-shadow:0 0 8px #34d399}.tb-dots i.on{width:24px;border-radius:8px;background:linear-gradient(90deg,#22d3ee,#6366f1);box-shadow:0 0 10px #22d3ee}
+.tb-say{text-align:center;font-size:2.2rem;font-weight:800;color:#fff;margin:.2rem 0;text-shadow:0 0 20px rgba(34,211,238,.6)}.tb-say small{font-size:1rem;opacity:.6}
+[class*="st-key-tbopen-odak"] .tb-ar,[class*="st-key-tbdone-odak"] .tb-ar{font-size:2.5rem;padding:1.1rem .5rem}
+[class*="st-key-tbopen-odak"] button[kind="primary"]{min-height:4.4rem;font-size:1.35rem;border-radius:22px;box-shadow:0 0 30px rgba(34,211,238,.5)}
+:is([class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) label:has(input:checked){border-color:#22d3ee!important;background:linear-gradient(135deg,rgba(34,211,238,.22),rgba(99,102,241,.25))!important;box-shadow:0 0 14px rgba(34,211,238,.4)}
 .sy-sf{border:1px solid rgba(184,150,62,.5);border-radius:22px;padding:1.2rem 1.1rem 1rem;margin:.4rem 0 .8rem;background:linear-gradient(180deg,rgba(184,150,62,.12),rgba(128,128,128,.04));box-shadow:0 3px 14px rgba(0,0,0,.07)}
 .sy-no{font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#b8963e;text-transform:uppercase}
 .sy-bas{font-size:1.5rem;font-weight:800;line-height:1.25;margin:.2rem 0 .45rem}
@@ -8005,6 +8013,47 @@ def _tb_ayar(i, deger):
     st.session_state[f"tbc_{i}"] = deger
 
 
+def _tb_odak_say(i, adet):
+    ss = st.session_state
+    ss[f"tbc_{i}"] = min(ss.get(f"tbc_{i}", 0) + 1, adet)
+    if ss[f"tbc_{i}"] >= adet and i < len(d.TESBIHAT) - 1:
+        ss["tb_od"] = i + 1
+
+
+def _tb_odak_git(n):
+    st.session_state["tb_od"] = n
+
+
+def _tb_odak(adimlar, yapildi):
+    """Tek adımlı odak görünümü: büyük Arapça, tek büyük dokunma düğmesi."""
+    ss = st.session_state
+    n = len(adimlar)
+    od = min(max(ss.get("tb_od", 0), 0), n - 1)
+    a = adimlar[od]
+    adet = a["adet"]
+    c = min(ss.get(f"tbc_{od}", 0), adet)
+    bitti = c >= adet
+    noktalar = "".join(f'<i class="{"on" if j == od else ("ok" if yapildi[j] else "")}"></i>' for j in range(n))
+    html = f'<div class="tb-dots">{noktalar}</div><div class="tb-h"><span class="tb-n">{"✓" if bitti else od + 1}</span><div class="tb-t">{a["ad"]}</div></div>'
+    if a["ar"]:
+        html += f'<div class="ar tb-ar">{a["ar"]}</div><div class="tb-ok">{a["ok"]}</div><div class="tb-an">{a["an"]}</div>'
+    if a["not"]:
+        html += f'<div class="tb-not">{a["not"]}</div>'
+    html += f'<div class="tb-say">{c}<small> / {adet}</small></div><div class="tb-bar"><i style="width:{round(100 * c / adet)}%"></i></div>'
+    with st.container(key="tbdone-odak" if bitti else "tbopen-odak"):
+        st.markdown(html, unsafe_allow_html=True)
+        if adet > 1:
+            st.button("✓ Tamamlandı" if bitti else "＋1", key="tbo_say", on_click=_tb_odak_say, args=(od, adet), disabled=bitti,
+                      type="secondary" if bitti else "primary", use_container_width=True)
+        else:
+            st.button("↺ Geri al" if bitti else "✓ Okudum", key="tbo_say", on_click=_tb_ayar if bitti else _tb_odak_say,
+                      args=(od, 0) if bitti else (od, 1), type="secondary" if bitti else "primary", use_container_width=True)
+    b1, b2, b3 = st.columns([3, 1, 3])
+    b1.button("◀ Önceki", key="tbo_on", on_click=_tb_odak_git, args=(od - 1,), disabled=od == 0, use_container_width=True)
+    b2.button("↺", key="tbo_sf", on_click=_tb_ayar, args=(od, 0), help="Sıfırla", use_container_width=True)
+    b3.button("Sonraki ▶", key="tbo_sn", on_click=_tb_odak_git, args=(od + 1,), disabled=od >= n - 1, use_container_width=True)
+
+
 def _simdiki_vakit() -> str:
     """Şu an hangi namazın vaktinde olunduğunu verir. Önce kayıtlı ilin vakitlerine bakar, olmazsa saate göre tahmin eder."""
     simdi = datetime.now(ZoneInfo("Europe/Istanbul"))
@@ -8045,8 +8094,10 @@ def _tb_vakit_bolumu():
     st.caption("Namazın ardından okunması tavsiye edilen veya yaygın olan sûre ve dualar. “Hadis” etiketliler hadis kitaplarında geçer, “Örf” etiketliler yaygın uygulamadır ve farz değildir. Şüphen olursa bir din görevlisine danış.")
     vakitler = {v["id"]: v for v in NAMAZ_SONRASI}
     if "tb_vakit" not in ss:
-        ss["tb_vakit"] = _simdiki_vakit()
-    sec = st.radio("Vakit", list(vakitler), format_func=lambda x: f"{vakitler[x]['emoji']} {vakitler[x]['ad']}", key="tb_vakit",
+        ss["tb_simdi"] = _simdiki_vakit()
+        ss["tb_vakit"] = ss["tb_simdi"]
+    simdi = ss.get("tb_simdi")
+    sec = st.radio("Vakit", list(vakitler), format_func=lambda x: f"{vakitler[x]['emoji']} {vakitler[x]['ad']}" + (" ●" if x == simdi else ""), key="tb_vakit",
                    horizontal=True, label_visibility="collapsed")
     v = vakitler[sec]
     kari = kari_sec()
@@ -8089,7 +8140,10 @@ def render_tesbihat():
         f'<div><div class="tb-bas">{"Tesbihat tamam, Allah kabul etsin 🤲" if n == len(adimlar) else "Namaz sonrası adımlar"}</div>'
         f'<div class="tb-alt">Her adımı okuyunca işaretle. 33 defalık adımlarda her okuyuşta dokun.</div></div></div>',
         unsafe_allow_html=True)
-    for i, a in enumerate(adimlar):
+    mod = st.radio("Görünüm", ["📋 Liste", "🎯 Odak"], horizontal=True, key="tb_mod", label_visibility="collapsed")
+    if mod.endswith("Odak"):
+        _tb_odak(adimlar, yapildi)
+    for i, a in enumerate([] if mod.endswith("Odak") else adimlar):
         adet = a["adet"]
         c = min(ss.get(f"tbc_{i}", 0), adet)
         bitti = yapildi[i]
