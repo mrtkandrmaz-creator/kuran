@@ -7771,8 +7771,9 @@ CSS = """
 .ar{font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;direction:rtl;line-height:2;}
 
 /* başlık bandı */
-.hero{background:linear-gradient(135deg,#0f5c3f 0%,#1b7f5a 60%,#2a9a72 100%);color:#fff;border-radius:20px;padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden}
-.hero::after{content:"﷽";position:absolute;right:18px;top:-6px;font-family:'Amiri',serif;font-size:5.5rem;opacity:.13;line-height:1.3;pointer-events:none}
+.hero{background:radial-gradient(90% 140% at 100% 0%,rgba(99,102,241,.38),transparent 60%),radial-gradient(80% 120% at 0% 100%,rgba(34,211,238,.24),transparent 60%),linear-gradient(135deg,#070d26,#101c46);border:1px solid rgba(94,234,212,.42);color:#fff;border-radius:24px;padding:26px 28px;margin-bottom:18px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(5,12,40,.35),0 0 32px rgba(34,211,238,.14)}
+.hero h1{text-shadow:0 0 22px rgba(125,211,252,.5)}
+.hero::after{content:"﷽";position:absolute;right:18px;top:-6px;font-family:'Amiri',serif;font-size:5.5rem;opacity:.22;color:#7dd3fc;line-height:1.3;pointer-events:none}
 .hero h1{margin:0;color:#fff;font-size:1.9rem;padding:0}
 [data-testid="stHeading"] h1,.stApp h1:not(.hero h1){font-size:clamp(1.3rem,5.6vw,1.65rem)!important;line-height:1.25!important;font-weight:750!important;letter-spacing:-.015em;padding:.25rem 0 .55rem!important;margin:0!important;text-wrap:balance;position:relative}
 [data-testid="stHeading"] h1::after{content:"";display:block;width:2.2rem;height:3px;border-radius:3px;background:var(--primary-color,#0f6b4c);opacity:.55;margin-top:.45rem}
@@ -8763,7 +8764,22 @@ def _profil_seridi():
 
 def ana_sayfa():
     renk_css = "".join(f".st-key-kart_{k}{{--c:{renk}}}" for _, renk, anahtarlar in GRUPLAR for k in anahtarlar) + ".st-key-kart_profil{--c:#7c3aed}"
-    st.markdown(f"<style>{renk_css}</style>", unsafe_allow_html=True)
+    anahtarlar_ = [f"kart_{k}" for _, _, an in GRUPLAR for k in an] + ["kart_profil"]
+    def _s(son=""):
+        return ",".join(f".st-key-{k}{son}" for k in anahtarlar_)
+    neon_css = (
+        f"{_s()}{{border:1px solid color-mix(in srgb,var(--c) 50%,rgba(94,234,212,.25))!important;border-radius:20px!important;"
+        "background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--c) 30%,transparent),transparent 62%),linear-gradient(160deg,#080f2b,#0f1b43 65%,#0a1736)!important;"
+        "color:#e6efff;box-shadow:0 0 0 1px rgba(94,234,212,.06) inset,0 8px 22px rgba(5,12,40,.35),0 0 18px color-mix(in srgb,var(--c) 22%,transparent)}"
+        f"{_s(':hover')}{{box-shadow:0 0 0 1px rgba(94,234,212,.12) inset,0 12px 28px rgba(5,12,40,.45),0 0 28px color-mix(in srgb,var(--c) 55%,transparent)}}"
+        f"{_s(' .kt-t')}{{color:#f1f6ff}}{_s(' .kt-d')}{{color:#b8c6e6;opacity:1}}"
+        f"{_s(' .kt-ic')}{{background:color-mix(in srgb,var(--c) 34%,#0a1230);box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent)}}"
+        f"{_s(' .kt-go')}{{color:#7dd3fc;opacity:.7}}"
+        ".oz-k{border:1px solid rgba(94,234,212,.32);background:radial-gradient(120% 100% at 0% 0%,rgba(99,102,241,.22),transparent 60%),linear-gradient(160deg,#080f2b,#0f1b43);color:#e6efff;box-shadow:0 6px 18px rgba(5,12,40,.3)}"
+        ".oz-k span,.oz-k small{color:#b8c6e6;opacity:1}.oz-k b{color:#fff;text-shadow:0 0 14px rgba(34,211,238,.55)}"
+        ".grup i{box-shadow:0 0 10px var(--c)}"
+    )
+    st.markdown(f"<style>{renk_css}{neon_css}</style>", unsafe_allow_html=True)
     st.markdown(
         '<div class="hero"><h1>Kur\'an Öğreniyorum</h1>'
         "<p>Elifbadan hatme, namaz vakitlerinden umre rehberine tek yerde.</p></div>",
