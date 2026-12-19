@@ -8349,6 +8349,8 @@ def _cikis():
     for k in list(ss.keys()):
         del ss[k]
     ss["giris_gerek"] = True
+    _url_profil(sil=True)
+    ss["_hat_sil"] = True
 
 
 def _giris(ad=None):
@@ -8358,6 +8360,7 @@ def _giris(ad=None):
     for k in list(ss.keys()):
         del ss[k]
     ss["profil"] = p
+    ss["_hat_ok"] = True
 
 
 def giris_ekrani():
@@ -8424,6 +8427,53 @@ try {
 """
 
 
+_HAT_OKU_JS = """<script>try{const p=window.parent;const s=p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);
+if(s&&!u.searchParams.get('p')){u.searchParams.set('p',s);p.location.replace(u.toString());}}catch(e){}</script>"""
+_HAT_YAZ_JS = """<script>try{window.parent.localStorage.setItem('kuran_profil',__AD__);}catch(e){}</script>"""
+_HAT_SIL_JS = """<script>try{window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
+
+
+def _js_calistir(kod: str):
+    try:
+        import streamlit.components.v1 as components
+
+        components.html(kod, height=0)
+    except Exception:
+        pass
+
+
+def _url_profil(deger=None, sil=False):
+    """Adres çubuğundaki ?p= değerini okur / yazar / siler (yenilemede profil korunur)."""
+    try:
+        qp = st.query_params
+        if sil:
+            if "p" in qp:
+                del qp["p"]
+            return None
+        if deger is None:
+            return qp.get("p")
+        if qp.get("p") != deger:
+            qp["p"] = deger
+    except Exception:
+        pass
+    return None
+
+
+def _profil_hatirla():
+    """Bu cihazda son giriş yapılan profili tarayıcıda saklar; sonraki açılışta o profil gelir."""
+    ss = st.session_state
+    p = _profil()
+    if not ss.get("_hat_ok"):
+        # oturumun ilk çalışması: kayıtlı profil varsa adrese ekleyip yeniden yükler, henüz yazmaz
+        ss["_hat_ok"] = True
+        _js_calistir(_HAT_OKU_JS)
+        return
+    if ss.get("_hat_yazildi") != p:
+        ss["_hat_yazildi"] = p
+        _url_profil(p)
+        _js_calistir(_HAT_YAZ_JS.replace("__AD__", json.dumps(p)))
+
+
 def _uygulama_adi():
     try:
         import streamlit.components.v1 as components
@@ -8438,8 +8488,15 @@ def main(islevler: dict):
     st.markdown(CSS + "<style>" + KITAP_CSS + "</style>", unsafe_allow_html=True)
     st.session_state.setdefault("sayfa", "ana")
     if st.session_state.get("giris_gerek"):
+        if st.session_state.pop("_hat_sil", False):
+            _js_calistir(_HAT_SIL_JS)
         giris_ekrani()
         return
+    if "profil" not in st.session_state:  # adresteki ?p= (bu cihazın son profili) varsa o profille aç
+        _p = _url_profil()
+        if _p:
+            st.session_state["profil"] = re.sub(r"[^a-z0-9_-]", "", str(_p).lower())[:30] or "ben"
+            st.session_state["_hat_ok"] = True
 
     with st.sidebar:
         st.markdown(f"### 📖 {UYGULAMA_ADI}")
@@ -8453,6 +8510,7 @@ def main(islevler: dict):
         kayit_paneli()
         st.button("🚪 Oturumu kapat", key="cikis_yan", on_click=_cikis, use_container_width=True)
         _uygulama_adi()
+    _profil_hatirla()
     if st.session_state.get("_prog_kirli") and time.time() - st.session_state.get("_prog_son", 0) > GH_ARALIK:
         kaydet_bulut_arka()
 
