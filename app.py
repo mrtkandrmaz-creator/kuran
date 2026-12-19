@@ -6860,6 +6860,8 @@ def render_zikir():
             st.markdown(f"**🕰️ Ne zaman okunur**  \n{bilgi[1]}")
             st.markdown(f"**💭 Okurken düşün**  \n{bilgi[2]}")
     _zikir_sayac(sec, renk)
+    st.button(("✅ Günlük görevlerde (çıkarmak için dokun)" if ad in _gorev_adlari() else "➕ Günlük göreve ekle"),
+              key="zk_gorev", on_click=_gorev_degistir, args=(ad,), use_container_width=True)
 
 
 # ======================================================================
@@ -6883,6 +6885,16 @@ def _gorev_ac(ad):
 
 def _gorev_kapat():
     st.session_state.pop("gv_ac", None)
+
+
+def _gorev_degistir(ad):
+    liste = _gorev_adlari()
+    if ad in liste:
+        liste.remove(ad)
+    else:
+        liste.append(ad)
+    set_prog("gorev_liste", liste)
+    st.session_state["gv_secim"] = liste
 
 
 def _gorev_cikar(ad):

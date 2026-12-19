@@ -541,9 +541,11 @@ function zsayac() {
     '<button class="ring" id="zring" onpointerdown="zart(event)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();zart()}" aria-label="Say"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="zr" style="stroke:' + c[2] + '" cx="60" cy="60" r="52" stroke-dasharray="' + RC.toFixed(1) + '" stroke-dashoffset="' + RC.toFixed(1) + '"/></svg>' +
     '<div class="rc"><div class="zk" id="zn">0</div><div class="mut" id="zh"></div></div></button><div class="mut" style="text-align:center">Saymak için daireye dokun</div>' +
     '<div class="mut" style="margin-top:10px">Hedef seç</div><div class="hd">' + [33, 41, 100].map(function (v) { return '<button class="' + (hd === v ? "on" : "") + '" onclick="zHedefSec(' + v + ')">' + v + "</button>"; }).join("") + '</div>' +
-    '<button class="btn alt" style="width:100%;margin-top:10px" onclick="zekle(-1)">↶ Geri al</button></div>');
-  zguncelle();
+    '<button class="btn alt" style="width:100%;margin-top:10px" onclick="zekle(-1)">↶ Geri al</button></div><p><button class="btn alt" id="zgb" style="width:100%" onclick="zGorev()"></button></p>');
+  zGorevYaz(); zguncelle();
 }
+function zGorevYaz() { var b = document.getElementById("zgb"); if (b) b.textContent = gvListe().indexOf(V.zikir[P.zi][0]) >= 0 ? "✅ Günlük görevlerde (çıkarmak için dokun)" : "➕ Günlük göreve ekle"; }
+function zGorev() { var ad = V.zikir[P.zi][0]; P.gl = gvListe(); var k = P.gl.indexOf(ad); if (k < 0) P.gl.push(ad); else P.gl.splice(k, 1); kaydet(); zGorevYaz(); }
 function zBilgi(ad) {
   var b = V.zikir_bilgi[ad]; if (!b) return "";
   return '<div class="box" style="text-align:left;margin-top:10px"><b>📖 Hakkında</b><div class="mut">' + esc(b[0]) + '</div><b style="display:block;margin-top:8px">🕰️ Ne zaman okunur</b><div class="mut">' + esc(b[1]) + '</div><b style="display:block;margin-top:8px">💭 Okurken düşün</b><div class="mut">' + esc(b[2]) + "</div></div>";
