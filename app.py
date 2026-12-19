@@ -1280,6 +1280,10 @@ DUALAR = [
     ('Düşmanın şerrinden korunmak için', 'اللَّهُمَّ إِنَّا نَجْعَلُكَ فِي نُحُورِهِمْ وَنَعُوذُ بِكَ مِنْ شُرُورِهِمْ', "Allâhümme innâ nec'alüke fî nühûrihim ve neûzü bike min şürûrihim.", "Allah'ım! Seni onların karşısına koyuyor, şerlerinden sana sığınıyoruz."),
 ]
 
+# Ezan duası ve yemek duası listenin başında yer alır
+_DUA_ONCE = ["Ezandan sonra", "Yemekten önce", "Yemekten sonra"]
+DUALAR = [x for n in _DUA_ONCE for x in DUALAR if x[0] == n] + [x for x in DUALAR if x[0] not in _DUA_ONCE]
+
 # ---------- Umre ----------
 UMRE_ADIMLAR = [
     ("İhram", "Miykat sınırına gelmeden ya da orada boy abdesti alınır, erkekler dikişsiz iki parça ihram giyer, kadınlar normal İslami kıyafetlerini giyer. İki rekât ihram namazı kılınır ve umre niyeti yapılır."),
