@@ -862,6 +862,71 @@ for _t, _adlar in ZIKIR_EK_TEMA.items():
         if _k[0] == _t:
             _k[3].extend(x for x in _adlar if x not in _k[3])
 
+
+# ---------- Namaz sonrası vakte göre okunanlar ----------
+# tur: "hadis" = hadislerde tavsiye edilen, "örf" = yaygın uygulama (farz/vacip değildir)
+_HASR = ("هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ ۖ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ ۖ هُوَ الرَّحْمَٰنُ الرَّحِيمُ ۝ هُوَ اللَّهُ الَّذِي لَا إِلَٰهَ إِلَّا هُوَ الْمَلِكُ الْقُدُّوسُ السَّلَامُ الْمُؤْمِنُ الْمُهَيْمِنُ الْعَزِيزُ الْجَبَّارُ الْمُتَكَبِّرُ ۚ سُبْحَانَ اللَّهِ عَمَّا يُشْرِكُونَ ۝ هُوَ اللَّهُ الْخَالِقُ الْبَارِئُ الْمُصَوِّرُ ۖ لَهُ الْأَسْمَاءُ الْحُسْنَىٰ ۚ يُسَبِّحُ لَهُ مَا فِي السَّمَاوَاتِ وَالْأَرْضِ ۖ وَهُوَ الْعَزِيزُ الْحَكِيمُ",
+         "Hüvallâhüllezî lâ ilâhe illâ hû, âlimül gaybi veş-şehâdeh, hüver rahmânür rahîm. Hüvallâhüllezî lâ ilâhe illâ hû, el-melikül kuddûsüs selâmül mü'minül müheyminül azîzül cebbârül mütekebbir, sübhânallâhi ammâ yüşrikûn. Hüvallâhül hâlikul bâriül musavvir, lehül esmâül hüsnâ, yüsebbihü lehû mâ fis-semâvâti vel ard, ve hüvel azîzül hakîm.",
+         "O, kendisinden başka ilâh olmayan Allah'tır; gaybı da görünen âlemi de bilir, Rahmân ve Rahîm'dir. O, kendisinden başka ilâh olmayan Allah'tır; mülkün sahibi, kusursuz, selâmet veren, güven veren, gözetip koruyan, üstün, dilediğini yaptıran, yücedir. Allah, onların ortak koştuklarından münezzehtir. O, yaratan, var eden, şekil veren Allah'tır; en güzel isimler O'nundur. Göklerde ve yerde olanlar O'nu tesbih eder. O, mutlak güç ve hikmet sahibidir. (Haşr, 22-24)")
+_AMENE = ("آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ",
+          "Âmenerrasûlü bimâ ünzile ileyhi min rabbihî vel mü'minûn. Küllün âmene billâhi ve melâiketihî ve kütübihî ve rusülihî lâ nüferriku beyne ehadin min rusülih. Ve kâlû semi'nâ ve eta'nâ gufrâneke rabbenâ ve ileykel masîr. Lâ yükellifüllâhü nefsen illâ vüs'ahâ, lehâ mâ kesebet ve aleyhâ mâktesebet. Rabbenâ lâ tüâhiznâ in nesînâ ev ahta'nâ. Rabbenâ ve lâ tahmil aleynâ ısran kemâ hameltehû alellezîne min kablinâ. Rabbenâ ve lâ tühammilnâ mâ lâ tâkate lenâ bih. Va'fü annâ vağfir lenâ verhamnâ, ente mevlânâ fensurnâ alel kavmil kâfirîn.",
+          "Peygamber, Rabbinden kendisine indirilene iman etti, müminler de. Hepsi Allah'a, meleklerine, kitaplarına ve peygamberlerine iman etti: “O'nun peygamberlerinden hiçbiri arasında ayrım yapmayız.” Dediler ki: “İşittik ve itaat ettik. Ey Rabbimiz, bağışlamanı dileriz; dönüş sanadır.” Allah kimseye gücünün yeteceğinden fazlasını yüklemez. Kazandığı iyilik kendi lehine, kazandığı kötülük kendi aleyhinedir. “Rabbimiz, unutursak ya da yanılırsak bizi sorumlu tutma. Rabbimiz, bizden öncekilere yüklediğin gibi bize ağır yük yükleme. Rabbimiz, gücümüzün yetmediği şeyi bize taşıtma. Bizi affet, bizi bağışla, bize acı. Sen bizim yardımcımızsın; kâfirler topluluğuna karşı bize yardım et.” (Bakara, 285-286)")
+
+
+def _zk(ad, adet, tur, kaynak, not_=""):
+    z = next(x for x in ZIKIRLER if x[0] == ad)
+    return {"ad": ad, "ar": z[1], "ok": z[2], "an": z[3], "adet": adet, "tur": tur, "kaynak": kaynak, "not": not_}
+
+
+def _sr(no, ad, adet, tur, kaynak, not_=""):
+    return {"ad": ad, "ar": "", "ok": "", "an": "", "adet": adet, "tur": tur, "kaynak": kaynak,
+            "not": not_ or f"Kur'an'dan veya Kısa Sûreler bölümünden oku ({no}. sûre)."}
+
+
+NAMAZ_SONRASI = [
+    {"id": "sabah", "ad": "Sabah", "emoji": "🌅", "saat": "İmsak - güneş doğuşu civarı",
+     "liste": [
+         _zk("İhlâs Sûresi", "3 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât (sabah ve akşam üçer kez)"),
+         _zk("Felak Sûresi", "3 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât (sabah ve akşam üçer kez)"),
+         _zk("Nâs Sûresi", "3 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât (sabah ve akşam üçer kez)"),
+         {"ad": "Haşr sûresi son üç ayet", "ar": _HASR[0], "ok": _HASR[1], "an": _HASR[2], "adet": "1 kez", "tur": "hadis",
+          "kaynak": "Tirmizî, Fezâilü'l-Kur'ân: sabah okuyana melekler akşama kadar dua eder. Rivayetin senedi hakkında tartışma vardır.", "not": "Rivayette önce “Eûzü billâhis-semîil alîmi mineş-şeytânir racîm” denmesi bildirilir."},
+         _sr(36, "Yâsîn sûresi", "1 kez", "örf", "Sabah okunması yaygın uygulamadır (Dârimî'de zayıf bir rivayet vardır)."),
+     ]},
+    {"id": "ogle", "ad": "Öğle", "emoji": "☀️", "saat": "Öğle ile ikindi arası",
+     "liste": [
+         _zk("İhlâs Sûresi", "1 kez", "hadis", "Her farz namazdan sonra muavvizeteyn okunması bildirilir (Ebû Dâvûd, Salât; Nesâî)."),
+         _zk("Felak Sûresi", "1 kez", "hadis", "Ebû Dâvûd, Salât; Nesâî, Sehv"),
+         _zk("Nâs Sûresi", "1 kez", "hadis", "Ebû Dâvûd, Salât; Nesâî, Sehv"),
+         _sr(48, "Fetih sûresi", "1 kez", "örf", "Öğle namazı sonrasında okunması yaygın uygulamadır; farz veya sünnet değildir."),
+         _sr(62, "Cuma sûresi", "1 kez", "örf", "Cuma günü öğle (cuma) vaktinde okunması yaygın uygulamadır."),
+     ]},
+    {"id": "ikindi", "ad": "İkindi", "emoji": "🌤️", "saat": "İkindi ile akşam arası",
+     "liste": [
+         _zk("İhlâs Sûresi", "1 kez", "hadis", "Her farz namazdan sonra muavvizeteyn okunması bildirilir (Ebû Dâvûd, Salât; Nesâî)."),
+         _zk("Felak Sûresi", "1 kez", "hadis", "Ebû Dâvûd, Salât; Nesâî, Sehv"),
+         _zk("Nâs Sûresi", "1 kez", "hadis", "Ebû Dâvûd, Salât; Nesâî, Sehv"),
+         _sr(78, "Nebe sûresi", "1 kez", "örf", "İkindi sonrası okunması yaygın uygulamadır; farz veya sünnet değildir."),
+     ]},
+    {"id": "aksam", "ad": "Akşam", "emoji": "🌇", "saat": "Akşam ile yatsı arası",
+     "liste": [
+         _zk("İhlâs Sûresi", "3 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât (sabah ve akşam üçer kez)"),
+         _zk("Felak Sûresi", "3 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât (sabah ve akşam üçer kez)"),
+         _zk("Nâs Sûresi", "3 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât (sabah ve akşam üçer kez)"),
+         _sr(56, "Vâkıa sûresi", "1 kez", "örf", "Akşam okunması yaygın uygulamadır. Fazileti hakkındaki rivayetin kaynağı zayıf kabul edilir."),
+     ]},
+    {"id": "yatsi", "ad": "Yatsı", "emoji": "🌙", "saat": "Yatsıdan imsağa kadar",
+     "liste": [
+         {"ad": "Âmenerrasûlü (Bakara 285-286)", "ar": _AMENE[0], "ok": _AMENE[1], "an": _AMENE[2], "adet": "1 kez", "tur": "hadis",
+          "kaynak": "Buhârî, Fezâilü'l-Kur'ân; Müslim, Salâtü'l-Müsâfirîn: geceleyin bu iki ayeti okuyana yeter.", "not": ""},
+         _sr(67, "Mülk sûresi", "1 kez", "hadis", "Tirmizî, Deavât ve Fezâilü'l-Kur'ân: Hz. Peygamber'in yatmadan önce Mülk sûresini okuduğu bildirilir.", "Kur'an'dan veya Kısa Sûreler bölümünden oku (67. sûre)."),
+         _sr(109, "Kâfirûn sûresi", "1 kez", "hadis", "Ebû Dâvûd, Edeb; Tirmizî, Deavât: yatmadan önce okunması bildirilir."),
+         _zk("İhlâs Sûresi", "3 kez", "hadis", "Buhârî, Deavât: Hz. Peygamber yatmadan önce avuçlarına okuyup üfler, bedenini sıvazlardı."),
+         _zk("Felak Sûresi", "3 kez", "hadis", "Buhârî, Deavât"),
+         _zk("Nâs Sûresi", "3 kez", "hadis", "Buhârî, Deavât"),
+     ]},
+]
+
 # ---------- 10 Günde Kur'an: Elifba Yolu aşamalarını 10 güne böler ----------
 ONGUN = [
     {"baslik": "İlk harfler ve harekeler", "asamalar": [0, 1], "hedef": "İlk 7 harfi (ا ب ت ث ج ح خ) ve üstün, esre, ötreyi tanımak.",
@@ -7829,6 +7894,48 @@ def _tb_ayar(i, deger):
     st.session_state[f"tbc_{i}"] = deger
 
 
+def _simdiki_vakit() -> str:
+    """Şu an hangi namazın vaktinde olunduğunu verir. Önce kayıtlı ilin vakitlerine bakar, olmazsa saate göre tahmin eder."""
+    simdi = datetime.now(ZoneInfo("Europe/Istanbul"))
+    try:
+        veri = _vakitler(get_prog("sehir", "İstanbul"), "Turkey")
+        t = veri["timings"]
+        tz = ZoneInfo(veri["meta"]["timezone"])
+        simdi = datetime.now(tz)
+        gecen = None
+        for anahtar, vid in (("Fajr", "sabah"), ("Dhuhr", "ogle"), ("Asr", "ikindi"), ("Maghrib", "aksam"), ("Isha", "yatsi")):
+            s, dk = (int(x) for x in t[anahtar].split(" ")[0].split(":"))
+            if simdi >= simdi.replace(hour=s, minute=dk, second=0, microsecond=0):
+                gecen = vid
+        return gecen or "yatsi"
+    except Exception:
+        pass
+    h = simdi.hour + simdi.minute / 60
+    return "yatsi" if h < 5.5 else "sabah" if h < 12 else "ogle" if h < 15.5 else "ikindi" if h < 18 else "aksam" if h < 19.5 else "yatsi"
+
+
+def _tb_vakit_bolumu():
+    ss = st.session_state
+    st.markdown("### 🕰️ Vakte göre okunanlar")
+    st.caption("Namazın ardından okunması tavsiye edilen veya yaygın olan sûre ve dualar. “Hadis” etiketliler hadis kitaplarında geçer, “Örf” etiketliler yaygın uygulamadır ve farz değildir. Şüphen olursa bir din görevlisine danış.")
+    vakitler = {v["id"]: v for v in NAMAZ_SONRASI}
+    if "tb_vakit" not in ss:
+        ss["tb_vakit"] = _simdiki_vakit()
+    sec = st.radio("Vakit", list(vakitler), format_func=lambda x: f"{vakitler[x]['emoji']} {vakitler[x]['ad']}", key="tb_vakit",
+                   horizontal=True, label_visibility="collapsed")
+    v = vakitler[sec]
+    st.caption(f"{v['ad']} namazı sonrası · {v['saat']} · liste vakit seçimine göre açıldı, değiştirebilirsin.")
+    for i, it in enumerate(v["liste"]):
+        etiket = "Hadis" if it["tur"] == "hadis" else "Örf"
+        html = f'<div class="tb-h"><span class="tb-n">{i + 1}</span><div class="tb-t">{it["ad"]}</div><span class="tb-p">{it["adet"]} · {etiket}</span></div>'
+        if it["ar"]:
+            html += f'<div class="ar tb-ar">{it["ar"]}</div><div class="tb-ok">{it["ok"]}</div><div class="tb-an">{it["an"]}</div>'
+        html += f'<div class="tb-not">{it["kaynak"]}' + (f' {it["not"]}' if it["not"] else "") + "</div>"
+        with st.container(key=f"tbopen-v{sec}{i}"):
+            st.markdown(html, unsafe_allow_html=True)
+            st.checkbox("Okudum", key=f"tbc_v{sec}{i}")
+
+
 def render_tesbihat():
     st.title("🧎 Namaz Tesbihatı")
     st.caption("Farz namazlardan sonra yaygın olarak okunan sıra. Okunuşlar yaklaşık yazılmıştır.")
@@ -7873,6 +7980,7 @@ def render_tesbihat():
                 st.button("↺ Geri al" if bitti else "✓ Okudum", key=f"tbs_{i}", on_click=_tb_ayar, args=(i, 0 if bitti else 1),
                           type="secondary" if bitti else "primary", use_container_width=True)
     st.caption("Sayaç sayfa kapanınca sıfırlanır. Uzun zikirler için Günlük Zikir bölümündeki zikirmatiği kullanabilirsiniz.")
+    _tb_vakit_bolumu()
 
 
 def _kissa_ac(kid):

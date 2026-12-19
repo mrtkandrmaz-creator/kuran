@@ -678,7 +678,7 @@ function tavaf() { savt("tavaf"); }
 function say() { savt("say"); }
 /* ---------- Tesbihat / Kıssalar / Anlıyorum ---------- */
 function tesbihat() {
-  bas.textContent = "Namaz Tesbihatı"; if (P.tcg !== bugunStr()) { P.tc = {}; P.tcg = bugunStr(); kaydet(); } P.tc = P.tc || {};
+  bas.textContent = "Namaz Tesbihatı"; if (P.tcg !== bugunStr()) { P.tc = {}; P.tv = {}; P.tcg = bugunStr(); kaydet(); } P.tc = P.tc || {};
   var T = V.tesbihat, n = 0;
   T.forEach(function (a, i) { if ((P.tc[i] || 0) >= a.adet) { n++; aKaydet("tesbihat", i); } });
   var h = geri() + '<div class="tbu"><div class="tbh" style="--o:' + Math.round(100 * n / T.length) + '%"><b>' + n + "</b><small>/ " + T.length + '</small></div><div><div class="tbb">' +
@@ -691,8 +691,26 @@ function tesbihat() {
       (a.adet > 1 ? '<div class="tbr"><i style="width:' + Math.round(100 * c / a.adet) + '%"></i></div><div class="tbj"><button class="btn tbg" ' + (done ? "disabled" : "") + ' onclick="tbSay(' + i + ')">' + (done ? "✓ Tamamlandı" : "＋1 · " + c + " / " + a.adet) + '</button><button class="btn alt tbz" aria-label="Sıfırla" onclick="tbSet(' + i + ',0)">↺</button></div>'
         : '<div class="tbj"><button class="btn tbg' + (done ? " alt" : "") + '" onclick="tbSet(' + i + "," + (done ? 0 : 1) + ')">' + (done ? "↺ Geri al" : "✓ Okudum") + "</button></div>") + "</article>";
   });
-  el(h);
+  el(h + tbVakitHtml());
 }
+var tbV = null;
+function tbSimdi() { var d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h < 5.5 ? "yatsi" : h < 12 ? "sabah" : h < 15.5 ? "ogle" : h < 18 ? "ikindi" : h < 19.5 ? "aksam" : "yatsi"; }
+function tbVakitHtml() {
+  var N = V.namaz_sonrasi; if (!tbV) tbV = tbSimdi(); P.tv = P.tv || {};
+  var v = N.filter(function (x) { return x.id === tbV; })[0];
+  var h = '<h3>🕰️ Vakte göre okunanlar</h3><div class="mut">Namazın ardından okunması tavsiye edilen veya yaygın olan sûre ve dualar. “Hadis” etiketliler hadis kitaplarında geçer, “Örf” etiketliler yaygın uygulamadır ve farz değildir. Şüphen olursa bir din görevlisine danış. Vakit, telefonun saatine göre tahmin edilir; kesin vakitler için Diyanet takvimine bak.</div>' +
+    '<div class="tb chp" style="overflow-x:auto;flex-wrap:nowrap;margin:8px 0">' + N.map(function (x) { return '<button style="white-space:nowrap;flex:none;min-height:0" class="' + (x.id === tbV ? "on" : "") + '" onclick="tbVSec(\'' + x.id + '\')">' + x.emoji + " " + esc(x.ad) + "</button>"; }).join("") + "</div>" +
+    '<div class="mut">' + esc(v.ad) + " namazı sonrası · " + esc(v.saat) + "</div>";
+  v.liste.forEach(function (a, i) {
+    var k = v.id + i, done = !!P.tv[k];
+    h += '<article class="tbk' + (done ? " done" : "") + '"><div class="tbt"><span class="tbn">' + (done ? "✓" : i + 1) + '</span><div class="tbs">' + esc(a.ad) + '</div><span class="tbp">' + esc(a.adet) + " · " + (a.tur === "hadis" ? "Hadis" : "Örf") + "</span></div>" +
+      (a.ar ? '<div class="tba">' + ar(a.ar, 1.7, "c") + '</div><div class="tbo">' + esc(a.ok) + '</div><div class="tbm">' + esc(a.an) + "</div>" : "") +
+      '<div class="tbd">' + esc(a.kaynak) + (a.not ? " " + esc(a.not) : "") + '</div><div class="tbj"><button class="btn tbg' + (done ? " alt" : "") + '" onclick="tbVSet(\'' + k + "'," + (done ? 0 : 1) + ')">' + (done ? "↺ Geri al" : "✓ Okudum") + "</button></div></article>";
+  });
+  return h;
+}
+function tbVSec(id) { tbV = id; var y = window.scrollY; tesbihat(); window.scrollTo(0, y); }
+function tbVSet(k, v) { P.tv = P.tv || {}; if (v) P.tv[k] = 1; else delete P.tv[k]; kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); }
 function tbSay(i) { if (P.tcg !== bugunStr()) { P.tc = {}; P.tcg = bugunStr(); } P.tc = P.tc || {}; var a = V.tesbihat[i]; P.tc[i] = Math.min((P.tc[i] || 0) + 1, a.adet); kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); if (navigator.vibrate) try { navigator.vibrate(P.tc[i] >= a.adet ? 60 : 12); } catch (e) {} }
 function tbSet(i, v) { P.tc = P.tc || {}; P.tc[i] = v; kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); }
 /* ---------- Etkinlik günlüğü ve profil ---------- */
