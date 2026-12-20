@@ -740,6 +740,107 @@ function ilAra(q) {
   s.innerHTML = h || '<div class="msg">Sonuç bulunamadı.</div>';
 }
 var kAc = -1;
+function H3D(root, items, city, onOpen) {
+  var W = 1400, C = W / 2, col = city === "Medine" ? "#2ee6a6" : "#f5c542";
+  var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function e(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var css = ".h3{font-family:system-ui,sans-serif;color:#e6efff;--k:" + col + "}" +
+    ".h3s{position:relative;height:390px;overflow:hidden;border-radius:18px;border:1px solid rgba(120,160,255,.25);background:radial-gradient(120% 90% at 50% 0%,#14235a 0%,#070d26 70%);perspective:1000px;perspective-origin:50% 38%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}" +
+    ".h3pl{position:absolute;width:" + W + "px;height:" + W + "px;transform-style:preserve-3d;transition:left .7s ease,top .7s ease}" +
+    ".h3bg{position:absolute;inset:0;background-image:radial-gradient(circle at 50% 50%,rgba(255,255,255,.07),transparent 40%),linear-gradient(rgba(91,155,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(91,155,255,.16) 1px,transparent 1px);background-size:100% 100%,64px 64px,64px 64px;-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 70%);mask-image:radial-gradient(circle,#000 38%,transparent 70%)}" +
+    ".h3g{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:2px solid var(--k);box-shadow:0 0 12px var(--k),inset 0 0 8px var(--k);animation:h3p 2.4s infinite}" +
+    "@keyframes h3p{0%,100%{opacity:.9}50%{opacity:.35}}" +
+    ".h3p{position:absolute;width:0;height:0;transform-style:preserve-3d}" +
+    ".h3b{position:absolute;left:-26px;top:-84px;width:52px;height:84px;transform-origin:26px 84px;transform:rotateZ(calc(var(--rot) * -1deg)) rotateX(calc(var(--tilt) * -1deg));cursor:pointer;text-align:center;filter:drop-shadow(0 0 7px var(--k))}" +
+    ".h3b i{display:block;width:44px;height:44px;margin:0 auto;border-radius:50%;font-style:normal;font-size:22px;line-height:42px;background:#0f1b43;border:2px solid var(--k);transition:transform .25s}" +
+    ".h3b u{display:block;width:2px;height:36px;margin:0 auto;background:linear-gradient(var(--k),transparent)}" +
+    ".h3b em{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(7,13,38,.9);border:1px solid var(--k);color:#fff;opacity:0;pointer-events:none;transition:opacity .2s}" +
+    ".h3b.on i{transform:scale(1.35);background:var(--k)}.h3b.on em{opacity:1}.h3b:hover em{opacity:1}" +
+    ".h3f{position:absolute;transform-style:preserve-3d;width:0;height:0}.h3f div{position:absolute;backface-visibility:visible}" +
+    ".h3c{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:5}" +
+    ".h3c button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(120,160,255,.4);background:rgba(15,27,67,.85);color:#e6efff;font-size:17px;cursor:pointer}" +
+    ".h3h{position:absolute;left:10px;bottom:8px;font-size:11px;color:#8fa6d9;z-index:5;pointer-events:none}" +
+    ".h3i{margin-top:10px;display:flex;gap:12px;padding:12px;border-radius:16px;background:linear-gradient(160deg,#0f1b43,#0a1233);border:1px solid var(--k);box-shadow:0 0 18px rgba(120,160,255,.12)}" +
+    ".h3ph{flex:0 0 112px;height:112px;border-radius:12px;background:#14235a center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}" +
+    ".h3t{min-width:0;flex:1}.h3t b{display:block;font-size:16px;color:#fff;margin-bottom:3px}.h3t p{margin:0;font-size:13px;line-height:1.45;color:#c8d6f5}.h3t small{display:block;margin-top:5px;font-size:10.5px;color:#7f95c8}" +
+    ".h3n{display:flex;gap:8px;margin-top:8px}.h3n button{flex:1;padding:9px;border-radius:12px;border:1px solid rgba(120,160,255,.4);background:#0f1b43;color:#e6efff;font-size:13px;cursor:pointer}.h3n .go{border-color:var(--k);color:var(--k);font-weight:700}";
+  // projeksiyon
+  var lat0 = items.reduce(function (a, x) { return a + x.lat; }, 0) / items.length, kx = Math.cos(lat0 * Math.PI / 180);
+  var xs = items.map(function (x) { return x.lon * kx; }), ys = items.map(function (x) { return -x.lat; });
+  var mnx = Math.min.apply(0, xs), mxx = Math.max.apply(0, xs), mny = Math.min.apply(0, ys), mxy = Math.max.apply(0, ys);
+  var sc = 760 / Math.max(mxx - mnx, mxy - mny, 1e-6), ccx = (mnx + mxx) / 2, ccy = (mny + mxy) / 2;
+  var P = items.map(function (x, i) { return { tx: C + (xs[i] - ccx) * sc, ty: C + (ys[i] - ccy) * sc }; });
+  P.forEach(function (p) { p.x = p.tx; p.y = p.ty; });
+  for (var it = 0; it < 60; it++) for (var a = 0; a < P.length; a++) for (var b = a + 1; b < P.length; b++) {
+    var dx = P[b].x - P[a].x, dy = P[b].y - P[a].y, d = Math.sqrt(dx * dx + dy * dy) || 0.01, m = 46;
+    if (d < m) { var f = (m - d) / 2 / d; P[a].x -= dx * f; P[a].y -= dy * f; P[b].x += dx * f; P[b].y += dy * f; }
+  }
+  function face(w, h, tf, bg) { return '<div style="width:' + w + 'px;height:' + h + 'px;left:' + (-w / 2) + 'px;top:' + (-h / 2) + 'px;transform:' + tf + ';background:' + bg + '"></div>'; }
+  function kutu(x, y, z, w, d, h, side, top, band) {
+    var bs = band ? "linear-gradient(" + side + " 0 18%,#d9a521 18% 30%," + side + " 30%)" : side;
+    return '<div class="h3f" style="left:' + x + 'px;top:' + y + 'px;transform:translateZ(' + (z + h / 2) + 'px)">' +
+      face(w, h, "rotateX(90deg) translateZ(" + d / 2 + "px)", bs) + face(w, h, "rotateX(90deg) rotateY(180deg) translateZ(" + d / 2 + "px)", bs) +
+      face(d, h, "rotateY(90deg) translateZ(" + w / 2 + "px)", side) + face(d, h, "rotateY(-90deg) translateZ(" + w / 2 + "px)", side) +
+      face(w, d, "translateZ(" + h / 2 + "px)", top) + '</div>';
+  }
+  var modeller = "";
+  items.forEach(function (x, i) {
+    if (x.ad === "Kâbe") modeller += kutu(P[i].tx, P[i].ty, 0, 30, 26, 38, "#0b0b0e", "#1c1c22", true) + '<div class="h3g" style="left:' + P[i].tx + 'px;top:' + P[i].ty + 'px;width:54px;height:54px;margin:-27px 0 0 -27px;opacity:.6"></div>';
+    if (x.ad === "Mescid-i Nebevî") {
+      var X = P[i].tx, Y = P[i].ty;
+      modeller += kutu(X, Y, 0, 60, 42, 14, "#e9dcb8", "#cdbf98", false) + kutu(X - 8, Y, 14, 20, 20, 12, "#1fa56e", "#2ee6a6", false) +
+        kutu(X + 22, Y + 17, 0, 6, 6, 50, "#f1e7c8", "#2ee6a6", false) + kutu(X - 22, Y - 17, 0, 6, 6, 50, "#f1e7c8", "#2ee6a6", false) + kutu(X + 22, Y - 17, 0, 6, 6, 50, "#f1e7c8", "#2ee6a6", false) + kutu(X - 22, Y + 17, 0, 6, 6, 50, "#f1e7c8", "#2ee6a6", false);
+    }
+  });
+  var pins = items.map(function (x, i) {
+    return '<div class="h3g" style="left:' + P[i].tx + 'px;top:' + P[i].ty + 'px"></div><div class="h3p" style="left:' + P[i].x + 'px;top:' + P[i].y + 'px"><div class="h3b" data-i="' + i + '"><em>' + e(x.ad) + '</em><i>' + x.emoji + '</i><u></u></div></div>';
+  }).join("");
+  root.innerHTML = '<style>' + css + '</style><div class="h3"><div class="h3s"><div class="h3pl"><div class="h3bg"></div>' + modeller + pins + '</div>' +
+    '<div class="h3c"><button data-a="zi" aria-label="Yakınlaştır">＋</button><button data-a="zo" aria-label="Uzaklaştır">−</button><button data-a="tu" aria-label="Dik tut">⤒</button><button data-a="td" aria-label="Yatır">⤓</button><button data-a="au" aria-label="Döndür">↻</button></div>' +
+    '<div class="h3h">Sürükle: döndür · Yer işaretine dokun</div></div>' +
+    '<div class="h3i"><div class="h3ph"></div><div class="h3t"><b></b><p></p><small></small></div></div>' +
+    '<div class="h3n"><button data-a="pv">◀ Önceki</button>' + (onOpen ? '<button class="go" data-a="go">📖 Kartı aç</button>' : "") + '<button data-a="nx">Sonraki ▶</button></div></div>';
+  var st = root.querySelector(".h3s"), pl = root.querySelector(".h3pl"), ph = root.querySelector(".h3ph"), tt = root.querySelector(".h3t");
+  var rot = -28, tilt = 56, zoom = 1, sel = 0, auto = !rm, fx = C, fy = C, foto = {};
+  function draw() {
+    st.style.setProperty("--rot", rot); st.style.setProperty("--tilt", tilt);
+    pl.style.left = (st.clientWidth / 2 - fx) + "px"; pl.style.top = (st.clientHeight * 0.58 - fy) + "px";
+    pl.style.transformOrigin = fx + "px " + fy + "px";
+    pl.style.transform = "rotateX(" + tilt + "deg) rotateZ(" + rot + "deg) scale(" + zoom + ")";
+  }
+  function foto_yukle(x, i) {
+    ph.style.backgroundImage = ""; ph.textContent = x.emoji;
+    var cr = tt.querySelector("small"); cr.textContent = "";
+    if (!x.wiki || !window.fetch) return;
+    function goster(r) { if (sel !== i || !r || !r.url) return; ph.style.backgroundImage = "url('" + r.url + "')"; ph.textContent = ""; cr.textContent = "Foto: Wikipedia – " + r.t; }
+    if (foto[i] !== undefined) return goster(foto[i]);
+    fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(x.wiki)).then(function (r) { return r.json(); }).then(function (j) {
+      var u = j && j.thumbnail && j.thumbnail.source; foto[i] = u ? { url: u, t: j.title } : null; goster(foto[i]);
+    }).catch(function () { foto[i] = null; });
+  }
+  function sec(i, odak) {
+    sel = (i + items.length) % items.length; var x = items[sel];
+    root.querySelectorAll(".h3b").forEach(function (b) { b.classList.toggle("on", +b.dataset.i === sel); });
+    tt.querySelector("b").textContent = x.ad + " · " + x.sehir; tt.querySelector("p").textContent = x.nedir;
+    fx = P[sel].x; fy = P[sel].y; if (odak && zoom < 1.8) zoom = 1.8; draw(); foto_yukle(x, sel);
+  }
+  root.querySelectorAll(".h3b").forEach(function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); auto = false; sec(+b.dataset.i, true); }); });
+  var drag = null, moved = 0;
+  st.addEventListener("pointerdown", function (ev) { if (ev.target.closest(".h3c")) return; drag = { x: ev.clientX }; moved = 0; auto = false; });
+  addEventListener("pointermove", function (ev) { if (!drag) return; var dx = ev.clientX - drag.x; drag.x = ev.clientX; moved += Math.abs(dx); rot += dx * 0.45; draw(); });
+  addEventListener("pointerup", function () { drag = null; });
+  root.addEventListener("click", function (ev) {
+    var a = ev.target.closest("[data-a]"); if (!a) return; a = a.dataset.a; auto = a === "au" ? !auto : false;
+    if (a === "zi") zoom = Math.min(3.5, zoom * 1.3); else if (a === "zo") zoom = Math.max(0.6, zoom / 1.3);
+    else if (a === "tu") tilt = Math.max(15, tilt - 12); else if (a === "td") tilt = Math.min(78, tilt + 12);
+    else if (a === "pv") return sec(sel - 1, true); else if (a === "nx") return sec(sel + 1, true); else if (a === "go") return onOpen(items[sel].i);
+    draw();
+  });
+  (function tick() { if (auto && !drag) { rot += 0.12; draw(); } requestAnimationFrame(tick); })();
+  var k0 = items.findIndex(function (x) { return x.ad === "Kâbe" || x.ad === "Mescid-i Nebevî"; });
+  sec(k0 < 0 ? 0 : k0, false);
+}
+
 function kutsal(s) {
   if (s) kSehir = s; bas.textContent = "Kutsal mekânlar";
   var Y = V.kutsal;
@@ -756,6 +857,11 @@ function kutsal(s) {
       var y = p[0], n = y.nedir, kisa = n.length > 64 ? n.slice(0, 62).replace(/\s+\S*$/, "") + "…" : n;
       return '<button class="kart kz" style="--c:' + RN[y.sehir] + '" onclick="kAc=' + p[1] + ';kutsal();scrollTo(0,0)"><i>' + y.emoji + "</i><b>" + esc(y.ad) + '</b><span class="kz-o">' + esc(kisa) + '</span><span class="kz-d">' + esc(y.sehir) + "</span></button>";
     }).join("") + "</div>");
+  if (kSehir !== "İhram") {
+    var hd = document.createElement("div"); hd.style.margin = "0 0 12px";
+    var gr = document.querySelector(".eg"); if (gr) gr.parentNode.insertBefore(hd, gr);
+    H3D(hd, Y.map(function (y, i) { var q = V.konum[y.ad]; return q && y.sehir === kSehir ? { i: i, ad: y.ad, emoji: y.emoji, sehir: y.sehir, nedir: y.nedir, lat: q[0], lon: q[1], wiki: q[2] } : null; }).filter(Boolean), kSehir, function (i) { kAc = i; kutsal(); scrollTo(0, 0); });
+  }
 }
 function duaKart(x) { return '<article class="dua"><div class="dt">' + esc(x[0]) + '</div><div class="ap">' + ar(x[1], 1.8, "c") + '</div><div class="dc"><div class="lb">Okunuşu</div>' + esc(x[2]) + '</div><div class="dc"><div class="lb">Anlamı</div>' + esc(x[3]) + "</div></article>"; }
 function savt(ad) {
