@@ -756,7 +756,7 @@ function H3D(root, items, city, onOpen) {
     ".h3b i{display:block;width:44px;height:44px;margin:0 auto;border-radius:50%;font-style:normal;font-size:22px;line-height:42px;background:#0f1b43;border:2px solid var(--k);transition:transform .25s}" +
     ".h3b u{display:block;width:2px;height:36px;margin:0 auto;background:linear-gradient(var(--k),transparent)}" +
     ".h3b em{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(7,13,38,.9);border:1px solid var(--k);color:#fff;opacity:0;pointer-events:none;transition:opacity .2s}" +
-    ".h3b.on i{transform:scale(1.35);background:var(--k)}.h3b.on em{opacity:1}.h3b:hover em{opacity:1}" +
+    ".h3b i.ph{background-size:cover;background-position:50% 60%;font-size:0;color:transparent}.h3b.on i{transform:scale(1.35);background-color:var(--k)}.h3b.on em{opacity:1}.h3b:hover em{opacity:1}" +
     ".h3f{position:absolute;transform-style:preserve-3d;width:0;height:0}.h3f div{position:absolute;backface-visibility:visible}" +
     ".h3c{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:5}" +
     ".h3c button{width:38px;height:38px;border-radius:12px;border:1px solid rgba(120,160,255,.4);background:rgba(15,27,67,.85);color:#e6efff;font-size:17px;cursor:pointer}" +
@@ -909,6 +909,13 @@ function H3D(root, items, city, onOpen) {
   var uydu = !!(navigator.onLine !== false); function tilesYukle() { root.querySelectorAll('.h3tl img[data-u]').forEach(function (m) { m.src = m.dataset.u; m.removeAttribute('data-u'); }); }
   function uyduAyar() { root.querySelector('.h3bg').classList.toggle('no', !uydu); root.querySelector('.h3at').style.display = uydu ? '' : 'none'; if (uydu) tilesYukle(); }
   uyduAyar();
+  items.forEach(function (x, i) {
+    var el2 = root.querySelector('.h3b[data-i="' + i + '"] i');
+    function koy(u) { var im = new Image(); im.onload = function () { el2.style.backgroundImage = "url('" + u + "')"; el2.classList.add("ph"); }; im.src = u; }
+    if (x.fotos && x.fotos.length) return koy((x.fbase || "foto/") + x.fotos[Math.min(1, x.fotos.length - 1)].d);
+    if (!x.wiki || !window.fetch || navigator.onLine === false) return;
+    fetch("https://en.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(x.wiki)).then(function (r) { return r.json(); }).then(function (j) { if (j && j.thumbnail && j.thumbnail.source) koy(j.thumbnail.source); }).catch(function () {});
+  });
   var k0 = items.findIndex(function (x) { return x.ad === "Kâbe" || x.ad === "Mescid-i Nebevî"; });
   sec(k0 < 0 ? 0 : k0, false);
 }
