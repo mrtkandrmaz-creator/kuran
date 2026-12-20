@@ -863,7 +863,17 @@ function profil() {
   h += '<div class="pfh">Etkinlik grafiği</div><div class="pfc">' + v.map(function (x, i) { return '<div class="' + (i === v.length - 1 ? "son" : "") + '"><em>' + x[1] + '</em><i style="height:' + Math.max(4, Math.round(100 * x[1] / mx)) + '%"></i><span>' + x[0] + "</span></div>"; }).join("") + "</div>";
   var t = aToplam(new Date(2000, 0, 1), new Date());
   h += '<div class="mut">Tüm zamanlar: ' + aEtkinlik(t) + " etkinlik, " + t.zikir + " zikir. Etkinlik, o gün açılan benzersiz sayfa, kıssa, dua ve tesbihat adımı sayısıdır (aynı öğe bir günde bir kez sayılır). Veriler yalnızca bu cihazda saklanır.</div>" + '<p><button class="btn alt" style="width:100%" onclick="cikis()">🚪 Oturumu kapat</button></p>' + (AKTIF ? '<div class="mut">Etkin profil: <b>' + esc(AKTIF) + "</b></div>" : "");
+  h += '<div class="pfh">Yedek (bu profil: ' + esc(AKTIF || "ben") + ')</div><div class="tbj"><button class="btn alt" style="flex:1" onclick="yedekIndir()">💾 Yedeği indir</button><label class="btn alt" style="flex:1;text-align:center;cursor:pointer">📂 Yedeği yükle<input type="file" accept="application/json,.json" hidden onchange="yedekYukle(this)"></label></div><div class="mut">Her profilin verisi bu cihazda ayrı tutulur. Cihaz değiştirirken veya tarayıcı verisini silmeden önce yedek indirin.</div>';
   el(h);
+}
+function yedekIndir() { var b = new Blob([JSON.stringify({ profil: AKTIF || "ben", veri: P })], { type: "application/json" }), a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "kuran-" + (AKTIF || "ben") + ".json"; document.body.appendChild(a); a.click(); a.remove(); }
+function yedekYukle(inp) {
+  var f = inp.files[0]; if (!f) return; var r = new FileReader();
+  r.onload = function () {
+    try { var j = JSON.parse(r.result); if (!j || typeof j.veri !== "object") throw 0; if (j.profil && j.profil !== (AKTIF || "ben") && !confirm("Yedek '" + j.profil + "' profiline ait. Bu cihazdaki '" + (AKTIF || "ben") + "' profilinin verisi yedekle DEĞİŞTİRİLECEK. Devam edilsin mi?")) return; P = j.veri; kaydet(); profil(); }
+    catch (e) { alert("Geçersiz yedek dosyası"); }
+  };
+  r.readAsText(f);
 }
 /* ---------- Peygamberimizin hayatı ---------- */
 var syK = null, syS = 0, SYC = { v: "siyer", p: "sy", ad: "Peygamberimizin Hayatı" };
@@ -951,14 +961,15 @@ window.addEventListener("online", durum); window.addEventListener("offline", dur
 if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); }); }
 function cikis() { try { localStorage.setItem("kuran_cikis", "1"); } catch (e) {} location.reload(); }
 function giris(ad) {
-  var p = String(ad == null ? (document.getElementById("gad") || {}).value : ad).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 20);
+  var TR = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u", "Ç": "c", "Ğ": "g", "İ": "i", "Ö": "o", "Ş": "s", "Ü": "u", "Â": "a", "Î": "i", "Û": "u" };
+  var p = String(ad == null ? (document.getElementById("gad") || {}).value : ad).replace(/[çğıöşüâîûÇĞİÖŞÜÂÎÛ]/g, function (m) { return TR[m]; }).toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
   try { localStorage.setItem("kuran_aktif", p); localStorage.setItem("kuran_cikis", "0"); } catch (e) {}
   location.reload();
 }
 function girisEkrani() {
   bas.textContent = "Giriş";
   app.innerHTML = '<div class="pfu"><div class="pfa big">🔐</div><div><div class="pfn">Oturum kapatıldı</div><div class="mut">Devam etmek için profil adını yaz.</div></div></div>' +
-    '<input class="srch" id="gad" maxlength="20" placeholder="Profil adı (harf, rakam, - ve _)" autocapitalize="none" value="' + esc(AKTIF) + '">' +
+    '<input class="srch" id="gad" maxlength="30" placeholder="Profil adı (harf, rakam, - ve _)" autocapitalize="none" value="' + esc(AKTIF) + '">' +
     '<p><button class="btn act" style="width:100%" onclick="giris()">Giriş yap</button></p>' +
     '<p><button class="btn alt" style="width:100%" onclick="giris(\'\')">Bu cihazdaki ana profille devam et</button></p>' +
     '<div class="mut">Şifre yoktur. Her profilin ilerlemesi bu cihazda ayrı saklanır; aynı adı yazan aynı ilerlemeyi görür.</div>';

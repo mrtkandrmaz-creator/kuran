@@ -33,9 +33,17 @@ GH_ARALIK = 15  # sık değişen zikir sayımı için GitHub'a en az bu kadar sa
 # ---------- İlerleme kaydı ----------
 # Yerel dosya her zaman yazılır. GitHub ayarlıysa (secrets) ilerleme ayrıca depodaki
 # "veri" dalına progress/<profil>.json olarak kaydedilir ve açılışta oradan okunur.
+_TR_HARF = str.maketrans({"ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u",
+                          "Ç": "c", "Ğ": "g", "İ": "i", "I": "i", "Ö": "o", "Ş": "s", "Ü": "u", "Â": "a", "Î": "i", "Û": "u"})
+
+
+def _ad_norm(ad) -> str:
+    """Profil adını dosya adına çevirir. Türkçe harfler düşürülmez, karşılıklarına çevrilir (Ayşe -> ayse)."""
+    return re.sub(r"[^a-z0-9_-]", "", str(ad).translate(_TR_HARF).lower())[:30] or "ben"
+
+
 def _profil() -> str:
-    ad = str(st.session_state.get("profil", "ben")).lower()
-    return re.sub(r"[^a-z0-9_-]", "", ad)[:30] or "ben"
+    return _ad_norm(st.session_state.get("profil", "ben"))
 
 
 def _yerel(profil: str) -> Path:
@@ -89,31 +97,100 @@ def _gh_oku(c, profil):
     return json.loads(base64.b64decode(j["content"]).decode("utf-8")), j["sha"]
 
 
-def _gh_yaz(c, profil, veri, sha):
+def _fark_ekle(fark: dict, yol: tuple, islem: str, deger=None) -> None:
+    """Bir değişikliği (yol -> set/del) kaydeder; altındaki eski değişiklikleri geçersiz kılar."""
+    for k in [k for k in fark if k[:len(yol)] == yol]:
+        del fark[k]
+    fark[yol] = (islem, copy.deepcopy(deger))
+
+
+def _fark_hesapla(eski, yeni, yol: tuple, fark: dict) -> None:
+    """Eski ve yeni değer arasındaki yaprak düzeyindeki farkları çıkarır (sözlükler içeri doğru izlenir)."""
+    if isinstance(yeni, dict) and (eski is None or isinstance(eski, dict)):
+        eski = eski or {}
+        if not yeni and not eski:
+            _fark_ekle(fark, yol, "set", {})
+            return
+        for k in set(eski) | set(yeni):
+            if k not in yeni:
+                _fark_ekle(fark, yol + (k,), "del")
+            else:
+                _fark_hesapla(eski.get(k), yeni[k], yol + (k,), fark)
+    elif eski != yeni or eski is None:
+        _fark_ekle(fark, yol, "set", yeni)
+
+
+def _fark_uygula(veri: dict, fark: dict) -> dict:
+    """Yalnızca bu oturumda değişen alanları verinin üzerine işler (başka cihazın değişiklikleri korunur)."""
+    for yol in sorted(fark, key=len):
+        islem, deger = fark[yol]
+        d = veri
+        for k in yol[:-1]:
+            if not isinstance(d.get(k), dict):
+                d[k] = {}
+            d = d[k]
+        if islem == "del":
+            d.pop(yol[-1], None)
+        else:
+            d[yol[-1]] = copy.deepcopy(deger)
+    return veri
+
+
+def _fark_birlestir(eski: dict, yeni: dict) -> dict:
+    out = dict(eski)
+    for yol, (islem, deger) in yeni.items():
+        _fark_ekle(out, yol, islem, deger)
+    return out
+
+
+def _gh_yaz_fark(c, profil, fark, yerel):
+    """GitHub'daki güncel dosyayı okur, yalnızca bu oturumun değişikliklerini üstüne işler ve yazar.
+    Böylece iki cihaz/sekme birbirinin kaydını ezmez. Döndürür: (birleşmiş veri, sha)."""
     _gh_dal_hazirla(c)
     yol = _gh_url(c, f"contents/progress/{profil}.json")
-    govde = {
-        "message": f"ilerleme: {profil}",
-        "content": base64.b64encode(json.dumps(veri, ensure_ascii=False, indent=2).encode("utf-8")).decode(),
-        "branch": c["branch"],
-    }
-    if sha:
-        govde["sha"] = sha
-    r = requests.put(yol, headers=_gh_h(c), json=govde, timeout=20)
-    if r.status_code in (409, 422):  # sha eskimiş: güncelini alıp son yazan kazanır
-        _, yeni_sha = _gh_oku(c, profil)
-        if yeni_sha:
-            govde["sha"] = yeni_sha
+    son = None
+    for _ in range(3):
+        uzak, sha = _gh_oku(c, profil)
+        taban = uzak if sha else copy.deepcopy(yerel)
+        birlesik = _fark_uygula(copy.deepcopy(taban), fark)
+        govde = {
+            "message": f"ilerleme: {profil}",
+            "content": base64.b64encode(json.dumps(birlesik, ensure_ascii=False, indent=2).encode("utf-8")).decode(),
+            "branch": c["branch"],
+        }
+        if sha:
+            govde["sha"] = sha
         r = requests.put(yol, headers=_gh_h(c), json=govde, timeout=20)
-    r.raise_for_status()
-    return r.json()["content"]["sha"]
+        if r.status_code in (409, 422):  # arada başka biri yazmış: yeniden oku, yeniden birleştir
+            son = r
+            continue
+        r.raise_for_status()
+        return birlesik, r.json()["content"]["sha"]
+    son.raise_for_status()
+    raise RuntimeError("GitHub kaydı çakıştı")
 
 
 def _yukle() -> dict:
     ss = st.session_state
     p = _profil()
     if ss.get("_prog_profil") == p and "_prog" in ss:
+        # GitHub okuması daha önce başarısız olduysa kalıcı olarak yerelde kalma: 10 sn'de bir yeniden dene
+        c = _gh()
+        if c and ss.get("_prog_durum") == "hata" and time.time() - ss.get("_prog_deneme", 0) > 10:
+            ss["_prog_deneme"] = time.time()
+            try:
+                uzak, sha = _gh_oku(c, p)
+                ss["_prog"] = _fark_uygula(uzak, ss.get("_prog_fark", {}))
+                ss["_prog_sha"], ss["_prog_durum"], ss["_prog_hata"] = sha, "bulut", ""
+                ss["_prog_kirli"] = bool(ss.get("_prog_fark"))
+            except Exception as e:
+                ss["_prog_hata"] = str(e)[:150]
         return ss["_prog"]
+    if ss.get("_prog_profil") and ss.get("_prog_fark"):
+        try:
+            kaydet_bulut()  # profil değişmeden önce eski profilin bekleyen kaydını yaz
+        except Exception:
+            pass
     veri, sha, durum = {}, None, "yerel"
     c = _gh()
     if c:
@@ -133,59 +210,78 @@ def _yukle() -> dict:
     ss["_prog_sha"] = sha
     ss["_prog_durum"] = durum
     ss["_prog_kirli"] = False
+    ss["_prog_fark"] = {}
     ss["_prog_son"] = 0.0
+    ss["_arka"] = {"calisiyor": False, "sonuc": None}
     return veri
 
 
+def _yerel_yaz(profil, veri) -> None:
+    try:
+        _yerel(profil).write_text(json.dumps(veri, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
 def kaydet_bulut() -> bool:
-    """Bekleyen değişiklikleri GitHub'a yazar."""
+    """Bekleyen değişiklikleri GitHub'a yazar (bu oturumun değişiklikleri güncel dosyayla birleştirilir)."""
     ss = st.session_state
     c = _gh()
-    if not c or ss.get("_prog_durum") != "bulut" or not ss.get("_prog_kirli"):
+    fark = ss.get("_prog_fark")
+    if not c or ss.get("_prog_durum") != "bulut" or not fark:
         return False
     try:
-        ss["_prog_sha"] = _gh_yaz(c, ss["_prog_profil"], ss["_prog"], ss.get("_prog_sha"))
+        birlesik, sha = _gh_yaz_fark(c, ss["_prog_profil"], copy.deepcopy(fark), ss["_prog"])
+        ss["_prog"] = birlesik
+        ss["_prog_sha"] = sha
+        ss["_prog_fark"] = {}
         ss["_prog_kirli"] = False
         ss["_prog_son"] = time.time()
         ss["_prog_yaz_hata"] = ""
+        _yerel_yaz(ss["_prog_profil"], birlesik)
         return True
     except Exception as e:
         ss["_prog_yaz_hata"] = str(e)[:150]
         return False
 
 
-_ARKA = {"calisiyor": False, "sonuc": None}
-
-
-def _arka_yaz(c, profil, veri, sha):
-    """GitHub yazımı ayrı iş parçacığında yapılır, böylece dokunuşlar beklemez."""
+def _arka_yaz(c, profil, fark, yerel, arka):
+    """GitHub yazımı ayrı iş parçacığında yapılır, böylece dokunuşlar beklemez. Yalnızca bu oturumun kutusuna yazar."""
     try:
-        _ARKA["sonuc"] = ("ok", profil, _gh_yaz(c, profil, veri, sha), time.time())
+        arka["sonuc"] = ("ok", profil, _gh_yaz_fark(c, profil, fark, yerel), fark)
     except Exception as e:
-        _ARKA["sonuc"] = ("hata", profil, str(e)[:150], time.time())
+        arka["sonuc"] = ("hata", profil, str(e)[:150], fark)
     finally:
-        _ARKA["calisiyor"] = False
+        arka["calisiyor"] = False
 
 
 def kaydet_bulut_arka() -> None:
     """kaydet_bulut'un engellemeyen sürümü: yazımı arka planda başlatır (zikir sayımı gibi sık değişen veriler için)."""
     ss = st.session_state
-    sonuc = _ARKA.get("sonuc")
+    arka = ss.setdefault("_arka", {"calisiyor": False, "sonuc": None})
+    sonuc = arka.get("sonuc")
     if sonuc and sonuc[1] == ss.get("_prog_profil"):
-        _ARKA["sonuc"] = None
+        arka["sonuc"] = None
+        gonderilen = sonuc[3]
         if sonuc[0] == "ok":
-            ss["_prog_sha"] = sonuc[2]
+            birlesik, sha = sonuc[2]
+            ss["_prog"] = _fark_uygula(birlesik, ss.get("_prog_fark", {}))  # bu arada yapılan yeni değişiklikler korunur
+            ss["_prog_sha"] = sha
             ss["_prog_yaz_hata"] = ""
+            _yerel_yaz(ss["_prog_profil"], ss["_prog"])
         else:
-            ss["_prog_kirli"] = True
+            ss["_prog_fark"] = _fark_birlestir(gonderilen, ss.get("_prog_fark", {}))
             ss["_prog_yaz_hata"] = sonuc[2]
+        ss["_prog_kirli"] = bool(ss.get("_prog_fark"))
     c = _gh()
-    if not c or ss.get("_prog_durum") != "bulut" or not ss.get("_prog_kirli") or _ARKA["calisiyor"]:
+    if not c or ss.get("_prog_durum") != "bulut" or not ss.get("_prog_fark") or arka["calisiyor"]:
         return
-    _ARKA["calisiyor"] = True
+    arka["calisiyor"] = True
+    fark = ss["_prog_fark"]
+    ss["_prog_fark"] = {}
     ss["_prog_kirli"] = False
     ss["_prog_son"] = time.time()
-    threading.Thread(target=_arka_yaz, args=(c, ss["_prog_profil"], copy.deepcopy(ss["_prog"]), ss.get("_prog_sha")), daemon=True).start()
+    threading.Thread(target=_arka_yaz, args=(c, ss["_prog_profil"], fark, copy.deepcopy(ss["_prog"]), arka), daemon=True).start()
 
 
 def get_prog(key: str, default=None):
@@ -195,12 +291,10 @@ def get_prog(key: str, default=None):
 def set_prog(key: str, value) -> None:
     ss = st.session_state
     veri = _yukle()
+    _fark_hesapla(veri.get(key), value, (key,), ss.setdefault("_prog_fark", {}))
     veri[key] = value
-    try:
-        _yerel(ss["_prog_profil"]).write_text(json.dumps(veri, ensure_ascii=False, indent=2), encoding="utf-8")
-    except Exception:
-        pass
-    ss["_prog_kirli"] = True
+    _yerel_yaz(ss["_prog_profil"], veri)
+    ss["_prog_kirli"] = bool(ss["_prog_fark"])
     if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
@@ -9125,10 +9219,15 @@ def _cikis():
     ss["_hat_sil"] = True
 
 
-def _giris(ad=None):
+def _giris(ad=None, anahtar="giris_ad"):
+    """Profil değiştirir: eski profilin kaydını yazar, ekrandaki tüm durumu siler (profiller karışmasın) ve yenisini açar."""
     ss = st.session_state
-    ad = ss.get("giris_ad", "") if ad is None else ad
-    p = re.sub(r"[^a-z0-9_-]", "", str(ad).lower())[:30] or "ben"
+    ad = ss.get(anahtar, "") if ad is None else ad
+    p = _ad_norm(ad)
+    try:
+        kaydet_bulut()
+    except Exception:
+        pass
     for k in list(ss.keys()):
         del ss[k]
     ss["profil"] = p
@@ -9148,7 +9247,10 @@ def giris_ekrani():
 def kayit_paneli():
     ss = st.session_state
     ss.setdefault("profil", "ben")
-    st.text_input("Profil adı", key="profil", help="Harf, rakam, - ve _ kullanın. Her profilin ilerlemesi ayrı tutulur. Şifre değildir.")
+    st.markdown(f"**👤 Profil: `{_profil()}`**")
+    with st.expander("Profil değiştir"):
+        st.text_input("Yeni profil adı", key="profil_yeni", help="Harf, rakam, - ve _ kullanın. Türkçe harfler çevrilir (Ayşe → ayse). Her profil ayrı dosyada tutulur.", max_chars=30)
+        st.button("Bu profile geç", key="profil_gec", on_click=_giris, args=(None, "profil_yeni"), use_container_width=True)
     _yukle()
     durum = ss.get("_prog_durum")
     if durum == "bulut":
@@ -9160,7 +9262,7 @@ def kayit_paneli():
     elif durum == "hata":
         st.warning("GitHub'a bağlanılamadı, bu oturumda yalnızca yerel kayıt var. " + ss.get("_prog_hata", ""))
         if st.button("Yeniden dene", use_container_width=True):
-            ss.pop("_prog_profil", None)
+            ss["_prog_deneme"] = 0
             st.rerun()
     else:
         st.caption("💾 İlerleme yalnızca yerel dosyaya kaydediliyor. Kalıcı kayıt için README'deki GitHub ayarını yapın.")
@@ -9267,7 +9369,7 @@ def main(islevler: dict):
     if "profil" not in st.session_state:  # adresteki ?p= (bu cihazın son profili) varsa o profille aç
         _p = _url_profil()
         if _p:
-            st.session_state["profil"] = re.sub(r"[^a-z0-9_-]", "", str(_p).lower())[:30] or "ben"
+            st.session_state["profil"] = _ad_norm(_p)
             st.session_state["_hat_ok"] = True
 
     with st.sidebar:
@@ -9291,6 +9393,7 @@ def main(islevler: dict):
         ana_sayfa()
     else:
         _gezinti("ust")
+        st.caption(f"👤 Profil: {_profil()}")
         islevler[KARTLAR[sayfa][3]]()
         st.divider()
         _gezinti("alt")
