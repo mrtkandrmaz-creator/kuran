@@ -5656,7 +5656,7 @@ HARITA3D_JS = r'''function H3D(root, items, city, onOpen) {
     ".h3t{min-width:0;flex:1}.h3t b{display:block;font-size:16px;color:#fff;margin-bottom:3px}.h3t p{margin:0;font-size:13px;line-height:1.45;color:#c8d6f5}.h3t small{display:block;margin-top:5px;font-size:10.5px;color:#7f95c8}" +
     ".h3o{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#0b1640,#070d26 40%);overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}.h3o.on{display:block}" +
     ".h3o>div{max-width:720px;margin:0 auto;padding:0 16px 28px}" +
-    ".h3ot{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 0;background:#070d26;box-shadow:0 0 0 16px #070d26;clip-path:inset(-16px -16px 0 -16px)}" +
+    ".h3ot{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 0;background:rgba(7,13,38,.92)}" +
     ".h3ot button{flex:none;padding:9px 14px;border-radius:12px;border:1px solid var(--k);background:#0f1b43;color:var(--k);font-weight:700;font-size:14px;cursor:pointer}" +
     ".h3ot b{font-size:17px;color:#fff;min-width:0}" +
     ".h3gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px;min-width:0}" +
@@ -5727,24 +5727,35 @@ HARITA3D_JS = r'''function H3D(root, items, city, onOpen) {
     fx = P[sel].x; fy = P[sel].y; if (odak && zoom < 1.8) zoom = 1.8; draw(); foto_yukle(x, sel);
   }
   root.querySelectorAll(".h3b").forEach(function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); auto = false; ac(+b.dataset.i); }); });
-  var ov = root.querySelector(".h3o"), ovAcik = false, gal = {};
+  var ov = root.querySelector(".h3o"), ovAcik = false, gal = {}, hatam = "";
   function tam(a) { try { var f = window.frameElement; if (!f) return; if (a) { f._s = f.getAttribute("style") || ""; f.style.cssText = f._s + ";position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:999999;border:0;background:#070d26"; } else f.style.cssText = f._s || ""; } catch (x) {} }
   function paragraf(t) { return t ? '<p>' + e(t) + '</p>' : ""; }
   function galeri(x, i) {
-    var g = ov.querySelector(".h3gal"); if (!g) return;
-    function ciz(L) { if (sel !== i || !ovAcik) return; if (!L || !L.length) { g.outerHTML = '<div class="h3em">' + x.emoji + '</div><small style="color:#7f95c8">Bu yer için çevrimiçi fotoğraf bulunamadı (internet gerekir).</small>'; return; }
+    var g = ov.querySelector(".h3gal"); if (!g) return; hatam = "";
+    function ciz(L) { if (sel !== i || !ovAcik) return; if (!L || !L.length) { g.outerHTML = '<div class="h3em">' + x.emoji + '</div><small style="color:#7f95c8">Fotoğraf alınamadı. Neden: ' + e(hatam || "internet yok ya da bu yer için kayıt yok") + '</small>'; return; }
       g.innerHTML = L.map(function (p) { return '<figure><img loading="lazy" src="' + e(p.u) + '" alt="' + e(x.ad) + '" onerror="this.parentNode.style.display=\'none\'"><figcaption>' + e(p.c) + '</figcaption></figure>'; }).join(""); }
     if (!x.wiki || !window.fetch) return ciz([]);
     if (gal[i]) return ciz(gal[i]);
-    var url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&gsrsort=create_date_desc&gsrsearch=" + encodeURIComponent(x.wiki + " filetype:bitmap") + "&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900";
-    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
-      var P2 = j && j.query ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }).sort(function (a, b) { return a.index - b.index; }) : [];
-      gal[i] = P2.filter(function (p) { return p.imageinfo && p.imageinfo[0].thumburl; }).slice(0, 8).map(function (p) {
+    var B = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&";
+    var denemeler = [
+      B + "generator=search&gsrnamespace=6&gsrlimit=10&gsrsort=create_date_desc&gsrsearch=" + encodeURIComponent(x.wiki + " filetype:bitmap"),
+      B + "generator=search&gsrnamespace=6&gsrlimit=10&gsrsearch=" + encodeURIComponent(x.wiki + " filetype:bitmap"),
+      B + "generator=categorymembers&gcmtype=file&gcmlimit=10&gcmsort=timestamp&gcmdir=desc&gcmtitle=" + encodeURIComponent("Category:" + x.wiki)
+    ], hata = "";
+    function liste(j) {
+      var P2 = j && j.query ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }).sort(function (a, b) { return (a.index || 0) - (b.index || 0); }) : [];
+      return P2.filter(function (p) { return p.imageinfo && p.imageinfo[0].thumburl && /\.(jpe?g|png|webp)$/i.test(p.title); }).slice(0, 8).map(function (p) {
         var m = p.imageinfo[0].extmetadata || {}, an = function (v) { return v ? String(v.value).replace(/<[^>]*>/g, "").trim() : ""; };
         var tr = an(m.DateTimeOriginal) || an(m.DateTime);
         return { u: p.imageinfo[0].thumburl, c: [tr.slice(0, 10), an(m.Artist).slice(0, 40), an(m.LicenseShortName)].filter(Boolean).join(" · ") };
-      }); ciz(gal[i]);
-    }).catch(function () { gal[i] = []; ciz([]); });
+      });
+    }
+    (function dene(n) {
+      if (n >= denemeler.length) { gal[i] = []; hatam = hata; return ciz([]); }
+      fetch(denemeler[n]).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (j) {
+        var L = liste(j); if (L.length) { gal[i] = L; ciz(L); } else { hata = hata || "sonuç boş"; dene(n + 1); }
+      }).catch(function (er) { hata = String(er && er.message || er); dene(n + 1); });
+    })(0);
   }
   function ac(i) {
     sec(i, true); var x = items[sel]; ovAcik = true;
