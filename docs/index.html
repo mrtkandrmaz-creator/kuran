@@ -260,7 +260,8 @@ var KARTLAR = [
   ["💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları ve görselleri", "anliyorum()", "#0e7490"],
   ["🧭", "Kıble Pusulası", "Canlı pusula ve şehir seçimi", "kible()", "#2b70c9"],
   ["🕋", "Umre", "Tavaf, sa'y şavt şavt, liste", "umre()", "#0f6b4c"],
-  ["📖", "Kutsal Mekânlar", "Kâbe, Kubâ, ihram yerleri ve hikâyeleri", "kutsalAna()", "#b8860b"]
+  ["📖", "Kutsal Mekânlar", "Kâbe, Kubâ, ihram yerleri ve hikâyeleri", "kutsalAna()", "#b8860b"],
+  ["🧑‍🏫", "İlmihal Rehberi", "Abdest, namaz, oruç, zekât… sorularla", "ilmihal()", "#2b70c9"]
 ];
 function ana() {
   evde = true; if (window.sureDur) window.sureDur();
@@ -713,6 +714,31 @@ function umre() {
 }
 var kSehir = "Mekke", kGeri = "umre()";
 function kutsalAna() { kGeri = ""; kAc = -1; kutsal(); }
+var ilAc = -1, ilQ = "";
+var ILN = "Bu bilgiler Hanefî mezhebine göre genel bilgilendirme amaçlıdır. Özel durumunuz için yerel müftülüğe veya Diyanet Dinî Bilgiler Hattı'na (Alo 190) danışın.";
+function ilmihal(i) {
+  if (i !== undefined) { ilAc = i; ilQ = ""; }
+  bas.textContent = "İlmihal Rehberi";
+  var C = V.ilmihal;
+  function madde(c, m, etiket) { return '<details class="box" style="padding:12px 14px;margin:10px 0"><summary style="font-weight:800;cursor:pointer">' + (etiket ? c.emoji + " " : "") + esc(m[0]) + '</summary><div class="kslt" style="margin-top:10px">' + esc(m[1]) + "</div>" + (etiket ? '<div class="mut">' + esc(c.ad) + "</div>" : "") + "</details>"; }
+  if (ilAc >= 0) {
+    var c = C[ilAc]; aKaydet("ilmihal", c.id);
+    el(geri("ilAc=-1;ilmihal()") + '<h3>' + c.emoji + " " + esc(c.ad) + "</h3>" + c.maddeler.map(function (m) { return madde(c, m); }).join("") + '<div class="mut">' + ILN + "</div>");
+    return;
+  }
+  var tum = []; C.forEach(function (c) { c.maddeler.forEach(function (m) { tum.push([c, m]); }); });
+  var g = tum[Math.floor(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()) / 864e5) % tum.length];
+  el(geri() + '<div class="mut">Günlük hayatta en çok sorulan dinî sorular, kısa ve anlaşılır cevaplarla.</div><input class="srch" id="ilq" type="search" placeholder="🔍 Soru ara (örn. oje, kurban, teyemmüm)" oninput="ilAra(this.value)" style="margin:8px 0">' +
+    '<div id="ils"></div><div id="ilk"><article class="tbk"><div class="tbt"><span class="tbn">💡</span><div class="tbs">Günün sorusu</div></div><div class="kslb">' + esc(g[0].ad) + '</div><div class="kslt"><b>' + esc(g[1][0]) + '</b></div><details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700">Cevabı göster</summary><div class="kslt" style="margin-top:8px">' + esc(g[1][1]) + "</div></details></article>" +
+    '<div class="eg">' + C.map(function (c, i) { return '<button class="kart kz" style="--c:' + c.renk + '" onclick="ilmihal(' + i + ')"><i>' + c.emoji + "</i><b>" + esc(c.ad) + '</b><span class="kz-d">' + c.maddeler.length + " soru</span></button>"; }).join("") + '</div><div class="mut" style="margin-top:10px">' + ILN + "</div></div>");
+}
+function ilAra(q) {
+  q = q.toLocaleLowerCase("tr").trim(); var s = document.getElementById("ils"), k = document.getElementById("ilk");
+  if (!q) { s.innerHTML = ""; k.hidden = false; return; }
+  k.hidden = true; var h = "";
+  V.ilmihal.forEach(function (c) { c.maddeler.forEach(function (m) { if ((m[0] + " " + m[1]).toLocaleLowerCase("tr").indexOf(q) >= 0) h += '<details class="box" style="padding:12px 14px;margin:10px 0"><summary style="font-weight:800;cursor:pointer">' + c.emoji + " " + esc(m[0]) + '</summary><div class="kslt" style="margin-top:10px">' + esc(m[1]) + '</div><div class="mut">' + esc(c.ad) + "</div></details>"; }); });
+  s.innerHTML = h || '<div class="msg">Sonuç bulunamadı.</div>';
+}
 var kAc = -1;
 function kutsal(s) {
   if (s) kSehir = s; bas.textContent = "Kutsal mekânlar";
@@ -799,7 +825,7 @@ function tbOdSay(i) { P.tc = P.tc || {}; var a = V.tesbihat[i], c = P.tc[i] || 0
 function tbSay(i) { if (P.tcg !== bugunStr()) { P.tc = {}; P.tcg = bugunStr(); } P.tc = P.tc || {}; var a = V.tesbihat[i]; P.tc[i] = Math.min((P.tc[i] || 0) + 1, a.adet); kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); if (navigator.vibrate) try { navigator.vibrate(P.tc[i] >= a.adet ? 60 : 12); } catch (e) {} }
 function tbSet(i, v) { P.tc = P.tc || {}; P.tc[i] = v; kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); }
 /* ---------- Etkinlik günlüğü ve profil ---------- */
-var AKT = [["kuran", "📖", "Kur'an sayfası"], ["elifba", "🔤", "Elifba sayfası"], ["siyer", "🕌", "Siyer sayfası"], ["sahabe", "🌟", "Sahâbe sayfası"], ["kissa", "📚", "Kıssa ve hikâyeler"], ["dua", "🤲", "Dua"], ["tesbihat", "🧎", "Tesbihat adımı"]];
+var AKT = [["kuran", "📖", "Kur'an sayfası"], ["elifba", "🔤", "Elifba sayfası"], ["siyer", "🕌", "Siyer sayfası"], ["sahabe", "🌟", "Sahâbe sayfası"], ["kissa", "📚", "Kıssa ve hikâyeler"], ["dua", "🤲", "Dua"], ["tesbihat", "🧎", "Tesbihat adımı"], ["ilmihal", "🧑‍🏫", "İlmihal konusu"]];
 function aIso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
 function aSay(x) { return Array.isArray(x) ? x.length : (+x || 0); }
 function aKaydet(t, id) {

@@ -314,7 +314,7 @@ def today() -> str:
 # ---------- Etkinlik günlüğü (profil istatistikleri) ----------
 AK_TURLER = [
     ("kuran", "📖", "Kur'an sayfası"), ("elifba", "🔤", "Elifba sayfası"), ("siyer", "🕌", "Siyer sayfası"),
-    ("kissa", "📚", "Kıssa ve hikâye"), ("sahabe", "🌟", "Sahâbe sayfası"), ("dua", "🤲", "Dua"), ("sure", "🌙", "Kısa sûre"), ("tesbihat", "🧎", "Tesbihat adımı"),
+    ("kissa", "📚", "Kıssa ve hikâye"), ("sahabe", "🌟", "Sahâbe sayfası"), ("dua", "🤲", "Dua"), ("sure", "🌙", "Kısa sûre"), ("tesbihat", "🧎", "Tesbihat adımı"), ("ilmihal", "🧑‍🏫", "İlmihal konusu"),
 ]
 
 
@@ -5536,6 +5536,98 @@ KUTSAL_YERLER = [
 ]
 
 
+ILMIHAL = [
+    {"id": "temizlik", "ad": "Abdest ve Temizlik", "emoji": "🚿", "renk": "#0e8aa8", "maddeler": [
+        ("Abdestin farzları nelerdir?", "Hanefî mezhebine göre dört tanedir: yüzü yıkamak, kolları dirseklerle birlikte yıkamak, başın dörtte birini mesh etmek ve ayakları topuklarla (çıkıntılı kemiklerle) birlikte yıkamak. Besmele çekmek, ağıza ve buruna su vermek, sırayla yıkamak sünnettir. Dayanak: Mâide sûresi 6. âyet."),
+        ("Abdesti bozan şeyler nelerdir?", "Ön ve arkadan idrar, dışkı, yel gibi şeylerin çıkması; vücudun herhangi bir yerinden kan veya irin çıkıp akması; ağız dolusu kusmak; yan yatarak, bir şeye dayanarak ya da yatarak uyumak; bayılmak, aklını kaybetmek ve rükûlu secdeli namazda kahkaha ile gülmektir. Unutmak, abdest alırken konuşmak ve vücuttan kan akmadan sızması abdesti bozmaz."),
+        ("Abdest alırken konuşmak abdesti bozar mı?", "Hayır, bozmaz. Ancak abdest sırasında gereksiz konuşmamak ve dua okumak güzel bir edeptir."),
+        ("Gusül (boy abdesti) ne zaman gerekir, farzları nelerdir?", "Cinsel ilişki, ihtilâm (boşalma), hayız ve nifas sonu gusül gerektirir. Hanefî mezhebine göre farzları üçtür: ağıza su vermek, buruna su vermek ve bütün vücudu yıkamak. Gusül ile birlikte abdest de alınır; ayrıca abdest almak sünnettir."),
+        ("Oje veya su geçirmeyen bir şey abdeste engel olur mu?", "Evet. Tırnaktaki oje, su geçirmeyen bir tabaka oluşturduğu için suyun tırnağa ulaşmasını engeller; bu durumda abdest ve gusül geçerli olmaz. Su geçiren kına ve benzeri boyalar engel değildir."),
+        ("Mest veya çorap üzerine mesh nasıl yapılır?", "Abdestli iken giyilen mestin (deri veya su geçirmeyen kalın çorap) üzerine, mukim için bir gün bir gece (24 saat), yolcu için üç gün üç gece boyunca abdestte ayak yıkamak yerine mesh yapılabilir. Mesh, ıslak elin ayağın üst kısmına çekilmesidir. Mestin süresi abdesti bozan ilk hâdisle başlar."),
+        ("Teyemmüm ne zaman ve nasıl yapılır?", "Su bulunamadığında ya da suyu kullanmak hastalık gibi bir zarar verecekse teyemmüm yapılır. Niyet edilir, eller temiz toprak veya toprak cinsinden bir şeye vurulur, yüz mesh edilir; eller ikinci kez vurulur, kollar dirseklere kadar mesh edilir. Su bulunduğunda teyemmüm bozulur."),
+    ]},
+    {"id": "namaz", "ad": "Namaz", "emoji": "🕌", "renk": "#2b70c9", "maddeler": [
+        ("Namazın şartları nelerdir?", "Altı tanedir: hadesten taharet (abdestli olmak), necasetten taharet (beden, elbise ve yerin temiz olması), setr-i avret (örtülmesi gereken yerlerin örtülmesi), istikbal-i kıble (kıbleye dönmek), vakit ve niyet. Bunlar namaza başlamadan önce yerine getirilir."),
+        ("Namazın farzları (rükünleri) nelerdir?", "Hanefî mezhebine göre namazın içindeki farzlar altıdır: iftitah tekbiri (başlama tekbiri), kıyam (ayakta durmak), kıraat (Kur'an'dan en az bir uzun âyet veya üç kısa âyet okumak), rükû, secde ve son oturuş (ka'de-i âhire)."),
+        ("Beş vakit namazın rekât ve sünnet sayıları nasıldır?", "Sabah: 2 sünnet, 2 farz. Öğle: 4 sünnet, 4 farz, 2 sünnet. İkindi: 4 sünnet, 4 farz. Akşam: 3 farz, 2 sünnet. Yatsı: 4 sünnet, 4 farz, 2 sünnet, 3 vitir (vâcip). Sabah sünneti, öğlenin ilk ve son sünnetleri, akşamın ve yatsının son sünnetleri müekkededir; ikindinin ve yatsının ilk sünnetleri gayr-i müekkededir."),
+        ("Namazı bozan şeyler nelerdir?", "Namazda konuşmak, yemek veya içmek, kıbleden göğüs döndürmek, abdesti bozan bir şeyin olması, kahkaha ile gülmek, namaz dışı çok hareket etmek (âmel-i kesîr) ve Kur'an'ı anlamı bozacak şekilde yanlış okumak namazı bozar."),
+        ("Secde-i sehiv nedir, ne zaman yapılır?", "Namazda bir vâcibin unutularak terk edilmesi veya yerinde yapılmaması hâlinde yapılan iki secdedir. Son oturuşta Ettehiyyâtü okunduktan sonra sağa bir selam verilir, iki secde yapılır, tekrar oturup Ettehiyyâtü, salavat ve dualar okunarak selam verilir. Örneğin Fâtiha'dan sonra sûre okumayı unutmak secde-i sehiv gerektirir."),
+        ("Yolculukta (sefer) namaz nasıl kılınır?", "Diyanet'e göre yaklaşık 90 km veya daha uzun bir yolculuğa çıkan kişi, dört rekâtlı farz namazları iki rekât kılar (kasr). Sabah, akşam ve vitir aynen kılınır. Gidilen yerde 15 gün veya daha fazla kalmaya niyet eden kişi mukim sayılır ve namazını tam kılar."),
+        ("Namaz vaktinde kılınamazsa ne yapılır?", "Uyuyakalmak veya unutmak gibi bir sebeple vaktinde kılınamayan farz ve vitir namazı, hatırlandığı veya uyanıldığı anda kaza edilir. Peygamberimiz, “Kim bir namazı unutursa hatırladığı zaman onu kılsın” buyurmuştur (Buhârî, Müslim). Bilerek terk edilen namazlar için de kaza borcu vardır ve tövbe edilmelidir."),
+        ("Hasta namazı nasıl kılar?", "Ayakta duramayan oturarak kılar. Oturamayan, yatarak ve başıyla işaret ederek kılar. Rükû ve secdeyi yapamayan, bunları başıyla işaretle yapar; secdeyi rükûdan daha aşağı eğilerek yapar. Hastalık süresince namaz, gücü yettiği şekliyle kılınır; terk edilmez."),
+        ("Cuma namazı kimlere farzdır, nasıl kılınır?", "Mukim, sağlıklı, hür, akıllı ve ergen erkeklere farzdır. Hutbe dinlenir, ardından iki rekât farz kılınır; cemaatle kılınması şarttır. Cuma ezanı okunurken alışverişi bırakıp namaza gitmek gerekir (Cuma sûresi 9). Kadınlara farz değildir, fakat kılarlarsa geçerli olur ve öğle namazı yerine geçer."),
+        ("Cemaatle namazın fazileti nedir?", "Peygamberimiz, “Cemaatle kılınan namaz, tek başına kılınan namazdan yirmi yedi derece daha faziletlidir” buyurmuştur (Buhârî, Müslim). Hanefî mezhebinde vâcibe yakın, müekked bir sünnettir; mazeretsiz terk edilmemelidir."),
+    ]},
+    {"id": "oruc", "ad": "Oruç ve Ramazan", "emoji": "🌙", "renk": "#7c3aed", "maddeler": [
+        ("Oruç kimlere farzdır?", "Müslüman, akıllı, ergen, mukim (yolcu olmayan) ve sağlıklı herkese Ramazan ayında farzdır. Kadınlar hayız ve nifas hâlinde oruç tutmaz, daha sonra kaza eder (Bakara 185)."),
+        ("Orucun niyeti nasıl yapılır?", "Niyet kalptendir, dille söylemek şart değildir. Ramazan orucunda niyet, sahurda veya imsaktan sonra öğleye (zevale) kadar yapılabilir. “Niyet ettim Allah rızası için bugünkü Ramazan orucunu tutmaya” demek güzeldir."),
+        ("Orucu bozan şeyler nelerdir?", "Kasten yemek, içmek, sigara içmek, cinsel ilişki, ağız dolusu kasten kusmak ve ağıza giren bir şeyi bilerek yutmak orucu bozar. Ramazan'da orucu kasten bozmak kaza ve kefareti (60 gün art arda oruç veya 60 fakiri doyurmak) gerektirir."),
+        ("Orucu bozmayan şeyler nelerdir?", "Unutarak yemek veya içmek, kendiliğinden kusmak, boğaza sineğin kaçması, ihtilâm olmak, gözlere sürme çekmek ve göz damlası, diş fırçalamak (yutmamak şartıyla), koku sürmek, kan aldırmak, ağıza su alıp yutmadan çıkarmak orucu bozmaz. Unutarak yiyip içen kimse orucuna devam eder (Buhârî)."),
+        ("Hasta ve yolcu oruç tutmazsa ne olur?", "Orucu tutamayan hasta ve yolcu, mazereti geçince tutamadığı günleri kaza eder (Bakara 184). Şifa bulma ümidi olmayan hasta ve yaşlılar her gün için bir fakiri doyuracak kadar fidye verir."),
+        ("Fitre ne zaman ve kimlere verilir?", "Ramazan Bayramı'nı idrak eden, ihtiyaç fazlası nisaba sahip her Müslümana vâciptir. Bayram namazından önce verilmesi uygundur. Kişi başı yaklaşık 1,6 kg buğday bedelidir. Zekât verilebilecek kimselere verilir; anne, baba, çocuk ve eşe verilmez."),
+        ("Sahur ve iftar ile ilgili sünnetler nelerdir?", "Peygamberimiz, “Sahur yapın; çünkü sahurda bereket vardır” buyurmuştur (Buhârî, Müslim). Sahuru imsağa yakın yapmak, iftarı vakit girince geciktirmeden hurma veya su ile açmak sünnettir."),
+        ("Teravih namazı nedir?", "Ramazan geceleri yatsı namazından sonra kılınan, Hanefî mezhebinde 20 rekât olan müekked sünnettir. İki rekâtta bir selam verilerek kılınır. Cemaatle kılınması sünnet-i kifayedir."),
+    ]},
+    {"id": "zekat", "ad": "Zekât ve Sadaka", "emoji": "💰", "renk": "#b8860b", "maddeler": [
+        ("Zekât kimlere farzdır?", "Müslüman, akıllı, ergen ve nisap miktarı mala sahip kimseye farzdır. Mal temel ihtiyaçlardan ve borçlardan fazla olmalı ve üzerinden bir kameri yıl geçmelidir (Bakara 43)."),
+        ("Nisap miktarı nedir?", "Altında 80,18 gram, gümüşte 561 gram veya bunların değeri kadar para ve ticaret malıdır. Güncel değeri her yıl Diyanet duyurur; zekât hesaplamak için o günün altın veya gümüş fiyatı esas alınır."),
+        ("Zekâtın oranı nedir?", "Kırkta bir (%2,5) oranındadır. Yıl dolduğunda elde bulunan altın, gümüş, para ve ticaret malının toplamı üzerinden hesaplanır. Ziraat ürünlerinde öşür (yağmur suyuyla sulanan için onda bir, emekle sulanan için yirmide bir) verilir."),
+        ("Zekât kimlere verilir?", "Tevbe sûresi 60. âyette sekiz sınıf sayılır: fakirler, düşkünler, zekât toplayan görevliler, gönülleri islâma ısındırılacaklar, köleler, borçlular, Allah yolunda olanlar ve yolcular. Günümüzde en yaygın olarak ihtiyaç sahiplerine ve borçlulara verilir."),
+        ("Zekât kimlere verilmez?", "Kişinin anne ve babasına, dedelerine, çocuklarına, torunlarına ve eşine zekât verilmez. Zengin olanlara ve Peygamber soyuna (Ehl-i Beyt) verilmez. Kardeş, amca, teyze gibi diğer akrabalara verilebilir ve onlara vermek hem zekât hem sıla-i rahim sevabıdır."),
+        ("Zekâtı ne zaman vermeliyiz?", "Yıl dolunca geciktirmeden verilmesi gerekir. Ramazan'da vermek şart değildir, ancak Ramazan'ın sevabı çok olduğu için tercih edilir. Önceden peşin vermek de caizdir."),
+        ("Zekât ile sadaka arasındaki fark nedir?", "Zekât, nisaba sahip olana farz bir maldır ve belirli kişilere verilir. Sadaka ise gönüllüdür; zengin fakir herkes verebilir, hiçbir miktar şartı yoktur. Peygamberimiz, “Güler yüzle karşılamak bile sadakadır” buyurmuştur (Tirmizî)."),
+    ]},
+    {"id": "kurban", "ad": "Kurban ve Akîka", "emoji": "🐑", "renk": "#a0522d", "maddeler": [
+        ("Kurban kimlere vâciptir?", "Hanefî mezhebine göre mukim, akıllı, ergen ve nisap miktarı mala sahip Müslümana vâciptir. Yolcular ve nisaba sahip olmayanlar üzerine vâcip değildir."),
+        ("Kurban ne zaman kesilir?", "Kurban Bayramı'nın birinci günü bayram namazından sonra başlar, üçüncü günü akşamına kadar sürer. Dördüncü günde kesilmez."),
+        ("Kurbanlık hayvanın nitelikleri nelerdir?", "Koyun ve keçi en az bir yaşını, sığır iki yaşını, deve beş yaşını doldurmuş olmalıdır. Hayvan kusursuz, gözleri ve bacakları sağlam, zayıf veya hasta olmamalıdır. Kulağı ve kuyruğu kesik, tek gözü kör, topal gibi aşırı kusurlar kurbanı geçersiz kılar."),
+        ("Büyükbaş hayvana kaç kişi ortak olabilir?", "Sığır ve deve yedi kişiye kadar ortak kurban edilebilir. Hisselerin hepsinin niyeti Allah rızası olmalıdır; birinin niyeti sadece et için olursa kurban geçersiz olur."),
+        ("Kurban etinin dağıtımı nasıl olur?", "Etin üçte birini kendisine, üçte birini akraba ve komşulara, üçte birini yoksullara vermek müstehaptır. Kasaba ücret olarak et veya deri verilmez. Derisi sadaka olarak dağıtılır."),
+        ("Akîka nedir?", "Çocuğun doğumunun yedinci günü şükür olarak kesilen kurbandır. Diyanet'e göre sünnettir; erkek çocuk için iki, kız çocuk için bir koyun veya keçi kesilir. Adı koyma ve saç tıraşı ile birlikte yapılır. Akîka kurbanı da etinin üçe bölünmesi tavsiye edilir."),
+    ]},
+    {"id": "cenaze", "ad": "Cenaze ve Taziye", "emoji": "⚰️", "renk": "#475569", "maddeler": [
+        ("Cenaze namazı nasıl kılınır?", "Farz-ı kifayedir. Rükû ve secdesi yoktur, ayakta kılınır; dört tekbirden ibarettir. Birinci tekbirden sonra Sübhâneke, ikinci tekbirden sonra salavat, üçüncüden sonra cenaze duası okunur, dördüncü tekbirden sonra iki yana selam verilir. Her tekbirde eller kaldırılmaz, yalnızca ilkinde kaldırılır."),
+        ("Cenaze nasıl yıkanır ve kefenlenir?", "Ölü, abdest aldırılır gibi yıkanır ve üç kez tamamen yıkanır; gasil edenin aynı cinsten olması gerekir. Erkek üç parça (izar, kamis ve lifâfe), kadın beş parça (bunlara ek olarak baş örtüsü ve göğüs bezi) beyaz kefenle sarılır."),
+        ("Taziyede ne söylenir?", "“Başınız sağ olsun, Allah rahmet eylesin, sabır versin” denir. Ölünün ardından sessizce ağlamak caizdir; yüksek sesle feryat etmek, ağıt yakmak ve yüzünü dövmek yasaktır. Taziye üç gün için tavsiye edilir."),
+        ("Ölen kimseye ne faydalı olur?", "Peygamberimiz, “İnsan ölünce üç şey dışında ameli kesilir: sadaka-i câriye, kendisinden faydalanılan ilim ve kendisine dua eden hayırlı evlat” buyurmuştur (Müslim). Dua, sadaka, Kur'an okuyup sevabını bağışlama ve kaza borçlarını ödeme ölüye fayda sağlar."),
+        ("Kabir ziyareti nasıl yapılır?", "Peygamberimiz kabir ziyaretini ölümü ve ahireti hatırlatması sebebiyle tavsiye etmiştir (Müslim). Ziyaret sırasında selam verilir, Fâtiha ve İhlâs okunur, dua edilir. Mezar üzerine basılmaz, oturulmaz ve yüksek sesle konuşulmaz."),
+        ("Yakınını kaybedene ne söylenir, ne yapılır?", "Bakara sûresi 156. âyette, bir musibet gelince “İnnâ lillâhi ve innâ ileyhi râciûn” (Biz Allah'a aitiz ve O'na döneceğiz) denmesi öğretilir. Sabır ve dua tavsiye edilir. Ailesinin yemek ihtiyacının komşular tarafından karşılanması sünnettir."),
+    ]},
+    {"id": "aile", "ad": "Nikâh ve Aile", "emoji": "💍", "renk": "#c2410c", "maddeler": [
+        ("Nikâhın şartları nelerdir?", "Evlenecek kişilerin akıllı ve ergen olması, karşılıklı icap ve kabul, en az iki erkek veya bir erkek iki kadın şahit ve mehir belirlenmesidir. Hanefîlere göre mehir nikâhın sonucudur; belirtilmese bile kadının hakkı olarak gerekir."),
+        ("Resmî nikâh ve dinî nikâh arasındaki fark nedir?", "Türkiye'de hukuken geçerli olan evlilik resmî nikâhtır. Diyanet, hak kaybı ve mağduriyet yaşanmaması için önce resmî nikâh yapılmasını, dinî nikâhın bunun ardından yapılmasını tavsiye eder. Yalnızca dinî nikâhla yaşamak hak ve güvence bakımından sorun doğurur."),
+        ("Mehir nedir?", "Evlilikte erkeğin kadına vermeyi üstlendiği maldır. Peygamberimiz, mehrin kolay ve az olanını tavsiye etmiştir. Mehir kadının hakkıdır; kimse onu alamaz."),
+        ("Anne babanın hakkı nedir?", "Bir adam Peygamberimize, “Kime iyilik edeyim?” diye sorunca “Annene” dedi; adam üç kez sordu, üç kez “Annene” buyurdu, dördüncüde “Babana” dedi (Buhârî, Müslim). İsrâ sûresi 23. âyette ise ana babaya “öf” bile denilmemesi emredilir."),
+        ("Çocuğu namaza nasıl alıştırmalıyız?", "Peygamberimiz, “Çocuklarınıza yedi yaşında namazı emredin; on yaşında (kılmazlarsa) onları (bu konuda) uyarın” buyurmuştur (Ebû Dâvûd). Rivayetin bazı lafızlarında geçen “dövün” ifadesi, âlimlerce eğitici ve hafif bir uyarı olarak anlaşılır; şiddet kastedilmez. Esas olan önce sevdirmek, sonra alıştırmaktır."),
+        ("Sıla-i rahim ve komşu hakkı nedir?", "Akrabayı ziyaret etmek, onlarla bağları sürdürmek sıla-i rahimdir. Peygamberimiz, “Kim rızkının genişlemesini ve ömrünün uzamasını isterse akrabasını gözetsin” buyurmuştur (Buhârî). Komşunun hakkı için Cebrâil'in sürekli tavsiyede bulunduğu bildirilmiştir (Buhârî, Müslim)."),
+    ]},
+    {"id": "ahlak", "ad": "Helal, Haram ve Ahlak", "emoji": "🤝", "renk": "#2b9a72", "maddeler": [
+        ("Faiz neden haramdır?", "Bakara sûresi 275. âyette, “Allah alışverişi helal, faizi haram kıldı” buyrulur. Faiz, borç verenin karşılıksız artış almasıdır ve zulüm ve sömürüyle eş görülür. Faizli işlemden uzak durmak, mümkün olduğunca katılım ve helal alternatiflerini tercih etmek tavsiye edilir."),
+        ("Gıybet nedir?", "Peygamberimiz sahabeye, “Gıybet nedir biliyor musunuz?” diye sordu ve “Kardeşini hoşlanmayacağı bir şeyle anmandır” buyurdu. “Peki söylediğim onda varsa?” diye sorulunca, “Varsa gıybet etmiş, yoksa iftira etmiş olursun” dedi (Müslim). Hucurât sûresi 12. âyette gıybet, ölü kardeşin etini yemeye benzetilir."),
+        ("Hangi yiyecekler haramdır?", "Kur'an'da leş, akıtılmış kan, domuz eti ve Allah'tan başkası adına kesilen hayvan haram kılınmıştır (Mâide 3). İçki ve her türlü sarhoşluk veren madde de haramdır (Mâide 90). Besmelesiz veya İslâmî usulle kesilmeyen hayvanın eti de helal sayılmaz."),
+        ("Selam vermek ve almak ne demektir?", "“Es-selâmü aleyküm” diyerek selam vermek sünnet, selamı almak ise Hanefîlere göre vâciptir. Selamı alırken, “Ve aleyküm selâm ve rahmetullâh” denir. Peygamberimiz, “Selamı aranızda yayın” buyurmuştur (Müslim)."),
+        ("Aksıran kişiye ne denir?", "Aksıran “Elhamdülillâh” der. Duyan kişi “Yerhamükellâh” (Allah sana rahmet etsin) der. Aksıran da buna, “Yehdîkümullâhu ve yuslihu bâlekum” (Allah size hidayet versin ve halinizi ıslah etsin) diye karşılık verir (Buhârî)."),
+        ("Güler yüzün ve güzel sözün değeri nedir?", "Peygamberimiz, “Kardeşine tebessüm etmen sadakadır” ve “Güzel söz sadakadır” buyurmuştur (Tirmizî, Buhârî, Müslim). Mümin dili ve gönlüyle kimseyi incitmez; incitirse helallik ister."),
+    ]},
+    {"id": "iman", "ad": "İman ve İslâm'ın Esasları", "emoji": "🧿", "renk": "#6366f1", "maddeler": [
+        ("İslâm'ın şartları kaçtır, nelerdir?", "Beştir: kelime-i şehâdet getirmek, namaz kılmak, zekât vermek, Ramazan orucunu tutmak ve gücü yetenin hacca gitmesi. Cibrîl hadisi ve “İslâm beş şey üzerine kurulmuştur” hadisi buna dayanır (Buhârî, Müslim)."),
+        ("İmanın şartları kaçtır?", "Altıdır: Allah'a, meleklerine, kitaplarına, peygamberlerine, âhiret gününe ve kadere (hayrın ve şerrin Allah'tan olduğuna) inanmak. Âmentü duasında bunlar sayılır."),
+        ("Kelime-i şehâdet nedir?", "“Eşhedü en lâ ilâhe illallâh ve eşhedü enne Muhammeden abduhû ve resûlüh.” Anlamı: “Allah'tan başka ilah olmadığına ve Muhammed'in Allah'ın kulu ve elçisi olduğuna şahitlik ederim.” İslâm'a giriş bu şahitlikle olur."),
+        ("Tövbe nasıl yapılır?", "Tövbenin şartları şunlardır: işlenen günaha pişman olmak, hemen bırakmak ve bir daha yapmamaya azmetmek. Kul hakkı varsa hakkı sahibine ödemek veya helallik almak da gerekir. Peygamberimiz, “Günahtan tövbe eden kimse, hiç günah işlememiş gibidir” buyurmuştur (İbn Mâce)."),
+        ("Dua nasıl yapılır, edebi nedir?", "Dua, Allah'ı övmekle ve Peygamberimize salavat getirmekle başlar. Eller açılır, ihlâsla ve kabul edileceğine güvenerek, acele etmeden ve ısrarla istenir. Mü'min sûresi 60. âyette Allah, “Bana dua edin, size cevap vereyim” buyurur. Dua sonunda yine salavat getirilir ve âmin denir."),
+        ("Kur'an okuma edebi nedir, abdestsiz Kur'an'a dokunulur mu?", "Hanefî mezhebinde abdestsiz mushafa dokunulmaz; abdestsiz olan, ezberden okuyabilir. Cünüp ve hayızlı kimse Kur'an okumaz. Okurken temiz ve düzgün oturmak, sesi güzelleştirmek, anlamını düşünmek ve okuyunca “Sadakallâhül Azîm” demek edeptendir."),
+        ("Kader nedir, insanın iradesi var mıdır?", "Kader, Allah'ın her şeyi öncesinde bilmesi ve takdir etmesidir. İnsana verilen akıl ve irade ile sorumluluk vardır; bu yüzden hem sebeplere sarılmak hem de Allah'a tevekkül etmek gerekir. Peygamberimiz, “Önce deveni bağla, sonra tevekkül et” diyerek bunu öğretmiştir (Tirmizî)."),
+    ]},
+    {"id": "kadin", "ad": "Hayız ve Nifas Hâlleri", "emoji": "🌸", "renk": "#d6336c", "maddeler": [
+        ("Hayız ve nifas nedir?", "Hayız, kadınlarda belirli günlerde görülen âdet kanamasıdır; Hanefîlere göre en az üç, en çok on gündür. Nifas, doğum sonrası kanamadır ve en çok kırk gündür. Bu süre içinde kadın temizlik hâlinde değildir."),
+        ("Hayızlı veya nifaslı kadın namaz kılar mı, oruç tutar mı?", "Namaz kılmaz ve kaza etmez. Oruç tutmaz, fakat Ramazan orucunu sonradan kaza eder. Kâbe'yi tavaf etmez, camiye girmez; Kur'an'ı okumaz ve mushafa dokunmaz. Zikir, dua ve salavat getirebilir."),
+        ("Kanama bittikten sonra ne yapılır?", "Kanama kesilince gusül alınır; ardından namaza ve oruca devam edilir. Gusül için ağıza ve buruna su vermek, tüm vücudu yıkamak yeterlidir; saçın dibine suyun ulaşması gerekir."),
+        ("İstihaze nedir?", "Hayız ve nifas süresi dışında görülen hastalık kanamasıdır. İstihaze hâlindeki kadın, abdest alıp, her namaz vakti için yeniden abdest alarak namazını ve orucunu devam ettirir. Bu durum namaza engel değildir."),
+        ("Hamilelikte ve emzirmede oruç nasıl olur?", "Kendisine veya bebeğine zarar gelmesinden korkan hamile ve emziren kadın oruç tutmayabilir. Daha sonra gücü gelince kaza eder. Güç yetirememe sürüyorsa fidye de verilebilir; bu konuda doktor ve müftülüğe danışılması uygundur."),
+    ]},
+]
+
+
 d = SimpleNamespace(**{k: v for k, v in dict(globals()).items() if k.isupper()})
 
 
@@ -7511,6 +7603,67 @@ def _kutsal_detay(i):
     c2.button("Sonraki ▶", key="ksl_snr", on_click=_kutsal_ac, args=(ayni[(k + 1) % len(ayni)],), use_container_width=True)
 
 
+_ILM_NOT = ("Bu bilgiler Hanefî mezhebine göre genel bilgilendirme amaçlıdır. Özel durumunuz için yerel müftülüğe veya "
+            "Diyanet Dinî Bilgiler Hattı'na (Alo 190) danışın.")
+
+
+def _ilm_ac(i):
+    st.session_state["ilm_ac"] = i
+
+
+def _ilm_gunun_sorusu():
+    tum = [(c, s, y) for c in d.ILMIHAL for s, y in c["maddeler"]]
+    c, s, y = tum[bugun_tr().toordinal() % len(tum)]
+    return c, s, y
+
+
+def render_ilmihal():
+    st.title("🧑‍🏫 İlmihal Rehberi")
+    ss = st.session_state
+    ac = ss.get("ilm_ac")
+    if ac is not None and 0 <= ac < len(d.ILMIHAL):
+        c = d.ILMIHAL[ac]
+        st.button("◀ Tüm konular", key="ilm_geri", on_click=_ilm_ac, args=(None,))
+        st.subheader(f"{c['emoji']} {c['ad']}")
+        aktivite_kaydet("ilmihal", c["id"])
+        for s, y in c["maddeler"]:
+            with st.expander(s):
+                st.markdown(y)
+        st.caption(_ILM_NOT)
+        return
+    st.caption("Günlük hayatta en çok sorulan dinî sorular, kısa ve anlaşılır cevaplarla.")
+    ara = (st.text_input("Ara", key="ilm_ara", placeholder="🔍 Soru ara (örn. oje, kurban, teyemmüm)", label_visibility="collapsed") or "").strip().lower()
+    if ara:
+        say = 0
+        for c in d.ILMIHAL:
+            for s, y in c["maddeler"]:
+                if ara in (s + " " + y).lower():
+                    say += 1
+                    with st.expander(f"{c['emoji']} {s}"):
+                        st.markdown(y)
+                        st.caption(c["ad"])
+        if not say:
+            st.info("Sonuç bulunamadı.")
+        st.caption(_ILM_NOT)
+        return
+    c, s, y = _ilm_gunun_sorusu()
+    with st.container(key="tbopen-ilmgun"):
+        st.markdown(f'<div class="tb-h"><span class="tb-n">💡</span><div class="tb-t">Günün sorusu</div></div>'
+                    f'<div class="ksl-b">{c["ad"]}</div><div class="ksl-t"><b>{s}</b></div>', unsafe_allow_html=True)
+        with st.expander("Cevabı göster"):
+            st.markdown(y)
+    css = "".join(f".st-key-kart_zki{i}{{--c:{c['renk']}}}" for i, c in enumerate(d.ILMIHAL))
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    for j in range(0, len(d.ILMIHAL), 2):
+        for col, (i, c) in zip(st.columns(2), list(enumerate(d.ILMIHAL))[j:j + 2]):
+            with col, st.container(key=f"kart_zki{i}"):
+                st.markdown(
+                    f'<div class="kz"><div class="kz-ic">{c["emoji"]}</div><div class="kz-t">{c["ad"]}</div>'
+                    f'<div class="kz-d">{len(c["maddeler"])} soru</div></div>', unsafe_allow_html=True)
+                st.button(c["ad"], key=f"git_zki{i}", on_click=_ilm_ac, args=(i,))
+    st.caption(_ILM_NOT)
+
+
 def render_kutsal():
     st.title("📖 Kutsal Mekânlar")
     ss = st.session_state
@@ -9103,6 +9256,7 @@ KARTLAR = {
     "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
     "umre": ("🕋", "Umre", "Tavaf ve sa'y, şavt şavt dualar", "render_umre"),
     "kutsal": ("📖", "Kutsal Mekânlar", "Kâbe, Kubâ, ihram yerleri ve hikâyeleri", "render_kutsal"),
+    "ilmihal": ("🧑‍🏫", "İlmihal Rehberi", "Abdest, namaz, oruç, zekât… sorularla", "render_ilmihal"),
     "mekke": ("🌇", "Mekke Gezi Rehberi", "Gezilecek yerler ve harita", "render_mekke"),
     "medine": ("🌴", "Medine Gezi Rehberi", "Ziyaret yerleri ve harita", "render_medine"),
 }
@@ -9110,7 +9264,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "sahabe", "tecvid", "sureler", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre", "kutsal", "mekke", "medine"]),
 ]
 
