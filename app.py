@@ -7339,11 +7339,51 @@ def _kutsal_liste(sehir: str, anahtar: str):
             st.markdown(f"**Hikâyesi**  \n{y['hikaye']}")
 
 
+_KUTSAL_RENK = {"Mekke": "#b8860b", "Medine": "#2b9a72", "İhram": "#6366f1"}
+
+
+def _kutsal_ac(i):
+    st.session_state["kutsal_ac"] = i
+
+
+def _kutsal_detay(i):
+    y = d.KUTSAL_YERLER[i]
+    ayni = [j for j, x in enumerate(d.KUTSAL_YERLER) if x["sehir"] == y["sehir"]]
+    k = ayni.index(i)
+    st.button("◀ Tüm mekânlar", key="ksl_geri", on_click=_kutsal_ac, args=(None,))
+    st.caption(f"{y['sehir']} · {k + 1}/{len(ayni)}")
+    bolumler = [("Nedir?", y["nedir"]), ("Özelliği", y["ozellik"]), ("Neden kutsal?", y["neden"]), ("Hikâyesi", y["hikaye"])]
+    html = f'<div class="tb-h"><span class="tb-n">{y["emoji"]}</span><div class="tb-t">{y["ad"]}</div></div>'
+    html += "".join(f'<div class="ksl-b">{b}</div><div class="ksl-t">{t}</div>' for b, t in bolumler)
+    with st.container(key="tbopen-ksl"):
+        st.markdown(html, unsafe_allow_html=True)
+    c1, c2 = st.columns(2)
+    c1.button("◀ Önceki", key="ksl_onc", on_click=_kutsal_ac, args=(ayni[(k - 1) % len(ayni)],), use_container_width=True)
+    c2.button("Sonraki ▶", key="ksl_snr", on_click=_kutsal_ac, args=(ayni[(k + 1) % len(ayni)],), use_container_width=True)
+
+
 def render_kutsal():
     st.title("📖 Kutsal Mekânlar")
-    sehir = st.radio("Bölüm", ["Mekke", "Medine", "İhram"], horizontal=True, key="kutsal_sehir2", label_visibility="collapsed",
+    ss = st.session_state
+    ac = ss.get("kutsal_ac")
+    if ac is not None and 0 <= ac < len(d.KUTSAL_YERLER):
+        _kutsal_detay(ac)
+        return
+    st.caption("Karta dokun: nedir, özelliği, neden kutsal ve hikâyesi. Bilgiler genel tanıtım amaçlıdır; ayrıntı için güvenilir kaynaklara bakın.")
+    sehir = st.radio("Bölüm", ["Mekke", "Medine", "İhram"], horizontal=True, key="zk_kat_ksl", label_visibility="collapsed",
                      format_func=lambda x: {"Mekke": "🕋 Mekke", "Medine": "🌴 Medine", "İhram": "🧳 İhram yerleri"}[x])
-    _kutsal_liste(sehir, "kutsal")
+    liste = [(i, y) for i, y in enumerate(d.KUTSAL_YERLER) if y["sehir"] == sehir]
+    css = "".join(f".st-key-kart_zkk{i}{{--c:{_KUTSAL_RENK[y['sehir']]}}}" for i, y in liste)
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    for j in range(0, len(liste), 2):
+        cols = st.columns(2)
+        for col, (i, y) in zip(cols, liste[j:j + 2]):
+            kisa = (y["nedir"][:62].rsplit(" ", 1)[0] + "…") if len(y["nedir"]) > 64 else y["nedir"]
+            with col, st.container(key=f"kart_zkk{i}"):
+                st.markdown(
+                    f'<div class="kz"><div class="kz-ic">{y["emoji"]}</div><div class="kz-t">{y["ad"]}</div>'
+                    f'<div class="kz-o">{kisa}</div><div class="kz-d">{y["sehir"]}</div></div>', unsafe_allow_html=True)
+                st.button(y["ad"], key=f"git_zkk{i}", on_click=_kutsal_ac, args=(i,))
 
 
 def render_umre():
@@ -8153,6 +8193,7 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 :is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"]) label:has(input:checked){background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(99,102,241,.3))!important;border-color:#22d3ee!important;box-shadow:0 0 14px rgba(34,211,238,.4);color:#fff}
 [class*="st-key-kart_"]{border:1px solid color-mix(in srgb,var(--c,#22d3ee) 50%,rgba(94,234,212,.25))!important;border-top:3px solid var(--c,#22d3ee)!important;border-radius:20px!important;background:radial-gradient(120% 100% at 0% 0%,color-mix(in srgb,var(--c,#22d3ee) 28%,transparent),transparent 62%),linear-gradient(160deg,#080f2b,#0f1b43 65%,#0a1736)!important;color:#e6efff;box-shadow:0 0 0 1px rgba(94,234,212,.06) inset,0 8px 22px rgba(5,12,40,.35),0 0 18px color-mix(in srgb,var(--c,#22d3ee) 20%,transparent)}
 [class*="st-key-kart_"]:hover{box-shadow:0 0 0 1px rgba(94,234,212,.12) inset,0 12px 28px rgba(5,12,40,.45),0 0 28px color-mix(in srgb,var(--c,#22d3ee) 55%,transparent)}
+.ksl-b{font-weight:800;color:#7dd3fc;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;margin:1rem 0 .25rem}.ksl-t{line-height:1.65;color:#e6efff}
 .kt-t,.kz-t{color:#f1f6ff}.kt-d,.kz-o{color:#b8c6e6;opacity:1}
 .kt-ic,.kz-ic{background:color-mix(in srgb,var(--c,#22d3ee) 34%,#0a1230);box-shadow:0 0 16px color-mix(in srgb,var(--c,#22d3ee) 50%,transparent)}
 .kz-d{color:color-mix(in srgb,var(--c,#22d3ee) 55%,#fff)}.kt-go{color:#7dd3fc}.kz-bar{background:rgba(255,255,255,.12)}.kz-bar i{box-shadow:0 0 8px var(--c,#22d3ee)}
