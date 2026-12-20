@@ -5225,6 +5225,122 @@ UMRE_KONTROL = [
     "Ailenin telefon numaraları ve otel adresi",
 ]
 
+KUTSAL_YERLER = [
+    # ---------------- MEKKE ----------------
+    {"sehir": "Mekke", "ad": "Mescid-i Haram", "emoji": "🕌",
+     "nedir": "Kâbe'yi çevreleyen, dünyanın en büyük mescididir. Tavaf, sa'y ve umrenin ibadetleri bu mescit ve çevresinde yapılır.",
+     "ozellik": "Kâbe'yi ortasına alan geniş bir avlusu, tavaf alanı ve Safâ-Merve arasındaki Mes'â galerisi vardır. Yüzyıllar boyunca birçok kez genişletilmiştir. Zemzem çeşmeleri mescidin içinde bulunur.",
+     "neden": "Kur'an'da Allah, Mescid-i Haram'ı güvenli bir yer ve insanlar için dönüş noktası kılmıştır. Müslümanlar namazda buraya, yani Kâbe'ye yönelir. Bir hadiste burada kılınan namazın diğer mescitlerde kılınandan çok daha üstün olduğu bildirilir.",
+     "hikaye": "Mescidin etrafındaki toprak, Hz. İbrâhim'in duasıyla “emin bir şehir” olmuştur. Cahiliye döneminde bile Kâbe çevresinde kan dökmek ayıp sayılırdı. İslâm'dan sonra mescit, Hz. Ömer'den başlayarak her dönemde genişletildi."},
+    {"sehir": "Mekke", "ad": "Kâbe", "emoji": "🕋",
+     "nedir": "Müslümanların kıblesi olan, taştan yapılmış küp biçimli mübarek yapıdır. Üzeri her yıl yenilenen siyah örtüyle (kisve) kaplıdır.",
+     "ozellik": "Yaklaşık 13-14 metre yüksekliğindedir. Kapısı yerden yüksektir, köşelerinden biri Hacerülesved'dir. Umrede yedi tur dönülerek tavaf edilir.",
+     "neden": "Âl-i İmrân sûresinde “insanlar için kurulan ilk ev” olarak anılır. Hz. İbrâhim ve oğlu Hz. İsmâil, Allah'ın emriyle onu yeniden yükseltmiştir. Yeryüzündeki tevhid merkezidir.",
+     "hikaye": "Hz. İbrâhim ile Hz. İsmâil temelleri yükseltirken “Rabbimiz, bizden kabul buyur” diye dua ettiler. Zamanla çevresine putlar dizildi; Mekke'nin fethinde Peygamberimiz (s.a.v.) Kâbe'yi putlardan temizledi. Bugün de dünyanın her yerinden Müslümanlar namazda yüzünü ona çevirir."},
+    {"sehir": "Mekke", "ad": "Hacerülesved", "emoji": "⚫",
+     "nedir": "Kâbe'nin doğu köşesine gömülü, gümüş bir çerçeveyle çevrilmiş siyah taştır. Tavaf buradan başlar ve burada biter.",
+     "ozellik": "Kırık parçalardan oluşur ve gümüş çerçevenin içindedir. Kalabalıkta öpmek zor olduğundan, uzaktan eli ile işaret edip “Bismillâhi Allâhü ekber” demek yeterlidir (istilâm).",
+     "neden": "Peygamberimiz (s.a.v.) onu öpmüş ve ona dokunmuştur. Hz. Ömer, “Senin zarar da fayda da veremeyen bir taş olduğunu biliyorum; Resûlullah'ı seni öperken görmeseydim öpmezdim” demiştir. Yani saygı taşa değil, Peygamberimizin sünnetine uymaktadır.",
+     "hikaye": "Peygamberimiz henüz peygamber olmadan, 35 yaşındayken Kureyş Kâbe'yi yeniden yaptı. Taşı kimin yerine koyacağı konusunda kabileler kavga etmek üzereydi. Muhammed el-Emîn bir örtü getirtti, taşı ortasına koydu, her kabilenin reisi örtünün bir ucunu tutup kaldırdı, sonra taşı kendi eliyle yerine yerleştirdi. Kavga böylece önlendi."},
+    {"sehir": "Mekke", "ad": "Makâm-ı İbrâhîm", "emoji": "👣",
+     "nedir": "Hz. İbrâhim'in Kâbe'yi yükseltirken üzerine çıktığı taşın korunduğu yerdir. Kâbe'nin kapısına yakın bir yerde, cam ve metal bir çerçeve içindedir.",
+     "ozellik": "Taşın üzerinde Hz. İbrâhim'in ayak izlerinin kaldığı bildirilir. Tavaf bitince mümkünse onun arkasında, kalabalıkta başka bir uygun yerde iki rekât tavaf namazı kılınır.",
+     "neden": "Bakara sûresi, “Makâm-ı İbrâhîm'den kendinize bir namaz yeri edinin” buyurur. Tevhid davetinin bir hatırasıdır.",
+     "hikaye": "Kâbe'nin duvarları yükseldikçe Hz. İbrâhim'in eli yetmez olunca bu taşın üstüne çıktığı, oğlu Hz. İsmâil'in ona taş verdiği anlatılır. Taşın yumuşayıp ayak izlerini kabul ettiği rivayet edilir."},
+    {"sehir": "Mekke", "ad": "Zemzem Kuyusu", "emoji": "💧",
+     "nedir": "Kâbe'nin hemen yanında, binlerce yıldır kesilmeyen mübarek su kaynağıdır. Bugün Mescid-i Haram'ın her yerindeki çeşmelerden içilebilir.",
+     "ozellik": "Çölün ortasında hiç kurumayan bir sudur. Hacılar ve umreciler kana kana içer, memleketlerine götürür.",
+     "neden": "Peygamberimiz (s.a.v.) “Zemzem, içildiği niyet içindir” buyurmuştur (İbn Mâce). Hz. Hâcer'in teslimiyetinin ve Allah'ın rahmetinin sürekli hatırasıdır.",
+     "hikaye": "Hz. İbrâhim, eşi Hâcer'i ve bebek İsmâil'i Allah'ın emriyle ıssız vadide bıraktı. Su bitince Hâcer, Safâ ile Merve arasında yedi kez koştu. Sonunda bebeğin ayağının dibinden su fışkırdı. Hâcer “zemzem” (dur, toplan) diyerek suyu çevreledi. Sonra Cürhüm kabilesi bu suyun çevresine yerleşti ve Mekke şehri doğdu."},
+    {"sehir": "Mekke", "ad": "Safâ ve Merve", "emoji": "🚶",
+     "nedir": "Mescid-i Haram'ın yanındaki iki küçük tepedir. Aralarında sa'y, yani yedi gidiş geliş yapılır. Bugün klimalı kapalı bir galeri içindedir.",
+     "ozellik": "Aradaki mesafe yaklaşık 450 metredir. Safâ'dan başlanır, Merve'de yedinci şavt biter. İşaretli yeşil ışıklı bölümde erkekler koşar adım yürür (harvele).",
+     "neden": "Bakara sûresinde Safâ ve Merve “Allah'ın şiarlarından (dinin alametlerinden)” olarak anılır. Sa'y, bir annenin Allah'a güveniyle yaptığı çabanın ibadete dönüşmesidir.",
+     "hikaye": "Hz. Hâcer, susuzluktan ağlayan bebeğine su bulmak için önce Safâ'ya, sonra Merve'ye koştu; yedi tur attı. Yedinci turda bir ses duydu ve İsmâil'in yanından fışkıran suyu gördü. Peygamberimiz bu olay için “İnsanların Safâ ve Merve arasında yaptığı sa'y bundandır” buyurmuştur."},
+    {"sehir": "Mekke", "ad": "Hıcr (Hatîm)", "emoji": "🧱",
+     "nedir": "Kâbe'nin kuzeybatı tarafında, yarım daire biçiminde alçak bir duvarla çevrili alandır.",
+     "ozellik": "Tavaf, Hatîm'in dışından döner; çünkü Hatîm'in içi Kâbe'nin bir parçası kabul edilir. İçinde namaz kılınabilir, dua edilir.",
+     "neden": "Kâbe'nin aslında Hz. İbrâhim'in yaptığı temellerin bir kısmını kapsar. Peygamberimiz, bu bölümün Kâbe'den olduğunu bildirmiştir.",
+     "hikaye": "Peygamberimizden önce Kâbe'yi yenileyen Kureyş, helal malları yetmeyince bir bölümü dışarıda bıraktı ve bu kısım Hatîm oldu. Peygamberimiz Hz. Âişe'ye, kavmi yeni Müslüman olmasa Kâbe'yi İbrâhim'in temellerine göre yeniden yapacağını söylemiştir."},
+    {"sehir": "Mekke", "ad": "Cebel-i Nûr (Hira Mağarası)", "emoji": "⛰️",
+     "nedir": "Mekke'nin kuzeydoğusunda yükselen dağdır. Zirveye yakın küçük Hira Mağarası vardır. Tırmanışı yaklaşık bir iki saat sürer.",
+     "ozellik": "Mağara küçüktür, birkaç kişinin sığabileceği genişliktedir. Dağa çıkmak ibadet sayılmaz; yalnızca tarihi bir ziyaret yeridir.",
+     "neden": "Peygamberimize ilk vahyin geldiği yerdir. Alâk sûresinin ilk beş âyeti, “Oku!” emri burada indirilmiştir.",
+     "hikaye": "Peygamberimiz kırk yaşına yaklaşırken Mekke'nin gürültüsünden uzaklaşıp günlerce Hira'da tefekküre çekilirdi. Ramazan ayında bir gece Cebrâil geldi ve “Oku!” dedi. Peygamberimiz titreyerek eşi Hz. Hatice'nin yanına döndü. Hatice onu teselli etti ve ona ilk iman eden kişi oldu."},
+    {"sehir": "Mekke", "ad": "Cebel-i Sevr", "emoji": "🌄",
+     "nedir": "Mekke'nin güneyinde, Sevr Mağarası'nın bulunduğu dağdır.",
+     "ozellik": "Tırmanışı zordur; mağara dar bir girişe sahiptir. Güvenli ve kısa bir ziyaret için taksiyle yaklaşmak yeterlidir.",
+     "neden": "Hicret yolculuğunda Peygamberimiz ve Hz. Ebû Bekir buraya sığınmıştır. Tevbe sûresi, “mağarada iki kişiden biri iken arkadaşına ‘Üzülme, Allah bizimle beraberdir’ diyordu” âyetiyle bu olayı anlatır.",
+     "hikaye": "Mekkeli müşrikler Peygamberimizi öldürmeye karar verince, Peygamberimiz Hz. Ebû Bekir ile gece yola çıktı ve üç gün üç gece bu mağarada kaldı. Müşrikler mağaranın ağzına kadar geldi. Ebû Bekir endişelenince Peygamberimiz “Allah bizimle beraberdir” dedi. Mağara girişinde örümcek ağı ve güvercin yuvası olduğu rivayet edilir."},
+    {"sehir": "Mekke", "ad": "Cennetü'l-Muallâ", "emoji": "🌿",
+     "nedir": "Mekke'nin en eski mezarlığıdır; Hacûn adıyla da bilinir. Mescid-i Haram'ın kuzeyindedir.",
+     "ozellik": "Yalnızca dışarıdan ziyaret edilir. Mezar taşı yoktur, dua edilerek geçilir.",
+     "neden": "Peygamberimizin eşi Hz. Hatice, oğlu Kâsım, dedesi Abdülmuttalib ve birçok sahabî burada yatmaktadır.",
+     "hikaye": "Hz. Hatice, Peygamberimizin vahiy sürecindeki en büyük destekçisiydi. Vefat ettiğinde Peygamberimiz onu bu mezarlığa kendi elleriyle defnetti. O yıl, Ebû Tâlib'in de vefatıyla “hüzün yılı” olarak anılır."},
+    {"sehir": "Mekke", "ad": "Arafat", "emoji": "🌅",
+     "nedir": "Mekke'nin yaklaşık 20 km doğusunda geniş bir ovadır. Ortasındaki küçük tepeye Cebel-i Rahme denir.",
+     "ozellik": "Vakfe burada yapılır. Hac günleri dışında boştur, umre için ibadet yeri değildir ancak ziyaret edilebilir.",
+     "neden": "Peygamberimiz “Hac Arafat'tır” buyurmuştur (Tirmizî). Vakfe yapılmayan haccın yapılmış olmayacağı bildirilir. Bağışlanma ve duanın en yoğun olduğu gündür.",
+     "hikaye": "Peygamberimiz Veda Haccı'nda Arafat'ta, bugün Urene vadisi olarak anılan yerde büyük hutbesini okudu: can, mal ve namus dokunulmazdır; Arap'ın Arap olmayana üstünlüğü yoktur, üstünlük takvadadır. Hutbenin sonunda “Tebliğ ettim mi?” diye üç kez sordu, sahabe “Evet” dedi."},
+    {"sehir": "Mekke", "ad": "Mina", "emoji": "🏕️",
+     "nedir": "Mekke ile Müzdelife arasında, dağlarla çevrili bir vadidir. Hac günlerinde çadır şehrine dönüşür.",
+     "ozellik": "Üç Cemerat (şeytan taşlama yeri) burada bulunur. Umre zamanı sakin ve genelde boştur.",
+     "neden": "Hac ibadetinin kurban ve şeytan taşlama bölümleri burada yapılır. Hz. İbrâhim'in teslimiyetinin hatırasıdır.",
+     "hikaye": "Hz. İbrâhim oğlu İsmâil'i Allah'ın emriyle kurban etmek üzere götürürken şeytanın üç kez karşısına çıkıp onu vazgeçirmeye çalıştığı, onun da her seferinde yedi taş atarak şeytanı kovduğu rivayet edilir. Bugün şeytan taşlama, bu teslimiyetin ve şeytana uymama kararlılığının hatırasıdır."},
+    {"sehir": "Mekke", "ad": "Müzdelife", "emoji": "🌙",
+     "nedir": "Arafat ile Mina arasında bir ovadır. Hac gecesi burada kalınır, taş toplanır.",
+     "ozellik": "Akşam ve yatsı namazları yatsı vaktinde birleştirilerek kılınır. Sabaha doğru vakfe yapılır.",
+     "neden": "Bakara sûresinde “Arafat'tan döndüğünüzde Meş'ar-i Haram'da Allah'ı anın” buyrulur; Meş'ar-i Haram Müzdelife'dir.",
+     "hikaye": "Arafat'ta gün batarken sakin bir şekilde buraya inilir. Gece açık gökyüzünün altında dua ve istirahatle geçer. Peygamberimiz fecirden sonra güneş doğmadan buradan Mina'ya ayrılmıştır."},
+    # ---------------- MEDİNE ----------------
+    {"sehir": "Medine", "ad": "Mescid-i Nebevî", "emoji": "🕌",
+     "nedir": "Peygamberimizin Medine'de kurduğu mescittir. Günümüzde dünyanın en büyük mescitlerinden biri, yeşil kubbesiyle bilinir.",
+     "ozellik": "Peygamberimizin kabri (Hücre-i Saâdet), minber ve Ravza burada bulunur. Birçok kez genişletilmiş ve şemsiye biçimli büyük gölgelikler yapılmıştır.",
+     "neden": "Peygamberimiz, “Benim şu mescidimde kılınan bir namaz, Mescid-i Haram hariç, diğer mescitlerde kılınan bin namazdan daha hayırlıdır” buyurmuştur (Buhârî, Müslim).",
+     "hikaye": "Hicretten sonra Peygamberimizin devesi Ebû Eyyûb el-Ensârî'nin evinin önünde çöktü. Mescit için seçilen arsada Peygamberimiz de sahabelerle birlikte taş ve kerpiç taşıdı. İlk mescit hurma kütüklerinden direkler, hurma dallarından bir çatıyla yapılmıştı. Aynı zamanda mektep, meclis ve toplantı yeriydi."},
+    {"sehir": "Medine", "ad": "Ravza-i Mutahhara", "emoji": "🌹",
+     "nedir": "Mescid-i Nebevî'nin içinde, Peygamberimizin minberi ile evi (kabri) arasındaki yeşil halılı bölümdür.",
+     "ozellik": "Halıları yeşildir, diğer bölümlerden ayrışır. Kalabalık olduğu için giriş çoğunlukla Nusuk uygulaması ile randevuyla yapılır.",
+     "neden": "Peygamberimiz, “Evimle minberim arasındaki yer cennet bahçelerinden bir bahçedir” buyurmuştur (Buhârî, Müslim). Burada namaz kılmak ve dua etmek çok değerlidir.",
+     "hikaye": "Bu bölgede Peygamberimiz namaz kıldırır, ashâbına ders verirdi. Bugün aynı bölgenin hemen yanında Hz. Peygamber, Hz. Ebû Bekir ve Hz. Ömer'in kabirleri bulunur. Ziyaret sırasında selâm verilir, alçak sesle dua edilir."},
+    {"sehir": "Medine", "ad": "Kubâ Mescidi", "emoji": "🌱",
+     "nedir": "Medine'nin güneyinde, İslâm tarihinde ilk inşa edilen mescittir.",
+     "ozellik": "Beyaz mermerden, dört minareli ve geniş avlulu bir mescittir. Mescid-i Nebevî'ye yaklaşık 5 km uzaklıktadır.",
+     "neden": "Tevbe sûresindeki “ilk günden takvâ üzerine kurulan mescit” ifadesi çoğunlukla Kubâ Mescidi için söylenmiştir. Peygamberimiz, evinde abdest alıp Kubâ'ya gelerek namaz kılanın umre sevabı kazanacağını bildirmiştir (İbn Mâce, Tirmizî).",
+     "hikaye": "Hicret yolculuğunda Peygamberimiz Medine'ye varmadan önce Kubâ'da birkaç gün kaldı. Mescidin ilk taşını koyduğu rivayet edilir; inşasında sahabelerle birlikte çalıştı. Sonraki yıllarda da çoğu cumartesi Kubâ'yı ziyaret ederdi. Bu yüzden ziyaret ederken evde abdest almak sünnete uygun sayılır."},
+    {"sehir": "Medine", "ad": "Kıbleteyn Mescidi", "emoji": "🧭",
+     "nedir": "“İki kıbleli mescit” anlamına gelir. Medine'nin batısında yer alır.",
+     "ozellik": "Eskiden iki mihrabı vardı: biri Kudüs'e, diğeri Kâbe'ye dönüktü. Bugün kıble sadece Kâbe yönündedir.",
+     "neden": "Kıblenin Kudüs'ten Kâbe'ye çevrildiğini bildiren Bakara sûresi 144. âyetin burada namaz sırasında indiği rivayet edilir.",
+     "hikaye": "Hicretin ikinci yılında Peygamberimiz ve sahabe, namazı Kudüs'e dönerek kılıyordu. Peygamberimiz Kâbe'ye dönmeyi arzuluyordu. Bir namaz sırasında âyet indi: “Yüzünü Mescid-i Haram tarafına çevir.” Namazı kılanlar namazın ortasında dönüp Kâbe'ye yöneldi. Mescit bu olaydan dolayı Kıbleteyn adını aldı."},
+    {"sehir": "Medine", "ad": "Cennetü'l-Bakî", "emoji": "🌿",
+     "nedir": "Mescid-i Nebevî'nin yanında, Medine'nin ana kabristanıdır. Bakî' kelimesi, ağaçlık yer anlamına gelir.",
+     "ozellik": "Mezar taşı yoktur. Yalnızca dışarıdan ziyaret edilir ve dua edilir. Giriş ve çıkış saatleri sınırlıdır.",
+     "neden": "Birçok sahabî ve Peygamberimizin ailesinden kişiler burada yatmaktadır. Peygamberimiz buraya sık sık gelir, ölüler için dua ederdi.",
+     "hikaye": "Hz. Osman, Peygamberimizin oğlu İbrâhim, amcası Abbâs, torunu Hz. Hasan ve eşlerinden birçoğu burada medfundur. Peygamberimiz geceleri buraya çıkıp “Selâm size ey mü'minler yurdunun halkı, Allah dilerse biz de size kavuşacağız” diyerek dua ederdi."},
+    {"sehir": "Medine", "ad": "Uhud Dağı ve Şehitliği", "emoji": "⛰️",
+     "nedir": "Medine'nin kuzeyinde uzanan dağdır. Eteklerinde Uhud Savaşı şehitleri yatmaktadır.",
+     "ozellik": "Dağın yamacında okçuların durduğu tepe (Aynayn) ve şehitlik alanı yer alır.",
+     "neden": "Peygamberimiz, “Uhud bizi seven, bizim de onu sevdiğimiz bir dağdır” buyurmuştur (Buhârî, Müslim). Hz. Hamza dahil yetmiş sahabe burada şehit olmuştur.",
+     "hikaye": "Hicretin üçüncü yılında yapılan Uhud Savaşı'nda Müslümanlar başta galip gelirken okçuların tepeden inmesiyle durum değişti. Peygamberimiz yaralandı, Hz. Hamza ve Mus'ab b. Umeyr şehit düştü. Savaş, emre itaatin ne kadar önemli olduğunu gösteren bir ders olarak anılır. Peygamberimiz şehitleri bölgede defnetti."},
+    {"sehir": "Medine", "ad": "Hendek ve Yedi Mescitler", "emoji": "🛡️",
+     "nedir": "Medine'nin kuzeybatısında, Sel' Dağı eteğindeki küçük mescitler topluluğudur (Mesâcid-i Seb'a). Hendek Savaşı'nın yapıldığı bölgedir.",
+     "ozellik": "Günümüzde bölge yenilenmiştir. Kalan mescit sayısı ve adları zamanla değişmiştir.",
+     "neden": "Hicretin beşinci yılında Medine'yi kuşatan büyük orduya karşı hendek kazılarak yapılan savunmanın yeridir.",
+     "hikaye": "Selmân-ı Fârisî'nin önerisiyle Medine'nin açık tarafına hendek kazıldı. Peygamberimiz de sahabeyle birlikte kazdı. Kuşatma yaklaşık bir ay sürdü, soğuk ve açlık ağırdı. Sonunda Allah'ın gönderdiği fırtına düşman ordusunu dağıttı."},
+    {"sehir": "Medine", "ad": "Cuma Mescidi", "emoji": "🕌",
+     "nedir": "Kubâ ile Medine arasında, Rânûnâ vadisinde bulunan küçük bir mescittir.",
+     "ozellik": "Küçük ve sadedir. Kubâ yolu üzerinde kısa bir ziyaretle görülebilir.",
+     "neden": "Peygamberimizin Medine'ye girişte ilk Cuma namazını burada kıldırdığı rivayet edilir.",
+     "hikaye": "Hicret yolculuğunda Kubâ'dan Medine'ye hareket eden Peygamberimiz, Cuma vakti Sâlim b. Avf yurdunda vadinin ortasında durdu. Orada sahabeyle ilk Cuma namazını kıldı ve hutbe okudu. Bu yüzden mescit “Cuma Mescidi” adıyla anılır."},
+    {"sehir": "Medine", "ad": "Zülhuleyfe (Ebyâr-ı Ali) Mikatı", "emoji": "🧳",
+     "nedir": "Medine'den Mekke'ye gidenler için ihrama girme yeridir (mikat). Mescidi ve ihram hazırlığı için tesisleri vardır.",
+     "ozellik": "Medine'ye yaklaşık 10-13 km uzaklıktadır. Yolcular burada gusül veya abdest alıp ihram giyer, iki rekât namaz kılar ve niyet eder.",
+     "neden": "Peygamberimiz Medine halkı için mikat yeri olarak Zülhuleyfe'yi belirlemiştir (Buhârî, Müslim).",
+     "hikaye": "Peygamberimiz Veda Haccı için Medine'den çıkarken bu vadide geceledi, ihrama burada girdi ve telbiyeye burada başladı. Bu yüzden Medine'den umreye gidenler ihramı genellikle buradan alır."},
+]
+
+
 d = SimpleNamespace(**{k: v for k, v in dict(globals()).items() if k.isupper()})
 
 
@@ -7166,10 +7282,21 @@ def render_gorevler():
 # ======================================================================
 # modules/umre.py
 # ======================================================================
+def _kutsal_liste(sehir: str, anahtar: str):
+    """Kutsal mekânların nedir/özellik/neden kutsal/hikâye bölümlerini açılır kartlarla gösterir."""
+    st.caption("Kısa tanıtımlardır; hadis ve rivayet kaynakları genel bilgi içindir. Ayrıntı için güvenilir siyer ve fıkıh kitaplarına, kafile rehberine bakın.")
+    for i, y in enumerate(y for y in d.KUTSAL_YERLER if y["sehir"] == sehir):
+        with st.expander(f"{y['emoji']} {y['ad']}", expanded=False):
+            st.markdown(f"**Nedir?**  \n{y['nedir']}")
+            st.markdown(f"**Özelliği**  \n{y['ozellik']}")
+            st.markdown(f"**Neden kutsal?**  \n{y['neden']}")
+            st.markdown(f"**Hikâyesi**  \n{y['hikaye']}")
+
+
 def render_umre():
     st.title("🕋 Umre Rehberi")
     st.caption("Genel bilgilendirme amaçlıdır. Fıkhî ayrıntılar için Diyanet'e ve kafile rehberinize danışın.")
-    t1, t2, t3, t4, t5 = st.tabs(["Adım adım", "Niyet ve Telbiye", "Tavaf Duaları", "Sa'y Duaları", "Hazırlık listesi"])
+    t1, t2, t3, t4, t5, t6 = st.tabs(["Adım adım", "Niyet ve Telbiye", "Tavaf Duaları", "Sa'y Duaları", "Hazırlık listesi", "Kutsal mekânlar"])
 
     with t1:
         for i, (baslik, metin) in enumerate(d.UMRE_ADIMLAR, 1):
@@ -7199,6 +7326,10 @@ def render_umre():
             set_prog("umre_hazirlik", sorted(yeni))
         st.progress(len(yeni) / len(d.UMRE_KONTROL), text=f"{len(yeni)}/{len(d.UMRE_KONTROL)} hazır")
 
+    with t6:
+        sehir = st.radio("Şehir", ["Mekke", "Medine"], horizontal=True, key="kutsal_sehir", label_visibility="collapsed")
+        _kutsal_liste(sehir, "umre")
+
 
 # ======================================================================
 # modules/rehber.py
@@ -7210,7 +7341,7 @@ def render_umre():
 def _sayfa(baslik: str, yerler: list, adab_anahtar: str):
     st.title(baslik)
     st.caption("Harita konumları yaklaşıktır. Ziyaret saatleri ve kurallar değişebilir, gitmeden önce güncel bilgi alın.")
-    t1, t2, t3 = st.tabs(["Gezilecek yerler", "Harita", "Adab ve ipuçları"])
+    t1, t2, t3, t4 = st.tabs(["Gezilecek yerler", "Harita", "Adab ve ipuçları", "Yerlerin hikâyesi"])
     with t1:
         for y in yerler:
             with st.expander(y["ad"]):
@@ -7222,6 +7353,8 @@ def _sayfa(baslik: str, yerler: list, adab_anahtar: str):
     with t3:
         for m in ADAB[adab_anahtar]:
             st.markdown(f"- {m}")
+    with t4:
+        _kutsal_liste("Mekke" if adab_anahtar == "mekke" else "Medine", adab_anahtar)
 
 
 def render_mekke():
