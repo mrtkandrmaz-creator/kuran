@@ -746,7 +746,7 @@ function kutsal(s) {
   if (kAc >= 0) {
     var y = Y[kAc], ayni = Y.map(function (x, i) { return i; }).filter(function (i) { return Y[i].sehir === y.sehir; }), k = ayni.indexOf(kAc);
     el(geri(kGeri) + '<button class="btn alt" onclick="kAc=-1;kutsal()">◀ Tüm mekânlar</button><div class="mut">' + esc(y.sehir) + " · " + (k + 1) + " / " + ayni.length + '</div><article class="tbk"><div class="tbt"><span class="tbn">' + y.emoji + '</span><div class="tbs">' + esc(y.ad) + "</div></div>" +
-      [["Nedir?", y.nedir], ["Özelliği", y.ozellik], ["Neden kutsal?", y.neden], ["Hikâyesi", y.hikaye]].map(function (b) { return '<div class="kslb">' + b[0] + '</div><div class="kslt">' + esc(b[1]) + "</div>"; }).join("") +
+      [["Nedir?", y.nedir], ["Özelliği", y.ozellik], ["Neden kutsal?", y.neden], ["Hikâyesi", y.hikaye, y.hikaye2]].map(function (b) { return '<div class="kslb">' + b[0] + '</div><div class="kslt">' + esc(b[1]) + "</div>" + (b[2] ? '<div class="kslt" style="margin-top:10px">' + esc(b[2]) + "</div>" : ""); }).join("") +
       '</article><div style="display:flex;gap:8px"><button class="btn alt" style="flex:1" onclick="kAc=' + ayni[(k + ayni.length - 1) % ayni.length] + ';kutsal();scrollTo(0,0)">◀ Önceki</button><button class="btn alt" style="flex:1" onclick="kAc=' + ayni[(k + 1) % ayni.length] + ';kutsal();scrollTo(0,0)">Sonraki ▶</button></div>');
     return;
   }
