@@ -5338,6 +5338,52 @@ KUTSAL_YERLER = [
      "ozellik": "Medine'ye yaklaşık 10-13 km uzaklıktadır. Yolcular burada gusül veya abdest alıp ihram giyer, iki rekât namaz kılar ve niyet eder.",
      "neden": "Peygamberimiz Medine halkı için mikat yeri olarak Zülhuleyfe'yi belirlemiştir (Buhârî, Müslim).",
      "hikaye": "Peygamberimiz Veda Haccı için Medine'den çıkarken bu vadide geceledi, ihrama burada girdi ve telbiyeye burada başladı. Bu yüzden Medine'den umreye gidenler ihramı genellikle buradan alır."},
+    # ---------------- İHRAM YERLERİ ----------------
+    {"sehir": "İhram", "ad": "Mikat nedir? (İhrama giriş sınırları)", "emoji": "🧳",
+     "nedir": "Mikat, Mekke'ye gelen kişinin ihrama girmeden geçemeyeceği sınır noktasıdır. Peygamberimiz (s.a.v.) farklı yönlerden gelenler için beş ayrı yer belirlemiştir: Zülhuleyfe, Cuhfe, Karnü'l-Menâzil, Yelemlem ve Zât-ı Irk.",
+     "ozellik": "Mikat sınırı geçilince ihramsız Mekke'ye girilmez. Uçakla Cidde'ye gelenler Cidde'yi mikat saymaz; uçak mikat hizasına gelmeden ihrama girmelidir. Kafile rehberleri bunu genellikle önceden bildirir. Mekke'de bulunanlar ise umre için Harem sınırının dışına (Hill'e) çıkıp ihrama girer.",
+     "neden": "Bu sınırlar, Mekke'ye ve Kâbe'ye saygının bir ifadesidir. İbn Abbâs'tan gelen hadiste Peygamberimiz Medine halkı için Zülhuleyfe'yi, Şam halkı için Cuhfe'yi, Necid halkı için Karnü'l-Menâzil'i, Yemen halkı için Yelemlem'i belirlemiş ve “bunlar o yerlerin halkı ile oradan geçenlerin mikatıdır” buyurmuştur (Buhârî, Müslim).",
+     "hikaye": "Hz. Ömer döneminde Irak fethedilince, Irak'tan gelenlerin mikatı da Zât-ı Irk olarak belirlendi (bir rivayete göre bu da Peygamberimizden bildirilmiştir). Böylece her yönden gelenin geçeceği kapı bir yerde işaretlenmiş oldu."},
+    {"sehir": "İhram", "ad": "Zülhuleyfe (Ebyâr-ı Ali)", "emoji": "🌴",
+     "nedir": "Medine'den Mekke'ye gidenlerin mikatıdır. Medine'ye yaklaşık 10-13 km uzaktadır ve en uzak mikattır (Mekke'ye yaklaşık 400 km).",
+     "ozellik": "Büyük bir mescit ve ihram hazırlığı için gusül ve abdest alma yerleri vardır. Yolcular burada ihram giyer, iki rekât namaz kılar ve niyet eder.",
+     "neden": "Peygamberimiz Medine halkının mikatı olarak burayı belirlemiştir.",
+     "hikaye": "Peygamberimiz Veda Haccı'na çıkarken bu vadide geceledi, ihrama burada girdi ve telbiyeye burada başladı."},
+    {"sehir": "İhram", "ad": "Cuhfe (Râbiğ)", "emoji": "🧭",
+     "nedir": "Mekke'nin kuzeybatısında, Râbiğ yakınlarında bulunan mikattır. Şam, Mısır ve Mağrib yönünden gelenler için belirlenmiştir.",
+     "ozellik": "Bugün ihram, genellikle yakınındaki Râbiğ'da alınır. Bir bölgede Cuhfe'nin eski yerleşimi kalıntı halindedir.",
+     "neden": "Peygamberimiz Şam halkı için Cuhfe'yi mikat yapmıştır.",
+     "hikaye": "Cuhfe, eskiden büyük bir yerleşimdi; sel ve veba yüzünden zamanla harap olduğu anlatılır. Bu yüzden insanlar yakındaki Râbiğ'dan ihrama girmeye başlamıştır. Hâlâ bu yönden gelenlerin mikat hizası sayılır."},
+    {"sehir": "İhram", "ad": "Karnü'l-Menâzil (Seylü'l-Kebîr)", "emoji": "⛰️",
+     "nedir": "Mekke'nin doğusunda, Tâif yolu üzerindeki mikattır. Necid ve Körfez yönünden gelenler için belirlenmiştir.",
+     "ozellik": "Mekke'ye yaklaşık 80 km mesafededir. Bugün modern bir ihram tesisi ve mescidi vardır.",
+     "neden": "Peygamberimiz Necid halkı için burayı mikat saymıştır.",
+     "hikaye": "Tâif'ten Mekke'ye inen yolda, dağların eteğinde yer alır. Burada ihramlarını giyip niyet eden yolcular, Mekke'ye yaklaşırken telbiye ile ilerler."},
+    {"sehir": "İhram", "ad": "Yelemlem (es-Sa'diyye)", "emoji": "🌄",
+     "nedir": "Mekke'nin güneyinde, Yemen yolu üzerindeki mikattır. Yemen ve Hint Okyanusu yönünden gelenler için belirlenmiştir.",
+     "ozellik": "Mekke'ye yaklaşık 100 km uzaktadır. Uzun yıllar deniz yoluyla gelen hacıların ihrama girdiği hizadır.",
+     "neden": "Peygamberimiz Yemen halkı için Yelemlem'i mikat yapmıştır.",
+     "hikaye": "Eskiden Hindistan'dan ve Güney Arabistan'dan gelen gemiler Cidde'ye yaklaşmadan, bu hizada hacıların ihramlarını giymesini isterdi. Bu gelenek hâlâ sürdürülür."},
+    {"sehir": "İhram", "ad": "Zât-ı Irk", "emoji": "🏜️",
+     "nedir": "Mekke'nin kuzeydoğusunda, Irak yolu üzerindeki mikattır. Irak ve Doğu'dan gelenler için belirlenmiştir.",
+     "ozellik": "Mekke'ye yaklaşık 90-100 km uzaktadır. Bugünkü yolcuların çoğu için bir mikat hizası sayılır.",
+     "neden": "Mikatlar Peygamberimiz tarafından bildirilmiştir; Zât-ı Irk'ın belirlenişi Hz. Ömer'e de nispet edilir.",
+     "hikaye": "Hz. Ömer döneminde Kûfe ve Basra şehirleri kurulunca, Irak'tan gelenler mikatın hangisi olacağını sordu. Hz. Ömer, Karnü'l-Menâzil ile aynı hizada olan yolu göstererek “onların yolundaki karşılığına bakın” dedi (Buhârî). Zât-ı Irk bu hizada belirlenen mikat olarak anılır."},
+    {"sehir": "İhram", "ad": "Tan'îm (Mescid-i Âişe)", "emoji": "🕌",
+     "nedir": "Mekke'de bulunanların umre için en çok ihrama girdiği yerdir. Mescid-i Haram'ın yaklaşık 7 km kuzeyinde, Harem sınırının hemen dışındadır.",
+     "ozellik": "Üzerinde “Mescid-i Âişe” adı verilen büyük bir mescit ve ihram yeri vardır. Mekke'de ikamet eden veya bulunanlar, yeni bir umre için buradan ihrama girer.",
+     "neden": "Hz. Âişe'nin Veda Haccı'nda umre yapmak için ihrama girdiği yerdir. Peygamberimiz kardeşi Abdurrahman'a, onu buradan götürmesini emretti (Buhârî, Müslim).",
+     "hikaye": "Veda Haccı sırasında Hz. Âişe'nin âdet görmesi yüzünden umresini yapamadığı için üzüldüğü rivayet edilir. Peygamberimiz, kardeşi Abdurrahman b. Ebû Bekir'e onu Tan'îm'e götürmesini ve oradan ihrama girip umre yapmasını söyledi. O günden beri Mekke'de bulunanlar yeni bir umre için Tan'îm'e çıkar."},
+    {"sehir": "İhram", "ad": "Ci'râne", "emoji": "🧕",
+     "nedir": "Mekke'nin kuzeydoğusunda, Tâif yolu yakınlarında bir yerleşimdir. Mekke'de bulunanların umre için ihrama girdiği yerlerden biridir.",
+     "ozellik": "Mescid-i Haram'dan yaklaşık 25 km uzaktadır. Büyük bir mescit vardır ve Harem sınırının dışındadır.",
+     "neden": "Peygamberimiz Ci'râne'den ihrama girerek umre yapmıştır. Bu yüzden Mekke'de bulunanlar için sünnete uygun bir ihram yeridir.",
+     "hikaye": "Hicretin sekizinci yılında Huneyn Savaşı'ndan sonra ganimetler burada taksim edildi. Peygamberimiz Medine'ye dönmeden önce Ci'râne'den ihrama girip gece umresini yaptı ve yine sabaha karşı Ci'râne'ye döndü."},
+    {"sehir": "İhram", "ad": "Hudeybiye", "emoji": "🌳",
+     "nedir": "Mekke'nin batısında, Cidde yolunda, Harem sınırına çok yakın bir yerdir. Bugün Şümeysi adıyla da anılır.",
+     "ozellik": "Bir kısmı Harem sınırı içinde, bir kısmı dışındadır. Burada bugün bir mescit vardır. Mekke'de bulunanlar dışarıdaki kısmından ihrama girebilir.",
+     "neden": "Peygamberimiz ve sahabe, Hicretin altıncı yılında umre için buraya ihramlı olarak gelmiş ve Mekke'ye giremeyerek burada antlaşma yapmıştır.",
+     "hikaye": "Peygamberimiz, rüyasında Kâbe'yi güvenle tavaf ettiğini görünce yaklaşık 1400 sahabeyle umre için Mekke'ye yöneldi. Müşrikler girişe izin vermedi. Hudeybiye'de ağaç altında sahabe, Peygamberimize bağlılık sözü verdi (Bey'at-ı Rıdvan). Sonunda yapılan antlaşma ilk anda zor görünse de Mekke'nin fethine giden yolu açtı. Ertesi yıl Müslümanlar umrelerini yaptı."},
 ]
 
 
@@ -7327,7 +7373,7 @@ def render_umre():
         st.progress(len(yeni) / len(d.UMRE_KONTROL), text=f"{len(yeni)}/{len(d.UMRE_KONTROL)} hazır")
 
     with t6:
-        sehir = st.radio("Şehir", ["Mekke", "Medine"], horizontal=True, key="kutsal_sehir", label_visibility="collapsed")
+        sehir = st.radio("Bölüm", ["Mekke", "Medine", "İhram"], horizontal=True, key="kutsal_sehir", label_visibility="collapsed", format_func=lambda x: {"Mekke": "🕋 Mekke", "Medine": "🌴 Medine", "İhram": "🧳 İhram yerleri"}[x])
         _kutsal_liste(sehir, "umre")
 
 
