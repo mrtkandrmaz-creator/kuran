@@ -763,6 +763,17 @@ function H3D(root, items, city, onOpen) {
     ".h3i{margin-top:10px;display:flex;gap:12px;padding:12px;border-radius:16px;background:linear-gradient(160deg,#0f1b43,#0a1233);border:1px solid var(--k);box-shadow:0 0 18px rgba(120,160,255,.12)}" +
     ".h3ph{flex:0 0 112px;height:112px;border-radius:12px;background:#14235a center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden}" +
     ".h3t{min-width:0;flex:1}.h3t b{display:block;font-size:16px;color:#fff;margin-bottom:3px}.h3t p{margin:0;font-size:13px;line-height:1.45;color:#c8d6f5}.h3t small{display:block;margin-top:5px;font-size:10.5px;color:#7f95c8}" +
+    ".h3o{position:fixed;inset:0;z-index:99;background:linear-gradient(180deg,#0b1640,#070d26 40%);overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}.h3o.on{display:block}" +
+    ".h3o>div{max-width:720px;margin:0 auto;padding:0 16px 28px}" +
+    ".h3ot{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 0;background:#070d26;box-shadow:0 0 0 16px #070d26;clip-path:inset(-16px -16px 0 -16px)}" +
+    ".h3ot button{flex:none;padding:9px 14px;border-radius:12px;border:1px solid var(--k);background:#0f1b43;color:var(--k);font-weight:700;font-size:14px;cursor:pointer}" +
+    ".h3ot b{font-size:17px;color:#fff;min-width:0}" +
+    ".h3gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 10px;min-width:0}" +
+    ".h3gal figure{flex:0 0 86%;margin:0;scroll-snap-align:center;min-width:0}.h3gal img{width:100%;height:230px;object-fit:cover;border-radius:14px;display:block;background:#14235a}" +
+    ".h3gal figcaption{font-size:10.5px;color:#7f95c8;margin-top:4px;overflow-wrap:anywhere}" +
+    ".h3em{height:170px;border-radius:14px;background:#14235a;display:flex;align-items:center;justify-content:center;font-size:72px}" +
+    ".h3sec{margin-top:14px;padding:14px;border-radius:16px;background:#0f1b43;border:1px solid rgba(120,160,255,.25)}.h3sec h4{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--k)}.h3sec p{margin:0 0 8px;font-size:15px;line-height:1.6;color:#dbe6ff}.h3sec p:last-child{margin:0}" +
+    ".h3back{display:block;width:100%;margin-top:18px;padding:18px;border-radius:18px;border:1px solid var(--k);background:linear-gradient(160deg,#0f1b43,#0a1233);color:#fff;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 0 18px rgba(120,160,255,.15)}.h3back span{display:block;font-size:12px;font-weight:400;color:#9fb3e6;margin-top:3px}" +
     ".h3n{display:flex;gap:8px;margin-top:8px}.h3n button{flex:1;padding:9px;border-radius:12px;border:1px solid rgba(120,160,255,.4);background:#0f1b43;color:#e6efff;font-size:13px;cursor:pointer}.h3n .go{border-color:var(--k);color:var(--k);font-weight:700}";
   // projeksiyon
   var lat0 = items.reduce(function (a, x) { return a + x.lat; }, 0) / items.length, kx = Math.cos(lat0 * Math.PI / 180);
@@ -799,7 +810,7 @@ function H3D(root, items, city, onOpen) {
     '<div class="h3c"><button data-a="zi" aria-label="Yakınlaştır">＋</button><button data-a="zo" aria-label="Uzaklaştır">−</button><button data-a="tu" aria-label="Dik tut">⤒</button><button data-a="td" aria-label="Yatır">⤓</button><button data-a="au" aria-label="Döndür">↻</button></div>' +
     '<div class="h3h">Sürükle: döndür · Yer işaretine dokun</div></div>' +
     '<div class="h3i"><div class="h3ph"></div><div class="h3t"><b></b><p></p><small></small></div></div>' +
-    '<div class="h3n"><button data-a="pv">◀ Önceki</button>' + (onOpen ? '<button class="go" data-a="go">📖 Kartı aç</button>' : "") + '<button data-a="nx">Sonraki ▶</button></div></div>';
+    '<div class="h3n"><button data-a="pv">◀ Önceki</button><button class="go" data-a="go">🔍 Tam ekran aç</button><button data-a="nx">Sonraki ▶</button></div><div class="h3o"></div></div>';
   var st = root.querySelector(".h3s"), pl = root.querySelector(".h3pl"), ph = root.querySelector(".h3ph"), tt = root.querySelector(".h3t");
   var rot = -28, tilt = 56, zoom = 1, sel = 0, auto = !rm, fx = C, fy = C, foto = {};
   function draw() {
@@ -824,7 +835,38 @@ function H3D(root, items, city, onOpen) {
     tt.querySelector("b").textContent = x.ad + " · " + x.sehir; tt.querySelector("p").textContent = x.nedir;
     fx = P[sel].x; fy = P[sel].y; if (odak && zoom < 1.8) zoom = 1.8; draw(); foto_yukle(x, sel);
   }
-  root.querySelectorAll(".h3b").forEach(function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); auto = false; sec(+b.dataset.i, true); }); });
+  root.querySelectorAll(".h3b").forEach(function (b) { b.addEventListener("click", function (ev) { ev.stopPropagation(); auto = false; ac(+b.dataset.i); }); });
+  var ov = root.querySelector(".h3o"), ovAcik = false, gal = {};
+  function tam(a) { try { var f = window.frameElement; if (!f) return; if (a) { f._s = f.getAttribute("style") || ""; f.style.cssText = f._s + ";position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:999999;border:0;background:#070d26"; } else f.style.cssText = f._s || ""; } catch (x) {} }
+  function paragraf(t) { return t ? '<p>' + e(t) + '</p>' : ""; }
+  function galeri(x, i) {
+    var g = ov.querySelector(".h3gal"); if (!g) return;
+    function ciz(L) { if (sel !== i || !ovAcik) return; if (!L || !L.length) { g.outerHTML = '<div class="h3em">' + x.emoji + '</div><small style="color:#7f95c8">Bu yer için çevrimiçi fotoğraf bulunamadı (internet gerekir).</small>'; return; }
+      g.innerHTML = L.map(function (p) { return '<figure><img loading="lazy" src="' + e(p.u) + '" alt="' + e(x.ad) + '" onerror="this.parentNode.style.display=\'none\'"><figcaption>' + e(p.c) + '</figcaption></figure>'; }).join(""); }
+    if (!x.wiki || !window.fetch) return ciz([]);
+    if (gal[i]) return ciz(gal[i]);
+    var url = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=10&gsrsort=create_date_desc&gsrsearch=" + encodeURIComponent(x.wiki + " filetype:bitmap") + "&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900";
+    fetch(url).then(function (r) { return r.json(); }).then(function (j) {
+      var P2 = j && j.query ? Object.keys(j.query.pages).map(function (k) { return j.query.pages[k]; }).sort(function (a, b) { return a.index - b.index; }) : [];
+      gal[i] = P2.filter(function (p) { return p.imageinfo && p.imageinfo[0].thumburl; }).slice(0, 8).map(function (p) {
+        var m = p.imageinfo[0].extmetadata || {}, an = function (v) { return v ? String(v.value).replace(/<[^>]*>/g, "").trim() : ""; };
+        var tr = an(m.DateTimeOriginal) || an(m.DateTime);
+        return { u: p.imageinfo[0].thumburl, c: [tr.slice(0, 10), an(m.Artist).slice(0, 40), an(m.LicenseShortName)].filter(Boolean).join(" · ") };
+      }); ciz(gal[i]);
+    }).catch(function () { gal[i] = []; ciz([]); });
+  }
+  function ac(i) {
+    sec(i, true); var x = items[sel]; ovAcik = true;
+    ov.innerHTML = '<div><div class="h3ot"><button data-a="cl">◀ Harita</button><b>' + x.emoji + " " + e(x.ad) + '</b></div>' +
+      '<div class="h3gal"><div class="h3em">' + x.emoji + '</div></div><small style="color:#7f95c8">Son yüklenen fotoğraflar · Wikimedia Commons</small>' +
+      [["Nedir?", [x.nedir]], ["Özelliği", [x.ozellik]], ["Neden kutsal?", [x.neden]], ["Hikâyesi", [x.hikaye, x.hikaye2]]].map(function (b) { return '<div class="h3sec"><h4>' + b[0] + '</h4>' + b[1].map(paragraf).join("") + '</div>'; }).join("") +
+      '<div class="h3n" style="margin-top:14px"><button data-a="op">◀ Önceki</button><button data-a="on">Sonraki ▶</button></div>' +
+      (onOpen ? '<button class="h3back" style="margin-top:10px;font-size:14px" data-a="kp">📖 Kart sayfasında aç</button>' : "") +
+      '<button class="h3back" data-a="cl">🗺️ Haritaya dön<span>' + e(x.sehir) + ' haritası</span></button></div>';
+    ov.classList.add("on"); ov.scrollTop = 0; tam(true); galeri(x, sel);
+  }
+  function kapat() { ovAcik = false; ov.classList.remove("on"); tam(false); }
+  addEventListener("keydown", function (ev) { if (ev.key === "Escape" && ovAcik) kapat(); });
   var drag = null, moved = 0;
   st.addEventListener("pointerdown", function (ev) { if (ev.target.closest(".h3c")) return; drag = { x: ev.clientX }; moved = 0; auto = false; });
   addEventListener("pointermove", function (ev) { if (!drag) return; var dx = ev.clientX - drag.x; drag.x = ev.clientX; moved += Math.abs(dx); rot += dx * 0.45; draw(); });
@@ -833,14 +875,13 @@ function H3D(root, items, city, onOpen) {
     var a = ev.target.closest("[data-a]"); if (!a) return; a = a.dataset.a; auto = a === "au" ? !auto : false;
     if (a === "zi") zoom = Math.min(3.5, zoom * 1.3); else if (a === "zo") zoom = Math.max(0.6, zoom / 1.3);
     else if (a === "tu") tilt = Math.max(15, tilt - 12); else if (a === "td") tilt = Math.min(78, tilt + 12);
-    else if (a === "pv") return sec(sel - 1, true); else if (a === "nx") return sec(sel + 1, true); else if (a === "go") return onOpen(items[sel].i);
+    else if (a === "pv") return sec(sel - 1, true); else if (a === "nx") return sec(sel + 1, true); else if (a === "go") return ac(sel); else if (a === "kp") { var q = items[sel].i; return onOpen && onOpen(q); } else if (a === "cl") return kapat(); else if (a === "op") { return ac(sel - 1); } else if (a === "on") { return ac(sel + 1); }
     draw();
   });
   (function tick() { if (auto && !drag) { rot += 0.12; draw(); } requestAnimationFrame(tick); })();
   var k0 = items.findIndex(function (x) { return x.ad === "Kâbe" || x.ad === "Mescid-i Nebevî"; });
   sec(k0 < 0 ? 0 : k0, false);
 }
-
 function kutsal(s) {
   if (s) kSehir = s; bas.textContent = "Kutsal mekânlar";
   var Y = V.kutsal;
@@ -860,7 +901,7 @@ function kutsal(s) {
   if (kSehir !== "İhram") {
     var hd = document.createElement("div"); hd.style.margin = "0 0 12px";
     var gr = document.querySelector(".eg"); if (gr) gr.parentNode.insertBefore(hd, gr);
-    H3D(hd, Y.map(function (y, i) { var q = V.konum[y.ad]; return q && y.sehir === kSehir ? { i: i, ad: y.ad, emoji: y.emoji, sehir: y.sehir, nedir: y.nedir, lat: q[0], lon: q[1], wiki: q[2] } : null; }).filter(Boolean), kSehir, function (i) { kAc = i; kutsal(); scrollTo(0, 0); });
+    H3D(hd, Y.map(function (y, i) { var q = V.konum[y.ad]; return q && y.sehir === kSehir ? { i: i, ad: y.ad, emoji: y.emoji, sehir: y.sehir, nedir: y.nedir, ozellik: y.ozellik, neden: y.neden, hikaye: y.hikaye, hikaye2: y.hikaye2, lat: q[0], lon: q[1], wiki: q[2] } : null; }).filter(Boolean), kSehir, function (i) { kAc = i; kutsal(); scrollTo(0, 0); });
   }
 }
 function duaKart(x) { return '<article class="dua"><div class="dt">' + esc(x[0]) + '</div><div class="ap">' + ar(x[1], 1.8, "c") + '</div><div class="dc"><div class="lb">Okunuşu</div>' + esc(x[2]) + '</div><div class="dc"><div class="lb">Anlamı</div>' + esc(x[3]) + "</div></article>"; }
