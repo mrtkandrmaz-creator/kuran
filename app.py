@@ -5823,6 +5823,73 @@ HARITA3D_JS = r'''function H3D(root, items, city, onOpen) {
 HARITA3D_HTML = ("<!doctype html><html><head><meta charset=utf-8><style>html,body{margin:0;background:#070d26}</style></head><body><div id=r></div><script>"
                  + HARITA3D_JS + "\nH3D(document.getElementById('r'),__DATA__,'__CITY__',null);</script></body></html>")
 
+PAYLASIM_JS = r'''function PK(root, D) {
+  function e(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var TEMA = [
+    { ad: "Gece", a: "#070d26", b: "#16286b", c: "#5b9bff", t: "#ffffff" },
+    { ad: "Zümrüt", a: "#031c15", b: "#0d5a45", c: "#f5c542", t: "#ffffff" },
+    { ad: "Altın", a: "#140d03", b: "#4a340c", c: "#ffd36b", t: "#fff8e6" },
+    { ad: "Şafak", a: "#1b0b33", b: "#8a3358", c: "#ffb36b", t: "#ffffff" }
+  ];
+  var KAY = [
+    { ad: "Dua", liste: function () { return D.dualar.map(function (x) { return { b: x[0], ar: x[1], ok: x[2], tr: x[3], k: "Dua · " + x[0] }; }); } },
+    { ad: "Esmâ-ül Hüsnâ", liste: function () { return D.esma.map(function (x) { return { b: x[1], ar: x[0], ok: x[1], tr: x[2], k: "Esmâ-ül Hüsnâ" }; }); } },
+    { ad: "Zikir", liste: function () { return D.zikir.map(function (x) { return { b: x[0], ar: x[1], ok: x[2], tr: x[3], k: "Zikir" }; }); } },
+    { ad: "Kendi metnim", liste: function () { return [{ b: "Kendi metnim", ar: "", ok: "", tr: "", k: "" }]; } }
+  ];
+  var st = { kay: 0, i: 0, tema: 0, okunus: false }, url = "";
+  var css = ".pk{font-family:system-ui,sans-serif;color:#e6efff}.pk select,.pk textarea,.pk input[type=text]{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid rgba(120,160,255,.35);background:#0f1b43;color:#e6efff;font-size:15px;margin:4px 0 8px}" +
+    ".pk label{font-size:12px;color:#9fb3e6}.pk .tm{display:flex;gap:8px;margin:4px 0 10px}.pk .tm button{flex:1;padding:10px 0;border-radius:12px;border:2px solid transparent;color:#fff;font-weight:700;font-size:13px;cursor:pointer}.pk .tm button.on{border-color:#fff}" +
+    ".pk .bt{display:flex;gap:8px;margin-top:10px}.pk .bt button{flex:1;padding:13px;border-radius:14px;border:1px solid #5b9bff;background:#0f1b43;color:#e6efff;font-weight:700;font-size:14px;cursor:pointer}.pk .bt .p{background:#2b70c9}" +
+    ".pk img{width:100%;border-radius:14px;display:block;margin-top:8px;border:1px solid rgba(120,160,255,.3)}.pk small{display:block;color:#7f95c8;margin-top:6px;font-size:12px}.pk .ck{font-size:13px;color:#c8d6f5;margin:2px 0 8px;display:flex;gap:8px;align-items:center}";
+  root.innerHTML = '<style>' + css + '</style><div class="pk"><label>Kaynak</label><select id="pkk">' + KAY.map(function (k, i) { return '<option value="' + i + '">' + k.ad + '</option>'; }).join("") + '</select>' +
+    '<div id="pks"><label>Seç</label><select id="pki"></select></div><div id="pkm" style="display:none"><label>Arapça (isteğe bağlı)</label><textarea id="pka" rows="2" dir="rtl"></textarea><label>Metin</label><textarea id="pkt" rows="3" placeholder="Paylaşmak istediğin söz"></textarea><label>Kaynak (isteğe bağlı)</label><input type="text" id="pkc" maxlength="60"></div>' +
+    '<label class="ck"><input type="checkbox" id="pko"> Okunuşu da göster</label><label>Tema</label><div class="tm">' + TEMA.map(function (t, i) { return '<button data-t="' + i + '" style="background:linear-gradient(135deg,' + t.a + ',' + t.b + ')">' + t.ad + '</button>'; }).join("") + '</div>' +
+    '<img id="pkimg" alt="Paylaşım kartı"><small>Resme uzun basıp kaydedebilir ya da Paylaş düğmesini kullanabilirsin.</small><div class="bt"><button class="p" id="pkp">📤 Paylaş</button><button id="pkd">⬇️ İndir</button></div></div>';
+  var $ = function (s) { return root.querySelector(s); }, sel = $("#pki");
+  function doldur() { var L = KAY[st.kay].liste(); sel.innerHTML = L.map(function (x, i) { return '<option value="' + i + '">' + e(x.b.length > 46 ? x.b.slice(0, 44) + "…" : x.b) + '</option>'; }).join(""); st.i = 0; $("#pks").style.display = st.kay === 3 ? "none" : ""; $("#pkm").style.display = st.kay === 3 ? "" : "none"; }
+  function satirla(c, m, w) { var k = m.split(/\s+/), s = [], cur = ""; k.forEach(function (x) { var t = cur ? cur + " " + x : x; if (c.measureText(t).width > w && cur) { s.push(cur); cur = x; } else cur = t; }); if (cur) s.push(cur); return s; }
+  function sigdir(c, m, font, w, mx, bas, min) { var f = bas; for (; f >= min; f -= 2) { c.font = font.replace("#", f); if (satirla(c, m, w).length <= mx) break; } c.font = font.replace("#", Math.max(f, min)); return { f: Math.max(f, min), s: satirla(c, m, w) }; }
+  function ciz() {
+    var T = TEMA[st.tema], x, W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
+    if (st.kay === 3) x = { ar: $("#pka").value.trim(), tr: $("#pkt").value.trim(), ok: "", k: $("#pkc").value.trim() }; else x = KAY[st.kay].liste()[st.i] || { ar: "", tr: "", ok: "", k: "" };
+    var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, T.a); g.addColorStop(1, T.b); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    // sekiz köşeli yıldız deseni
+    c.save(); c.globalAlpha = .07; c.strokeStyle = T.c; c.lineWidth = 2;
+    for (var gy = 0; gy < H + 120; gy += 120) for (var gx = 0; gx < W + 120; gx += 120) { c.save(); c.translate(gx, gy); for (var r = 0; r < 2; r++) { c.rotate(Math.PI / 4); c.strokeRect(-34, -34, 68, 68); } c.restore(); }
+    c.restore();
+    var gl = c.createRadialGradient(W / 2, 330, 20, W / 2, 330, 620); gl.addColorStop(0, T.c + "44"); gl.addColorStop(1, "transparent"); c.fillStyle = gl; c.fillRect(0, 0, W, H);
+    c.strokeStyle = T.c; c.lineWidth = 4; c.shadowColor = T.c; c.shadowBlur = 18; c.strokeRect(46, 46, W - 92, H - 92); c.shadowBlur = 0; c.lineWidth = 1.5; c.strokeRect(66, 66, W - 132, H - 132);
+    c.textAlign = "center"; c.textBaseline = "alphabetic";
+    c.fillStyle = T.c; c.font = "700 34px system-ui,sans-serif"; c.fillText("✦", W / 2, 150);
+    function metin(c) { var y = 210;
+    var tr = x.tr || "", ok = st.okunus ? (x.ok || "") : "";
+    var ay = tr || ok ? 5 : 8;
+    if (x.ar) { c.direction = "rtl"; var r1 = sigdir(c, x.ar, "700 #px 'Amiri','Noto Naskh Arabic','Scheherazade New','Geeza Pro',serif", 860, ay, 84, 40); c.fillStyle = T.t; c.shadowColor = T.c; c.shadowBlur = 14; var lh = r1.f * 1.75; r1.s.forEach(function (s) { y += lh; c.fillText(s, W / 2, y - lh * .25); }); y += 10; c.shadowBlur = 0; c.direction = "ltr"; }
+    c.strokeStyle = T.c; c.globalAlpha = .7; c.lineWidth = 2; c.beginPath(); c.moveTo(W / 2 - 80, y + 24); c.lineTo(W / 2 + 80, y + 24); c.stroke(); c.globalAlpha = 1; y += 60;
+    if (ok) { var r3 = sigdir(c, ok, "italic 400 #px Georgia,serif", 860, 3, 34, 24); c.fillStyle = T.c; r3.s.forEach(function (s) { y += r3.f * 1.4; c.fillText(s, W / 2, y); }); y += 18; }
+    if (tr) { var r2 = sigdir(c, tr, "400 #px Georgia,'Times New Roman',serif", 860, 7, 46, 28); c.fillStyle = T.t; r2.s.forEach(function (s) { y += r2.f * 1.45; c.fillText(s, W / 2, y); }); }
+      return y; }
+    var yy = metin(document.createElement("canvas").getContext("2d")), dy = Math.max(0, Math.min(150, (H - 330 - yy) / 2));
+    c.save(); c.translate(0, dy); metin(c); c.restore();
+    if (x.k) { c.fillStyle = T.c; c.font = "600 30px system-ui,sans-serif"; c.fillText(x.k.length > 52 ? x.k.slice(0, 50) + "…" : x.k, W / 2, H - 150); }
+    c.fillStyle = T.c; c.globalAlpha = .8; c.font = "700 30px system-ui,sans-serif"; c.fillText("✦", W / 2, H - 100); c.globalAlpha = 1;
+    return cv;
+  }
+  function yenile() { try { var cv = ciz(); url = cv.toDataURL("image/png"); $("#pkimg").src = url; return cv; } catch (er) { $("#pkimg").alt = "Kart oluşturulamadı"; } }
+  function blob(cb) { var cv = ciz(); cv.toBlob(cb, "image/png"); }
+  root.addEventListener("change", function (ev) { var t = ev.target; if (t.id === "pkk") { st.kay = +t.value; doldur(); } else if (t.id === "pki") st.i = +t.value; else if (t.id === "pko") st.okunus = t.checked; yenile(); });
+  root.addEventListener("input", function (ev) { if (ev.target.closest("#pkm")) yenile(); });
+  root.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button"); if (!b) return;
+    if (b.dataset.t) { st.tema = +b.dataset.t; root.querySelectorAll(".tm button").forEach(function (z) { z.classList.toggle("on", z === b); }); yenile(); }
+    else if (b.id === "pkp") blob(function (bl) { var f = new File([bl], "paylasim-karti.png", { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(function () {}); else b.textContent = "Resme uzun basıp kaydet"; });
+    else if (b.id === "pkd") blob(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "paylasim-karti.png"; document.body.appendChild(a); a.click(); a.remove(); });
+  });
+  root.querySelector(".tm button").classList.add("on"); doldur(); yenile();
+}
+'''
+
 d = SimpleNamespace(**{k: v for k, v in dict(globals()).items() if k.isupper()})
 
 
@@ -7826,6 +7893,18 @@ def _ilm_gunun_sorusu():
     return c, s, y
 
 
+def render_paylasim():
+    import json as _json
+    import streamlit.components.v1 as components
+    st.title("🖼️ Paylaşım Kartı")
+    st.caption("Bir dua, esma veya zikir seç; temayı seç; resim olarak kaydet ya da paylaş. Kendi metnini de yazabilirsin.")
+    veri = {"dualar": [list(x)[:4] for x in d.DUALAR], "esma": [list(x)[:3] for x in d.ESMA],
+            "zikir": [list(x)[:4] for x in d.ZIKIRLER]}
+    js = _json.dumps(veri, ensure_ascii=False).replace("</", "<\\/")
+    components.html("<!doctype html><html><head><meta charset=utf-8><style>html,body{margin:0;background:#070d26}</style></head><body><div id=r></div><script>"
+                    + d.PAYLASIM_JS + "\nPK(document.getElementById('r')," + js + ");</script></body></html>", height=1000, scrolling=True)
+
+
 def render_ilmihal():
     st.title("🧑‍🏫 İlmihal Rehberi")
     ss = st.session_state
@@ -9474,6 +9553,7 @@ KARTLAR = {
     "umre": ("🕋", "Umre", "Tavaf ve sa'y, şavt şavt dualar", "render_umre"),
     "kutsal": ("📖", "Kutsal Mekânlar", "Kâbe, Kubâ, ihram yerleri ve hikâyeleri", "render_kutsal"),
     "ilmihal": ("🧑‍🏫", "İlmihal Rehberi", "Abdest, namaz, oruç, zekât… sorularla", "render_ilmihal"),
+    "paylasim": ("🖼️", "Paylaşım Kartı", "Dua, esma ve zikri güzel bir kart yap", "render_paylasim"),
     "mekke": ("🌇", "Mekke Gezi Rehberi", "Gezilecek yerler ve harita", "render_mekke"),
     "medine": ("🌴", "Medine Gezi Rehberi", "Ziyaret yerleri ve harita", "render_medine"),
 }
@@ -9481,7 +9561,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "sahabe", "tecvid", "sureler", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre", "kutsal", "mekke", "medine"]),
 ]
 
