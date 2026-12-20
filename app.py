@@ -7764,17 +7764,29 @@ def render_gorevler():
 # ======================================================================
 # modules/umre.py
 # ======================================================================
+def _kutsal_git(i):
+    """Karttan Kutsal Mekânlar sayfasında o yerin detayını açar."""
+    ss = st.session_state
+    ss["kutsal_ac"] = i
+    ss["zk_kat_ksl"] = d.KUTSAL_YERLER[i]["sehir"]
+    _git("kutsal")
+
+
 def _kutsal_liste(sehir: str, anahtar: str):
-    """Kutsal mekânların nedir/özellik/neden kutsal/hikâye bölümlerini açılır kartlarla gösterir."""
-    st.caption("Kısa tanıtımlardır; hadis ve rivayet kaynakları genel bilgi içindir. Ayrıntı için güvenilir siyer ve fıkıh kitaplarına, kafile rehberine bakın.")
-    for i, y in enumerate(y for y in d.KUTSAL_YERLER if y["sehir"] == sehir):
-        with st.expander(f"{y['emoji']} {y['ad']}", expanded=False):
-            st.markdown(f"**Nedir?**  \n{y['nedir']}")
-            st.markdown(f"**Özelliği**  \n{y['ozellik']}")
-            st.markdown(f"**Neden kutsal?**  \n{y['neden']}")
-            st.markdown(f"**Hikâyesi**  \n{y['hikaye']}")
-            if y.get("hikaye2"):
-                st.markdown(y["hikaye2"])
+    """Kutsal mekânları ikili kartlar olarak gösterir; karta dokununca detay sayfası açılır."""
+    st.caption("Karta dokun: nedir, özelliği, neden kutsal ve hikâyesi. Kısa tanıtımlardır; ayrıntı için güvenilir siyer ve fıkıh kitaplarına, kafile rehberine bakın.")
+    liste = [(i, y) for i, y in enumerate(d.KUTSAL_YERLER) if y["sehir"] == sehir]
+    css = "".join(f".st-key-kart_zkh{anahtar}{i}{{--c:{_KUTSAL_RENK[y['sehir']]}}}" for i, y in liste)
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    for j in range(0, len(liste), 2):
+        cols = st.columns(2)
+        for col, (i, y) in zip(cols, liste[j:j + 2]):
+            kisa = (y["nedir"][:62].rsplit(" ", 1)[0] + "…") if len(y["nedir"]) > 64 else y["nedir"]
+            with col, st.container(key=f"kart_zkh{anahtar}{i}"):
+                st.markdown(
+                    f'<div class="kz"><div class="kz-ic">{y["emoji"]}</div><div class="kz-t">{y["ad"]}</div>'
+                    f'<div class="kz-o">{kisa}</div><div class="kz-d">{y["sehir"]}</div></div>', unsafe_allow_html=True)
+                st.button(y["ad"], key=f"git_zkh{anahtar}{i}", on_click=_kutsal_git, args=(i,))
 
 
 _KUTSAL_RENK = {"Mekke": "#b8860b", "Medine": "#2b9a72", "İhram": "#6366f1"}
