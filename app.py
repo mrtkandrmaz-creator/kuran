@@ -7339,6 +7339,13 @@ def _kutsal_liste(sehir: str, anahtar: str):
             st.markdown(f"**Hikâyesi**  \n{y['hikaye']}")
 
 
+def render_kutsal():
+    st.title("📖 Kutsal Mekânlar")
+    sehir = st.radio("Bölüm", ["Mekke", "Medine", "İhram"], horizontal=True, key="kutsal_sehir2", label_visibility="collapsed",
+                     format_func=lambda x: {"Mekke": "🕋 Mekke", "Medine": "🌴 Medine", "İhram": "🧳 İhram yerleri"}[x])
+    _kutsal_liste(sehir, "kutsal")
+
+
 def render_umre():
     st.title("🕋 Umre Rehberi")
     st.caption("Genel bilgilendirme amaçlıdır. Fıkhî ayrıntılar için Diyanet'e ve kafile rehberinize danışın.")
@@ -8905,6 +8912,7 @@ KARTLAR = {
     "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
     "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
     "umre": ("🕋", "Umre", "Tavaf ve sa'y, şavt şavt dualar", "render_umre"),
+    "kutsal": ("📖", "Kutsal Mekânlar", "Kâbe, Kubâ, ihram yerleri ve hikâyeleri", "render_kutsal"),
     "mekke": ("🌇", "Mekke Gezi Rehberi", "Gezilecek yerler ve harita", "render_mekke"),
     "medine": ("🌴", "Medine Gezi Rehberi", "Ziyaret yerleri ve harita", "render_medine"),
 }
@@ -8913,7 +8921,7 @@ KARTLAR = {
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "sahabe", "tecvid", "sureler", "hatim"]),
     ("Günlük ibadet", "#2b70c9", ["namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "kible"]),
-    ("Umre ve kutsal şehirler", "#b8860b", ["umre", "mekke", "medine"]),
+    ("Umre ve kutsal şehirler", "#b8860b", ["umre", "kutsal", "mekke", "medine"]),
 ]
 
 

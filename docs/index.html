@@ -258,7 +258,8 @@ var KARTLAR = [
   ["🌟", "Hayâtü's-Sahâbe", "Sahâbenin hayatı, menüden seçerek", "sahabe()", "#2b70c9"],
   ["💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları ve görselleri", "anliyorum()", "#0e7490"],
   ["🧭", "Kıble Pusulası", "Canlı pusula ve şehir seçimi", "kible()", "#2b70c9"],
-  ["🕋", "Umre", "Tavaf, sa'y şavt şavt, liste", "umre()", "#0f6b4c"]
+  ["🕋", "Umre", "Tavaf, sa'y şavt şavt, liste", "umre()", "#0f6b4c"],
+  ["📖", "Kutsal Mekânlar", "Kâbe, Kubâ, ihram yerleri ve hikâyeleri", "kutsalAna()", "#b8860b"]
 ];
 function ana() {
   evde = true; if (window.sureDur) window.sureDur();
@@ -707,13 +708,14 @@ function duaAra(q) {
 }
 function umre() {
   bas.textContent = "Umre";
-  el(geri() + '<div class="grid"><button class="kart" onclick="tavaf()"><i>🕋</i><b>Tavaf duaları</b></button><button class="kart" onclick="say()"><i>🚶</i><b>Sa\'y duaları</b></button><button class="kart" onclick="kontrolListe()"><i>🧳</i><b>Hazırlık listesi</b></button><button class="kart" onclick="kutsal()"><i>📖</i><b>Kutsal mekânlar</b><span>Kâbe, Kubâ, Uhud ve daha fazlası</span></button></div>');
+  el(geri() + '<div class="grid"><button class="kart" onclick="tavaf()"><i>🕋</i><b>Tavaf duaları</b></button><button class="kart" onclick="say()"><i>🚶</i><b>Sa\'y duaları</b></button><button class="kart" onclick="kontrolListe()"><i>🧳</i><b>Hazırlık listesi</b></button><button class="kart" onclick="kGeri=\'umre()\';kutsal()"><i>📖</i><b>Kutsal mekânlar</b><span>Kâbe, Kubâ, Uhud ve daha fazlası</span></button></div>');
 }
-var kSehir = "Mekke";
+var kSehir = "Mekke", kGeri = "umre()";
+function kutsalAna() { kGeri = ""; kutsal(); }
 function kutsal(s) {
   if (s) kSehir = s; bas.textContent = "Kutsal mekânlar";
   var L = V.kutsal.filter(function (y) { return y.sehir === kSehir; });
-  el(geri("umre()") + '<div class="tb chp" style="margin:0 0 8px">' + ["Mekke", "Medine", "İhram"].map(function (x) { return '<button class="' + (x === kSehir ? "on" : "") + '" onclick="kutsal(\'' + x + '\')">' + (x === "Mekke" ? "🕋 Mekke" : x === "Medine" ? "🌴 Medine" : "🧳 İhram yerleri") + "</button>"; }).join("") + '</div><div class="mut">Kısa tanıtımlardır; hadis ve rivayet kaynakları genel bilgi içindir. Ayrıntı için güvenilir siyer ve fıkıh kitaplarına, kafile rehberine bakın.</div>' +
+  el(geri(kGeri) + '<div class="tb chp" style="margin:0 0 8px">' + ["Mekke", "Medine", "İhram"].map(function (x) { return '<button class="' + (x === kSehir ? "on" : "") + '" onclick="kutsal(\'' + x + '\')">' + (x === "Mekke" ? "🕋 Mekke" : x === "Medine" ? "🌴 Medine" : "🧳 İhram yerleri") + "</button>"; }).join("") + '</div><div class="mut">Kısa tanıtımlardır; hadis ve rivayet kaynakları genel bilgi içindir. Ayrıntı için güvenilir siyer ve fıkıh kitaplarına, kafile rehberine bakın.</div>' +
     L.map(function (y) { return '<details class="box" style="padding:12px 14px;margin:10px 0"><summary style="font-weight:800;cursor:pointer">' + y.emoji + " " + esc(y.ad) + '</summary>' + [["Nedir?", y.nedir], ["Özelliği", y.ozellik], ["Neden kutsal?", y.neden], ["Hikâyesi", y.hikaye]].map(function (b) { return '<div style="margin-top:10px"><b>' + b[0] + '</b><div>' + esc(b[1]) + "</div></div>"; }).join("") + "</details>"; }).join(""));
 }
 function duaKart(x) { return '<article class="dua"><div class="dt">' + esc(x[0]) + '</div><div class="ap">' + ar(x[1], 1.8, "c") + '</div><div class="dc"><div class="lb">Okunuşu</div>' + esc(x[2]) + '</div><div class="dc"><div class="lb">Anlamı</div>' + esc(x[3]) + "</div></article>"; }
