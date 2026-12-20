@@ -5631,6 +5631,14 @@ ILMIHAL = [
 # 3B harita için yaklaşık koordinatlar (enlem, boylam, Wikipedia madde adı)
 KUTSAL_KONUM = {"Mescid-i Haram": [21.4225, 39.8257, "Masjid al-Haram"], "Kâbe": [21.4225, 39.8262, "Kaaba"], "Hacerülesved": [21.42245, 39.82628, "Black Stone"], "Makâm-ı İbrâhîm": [21.42253, 39.82633, "Maqam Ibrahim"], "Zemzem Kuyusu": [21.4223, 39.8264, "Well of Zamzam"], "Safâ ve Merve": [21.4219, 39.8275, "Safa and Marwa"], "Hıcr (Hatîm)": [21.4228, 39.8261, "Hijr Ismail"], "Cebel-i Nûr (Hira Mağarası)": [21.4572, 39.8586, "Cave of Hira"], "Cebel-i Sevr": [21.3794, 39.8497, "Jabal Thawr"], "Cennetü'l-Muallâ": [21.4326, 39.8329, "Jannat al-Mu'alla"], "Arafat": [21.3549, 39.9842, "Mount Arafat"], "Mina": [21.4133, 39.8933, "Mina, Saudi Arabia"], "Müzdelife": [21.3833, 39.94, "Muzdalifah"], "Mescid-i Cin": [21.43, 39.83, "Masjid al-Jinn"], "Mescid-i Beyat (Akabe)": [21.4166, 39.873, ""], "Mescid-i Nemire (Arafat)": [21.3556, 39.9625, "Namirah Mosque"], "Mevlid-i Nebî (Mekke Kütüphanesi)": [21.4262, 39.8278, ""], "Mescid-i Nebevî": [24.4672, 39.6111, "Prophet's Mosque"], "Ravza-i Mutahhara": [24.4672, 39.6115, "Rawdah"], "Kubâ Mescidi": [24.4393, 39.6171, "Quba Mosque"], "Kıbleteyn Mescidi": [24.48, 39.579, "Masjid al-Qiblatayn"], "Cennetü'l-Bakî": [24.4673, 39.6141, "Al-Baqi'"], "Uhud Dağı ve Şehitliği": [24.5008, 39.6125, "Mount Uhud"], "Hendek ve Yedi Mescitler": [24.4833, 39.595, "Seven Mosques"], "Cuma Mescidi": [24.457, 39.619, ""], "Zülhuleyfe (Ebyâr-ı Ali) Mikatı": [24.4139, 39.5442, "Dhu al-Hulayfah"], "Mescid-i Fetih": [24.4797, 39.5953, "Seven Mosques"], "Mescid-i Gamâme": [24.467, 39.609, "Al-Ghamama Mosque"]}
 
+# Yerlere eklenen yerel fotoğraflar (docs/foto/ içinde). Kaynak/lisans bilgisi kullanıcıdan alınmalıdır.
+KUTSAL_FOTO = {
+    "Kâbe": [{"d": "kabe-1.jpg", "c": "Mescid-i Haram, havadan görünüm"},
+             {"d": "kabe-2.jpg", "c": "Kâbe ve Mescid-i Haram avlusu"},
+             {"d": "kabe-3.jpg", "c": "Kâbe ve tavaf eden hacılar"}],
+}
+FOTO_TABAN = "https://raw.githubusercontent.com/mrtkandrmaz-creator/kuran/main/docs/foto/"
+
 HARITA3D_JS = r'''function H3D(root, items, city, onOpen) {
   var W = 1400, C = W / 2, col = city === "Medine" ? "#2ee6a6" : "#f5c542";
   var rm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -5712,6 +5720,7 @@ HARITA3D_JS = r'''function H3D(root, items, city, onOpen) {
   }
   function foto_yukle(x, i) {
     ph.style.backgroundImage = ""; ph.textContent = x.emoji;
+    if (x.fotos && x.fotos.length) { ph.style.backgroundImage = "url('" + (x.fbase || "foto/") + x.fotos[0].d + "')"; ph.textContent = ""; tt.querySelector("small").textContent = ""; return; }
     var cr = tt.querySelector("small"); cr.textContent = "";
     if (!x.wiki || !window.fetch) return;
     function goster(r) { if (sel !== i || !r || !r.url) return; ph.style.backgroundImage = "url('" + r.url + "')"; ph.textContent = ""; cr.textContent = "Foto: Wikipedia – " + r.t; }
@@ -5734,6 +5743,7 @@ HARITA3D_JS = r'''function H3D(root, items, city, onOpen) {
     var g = ov.querySelector(".h3gal"); if (!g) return; hatam = "";
     function ciz(L) { if (sel !== i || !ovAcik) return; if (!L || !L.length) { g.outerHTML = '<div class="h3em">' + x.emoji + '</div><small style="color:#7f95c8">Fotoğraf alınamadı. Neden: ' + e(hatam || "internet yok ya da bu yer için kayıt yok") + '</small>'; return; }
       g.innerHTML = L.map(function (p) { return '<figure><img loading="lazy" src="' + e(p.u) + '" alt="' + e(x.ad) + '" onerror="this.parentNode.style.display=\'none\'"><figcaption>' + e(p.c) + '</figcaption></figure>'; }).join(""); }
+    if (x.fotos && x.fotos.length) return ciz(x.fotos.map(function (f) { return { u: (x.fbase || "foto/") + f.d, c: f.c }; }));
     if (!x.wiki || !window.fetch) return ciz([]);
     if (gal[i]) return ciz(gal[i]);
     var B = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&";
@@ -5760,7 +5770,7 @@ HARITA3D_JS = r'''function H3D(root, items, city, onOpen) {
   function ac(i) {
     sec(i, true); var x = items[sel]; ovAcik = true;
     ov.innerHTML = '<div><div class="h3ot"><button data-a="cl">◀ Harita</button><b>' + x.emoji + " " + e(x.ad) + '</b></div>' +
-      '<div class="h3gal"><div class="h3em">' + x.emoji + '</div></div><small style="color:#7f95c8">Son yüklenen fotoğraflar · Wikimedia Commons</small>' +
+      '<div class="h3gal"><div class="h3em">' + x.emoji + '</div></div><small style="color:#7f95c8">' + (x.fotos && x.fotos.length ? "Fotoğraflar" : "Son yüklenen fotoğraflar · Wikimedia Commons") + '</small>' +
       [["Nedir?", [x.nedir]], ["Özelliği", [x.ozellik]], ["Neden kutsal?", [x.neden]], ["Hikâyesi", [x.hikaye, x.hikaye2]]].map(function (b) { return '<div class="h3sec"><h4>' + b[0] + '</h4>' + b[1].map(paragraf).join("") + '</div>'; }).join("") +
       '<div class="h3n" style="margin-top:14px"><button data-a="op">◀ Önceki</button><button data-a="on">Sonraki ▶</button></div>' +
       (onOpen ? '<button class="h3back" style="margin-top:10px;font-size:14px" data-a="kp">📖 Kart sayfasında aç</button>' : "") +
@@ -7841,7 +7851,7 @@ def render_kutsal():
         import json as _json
         import streamlit.components.v1 as components
         veri = [{"i": i, "ad": y["ad"], "emoji": y["emoji"], "sehir": y["sehir"], "nedir": y["nedir"], "ozellik": y["ozellik"], "neden": y["neden"], "hikaye": y["hikaye"], "hikaye2": y.get("hikaye2", ""),
-                 "lat": d.KUTSAL_KONUM[y["ad"]][0], "lon": d.KUTSAL_KONUM[y["ad"]][1], "wiki": d.KUTSAL_KONUM[y["ad"]][2]}
+                 "lat": d.KUTSAL_KONUM[y["ad"]][0], "lon": d.KUTSAL_KONUM[y["ad"]][1], "wiki": d.KUTSAL_KONUM[y["ad"]][2], "fotos": d.KUTSAL_FOTO.get(y["ad"], []), "fbase": d.FOTO_TABAN}
                 for i, y in enumerate(d.KUTSAL_YERLER) if y["sehir"] == sehir and y["ad"] in d.KUTSAL_KONUM]
         components.html(d.HARITA3D_HTML.replace("__DATA__", _json.dumps(veri, ensure_ascii=False).replace("</", "<\\/")).replace("__CITY__", sehir), height=640)
         st.caption("🗺️ 3B harita: konumlar yaklaşıktır, yakın yerler okunabilsin diye biraz açılmıştır. Fotoğraflar internet varken Wikipedia'dan gelir.")

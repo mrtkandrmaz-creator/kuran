@@ -821,6 +821,7 @@ function H3D(root, items, city, onOpen) {
   }
   function foto_yukle(x, i) {
     ph.style.backgroundImage = ""; ph.textContent = x.emoji;
+    if (x.fotos && x.fotos.length) { ph.style.backgroundImage = "url('" + (x.fbase || "foto/") + x.fotos[0].d + "')"; ph.textContent = ""; tt.querySelector("small").textContent = ""; return; }
     var cr = tt.querySelector("small"); cr.textContent = "";
     if (!x.wiki || !window.fetch) return;
     function goster(r) { if (sel !== i || !r || !r.url) return; ph.style.backgroundImage = "url('" + r.url + "')"; ph.textContent = ""; cr.textContent = "Foto: Wikipedia – " + r.t; }
@@ -843,6 +844,7 @@ function H3D(root, items, city, onOpen) {
     var g = ov.querySelector(".h3gal"); if (!g) return; hatam = "";
     function ciz(L) { if (sel !== i || !ovAcik) return; if (!L || !L.length) { g.outerHTML = '<div class="h3em">' + x.emoji + '</div><small style="color:#7f95c8">Fotoğraf alınamadı. Neden: ' + e(hatam || "internet yok ya da bu yer için kayıt yok") + '</small>'; return; }
       g.innerHTML = L.map(function (p) { return '<figure><img loading="lazy" src="' + e(p.u) + '" alt="' + e(x.ad) + '" onerror="this.parentNode.style.display=\'none\'"><figcaption>' + e(p.c) + '</figcaption></figure>'; }).join(""); }
+    if (x.fotos && x.fotos.length) return ciz(x.fotos.map(function (f) { return { u: (x.fbase || "foto/") + f.d, c: f.c }; }));
     if (!x.wiki || !window.fetch) return ciz([]);
     if (gal[i]) return ciz(gal[i]);
     var B = "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=900&";
@@ -869,7 +871,7 @@ function H3D(root, items, city, onOpen) {
   function ac(i) {
     sec(i, true); var x = items[sel]; ovAcik = true;
     ov.innerHTML = '<div><div class="h3ot"><button data-a="cl">◀ Harita</button><b>' + x.emoji + " " + e(x.ad) + '</b></div>' +
-      '<div class="h3gal"><div class="h3em">' + x.emoji + '</div></div><small style="color:#7f95c8">Son yüklenen fotoğraflar · Wikimedia Commons</small>' +
+      '<div class="h3gal"><div class="h3em">' + x.emoji + '</div></div><small style="color:#7f95c8">' + (x.fotos && x.fotos.length ? "Fotoğraflar" : "Son yüklenen fotoğraflar · Wikimedia Commons") + '</small>' +
       [["Nedir?", [x.nedir]], ["Özelliği", [x.ozellik]], ["Neden kutsal?", [x.neden]], ["Hikâyesi", [x.hikaye, x.hikaye2]]].map(function (b) { return '<div class="h3sec"><h4>' + b[0] + '</h4>' + b[1].map(paragraf).join("") + '</div>'; }).join("") +
       '<div class="h3n" style="margin-top:14px"><button data-a="op">◀ Önceki</button><button data-a="on">Sonraki ▶</button></div>' +
       (onOpen ? '<button class="h3back" style="margin-top:10px;font-size:14px" data-a="kp">📖 Kart sayfasında aç</button>' : "") +
@@ -912,7 +914,7 @@ function kutsal(s) {
   if (kSehir !== "İhram") {
     var hd = document.createElement("div"); hd.style.margin = "0 0 12px";
     var gr = document.querySelector(".eg"); if (gr) gr.parentNode.insertBefore(hd, gr);
-    H3D(hd, Y.map(function (y, i) { var q = V.konum[y.ad]; return q && y.sehir === kSehir ? { i: i, ad: y.ad, emoji: y.emoji, sehir: y.sehir, nedir: y.nedir, ozellik: y.ozellik, neden: y.neden, hikaye: y.hikaye, hikaye2: y.hikaye2, lat: q[0], lon: q[1], wiki: q[2] } : null; }).filter(Boolean), kSehir, function (i) { kAc = i; kutsal(); scrollTo(0, 0); });
+    H3D(hd, Y.map(function (y, i) { var q = V.konum[y.ad]; return q && y.sehir === kSehir ? { i: i, ad: y.ad, emoji: y.emoji, sehir: y.sehir, nedir: y.nedir, ozellik: y.ozellik, neden: y.neden, hikaye: y.hikaye, hikaye2: y.hikaye2, lat: q[0], lon: q[1], wiki: q[2], fotos: V.foto[y.ad] || [] } : null; }).filter(Boolean), kSehir, function (i) { kAc = i; kutsal(); scrollTo(0, 0); });
   }
 }
 function duaKart(x) { return '<article class="dua"><div class="dt">' + esc(x[0]) + '</div><div class="ap">' + ar(x[1], 1.8, "c") + '</div><div class="dc"><div class="lb">Okunuşu</div>' + esc(x[2]) + '</div><div class="dc"><div class="lb">Anlamı</div>' + esc(x[3]) + "</div></article>"; }
