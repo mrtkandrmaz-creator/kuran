@@ -7982,20 +7982,16 @@ def _ilm_gunun_sorusu():
     return c, s, y
 
 
-def render_paylasim(baslangic: int = 1):
+def render_paylasim(baslangic: int = 0):
     import json as _json
     import streamlit.components.v1 as components
-    st.title("🖼️ Paylaşım Kartı")
-    st.caption("Bir dua, esma veya zikir seç; temayı seç; resim olarak kaydet ya da paylaş. Kendi metnini de yazabilirsin.")
+    st.title("🌟 Günün Kartı ve Paylaşım")
+    st.caption("Her gün farklı bir dua, esma ve zikir kartı hazır. İstersen kaynağı değiştirip istediğin duayı, esmayı, zikri ya da kendi metnini seç; temayı seç; resim olarak kaydet ya da paylaş.")
     veri = {"dualar": [list(x)[:4] for x in d.DUALAR], "esma": [list(x)[:3] for x in d.ESMA],
             "zikir": [list(x)[:5] for x in d.ZIKIRLER]}
     js = _json.dumps(veri, ensure_ascii=False).replace("</", "<\\/")
     components.html("<!doctype html><html><head><meta charset=utf-8><style>html,body{margin:0;background:#070d26}</style></head><body><div id=r></div><script>"
                     + d.PAYLASIM_JS + "\nPK(document.getElementById('r')," + js + "," + str(baslangic) + ");</script></body></html>", height=1050, scrolling=True)
-
-
-def render_gununkart():
-    render_paylasim(0)
 
 
 def render_ilmihal():
@@ -9702,8 +9698,7 @@ KARTLAR = {
     "umre": ("🕋", "Umre ve Kutsal Şehirler", "Tavaf, sa'y, Kutsal Mekânlar, Mekke ve Medine", "render_umre"),
     "kutsal": ("📖", "Kutsal Mekânlar", "Kâbe, Kubâ, ihram yerleri ve hikâyeleri", "render_kutsal"),
     "ilmihal": ("🧑‍🏫", "İlmihal Rehberi", "Abdest, namaz, oruç, zekât… sorularla", "render_ilmihal"),
-    "gununkart": ("🌟", "Günün Kartı", "Her gün farklı dua, esma ve zikir kartı", "render_gununkart"),
-    "paylasim": ("🖼️", "Paylaşım Kartı", "Dua, esma ve zikri güzel bir kart yap", "render_paylasim"),
+    "paylasim": ("🌟", "Günün Kartı ve Paylaşım", "Her gün yeni kart; dua, esma, zikri resim yap", "render_paylasim"),
     "mekke": ("🌇", "Mekke Gezi Rehberi", "Gezilecek yerler ve harita", "render_mekke"),
     "medine": ("🌴", "Medine Gezi Rehberi", "Ziyaret yerleri ve harita", "render_medine"),
 }
@@ -9711,7 +9706,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "sahabe", "tecvid", "sureler", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["gununkart", "ilmihal", "namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "paylasim", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
 

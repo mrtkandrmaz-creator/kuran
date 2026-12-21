@@ -261,8 +261,7 @@ var KARTLAR = [
   ["🧭", "Kıble Pusulası", "Canlı pusula ve şehir seçimi", "kible()", "#2b70c9"],
   ["🕋", "Umre ve Kutsal Şehirler", "Tavaf, sa'y, kutsal mekânlar ve harita", "umre()", "#0f6b4c"],
   ["🧑‍🏫", "İlmihal Rehberi", "Abdest, namaz, oruç, zekât… sorularla", "ilmihal()", "#2b70c9"],
-  ["🌟", "Günün Kartı", "Her gün farklı dua, esma ve zikir kartı", "paylasim(0)", "#d4a017"],
-  ["🖼️", "Paylaşım Kartı", "Dua, esma ve zikri güzel bir kart yap", "paylasim()", "#8a3dd1"]
+  ["🌟", "Günün Kartı ve Paylaşım", "Her gün yeni kart; dua, esma, zikri resim yap", "paylasim()", "#d4a017"]
 ];
 function ana() {
   evde = true; if (window.sureDur) window.sureDur();
@@ -849,9 +848,9 @@ function PK(root, D, start) {
   root.querySelector("#pkk").value = String(st.kay); root.querySelector(".tm button").classList.add("on"); doldur(); yenile();
 }
 function paylasim(b) {
-  bas.textContent = b === 0 ? "Günün Kartı" : "Paylaşım Kartı";
+  bas.textContent = "Günün Kartı ve Paylaşım";
   el(geri() + '<div id="pkr"></div>');
-  PK(document.getElementById("pkr"), { dualar: V.dualar, esma: V.esma, zikir: V.zikir }, b === 0 ? 0 : 1);
+  PK(document.getElementById("pkr"), { dualar: V.dualar, esma: V.esma, zikir: V.zikir }, 0);
 }
 function ilmihal(i) {
   if (i !== undefined) { ilAc = i; ilQ = ""; }
