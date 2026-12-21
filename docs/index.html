@@ -1246,9 +1246,17 @@ function giris(ad) {
   try { localStorage.setItem("kuran_aktif", p); localStorage.setItem("kuran_cikis", "0"); } catch (e) {}
   location.reload();
 }
+function kayitliProfiller() {
+  var L = [];
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf("kuran_offline_v1_") === 0) L.push(k.slice(17)); } } catch (e) {}
+  if (AKTIF && L.indexOf(AKTIF) < 0) L.push(AKTIF);
+  return L.filter(function (x) { return x; }).sort(function (a, b) { return a === AKTIF ? -1 : b === AKTIF ? 1 : a < b ? -1 : 1; });
+}
 function girisEkrani() {
   bas.textContent = "Giriş";
   app.innerHTML = '<div class="pfu"><div class="pfa big">🔐</div><div><div class="pfn">Oturum kapatıldı</div><div class="mut">Devam etmek için profil adını yaz.</div></div></div>' +
+    '<div class="mut" style="margin:6px 0">Kayıtlı profiller</div><div class="eg">' + kayitliProfiller().map(function (n) { return '<button class="kart kz" style="--c:' + (n === AKTIF ? "#2ee6a6" : "#5b9bff") + '" onclick="giris(\'' + n + '\')"><i>👤</i><b>' + esc(n) + '</b><span>' + (n === AKTIF ? "Son giriş" : "Bu cihazda") + '</span></button>'; }).join("") + '</div>' +
+    '<div class="mut" style="margin:12px 0 4px">veya yeni profil aç</div>' +
     '<input class="srch" id="gad" maxlength="30" placeholder="Profil adı (harf, rakam, - ve _)" autocapitalize="none" value="' + esc(AKTIF) + '">' +
     '<p><button class="btn act" style="width:100%" onclick="giris()">Giriş yap</button></p>' +
     '<p><button class="btn alt" style="width:100%" onclick="giris(\'\')">Bu cihazdaki ana profille devam et</button></p>' +

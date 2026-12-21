@@ -9731,10 +9731,55 @@ def _giris(ad=None, anahtar="giris_ad"):
     ss["_hat_ok"] = True
 
 
+@st.cache_data(ttl=60, show_spinner=False)
+def _profil_listesi_bulut(repo: str, dal: str, token: str) -> list:
+    """GitHub'daki kayıtlı profil adları (progress/<ad>.json)."""
+    r = requests.get(f"https://api.github.com/repos/{repo}/contents/progress", params={"ref": dal},
+                     headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                              "X-GitHub-Api-Version": "2022-11-28"}, timeout=10)
+    if r.status_code != 200:
+        return []
+    return sorted(x["name"][:-5] for x in r.json() if x.get("name", "").endswith(".json"))
+
+
+def _kayitli_profiller() -> list:
+    """Bulutta ve bu sunucuda kayıtlı profil adlarını (en az 'ben' dahil) döndürür."""
+    adlar = set()
+    c = _gh()
+    if c:
+        try:
+            adlar.update(_profil_listesi_bulut(c["repo"], c["branch"], c["token"]))
+        except Exception:
+            pass
+    base = Path(__file__).parent
+    for p in base.glob("progress*.json"):
+        n = p.stem
+        adlar.add("ben" if n == "progress" else n.removeprefix("progress_"))
+    adlar = {_ad_norm(x) for x in adlar if x}
+    adlar.add("ben")
+    return sorted(adlar, key=lambda x: (x != "ben", x))
+
+
+def _profil_sec(ad):
+    _giris(ad)
+
+
+def _profil_secici(anahtar: str):
+    """Kayıtlı profilleri düğme olarak listeler; birine dokununca o profile geçilir."""
+    liste = _kayitli_profiller()
+    st.caption("Kayıtlı profiller: birine dokun.")
+    for j in range(0, len(liste), 2):
+        cols = st.columns(2)
+        for col, ad in zip(cols, liste[j:j + 2]):
+            col.button("👤 " + ad, key=f"{anahtar}_{ad}", on_click=_profil_sec, args=(ad,), use_container_width=True)
+
+
 def giris_ekrani():
     st.markdown(
         '<div class="hero"><h1>Kur\'an Öğreniyorum</h1><p>Oturum kapatıldı. Devam etmek için profil adını yaz.</p></div>',
         unsafe_allow_html=True)
+    _profil_secici("giris_sec")
+    st.markdown("**veya yeni profil aç**")
     st.text_input("Profil adı", key="giris_ad", help="Harf, rakam, - ve _ kullanın. Her profilin ilerlemesi ayrı tutulur.", max_chars=30)
     st.button("Giriş yap", key="giris_btn", on_click=_giris, type="primary", use_container_width=True)
     st.button("Varsayılan profille devam et (ben)", key="giris_ben", on_click=_giris, args=("ben",), use_container_width=True)
@@ -9746,6 +9791,7 @@ def kayit_paneli():
     ss.setdefault("profil", "ben")
     st.markdown(f"**👤 Profil: `{_profil()}`**")
     with st.expander("Profil değiştir"):
+        _profil_secici("profil_sec")
         st.text_input("Yeni profil adı", key="profil_yeni", help="Harf, rakam, - ve _ kullanın. Türkçe harfler çevrilir (Ayşe → ayse). Her profil ayrı dosyada tutulur.", max_chars=30)
         st.button("Bu profile geç", key="profil_gec", on_click=_giris, args=(None, "profil_yeni"), use_container_width=True)
     _yukle()
