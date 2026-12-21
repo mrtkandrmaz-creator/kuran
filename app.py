@@ -8145,6 +8145,23 @@ def _dua_ac(i):
     st.session_state["dua_ac"] = i
 
 
+_SURE_NO = {"fatiha": 1, "bakara": 2, "aliimran": 3, "al-iimran": 3, "araf": 7, "yunus": 10, "hud": 11, "yusuf": 12, "ibrahim": 14, "isra": 17, "kehf": 18,
+            "taha": 20, "enbiya": 21, "muminun": 23, "furkan": 25, "suara": 26, "neml": 27, "kasas": 28, "ankebut": 29, "zuhruf": 43,
+            "ahkaf": 46, "hasr": 59, "mumtehine": 60, "tahrim": 66, "nuh": 71}
+
+
+def _dua_ayet(meal: str):
+    """Dua anlamındaki "(Bakara, 201)" gibi sûre göndermesini (sûre no, ilk ayet, son ayet) olarak döndürür."""
+    m = re.search(r"\(([^()]*?),\s*(\d+)(?:[-–](\d+))?\)", meal or "")
+    if not m:
+        return None
+    no = _SURE_NO.get(_ad_norm(m.group(1)))
+    if not no:
+        return None
+    ilk = int(m.group(2))
+    return no, ilk, int(m.group(3) or ilk)
+
+
 def _dua_ses(ar: str, tr: str):
     import json as _json
     import streamlit.components.v1 as components
@@ -8164,6 +8181,12 @@ def render_dualar():
         st.caption(f"{_t[1]} {_t[0]} · {ac + 1}/{len(DUALAR)}")
         dua_block(*DUALAR[ac])
         _dua_ses(DUALAR[ac][1], DUALAR[ac][3])
+        _ref = _dua_ayet(DUALAR[ac][3])
+        if _ref:
+            st.caption("Bu dua Kur'an ayetidir. Gerçek kâri sesiyle dinleyebilirsin (internet gerekir; ayetin tamamı okunur).")
+            _kari = kari_sec()
+            if st.checkbox("🎙️ Kâri sesiyle dinle", key=f"dua_kari_{ac}"):
+                _tb_ses(_ref[0], _ref[1], _ref[2], _kari)
         c1, c2 = st.columns(2)
         c1.button("◀ Önceki", key="duan_onc", on_click=_dua_ac, args=((ac - 1) % len(DUALAR),), use_container_width=True)
         c2.button("Sonraki ▶", key="duan_snr", on_click=_dua_ac, args=((ac + 1) % len(DUALAR),), use_container_width=True)
