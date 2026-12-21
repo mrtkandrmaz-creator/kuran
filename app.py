@@ -1342,7 +1342,7 @@ DUALAR = [
     ('Girişin ve çıkışın hayırlı olması için', 'رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَلْ لِي مِنْ لَدُنْكَ سُلْطَانًا نَصِيرًا', "Rabbi edhilnî müdhale sıdkın ve ahricnî muhrace sıdkın vec'al lî min ledünke sultânen nasîrâ.", 'Rabbim! Beni doğru bir girişle girdir, doğru bir çıkışla çıkar ve katından bana yardımcı bir güç ver. (İsrâ, 80)'),
     ('Uyumadan önce (kıyamet günü için)', 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ', "Allâhümme kınî azâbeke yevme teb'asü ibâdek.", "Allah'ım! Kullarını dirilteceğin gün beni azabından koru."),
     ('Akşam dualarından', 'اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ', 'Allâhümme bike emseynâ ve bike asbahnâ ve bike nahyâ ve bike nemûtü ve ileykel-masîr.', "Allah'ım! Seninle akşamladık, seninle sabahladık; seninle yaşar, seninle ölürüz. Dönüş sanadır."),
-    ('Ezandan sonra', 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ', "Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîleh, veb'ashü makâmen mahmûdenillezî veadtehû.", "Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi ve fazîleti ver ve onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır."),
+    ('Ezandan sonra', 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ', "Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîleh, veb'ashü makâmen mahmûdenillezî veadtehû, inneke lâ tuhliful-mî'âd.", "Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi ve fazîleti ver ve onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır. Şüphesiz sen sözünden dönmezsin. (Son cümle Beyhakî'nin rivayetinde geçer; bazı hadis âlimleri bu eki zayıf bulmuştur.)"),
     ('Ezandan sonra (uzun hâli)', 'وَأَنَا أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ رَضِيتُ بِاللَّهِ رَبًّا وَبِمُحَمَّدٍ رَسُولًا وَبِالْإِسْلَامِ دِينًا ۝ اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ ۝ اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ', "Ve ene eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh, ve enne Muhammeden abdühû ve resûlüh. Radîtü billâhi rabben ve bi-Muhammedin resûlen ve bil-İslâmi dînâ. ۝ Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. ۝ Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîleh, veb'ashü makâmen mahmûdenillezî veadtehû, inneke lâ tuhliful-mî'âd.", "Sırayla: (1) Müezzinin şehadetini işitince: Ben de Allah'tan başka ilah olmadığına, O'nun tek ve ortaksız olduğuna, Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederim; Rab olarak Allah'tan, elçi olarak Muhammed'den, din olarak İslâm'dan razı oldum (Müslim). (2) Ezan bitince salavat: Allah'ım, Muhammed'e ve âline salât et (Müslim). (3) Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi ve fazîleti ver, onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır; şüphesiz sen sözünden dönmezsin (Buhârî; son cümle Beyhakî'de geçer, bazı hadis âlimleri bu eki zayıf bulmuştur). Kısa hâli de yeterlidir."),
     ('Abdestten sonra (şehadet)', 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', 'Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh, ve eşhedü enne Muhammeden abdühû ve resûlüh.', "Allah'tan başka ilah olmadığına, O'nun tek ve ortağı olmadığına, Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederim."),
     ('Abdestten sonra (temizlenenlerden olmak)', 'اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ', "Allâhümmec'alnî minet-tevvâbîne vec'alnî minel-mütetahhirîn.", "Allah'ım! Beni çok tevbe edenlerden ve çok temizlenenlerden kıl."),
@@ -5913,23 +5913,38 @@ PAYLASIM_JS = r'''function PK(root, D) {
 '''
 
 TTS_JS = r'''function TTS(root, ar, tr) {
-  var css = ".ts{font-family:system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap}.ts button{flex:1;min-width:120px;padding:12px 10px;border-radius:14px;border:1px solid #5b9bff;background:#0f1b43;color:#e6efff;font-weight:700;font-size:14px;cursor:pointer}.ts button.on{background:#2b70c9}.tsm{font-family:system-ui,sans-serif;font-size:12px;color:#9fb3e6;margin-top:6px;width:100%}";
-  root.innerHTML = '<style>' + css + '</style><div class="ts"><button data-k="ar">🔊 Arapçasını dinle</button><button data-k="tr">🔊 Meali dinle</button><button data-k="st">⏹ Durdur</button><div class="tsm" id="tsm"></div></div>';
-  var S = window.speechSynthesis, msg = root.querySelector("#tsm");
-  if (!S || !window.SpeechSynthesisUtterance) { msg.textContent = "Bu tarayıcı sesli okumayı desteklemiyor."; return; }
-  function ses(dil) { var v = S.getVoices() || []; return v.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(dil) === 0; })[0]; }
+  var css = ".ts{font-family:system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap}.ts button{flex:1;min-width:120px;padding:12px 10px;border-radius:14px;border:1px solid #5b9bff;background:#0f1b43;color:#e6efff;font-weight:700;font-size:14px;cursor:pointer}.ts button.on{background:#2b70c9}.ts select{flex:1 1 100%;box-sizing:border-box;padding:9px;border-radius:12px;border:1px solid rgba(120,160,255,.35);background:#0f1b43;color:#e6efff;font-size:13px}.tsm{font-family:system-ui,sans-serif;font-size:12px;color:#9fb3e6;margin-top:2px;width:100%}";
+  root.innerHTML = '<style>' + css + '</style><div class="ts"><button data-k="ar">🔊 Arapçasını dinle</button><button data-k="tr">🔊 Meali dinle</button><button data-k="st">⏹ Durdur</button>' +
+    '<select id="tsa" aria-label="Arapça ses"></select><select id="tst" aria-label="Türkçe ses"></select><div class="tsm" id="tsm"></div></div>';
+  var S = window.speechSynthesis, msg = root.querySelector("#tsm"), gen = 0;
+  if (!S || !window.SpeechSynthesisUtterance) { root.querySelector(".ts").innerHTML = '<div class="tsm">Bu tarayıcı sesli okumayı desteklemiyor.</div>'; return; }
+  function puan(v) { var n = (v.name + " " + v.voiceURI).toLowerCase(), p = 0; if (/neural|natural|premium|enhanced|online|wavenet/.test(n)) p += 6; if (/google/.test(n)) p += 3; if (/maged|majed|tarik|hoda|laila|zariyah|yelda|filiz|emel|tolga|ahmet/.test(n)) p += 2; if (v.localService === false) p += 1; return p; }
+  function ses(dil) { return (S.getVoices() || []).filter(function (x) { return x.lang && x.lang.toLowerCase().replace("_", "-").indexOf(dil) === 0; }).sort(function (a, b) { return puan(b) - puan(a); }); }
+  function doldur() {
+    [["#tsa", "ar", "ar"], ["#tst", "tr", "tr"]].forEach(function (z) {
+      var s = root.querySelector(z[0]), L = ses(z[1]), kay = ""; try { kay = localStorage.getItem("kuran_ses_" + z[2]) || ""; } catch (e) {}
+      s.style.display = L.length ? "" : "none"; if (!L.length) return;
+      s.innerHTML = L.map(function (v) { return '<option value="' + v.voiceURI.replace(/"/g, "") + '"' + (v.voiceURI === kay ? " selected" : "") + '>' + (z[1] === "ar" ? "Arapça: " : "Türkçe: ") + v.name.replace(/</g, "") + '</option>'; }).join("");
+    });
+  }
+  doldur(); if (S.addEventListener) S.addEventListener("voiceschanged", doldur); else S.onvoiceschanged = doldur;
+  root.addEventListener("change", function (ev) { var t = ev.target; if (t.id === "tsa" || t.id === "tst") { try { localStorage.setItem("kuran_ses_" + (t.id === "tsa" ? "ar" : "tr"), t.value); } catch (e) {} } });
+  function parcala(m) { return m.split(/[۝\n]|(?<=[.!?؟،,;:])\s+/).map(function (x) { return x.trim(); }).filter(Boolean); }
   function oku(k, b) {
-    S.cancel(); root.querySelectorAll("button").forEach(function (z) { z.classList.remove("on"); });
+    gen++; var my = gen; S.cancel(); root.querySelectorAll("button").forEach(function (z) { z.classList.remove("on"); });
     if (k === "st") { msg.textContent = ""; return; }
-    var u = new SpeechSynthesisUtterance(k === "ar" ? ar : tr), dil = k === "ar" ? "ar" : "tr", v = ses(dil);
-    if (v) u.voice = v;
-    u.lang = k === "ar" ? "ar-SA" : "tr-TR"; u.rate = k === "ar" ? 0.7 : 0.9;
-    msg.textContent = v ? "" : (k === "ar" ? "Cihazında Arapça ses bulunamadı; telefonun ayarlarından Arapça ses yüklemen gerekebilir. Bu okuma kıraat değil, cihazın yapay sesidir." : "Cihazında Türkçe ses bulunamadı.");
-    u.onend = u.onerror = function () { b.classList.remove("on"); };
-    b.classList.add("on"); S.speak(u);
+    var dil = k === "ar" ? "ar" : "tr", sel = root.querySelector(k === "ar" ? "#tsa" : "#tst"), L = ses(dil), v = L.filter(function (x) { return sel && x.voiceURI === sel.value; })[0] || L[0];
+    msg.textContent = v ? "" : (k === "ar" ? "Cihazında Arapça ses bulunamadı; telefon ayarlarından Arapça ses yüklemen gerekebilir. Bu okuma kıraat değil, cihazın yapay sesidir." : "Cihazında Türkçe ses bulunamadı.");
+    var P = parcala(k === "ar" ? ar : tr), i = 0; b.classList.add("on");
+    (function sonraki() {
+      if (my !== gen || i >= P.length) { if (my === gen) b.classList.remove("on"); return; }
+      var u = new SpeechSynthesisUtterance(P[i++]); if (v) u.voice = v; u.lang = v ? v.lang : (k === "ar" ? "ar-SA" : "tr-TR");
+      u.rate = k === "ar" ? 0.62 : 0.88; u.pitch = k === "ar" ? 0.95 : 1;
+      u.onend = function () { setTimeout(sonraki, k === "ar" ? 450 : 250); }; u.onerror = function () { if (my === gen) b.classList.remove("on"); };
+      S.speak(u);
+    })();
   }
   root.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) oku(b.dataset.k, b); });
-  if (S.getVoices().length === 0 && S.addEventListener) S.addEventListener("voiceschanged", function () {});
 }
 '''
 
