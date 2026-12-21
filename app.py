@@ -1343,6 +1343,7 @@ DUALAR = [
     ('Uyumadan önce (kıyamet günü için)', 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ', "Allâhümme kınî azâbeke yevme teb'asü ibâdek.", "Allah'ım! Kullarını dirilteceğin gün beni azabından koru."),
     ('Akşam dualarından', 'اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ', 'Allâhümme bike emseynâ ve bike asbahnâ ve bike nahyâ ve bike nemûtü ve ileykel-masîr.', "Allah'ım! Seninle akşamladık, seninle sabahladık; seninle yaşar, seninle ölürüz. Dönüş sanadır."),
     ('Ezandan sonra', 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ', "Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîleh, veb'ashü makâmen mahmûdenillezî veadtehû.", "Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi ve fazîleti ver ve onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır."),
+    ('Ezandan sonra (uzun hâli)', 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ', "Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîleh, veb'ashü makâmen mahmûdenillezî veadtehû, inneke lâ tuhliful-mî'âd.", "Ezan bitince önce salavat getirilir, sonra bu dua okunur. Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi ve fazîleti ver, onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır. Şüphesiz sen sözünden dönmezsin. (Duanın ana kısmı Buhârî'de, “inneke lâ tuhliful-mî'âd” eki Beyhakî'nin rivayetinde geçer; bazı hadis âlimleri bu eki zayıf bulmuştur, bu yüzden kısa hâlini okumak da yeterlidir.)"),
     ('Abdestten sonra (şehadet)', 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', 'Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh, ve eşhedü enne Muhammeden abdühû ve resûlüh.', "Allah'tan başka ilah olmadığına, O'nun tek ve ortağı olmadığına, Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederim."),
     ('Abdestten sonra (temizlenenlerden olmak)', 'اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ', "Allâhümmec'alnî minet-tevvâbîne vec'alnî minel-mütetahhirîn.", "Allah'ım! Beni çok tevbe edenlerden ve çok temizlenenlerden kıl."),
     ('Rükûda', 'سُبْحَانَ رَبِّيَ الْعَظِيمِ', 'Sübhâne rabbiyel-azîm.', 'Yüce Rabbimi her türlü eksiklikten tenzih ederim.'),
@@ -1377,14 +1378,14 @@ DUALAR = [
 ]
 
 # Ezan duası ve yemek duası listenin başında yer alır
-_DUA_ONCE = ["Ezandan sonra", "Yemekten önce", "Yemekten sonra"]
+_DUA_ONCE = ["Ezandan sonra", "Ezandan sonra (uzun hâli)", "Yemekten önce", "Yemekten sonra"]
 DUALAR = [x for n in _DUA_ONCE for x in DUALAR if x[0] == n] + [x for x in DUALAR if x[0] not in _DUA_ONCE]
 
 DUA_TEMALARI = [
     ("Sabah, akşam ve günlük hayat", "🌅", "#d97706", ["Uykudan uyanınca", "Uyumadan önce", "Uyumadan önce (kıyamet günü için)", "Sabah dualarından", "Akşam dualarından",
         "Giyinirken", "Aynaya bakarken", "Tuvalete girerken", "Tuvaletten çıkarken", "Hapşırınca", "Hapşıranı duyunca", "Selamlaşırken", "Öfkelenince", "Yeni ayı görünce"]),
     ("Yemek ve oruç", "🍽️", "#b45309", ["Yemekten önce", "Yemekten sonra", "Yemek ikram edene", "Orucu açarken", "Orucu açtıktan sonra", "İyilik edene"]),
-    ("Namaz ve mescit", "🕌", "#0f766e", ["Ezandan sonra", "Camiye girerken", "Camiden çıkarken", "Abdestten sonra (şehadet)", "Abdestten sonra (temizlenenlerden olmak)",
+    ("Namaz ve mescit", "🕌", "#0f766e", ["Ezandan sonra", "Ezandan sonra (uzun hâli)", "Camiye girerken", "Camiden çıkarken", "Abdestten sonra (şehadet)", "Abdestten sonra (temizlenenlerden olmak)",
         "Rükûda", "Secdede", "Rükûdan kalkarken", "İki secde arasında", "Namazdan sonra", "Namaz ve soyu için", "Salavat"]),
     ("Ev ve yolculuk", "🧳", "#2563eb", ["Evden çıkarken", "Eve girerken", "Araca binerken", "Yolculuğa çıkarken", "Girişin ve çıkışın hayırlı olması için", "Yağmur yağarken", "Yağmurdan sonra"]),
     ("Aile", "👨‍👩‍👧", "#db2777", ["Anne baba için", "Anne baba ve müminler için", "Eş ve çocuklar için", "Çocukların salih olması için", "Evlenenlere",
@@ -1661,6 +1662,27 @@ KISSALAR = [
          "Allah, Îsâ'nın doğuşunu Âdem'in yaratılışına benzetir: Onu topraktan yarattı, sonra “Ol” dedi ve oldu (Âl-i İmrân, 59). Kur'an, Îsâ'yı Allah'ın kulu ve elçisi olarak tanıtır; ona İncil verildiğini, mucizelerle desteklendiğini bildirir. Meryem de Kur'an'da adı geçen tek kadındır ve onun adıyla bir sûre vardır.",
      ],
      "dersler": ["Allah'a tevekkül eden yalnız kalmaz; Meryem'e rızık ve yardım gönderildi.", "İffet, teslimiyet ve sabır.", "Allah'ın kudreti sebeplere bağlı değildir.", "İftira karşısında sabırla Allah'a güvenmek, sonunda haklıyı ortaya çıkarır.", "Anne, çocuğa yön veren en önemli kişilerdendir; İmrân'ın eşinin adağı ve duası buna örnek."]},
+    {"id": "kisa_sure_hikayeleri", "tur": "sure", "emoji": "📜", "ad": "Kısa Sûrelerin İniş Hikâyeleri", "kaynak": "Buhârî, Müslim ve tefsir kaynakları",
+     "ozet": [
+         "Kur'an'ın kısa sûrelerinin çoğu için tefsir kaynaklarında “iniş sebebi” (sebeb-i nüzûl) rivayetleri vardır. Aşağıdakiler, bu rivayetlerden en bilinenlerin kısa özetidir. Bazı rivayetler hakkında âlimler farklı görüşler belirtmiştir; ayrıntı için tefsir kitaplarına bakın.",
+         "Alak sûresi: Peygamberimiz Hira Mağarası'nda yalnızken Cebrâil geldi ve “Oku!” dedi. Peygamberimiz “Ben okuma bilmem” diye karşılık verdi. Bu üç kez tekrar edildi ve ardından “Yaratan Rabbinin adıyla oku” ayetleri indi. İlk vahiy budur (Buhârî, Bed'ü'l-vahy).",
+         "Duhâ sûresi: Vahiy bir süre gelmeyince Peygamberimiz üzüldü; müşriklerden bazıları “Rabbi onu terk etti” diye alay etti. Bunun üzerine “Rabbin seni ne terk etti ne de sana darıldı” ayeti indi (Buhârî, Müslim). Vahyin kaç gün kesildiği rivayetlerde farklı aktarılır.",
+         "İnşirâh sûresi: Duhâ'nın hemen ardından gelen teselli sûresi olarak bilinir. “Şüphesiz zorlukla beraber bir kolaylık vardır” ayeti, sıkıntıdaki Müslümanlara umut verir.",
+         "Kevser sûresi: Oğulları küçük yaşta vefat eden Peygamberimiz için müşriklerden bazıları “soyu kesik” anlamında “ebter” dedi. Allah, Peygamberimize “Kevser”i, yani bol hayrı verdiğini bildirdi. Hadiste Kevser'in Cennet'te Peygamberimize verilen bir nehir olduğu da belirtilir (Müslim).",
+         "Tebbet sûresi: Peygamberimiz Safâ Tepesi'ne çıkıp Kureyşlileri çağırdı ve onları uyardı. Amcası Ebû Leheb “Bunun için mi bizi topladın, yazıklar olsun sana!” dedi. Bunun üzerine Tebbet sûresi indi (Buhârî).",
+         "Kâfirûn sûresi: Rivayete göre müşrikler Peygamberimize “Bir yıl biz senin Rabbine ibadet edelim, bir yıl sen bizim ilahlarımıza” gibi bir uzlaşma teklif etti. Sûre bu teklifi kesin bir dille reddeder ve “Sizin dininiz size, benim dinim banadır” der.",
+         "İhlâs sûresi: Rivayetlere göre müşrikler (bir rivayette Yahudiler) “Rabbini bize anlat, soyu nedir?” diye sordu. Sûre, Allah'ın bir ve tek olduğunu, doğmadığını ve doğurmadığını bildirdi. Hadiste İhlâs'ın Kur'an'ın üçte birine denk olduğu söylenir (Buhârî).",
+         "Felak ve Nâs sûreleri: “Mu'avvizeteyn” (sığınma sûreleri) adıyla birlikte anılır. Bazı rivayetlerde Peygamberimize sihir yapıldığı ve bu iki sûrenin onun için indiği anlatılır; ancak bazı âlimler bu rivayetin sebeb-i nüzûl olarak kabulüne itiraz etmiştir. Peygamberimiz yatmadan önce bu sûreleri okuyup ellerine üfler ve bedenine sürerdi (Buhârî).",
+         "Nasr sûresi: Mekke'nin fethi ve insanların grup grup Müslüman olması müjdelenir. Hz. Âişe, bu sûre inince Peygamberimizin rükû ve secdede “Sübhâneke Allâhümme rabbenâ ve bihamdik, Allâhümmağfir lî” dediğini anlatır (Buhârî). İbn Abbâs ise sûreyi Peygamberimizin görevinin tamamlandığı ve vefatının yaklaştığı bildirimi olarak anlamıştır (Buhârî).",
+         "Fîl ve Kureyş sûreleri: Mekke'ye saldıran Ebrehe ordusunun helâk edilmesi anlatılır ve hemen ardından Kureyş'in ticaret yolculuklarındaki güvenliği hatırlatılarak Kâbe'nin Rabbine ibadete çağrılır. Fil Olayı için ayrı kartımıza bakabilirsin.",
+         "Asr sûresi: Zamana yemin edilir ve insanın, iman edip salih amel işleyenler, hakkı ve sabrı tavsiye edenler dışında ziyanda olduğu bildirilir. Bazı rivayetlerde sahâbilerin buluştuklarında ayrılmadan önce bu sûreyi birbirlerine okudukları aktarılır.",
+     ],
+     "dersler": [
+         "Kısa sûrelerin hemen hepsi belirli bir olay ya da soru üzerine inen mesajlar taşır; olayı bilmek mesajı daha iyi anlamaya yardım eder.",
+         "Peygamberimiz sıkıntı ve alay karşısında vahiyle teselli edilmiştir; zorluk anında umut ve sabır esastır.",
+         "İhlâs ve Kâfirûn, inanç konusunda net ama saygılı bir çizgi çizer.",
+         "Sebeb-i nüzûl rivayetlerinde sağlamlık derecesi farklıdır; emin olmadığın bilgiyi kesin gibi aktarma.",
+     ]},
     {"id": "fil", "tur": "sure", "emoji": "🐘", "ad": "Fil Olayı", "kaynak": "Fîl sûresi",
      "ozet": [
          "Fîl sûresi şöyle başlar: “Rabbinin fil sahiplerine ne yaptığını görmedin mi? Onların tuzaklarını boşa çıkarmadı mı?” (Fîl, 1-2). Siyer kaynaklarına göre bu olay, Peygamberimiz'in doğduğu yıl, Mekke'de yaşandı ve Araplar için o yıl “Fil Yılı” oldu. Bu yüzden sûre, Mekkelilerin çok iyi bildiği bir olayı hatırlatır.",
