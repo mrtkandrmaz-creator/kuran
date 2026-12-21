@@ -261,6 +261,7 @@ var KARTLAR = [
   ["🧭", "Kıble Pusulası", "Canlı pusula ve şehir seçimi", "kible()", "#2b70c9"],
   ["🕋", "Umre ve Kutsal Şehirler", "Tavaf, sa'y, kutsal mekânlar ve harita", "umre()", "#0f6b4c"],
   ["🧑‍🏫", "İlmihal Rehberi", "Abdest, namaz, oruç, zekât… sorularla", "ilmihal()", "#2b70c9"],
+  ["🌟", "Günün Kartı", "Her gün farklı dua, esma ve zikir kartı", "paylasim(0)", "#d4a017"],
   ["🖼️", "Paylaşım Kartı", "Dua, esma ve zikri güzel bir kart yap", "paylasim()", "#8a3dd1"]
 ];
 function ana() {
@@ -752,7 +753,7 @@ var kSehir = "Mekke", kGeri = "umre()";
 function kutsalAna() { kGeri = ""; kAc = -1; kutsal(); }
 var ilAc = -1, ilQ = "";
 var ILN = "Bu bilgiler Hanefî mezhebine göre genel bilgilendirme amaçlıdır. Özel durumunuz için yerel müftülüğe veya Diyanet Dinî Bilgiler Hattı'na (Alo 190) danışın.";
-function PK(root, D) {
+function PK(root, D, start) {
   function e(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   var TEMA = [
     { ad: "Gece", a: "#070d26", b: "#16286b", c: "#5b9bff", t: "#ffffff" },
@@ -760,28 +761,56 @@ function PK(root, D) {
     { ad: "Altın", a: "#140d03", b: "#4a340c", c: "#ffd36b", t: "#fff8e6" },
     { ad: "Şafak", a: "#1b0b33", b: "#8a3358", c: "#ffb36b", t: "#ffffff" }
   ];
+  var AY = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
   var KAY = [
+    { ad: "🌟 Günün kartı", liste: function () { return [{ b: "", ar: "", ok: "", tr: "", k: "" }]; } },
     { ad: "Dua", liste: function () { return D.dualar.map(function (x) { return { b: x[0], ar: x[1], ok: x[2], tr: x[3], k: "Dua · " + x[0] }; }); } },
     { ad: "Esmâ-ül Hüsnâ", liste: function () { return D.esma.map(function (x) { return { b: x[1], ar: x[0], ok: x[1], tr: x[2], k: "Esmâ-ül Hüsnâ" }; }); } },
     { ad: "Zikir", liste: function () { return D.zikir.map(function (x) { return { b: x[0], ar: x[1], ok: x[2], tr: x[3], k: "Zikir" }; }); } },
     { ad: "Kendi metnim", liste: function () { return [{ b: "Kendi metnim", ar: "", ok: "", tr: "", k: "" }]; } }
   ];
-  var st = { kay: 0, i: 0, tema: 0, okunus: false }, url = "";
+  var st = { kay: start || 0, i: 0, tema: 0, okunus: false, gun: 0 }, url = "";
   var css = ".pk{font-family:system-ui,sans-serif;color:#e6efff}.pk select,.pk textarea,.pk input[type=text]{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid rgba(120,160,255,.35);background:#0f1b43;color:#e6efff;font-size:15px;margin:4px 0 8px}" +
     ".pk label{font-size:12px;color:#9fb3e6}.pk .tm{display:flex;gap:8px;margin:4px 0 10px}.pk .tm button{flex:1;padding:10px 0;border-radius:12px;border:2px solid transparent;color:#fff;font-weight:700;font-size:13px;cursor:pointer}.pk .tm button.on{border-color:#fff}" +
     ".pk .bt{display:flex;gap:8px;margin-top:10px}.pk .bt button{flex:1;padding:13px;border-radius:14px;border:1px solid #5b9bff;background:#0f1b43;color:#e6efff;font-weight:700;font-size:14px;cursor:pointer}.pk .bt .p{background:#2b70c9}" +
     ".pk img{width:100%;border-radius:14px;display:block;margin-top:8px;border:1px solid rgba(120,160,255,.3)}.pk small{display:block;color:#7f95c8;margin-top:6px;font-size:12px}.pk .ck{font-size:13px;color:#c8d6f5;margin:2px 0 8px;display:flex;gap:8px;align-items:center}";
   root.innerHTML = '<style>' + css + '</style><div class="pk"><label>Kaynak</label><select id="pkk">' + KAY.map(function (k, i) { return '<option value="' + i + '">' + k.ad + '</option>'; }).join("") + '</select>' +
-    '<div id="pks"><label>Seç</label><select id="pki"></select></div><div id="pkm" style="display:none"><label>Arapça (isteğe bağlı)</label><textarea id="pka" rows="2" dir="rtl"></textarea><label>Metin</label><textarea id="pkt" rows="3" placeholder="Paylaşmak istediğin söz"></textarea><label>Kaynak (isteğe bağlı)</label><input type="text" id="pkc" maxlength="60"></div>' +
-    '<label class="ck"><input type="checkbox" id="pko"> Okunuşu da göster</label><label>Tema</label><div class="tm">' + TEMA.map(function (t, i) { return '<button data-t="' + i + '" style="background:linear-gradient(135deg,' + t.a + ',' + t.b + ')">' + t.ad + '</button>'; }).join("") + '</div>' +
+    '<div id="pkg" style="display:none"><div class="bt" style="margin:4px 0 8px"><button data-g="-1">◀ Önceki gün</button><button data-g="1">Sonraki gün ▶</button></div></div><div id="pks"><label>Seç</label><select id="pki"></select></div><div id="pkm" style="display:none"><label>Arapça (isteğe bağlı)</label><textarea id="pka" rows="2" dir="rtl"></textarea><label>Metin</label><textarea id="pkt" rows="3" placeholder="Paylaşmak istediğin söz"></textarea><label>Kaynak (isteğe bağlı)</label><input type="text" id="pkc" maxlength="60"></div>' +
+    '<label class="ck" id="pkck"><input type="checkbox" id="pko"> Okunuşu da göster</label><label>Tema</label><div class="tm">' + TEMA.map(function (t, i) { return '<button data-t="' + i + '" style="background:linear-gradient(135deg,' + t.a + ',' + t.b + ')">' + t.ad + '</button>'; }).join("") + '</div>' +
     '<img id="pkimg" alt="Paylaşım kartı"><small>Resme uzun basıp kaydedebilir ya da Paylaş düğmesini kullanabilirsin.</small><div class="bt"><button class="p" id="pkp">📤 Paylaş</button><button id="pkd">⬇️ İndir</button></div></div>';
   var $ = function (s) { return root.querySelector(s); }, sel = $("#pki");
-  function doldur() { var L = KAY[st.kay].liste(); sel.innerHTML = L.map(function (x, i) { return '<option value="' + i + '">' + e(x.b.length > 46 ? x.b.slice(0, 44) + "…" : x.b) + '</option>'; }).join(""); st.i = 0; $("#pks").style.display = st.kay === 3 ? "none" : ""; $("#pkm").style.display = st.kay === 3 ? "" : "none"; }
+  function doldur() { var L = KAY[st.kay].liste(); sel.innerHTML = L.map(function (x, i) { return '<option value="' + i + '">' + e(x.b.length > 46 ? x.b.slice(0, 44) + "…" : x.b) + '</option>'; }).join(""); st.i = 0; $("#pks").style.display = (st.kay === 4 || st.kay === 0) ? "none" : ""; $("#pkm").style.display = st.kay === 4 ? "" : "none"; $("#pkg").style.display = st.kay === 0 ? "" : "none"; $("#pkck").style.display = st.kay === 0 ? "none" : ""; }
   function satirla(c, m, w) { var k = m.split(/\s+/), s = [], cur = ""; k.forEach(function (x) { var t = cur ? cur + " " + x : x; if (c.measureText(t).width > w && cur) { s.push(cur); cur = x; } else cur = t; }); if (cur) s.push(cur); return s; }
   function sigdir(c, m, font, w, mx, bas, min) { var f = bas; for (; f >= min; f -= 2) { c.font = font.replace("#", f); if (satirla(c, m, w).length <= mx) break; } c.font = font.replace("#", Math.max(f, min)); return { f: Math.max(f, min), s: satirla(c, m, w) }; }
+  function gunNo() { var n = new Date(); return Math.floor((n.getTime() - n.getTimezoneOffset() * 60000) / 86400000) + st.gun; }
+  function gunSec() {
+    var g = gunNo(), du = D.dualar.filter(function (x) { return x[1].length <= 125 && x[3].length <= 175 && x[0].indexOf("uzun") < 0; });
+    var d1 = du[(g * 7) % du.length], e1 = D.esma[(g * 5) % D.esma.length], z1 = D.zikir[(g * 11) % D.zikir.length], t = new Date(Date.now() + st.gun * 86400000);
+    return { dua: d1, esma: e1, zikir: z1, tarih: t.getDate() + " " + AY[t.getMonth()] + " " + t.getFullYear() };
+  }
+  function gunKart(c, T, W, H) {
+    var G = gunSec(); c.textAlign = "center"; c.textBaseline = "alphabetic";
+    var AR = "700 #px 'Amiri','Noto Naskh Arabic','Geeza Pro',serif";
+    function yaz(m, y, font, bas, mn, mx, renk, lh, w, dir) { c.direction = dir || "ltr"; var r = sigdir(c, m, font, w || 860, mx, bas, mn); c.fillStyle = renk; r.s.forEach(function (s) { y += r.f * lh; c.fillText(s, W / 2, y); }); c.direction = "ltr"; return y; }
+    function etiket(m, y) { c.fillStyle = T.c; c.font = "700 26px system-ui,sans-serif"; c.fillText(m.split("").join(" "), W / 2, y); c.globalAlpha = .5; c.fillRect(W / 2 - 60, y + 14, 120, 2); c.globalAlpha = 1; }
+    c.fillStyle = T.c; c.font = "700 44px system-ui,sans-serif"; c.fillText("G Ü N Ü N   K A R T I", W / 2, 150);
+    c.fillStyle = T.t; c.globalAlpha = .85; c.font = "400 30px Georgia,serif"; c.fillText(G.tarih, W / 2, 196); c.globalAlpha = 1;
+    etiket("GÜNÜN DUASI", 272);
+    var y = yaz(G.dua[1], 280, AR, 58, 34, 2, T.t, 1.7, 880, "rtl");
+    y = yaz(G.dua[3].replace(/\s*\([^()]*\d+[^()]*\)\s*$/, ""), y + 6, "400 #px Georgia,serif", 31, 24, 3, T.t, 1.35, 860);
+    c.fillStyle = T.c; c.font = "600 22px system-ui,sans-serif"; c.fillText(G.dua[0].slice(0, 54), W / 2, y + 36);
+    etiket("GÜNÜN ESMÂSI", 640);
+    y = yaz(G.esma[0], 625, AR, 84, 50, 1, T.c, 1.55, 860, "rtl");
+    c.fillStyle = T.t; c.font = "700 36px Georgia,serif"; c.fillText(G.esma[1], W / 2, y + 60);
+    y = yaz(G.esma[2], y + 66, "400 #px Georgia,serif", 29, 22, 2, T.t, 1.35, 840);
+    etiket("GÜNÜN ZİKRİ", 950);
+    y = yaz(G.zikir[1], 945, AR, 62, 38, 1, T.t, 1.6, 860, "rtl");
+    c.fillStyle = T.c; c.font = "700 32px Georgia,serif"; c.fillText(G.zikir[0] + (G.zikir[4] ? "  ·  " + G.zikir[4] + " defa" : ""), W / 2, y + 62);
+    yaz(G.zikir[3], y + 68, "400 #px Georgia,serif", 27, 22, 2, T.t, 1.35, 840);
+  }
   function ciz() {
     var T = TEMA[st.tema], x, W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
-    if (st.kay === 3) x = { ar: $("#pka").value.trim(), tr: $("#pkt").value.trim(), ok: "", k: $("#pkc").value.trim() }; else x = KAY[st.kay].liste()[st.i] || { ar: "", tr: "", ok: "", k: "" };
+    if (st.kay === 4) x = { ar: $("#pka").value.trim(), tr: $("#pkt").value.trim(), ok: "", k: $("#pkc").value.trim() }; else x = KAY[st.kay].liste()[st.i] || { ar: "", tr: "", ok: "", k: "" };
     var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, T.a); g.addColorStop(1, T.b); c.fillStyle = g; c.fillRect(0, 0, W, H);
     // sekiz köşeli yıldız deseni
     c.save(); c.globalAlpha = .07; c.strokeStyle = T.c; c.lineWidth = 2;
@@ -790,6 +819,7 @@ function PK(root, D) {
     var gl = c.createRadialGradient(W / 2, 330, 20, W / 2, 330, 620); gl.addColorStop(0, T.c + "44"); gl.addColorStop(1, "transparent"); c.fillStyle = gl; c.fillRect(0, 0, W, H);
     c.strokeStyle = T.c; c.lineWidth = 4; c.shadowColor = T.c; c.shadowBlur = 18; c.strokeRect(46, 46, W - 92, H - 92); c.shadowBlur = 0; c.lineWidth = 1.5; c.strokeRect(66, 66, W - 132, H - 132);
     c.textAlign = "center"; c.textBaseline = "alphabetic";
+    if (st.kay === 0) { gunKart(c, T, W, H); c.fillStyle = T.c; c.globalAlpha = .8; c.font = "700 30px system-ui,sans-serif"; c.fillText("✦", W / 2, H - 100); c.globalAlpha = 1; return cv; }
     c.fillStyle = T.c; c.font = "700 34px system-ui,sans-serif"; c.fillText("✦", W / 2, 150);
     function metin(c) { var y = 210;
     var tr = x.tr || "", ok = st.okunus ? (x.ok || "") : "";
@@ -811,16 +841,17 @@ function PK(root, D) {
   root.addEventListener("input", function (ev) { if (ev.target.closest("#pkm")) yenile(); });
   root.addEventListener("click", function (ev) {
     var b = ev.target.closest("button"); if (!b) return;
-    if (b.dataset.t) { st.tema = +b.dataset.t; root.querySelectorAll(".tm button").forEach(function (z) { z.classList.toggle("on", z === b); }); yenile(); }
+    if (b.dataset.g) { st.gun += +b.dataset.g; yenile(); }
+    else if (b.dataset.t) { st.tema = +b.dataset.t; root.querySelectorAll(".tm button").forEach(function (z) { z.classList.toggle("on", z === b); }); yenile(); }
     else if (b.id === "pkp") blob(function (bl) { var f = new File([bl], "paylasim-karti.png", { type: "image/png" }); if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f] }).catch(function () {}); else b.textContent = "Resme uzun basıp kaydet"; });
     else if (b.id === "pkd") blob(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "paylasim-karti.png"; document.body.appendChild(a); a.click(); a.remove(); });
   });
-  root.querySelector(".tm button").classList.add("on"); doldur(); yenile();
+  root.querySelector("#pkk").value = String(st.kay); root.querySelector(".tm button").classList.add("on"); doldur(); yenile();
 }
-function paylasim() {
-  bas.textContent = "Paylaşım Kartı";
+function paylasim(b) {
+  bas.textContent = b === 0 ? "Günün Kartı" : "Paylaşım Kartı";
   el(geri() + '<div id="pkr"></div>');
-  PK(document.getElementById("pkr"), { dualar: V.dualar, esma: V.esma, zikir: V.zikir });
+  PK(document.getElementById("pkr"), { dualar: V.dualar, esma: V.esma, zikir: V.zikir }, b === 0 ? 0 : 1);
 }
 function ilmihal(i) {
   if (i !== undefined) { ilAc = i; ilQ = ""; }
