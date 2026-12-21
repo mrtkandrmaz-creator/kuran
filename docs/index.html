@@ -683,11 +683,31 @@ var dac = -1, dkat = P.dk || "";
 function dTema(ad) { for (var i = 0; i < V.dua_temalari.length; i++) if (V.dua_temalari[i][3].indexOf(ad) >= 0) return V.dua_temalari[i]; return ["Diğer", "📿", "#64748b", []]; }
 function dLab(t) { return t[1] + " " + t[0] + " · " + t[3].length; }
 function dTumu() { return "Tümü · " + V.dualar.length; }
+function TTS(root, ar, tr) {
+  var css = ".ts{font-family:system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap}.ts button{flex:1;min-width:120px;padding:12px 10px;border-radius:14px;border:1px solid #5b9bff;background:#0f1b43;color:#e6efff;font-weight:700;font-size:14px;cursor:pointer}.ts button.on{background:#2b70c9}.tsm{font-family:system-ui,sans-serif;font-size:12px;color:#9fb3e6;margin-top:6px;width:100%}";
+  root.innerHTML = '<style>' + css + '</style><div class="ts"><button data-k="ar">🔊 Arapçasını dinle</button><button data-k="tr">🔊 Meali dinle</button><button data-k="st">⏹ Durdur</button><div class="tsm" id="tsm"></div></div>';
+  var S = window.speechSynthesis, msg = root.querySelector("#tsm");
+  if (!S || !window.SpeechSynthesisUtterance) { msg.textContent = "Bu tarayıcı sesli okumayı desteklemiyor."; return; }
+  function ses(dil) { var v = S.getVoices() || []; return v.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(dil) === 0; })[0]; }
+  function oku(k, b) {
+    S.cancel(); root.querySelectorAll("button").forEach(function (z) { z.classList.remove("on"); });
+    if (k === "st") { msg.textContent = ""; return; }
+    var u = new SpeechSynthesisUtterance(k === "ar" ? ar : tr), dil = k === "ar" ? "ar" : "tr", v = ses(dil);
+    if (v) u.voice = v;
+    u.lang = k === "ar" ? "ar-SA" : "tr-TR"; u.rate = k === "ar" ? 0.7 : 0.9;
+    msg.textContent = v ? "" : (k === "ar" ? "Cihazında Arapça ses bulunamadı; telefonun ayarlarından Arapça ses yüklemen gerekebilir. Bu okuma kıraat değil, cihazın yapay sesidir." : "Cihazında Türkçe ses bulunamadı.");
+    u.onend = u.onerror = function () { b.classList.remove("on"); };
+    b.classList.add("on"); S.speak(u);
+  }
+  root.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) oku(b.dataset.k, b); });
+  if (S.getVoices().length === 0 && S.addEventListener) S.addEventListener("voiceschanged", function () {});
+}
 function dualar() {
   bas.textContent = "Günlük dualar";
   if (dac >= 0) {
     aKaydet("dua", dac); var t = dTema(V.dualar[dac][0]);
-    el('<button class="btn alt" onclick="dac=-1;dualar()">◀ Tüm dualar</button><div class="mut">' + t[1] + " " + esc(t[0]) + " · " + (dac + 1) + " / " + V.dualar.length + "</div>" + duaKart(V.dualar[dac]) + '<div style="display:flex;gap:8px"><button class="btn alt" style="flex:1" onclick="dac=(dac+V.dualar.length-1)%V.dualar.length;dualar()">◀ Önceki</button><button class="btn alt" style="flex:1" onclick="dac=(dac+1)%V.dualar.length;dualar()">Sonraki ▶</button></div>');
+    el('<button class="btn alt" onclick="dac=-1;dualar()">◀ Tüm dualar</button><div class="mut">' + t[1] + " " + esc(t[0]) + " · " + (dac + 1) + " / " + V.dualar.length + "</div>" + duaKart(V.dualar[dac]) + '<div id="ttsr" style="margin:8px 0"></div>' + '<div style="display:flex;gap:8px"><button class="btn alt" style="flex:1" onclick="dac=(dac+V.dualar.length-1)%V.dualar.length;dualar()">◀ Önceki</button><button class="btn alt" style="flex:1" onclick="dac=(dac+1)%V.dualar.length;dualar()">Sonraki ▶</button></div>');
+    TTS(document.getElementById("ttsr"), V.dualar[dac][1], V.dualar[dac][3]);
     return;
   }
   if (dkat !== dTumu() && !V.dua_temalari.some(function (t) { return dLab(t) === dkat; })) dkat = dTumu();

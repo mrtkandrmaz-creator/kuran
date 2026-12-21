@@ -1343,7 +1343,7 @@ DUALAR = [
     ('Uyumadan önce (kıyamet günü için)', 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ', "Allâhümme kınî azâbeke yevme teb'asü ibâdek.", "Allah'ım! Kullarını dirilteceğin gün beni azabından koru."),
     ('Akşam dualarından', 'اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ', 'Allâhümme bike emseynâ ve bike asbahnâ ve bike nahyâ ve bike nemûtü ve ileykel-masîr.', "Allah'ım! Seninle akşamladık, seninle sabahladık; seninle yaşar, seninle ölürüz. Dönüş sanadır."),
     ('Ezandan sonra', 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ', "Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîleh, veb'ashü makâmen mahmûdenillezî veadtehû.", "Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi ve fazîleti ver ve onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır."),
-    ('Ezandan sonra (uzun hâli)', 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ', "Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîleh, veb'ashü makâmen mahmûdenillezî veadtehû, inneke lâ tuhliful-mî'âd.", "Ezan bitince önce salavat getirilir, sonra bu dua okunur. Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi ve fazîleti ver, onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır. Şüphesiz sen sözünden dönmezsin. (Duanın ana kısmı Buhârî'de, “inneke lâ tuhliful-mî'âd” eki Beyhakî'nin rivayetinde geçer; bazı hadis âlimleri bu eki zayıf bulmuştur, bu yüzden kısa hâlini okumak da yeterlidir.)"),
+    ('Ezandan sonra (uzun hâli)', 'وَأَنَا أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ رَضِيتُ بِاللَّهِ رَبًّا وَبِمُحَمَّدٍ رَسُولًا وَبِالْإِسْلَامِ دِينًا ۝ اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ ۝ اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ', "Ve ene eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh, ve enne Muhammeden abdühû ve resûlüh. Radîtü billâhi rabben ve bi-Muhammedin resûlen ve bil-İslâmi dînâ. ۝ Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. ۝ Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîleh, veb'ashü makâmen mahmûdenillezî veadtehû, inneke lâ tuhliful-mî'âd.", "Sırayla: (1) Müezzinin şehadetini işitince: Ben de Allah'tan başka ilah olmadığına, O'nun tek ve ortaksız olduğuna, Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederim; Rab olarak Allah'tan, elçi olarak Muhammed'den, din olarak İslâm'dan razı oldum (Müslim). (2) Ezan bitince salavat: Allah'ım, Muhammed'e ve âline salât et (Müslim). (3) Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi ve fazîleti ver, onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır; şüphesiz sen sözünden dönmezsin (Buhârî; son cümle Beyhakî'de geçer, bazı hadis âlimleri bu eki zayıf bulmuştur). Kısa hâli de yeterlidir."),
     ('Abdestten sonra (şehadet)', 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', 'Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh, ve eşhedü enne Muhammeden abdühû ve resûlüh.', "Allah'tan başka ilah olmadığına, O'nun tek ve ortağı olmadığına, Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederim."),
     ('Abdestten sonra (temizlenenlerden olmak)', 'اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ', "Allâhümmec'alnî minet-tevvâbîne vec'alnî minel-mütetahhirîn.", "Allah'ım! Beni çok tevbe edenlerden ve çok temizlenenlerden kıl."),
     ('Rükûda', 'سُبْحَانَ رَبِّيَ الْعَظِيمِ', 'Sübhâne rabbiyel-azîm.', 'Yüce Rabbimi her türlü eksiklikten tenzih ederim.'),
@@ -5912,6 +5912,27 @@ PAYLASIM_JS = r'''function PK(root, D) {
 }
 '''
 
+TTS_JS = r'''function TTS(root, ar, tr) {
+  var css = ".ts{font-family:system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap}.ts button{flex:1;min-width:120px;padding:12px 10px;border-radius:14px;border:1px solid #5b9bff;background:#0f1b43;color:#e6efff;font-weight:700;font-size:14px;cursor:pointer}.ts button.on{background:#2b70c9}.tsm{font-family:system-ui,sans-serif;font-size:12px;color:#9fb3e6;margin-top:6px;width:100%}";
+  root.innerHTML = '<style>' + css + '</style><div class="ts"><button data-k="ar">🔊 Arapçasını dinle</button><button data-k="tr">🔊 Meali dinle</button><button data-k="st">⏹ Durdur</button><div class="tsm" id="tsm"></div></div>';
+  var S = window.speechSynthesis, msg = root.querySelector("#tsm");
+  if (!S || !window.SpeechSynthesisUtterance) { msg.textContent = "Bu tarayıcı sesli okumayı desteklemiyor."; return; }
+  function ses(dil) { var v = S.getVoices() || []; return v.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(dil) === 0; })[0]; }
+  function oku(k, b) {
+    S.cancel(); root.querySelectorAll("button").forEach(function (z) { z.classList.remove("on"); });
+    if (k === "st") { msg.textContent = ""; return; }
+    var u = new SpeechSynthesisUtterance(k === "ar" ? ar : tr), dil = k === "ar" ? "ar" : "tr", v = ses(dil);
+    if (v) u.voice = v;
+    u.lang = k === "ar" ? "ar-SA" : "tr-TR"; u.rate = k === "ar" ? 0.7 : 0.9;
+    msg.textContent = v ? "" : (k === "ar" ? "Cihazında Arapça ses bulunamadı; telefonun ayarlarından Arapça ses yüklemen gerekebilir. Bu okuma kıraat değil, cihazın yapay sesidir." : "Cihazında Türkçe ses bulunamadı.");
+    u.onend = u.onerror = function () { b.classList.remove("on"); };
+    b.classList.add("on"); S.speak(u);
+  }
+  root.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) oku(b.dataset.k, b); });
+  if (S.getVoices().length === 0 && S.addEventListener) S.addEventListener("voiceschanged", function () {});
+}
+'''
+
 d = SimpleNamespace(**{k: v for k, v in dict(globals()).items() if k.isupper()})
 
 
@@ -8109,6 +8130,14 @@ def _dua_ac(i):
     st.session_state["dua_ac"] = i
 
 
+def _dua_ses(ar: str, tr: str):
+    import json as _json
+    import streamlit.components.v1 as components
+    components.html("<!doctype html><html><head><meta charset=utf-8><style>html,body{margin:0;background:transparent}</style></head><body><div id=r></div><script>"
+                    + d.TTS_JS + "\nTTS(document.getElementById('r')," + _json.dumps(ar, ensure_ascii=False).replace("</", "<\\/")
+                    + "," + _json.dumps(tr, ensure_ascii=False).replace("</", "<\\/") + ");</script></body></html>", height=120)
+
+
 def render_dualar():
     st.title("🤲 Günlük Dualar")
     ss = st.session_state
@@ -8119,6 +8148,7 @@ def render_dualar():
         _t = _dua_tema(DUALAR[ac][0])
         st.caption(f"{_t[1]} {_t[0]} · {ac + 1}/{len(DUALAR)}")
         dua_block(*DUALAR[ac])
+        _dua_ses(DUALAR[ac][1], DUALAR[ac][3])
         c1, c2 = st.columns(2)
         c1.button("◀ Önceki", key="duan_onc", on_click=_dua_ac, args=((ac - 1) % len(DUALAR),), use_container_width=True)
         c2.button("Sonraki ▶", key="duan_snr", on_click=_dua_ac, args=((ac + 1) % len(DUALAR),), use_container_width=True)
