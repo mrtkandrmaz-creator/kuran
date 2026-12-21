@@ -8006,30 +8006,65 @@ def render_kutsal():
                 st.button(y["ad"], key=f"git_zkk{i}", on_click=_kutsal_ac, args=(i,))
 
 
-def render_umre():
-    st.title("🕋 Umre Rehberi")
-    st.caption("Genel bilgilendirme amaçlıdır. Fıkhî ayrıntılar için Diyanet'e ve kafile rehberinize danışın.")
-    t1, t2, t3, t4, t5, t6 = st.tabs(["Adım adım", "Niyet ve Telbiye", "Tavaf Duaları", "Sa'y Duaları", "Hazırlık listesi", "Kutsal mekânlar"])
+_UMRE_KARTLAR = [
+    ("adim", "👣", "Adım adım", "İhramdan tıraşa umrenin akışı", "#0f6b4c", None),
+    ("niyet", "🤲", "Niyet ve Telbiye", "Niyet duası ve telbiye", "#2b70c9", None),
+    ("tavaf", "🕋", "Tavaf duaları", "Yedi şavt, şavt şavt dualar", "#b8860b", None),
+    ("say", "🚶", "Sa'y duaları", "Safa ile Merve arası", "#7a4fb3", None),
+    ("hazirlik", "🧳", "Hazırlık listesi", "Yanına alacakların kontrolü", "#d97706", None),
+    ("kutsal", "📖", "Kutsal mekânlar", "3B harita, hikâyeler ve ihram yerleri", "#8a3dd1", "kutsal"),
+    ("mekke", "🌇", "Mekke gezi rehberi", "Gezilecek yerler ve adab", "#b8860b", "mekke"),
+    ("medine", "🌴", "Medine gezi rehberi", "Ziyaret yerleri ve adab", "#2b9a72", "medine"),
+]
 
-    with t1:
+
+def _umre_ac(k, sayfa=None):
+    if sayfa:
+        _git(sayfa)
+    else:
+        st.session_state["umre_ac"] = k
+
+
+def render_umre():
+    st.title("🕋 Umre ve Kutsal Şehirler")
+    ss = st.session_state
+    ac = ss.get("umre_ac")
+    if ac not in [k[0] for k in _UMRE_KARTLAR if k[5] is None]:
+        ac = None
+    if ac is None:
+        st.caption("Genel bilgilendirme amaçlıdır. Fıkhî ayrıntılar için Diyanet'e ve kafile rehberinize danışın. Bir karta dokun.")
+        css = "".join(f".st-key-kart_zku{k[0]}{{--c:{k[4]}}}" for k in _UMRE_KARTLAR)
+        st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+        for j in range(0, len(_UMRE_KARTLAR), 2):
+            cols = st.columns(2)
+            for col, k in zip(cols, _UMRE_KARTLAR[j:j + 2]):
+                with col, st.container(key=f"kart_zku{k[0]}"):
+                    st.markdown(f'<div class="kz"><div class="kz-ic">{k[1]}</div><div class="kz-t">{k[2]}</div>'
+                                f'<div class="kz-o">{k[3]}</div></div>', unsafe_allow_html=True)
+                    st.button(k[2], key=f"git_zku{k[0]}", on_click=_umre_ac, args=(k[0], k[5]))
+        return
+    st.button("◀ Umre menüsü", key="umre_geri", on_click=_umre_ac, args=(None,))
+    st.subheader(next(f"{k[1]} {k[2]}" for k in _UMRE_KARTLAR if k[0] == ac))
+
+    if ac == "adim":
         for i, (baslik, metin) in enumerate(d.UMRE_ADIMLAR, 1):
             with st.container(border=True):
                 st.markdown(f"**{i}. {baslik}**")
                 st.write(metin)
 
-    with t2:
+    if ac == "niyet":
         dua_block("Umre niyeti", *d.UMRE_NIYET)
         dua_block("Telbiye", *d.TELBIYE)
 
-    with t3:
+    if ac == "tavaf":
         st.info(d.TAVAF_NOT)
         _savt_paneli("tavaf", d.TAVAF_SAVT, d.TAVAF_DUALARI, False)
 
-    with t4:
+    if ac == "say":
         st.info(d.SAY_NOT)
         _savt_paneli("say", d.SAY_SAVT, d.SAY_DUALARI, True)
 
-    with t5:
+    if ac == "hazirlik":
         isaretli = set(get_prog("umre_hazirlik", []))
         yeni = set()
         for i, madde in enumerate(d.UMRE_KONTROL):
@@ -8038,17 +8073,6 @@ def render_umre():
         if yeni != isaretli:
             set_prog("umre_hazirlik", sorted(yeni))
         st.progress(len(yeni) / len(d.UMRE_KONTROL), text=f"{len(yeni)}/{len(d.UMRE_KONTROL)} hazır")
-
-    with t6:
-        sehir = st.radio("Bölüm", ["Mekke", "Medine", "İhram"], horizontal=True, key="kutsal_sehir", label_visibility="collapsed", format_func=lambda x: {"Mekke": "🕋 Mekke", "Medine": "🌴 Medine", "İhram": "🧳 İhram yerleri"}[x])
-        _kutsal_liste(sehir, "umre")
-
-
-# ======================================================================
-# modules/rehber.py
-# ======================================================================
-# Mekke ve Medine gezi rehberi sayfaları.
-
 
 
 def _sayfa(baslik: str, yerler: list, adab_anahtar: str):
@@ -9572,7 +9596,7 @@ KARTLAR = {
     "gorevler": ("✅", "Günlük Görevler", "Seçtiğin zikirler, her biri 1000 hedefli", "render_gorevler"),
     "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
     "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
-    "umre": ("🕋", "Umre", "Tavaf ve sa'y, şavt şavt dualar", "render_umre"),
+    "umre": ("🕋", "Umre ve Kutsal Şehirler", "Tavaf, sa'y, Kutsal Mekânlar, Mekke ve Medine", "render_umre"),
     "kutsal": ("📖", "Kutsal Mekânlar", "Kâbe, Kubâ, ihram yerleri ve hikâyeleri", "render_kutsal"),
     "ilmihal": ("🧑‍🏫", "İlmihal Rehberi", "Abdest, namaz, oruç, zekât… sorularla", "render_ilmihal"),
     "paylasim": ("🖼️", "Paylaşım Kartı", "Dua, esma ve zikri güzel bir kart yap", "render_paylasim"),
@@ -9584,7 +9608,7 @@ KARTLAR = {
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "sahabe", "tecvid", "sureler", "hatim"]),
     ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "paylasim", "kible"]),
-    ("Umre ve kutsal şehirler", "#b8860b", ["umre", "kutsal", "mekke", "medine"]),
+    ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
 
 
