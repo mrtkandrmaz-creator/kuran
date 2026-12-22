@@ -5310,6 +5310,24 @@ SAHABE = [
               "Hicretin 20. yılı civarında, yaklaşık 73 yaşındayken Medine’de vefat etti ve Cennetü’l-Bakî’ye defnedildi. Hayatı, sevgi ve kardeşlik bağının imanla birleştiğinde gösterdiği metanetin ve cesaretin örneğidir."
           ],
           "ders": "Acı karşısında sabır ve tehlike karşısında cesaret, imanı olgun bir kalbin iki kanadıdır."},
+         {"baslik": "Hz. Abdullah b. Ömer", "tarih": "Vefat: 73/693 (Mekke); Hz. Ömer’in oğlu; sünnete bağlılığıyla tanınır",
+          "metin": [
+              "Hz. Abdullah b. Ömer (r.a.), Hz. Ömer’in oğlu ve müminlerin annesi Hz. Hafsa’nın kardeşidir. Küçük yaşta Müslüman oldu ve babasıyla birlikte Medine’ye hicret etti. Bedir ve Uhud’a katılmak istedi, ancak yaşı küçük görüldüğü için geri çevrildi (rivayet). Hendek Savaşı’ndan itibaren Peygamberimizle (s.a.v.) birlikte birçok seferde bulundu; Hudeybiye’de Bey‘atü’r-Rıdvân’a katıldı.",
+              "En çok bilinen yönü, Peygamberimizin her halini takip etmeye çalışmasıdır. Rivayete göre Resûlullah’ın namaz kıldığı, konakladığı yerlere uğrar, orada o da namaz kılardı. Bunu bir ibadet taklidi için değil, Efendimize duyduğu sevgi ve ona uyma arzusuyla yapardı.",
+              "Gençliğinde gördüğü bir rüyayı Hz. Hafsa Peygamberimize anlatınca, “Abdullah ne iyi insan; keşke gece namazı da kılsa” buyurduğu rivayet edilir (Buhârî). Abdullah bu sözden sonra gece namazını hiç bırakmadı. Hadis rivayetinde en çok rivayet eden sahâbîler arasındadır. Peygamberimizin ona “Dünyada bir garip veya bir yolcu gibi ol” dediği hadis meşhurdur (Buhârî).",
+              "Fitne dönemlerinde Müslümanların kanının dökülmesine karışmak istemedi, taraf olmaktan kaçındı. Kendisine yüksek makamlar ve kadılık teklif edildiği, ancak kabul etmediği anlatılır. Cömertti; çok sadaka verir, kölelerini sık sık azat ederdi.",
+              "Hicretin 73. yılında Mekke’de vefat etti; yaklaşık seksen dört yaşında olduğu rivayet edilir. Hayatı, ilim ve takvâ sahibi bir insanın dünya makamlarına rağbet etmeden sünnete sarılmasının örneğidir."
+          ],
+          "ders": "Sevgi, sadece sözle değil; sevilenin yolunu ince ince takip etmekle ve istikrarlı ibadetle gösterilir."},
+         {"baslik": "Hz. Ebü’d-Derdâ", "tarih": "Vefat: 32/652 civarı (Şam); Ensâr’dan; ilmi ve zühdüyle tanınır",
+          "metin": [
+              "Hz. Ebü’d-Derdâ (r.a.), asıl adıyla Uveymir b. Mâlik el-Hazrecî, Medine’de tüccarlıkla uğraşan bir Ensâr’dandır. Müslümanlığı biraz geç kabul etti; rivayete göre dostu Abdullah b. Revâha, evindeki putu kırınca gerçeği gördü ve İslâm’a girdi. Bundan sonra ticareti bırakıp kendini ibadete ve ilme verdiği anlatılır.",
+              "Uhud Savaşı’nda bulundu. Peygamberimizin onun cesaretini öven sözleri rivayet edilir. Hicretin ilk yıllarında Peygamberimiz onu Selmân-ı Fârisî ile kardeş yaptı. Bir gün Selmân onu ziyarete gittiğinde, Ebü’d-Derdâ’nın hanımının ihmal edilmiş hâlde olduğunu gördü. Ebü’d-Derdâ gece namazı ve oruçla meşguldü. Selmân ona “Rabbinin hakkı var, nefsinin hakkı var, ailenin hakkı var; her hak sahibine hakkını ver” dedi. Bu durum Peygamberimize anlatılınca “Selmân doğru söylemiş” buyurdu (Buhârî).",
+              "Hz. Ömer’in zamanında Şam’a gönderildi. Orada halka Kur’an ve dini öğretti, Dımaşk’ın ilk kadılarından biri oldu. Kur’an öğrenmek isteyenler mescidinde halkalar hâlinde toplanır, o da onlara okuturdu. Hanımı Ümmü’d-Derdâ da ilmiyle tanınan bir hanımdı.",
+              "Ona ait sözlerde ölümü hatırlamak, dünyaya fazla bağlanmamak ve ilimle amel birliği öne çıkar. Hayatı boyunca tevazuya ve sade yaşayışa önem verdi.",
+              "Hz. Osman’ın hilâfetinin son yıllarında, hicretin 32. yılı civarında Şam’da vefat etti. Hayatı, ibadetle aile hakkı arasında dengeyi kurmanın ve ilmi paylaşmanın güzel bir örneğidir."
+          ],
+          "ders": "Dinde denge; ibadete olduğu kadar aileye, nefse ve topluma karşı sorumluluklara da hakkını vermektir."},
 
 
 
