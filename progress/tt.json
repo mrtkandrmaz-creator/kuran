@@ -123,5 +123,9 @@
       "Estağfirullah": 1010
     }
   },
-  "sehir": "İstanbul"
+  "sehir": "İstanbul",
+  "profil_bilgi": {
+    "ad": "Tugba",
+    "av": "👧"
+  }
 }
