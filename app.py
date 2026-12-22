@@ -5229,6 +5229,15 @@ SAHABE = [
               "Hz. Ali ile Hz. Muâviye arasındaki fitne döneminde taraf olmayıp kenarda kaldı. Hicretin yaklaşık 54. yılında Medine'de vefat ettiği rivayet edilir.",
           ],
           "ders": "Genç yaşta emanet edilen görev ve kelime-i tevhîd söyleyenin canına saygı, bir mümini yetiştiren iki büyük derstir."},
+         {"baslik": "Hz. Sümeyye bint Hayyât", "tarih": "Şehit: yaklaşık 615, hicretten önce; İslâm’ın ilk şehidi sayılır; Hz. Ammâr’ın annesi",
+          "metin": [
+              "Hz. Sümeyye (r.anhâ), Mekke’de Mahzûmoğulları’nın himayesinde yaşayan bir kadındı. Eşi Hz. Yâsir ve oğlu Hz. Ammâr’la birlikte İslâm’a ilk girenler arasında yer aldı. Bu aile, Mekke’de İslâm’ın ilk yıllarında güçlü bir kabile desteği olmadığı hâlde imanından vazgeçmeyen müminlerin başında anılır.",
+              "Müşrikler, koruyucusu olmayan bu aileye ağır işkenceler uyguladı. Mekke’nin kızgın kumlarında ve sıcağında bekletildiler, dinlerinden dönmeleri istendi. Peygamberimiz (s.a.v.) yanlarından geçerken onlara sabrı tavsiye etti. Rivayete göre “Sabredin ey Yâsir ailesi, sizin buluşma yeriniz cennettir” buyurdu.",
+              "Hz. Sümeyye imanından taviz vermedi. Kaynaklarda, işkence sırasında Ebû Cehil’in onu mızrakla şehit ettiği anlatılır. Bu sebeple İslâm tarihinde ilk şehit olan kişi olarak anılır. Yaşlı bir kadın olarak gösterdiği bu duruş, imanın en zor şartlarda bile korunabileceğinin ilk örneklerinden biridir.",
+              "Bedir Savaşı’nda Ebû Cehil öldürüldüğünde Peygamberimizin Hz. Ammâr’a “Allah senin annenin hakkını onun elinden aldı” dediği rivayet edilir. Hz. Ammâr da ömrünün sonuna kadar annesinin şahadetini unutmadı ve sabrın örneği oldu.",
+              "Hz. Sümeyye’nin hayatı, kadın veya erkek, güçlü veya güçsüz herkesin imanda aynı değere sahip olduğunu hatırlatır. Maddî gücü, makamı ve koruyucusu olmayan bir kadın, imanını koruyarak İslâm tarihinde adını ilk sıraya yazdırdı."
+          ],
+          "ders": "İman, güç ve makamla değil sabır ve kararlılıkla korunur; en zayıf görünenin duruşu da en büyük şahitliği yapabilir."},
      ]},
 ]
 
