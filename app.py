@@ -4,6 +4,7 @@
 """
 import base64
 import copy
+import html
 import json
 import random
 import re
@@ -9847,11 +9848,11 @@ _SAAT_HTML = """<style>*{box-sizing:border-box}body{margin:0;font-family:system-
 .w{border:1px solid rgba(125,211,252,.25);border-radius:14px;background:linear-gradient(160deg,#080f2b,#0f1b43);padding:7px 8px 6px;box-shadow:0 0 14px rgba(94,234,212,.12)}
 .u{display:flex;justify-content:space-between;align-items:center;gap:8px}
 #s{font-size:26px;font-weight:800;letter-spacing:1px;line-height:1;text-shadow:0 0 12px rgba(94,234,212,.55);font-variant-numeric:tabular-nums}
-.r{text-align:right;line-height:1.25}#t{font-size:11px;opacity:.75}#rm{font-size:12px;font-weight:700;color:#facc15}
+#c{font-size:10px;opacity:.7;margin-top:2px;white-space:nowrap}.r{text-align:right;line-height:1.25}#t{font-size:11px;opacity:.75}#rm{font-size:12px;font-weight:700;color:#facc15}
 .v{display:flex;gap:3px;margin-top:6px}.k{flex:1 1 0;min-width:0;text-align:center;line-height:1.15;padding:3px 0;border-radius:8px}
 .k small{display:block;font-size:9.5px;opacity:.7;white-space:nowrap}.k b{display:block;font-size:12.5px;font-variant-numeric:tabular-nums}
 .on{background:rgba(94,234,212,.18);box-shadow:0 0 8px rgba(94,234,212,.35)}.on b{color:#5eead4}</style>
-<div class="w"><div class="u"><div id="s"></div><div class="r"><div id="rm"></div><div id="t"></div></div></div><div class="v" id="v"></div></div>
+<div class="w"><div class="u"><div><div id="s"></div><div id="c">📍 __SEHIR__</div></div><div class="r"><div id="rm"></div><div id="t"></div></div></div><div class="v" id="v"></div></div>
 <script>var V=__VAKIT__;
 function ram(){var d=new Date(),f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{month:"numeric",day:"numeric"});
 for(var i=0;i<400;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i),p=f.formatToParts(x),m=0,g=0;
@@ -9891,7 +9892,8 @@ def _vakit_satiri():
 def _ana_saat():
     import streamlit.components.v1 as components
     v = _vakit_satiri()
-    components.html(_SAAT_HTML.replace("__VAKIT__", json.dumps(v)), height=100 if v else 62)
+    sehir = html.escape(str(get_prog("sehir", "İstanbul")))
+    components.html(_SAAT_HTML.replace("__VAKIT__", json.dumps(v)).replace("__SEHIR__", sehir if v else "konum yok"), height=112 if v else 72)
 
 
 def _serit_devam():
