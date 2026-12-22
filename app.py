@@ -5274,6 +5274,25 @@ SAHABE = [
               "Ebü’l-Âs sonraki yıllarda Müslüman olarak Medine’ye geldi ve Hz. Zeyneb’le yeniden bir araya geldi. Ancak Hz. Zeyneb hicretin 8. yılında vefat etti. Cenazesini yıkayan hanımlara Peygamberimizin, yıkama sırasında sağ taraftan başlamalarını ve bir elbisesini kefen olarak kullanmalarını söylediği Buhârî ve Müslim’de nakledilir."
           ],
           "ders": "Sabır, imanın sınandığı yerde ayakta kalmaktır; hem aile bağını hem imanı korumak büyük bir vefa ister."},
+         {"baslik": "Hz. Esmâ bint Ebû Bekir", "tarih": "Vefat: 73/692; “Zâtü’n-nıtâkayn” (iki kuşak sahibi); Hz. Ebû Bekir’in kızı",
+          "metin": [
+              "Hz. Esmâ (r.anhâ), Hz. Ebû Bekir’in kızı ve Hz. Âişe’nin ablasıdır. İslâm’a ilk girenler arasında yer aldı. Mekke’de müşriklerin baskısı arttığında bile imanından taviz vermedi. Daha sonra Zübeyr b. Avvâm ile evlendi.",
+              "Peygamberimiz (s.a.v.) ve Hz. Ebû Bekir hicret için yola çıktıklarında Sevr Mağarası’nda üç gün saklandılar. Hz. Esmâ bu günlerde onlara gizlice yiyecek götürdü. Yolculuk için hazırlanan azık torbasını ve su kırbasını bağlayacak ip bulunamayınca kuşağını ikiye böldü; bir parçası ile torbayı, diğeri ile kırbayı bağladı. Bu yüzden Peygamberimiz ona “Zâtü’n-nıtâkayn” (iki kuşak sahibi) lakabını verdi (Buhârî).",
+              "Hz. Ebû Bekir hicret ederken bütün malını yanında götürmüştü. Gözleri görmeyen dedesi Ebû Kuhâfe torunlarına gelip “Babanız size hiç mal bırakmadan gitmiş” dediğinde, Hz. Esmâ ona, bir kutuya taş koyup üstünü örterek, “Bize çok hayır bıraktı” dedi ve elini taşlara koydurdu. Bunun, dedesini üzmeden ona güvence vermek için yapıldığı rivayet edilir.",
+              "Müşrik olarak kalan annesi Kuteyle bir gün hediyelerle Medine’ye geldi; Hz. Esmâ ona kapıyı açmakta tereddüt edip Peygamberimize sordu. Peygamberimiz, “Annenle ilişkini sürdür” buyurdu (Buhârî, Müslim). Hicretten sonra Kubâ’da doğan oğlu Abdullah b. Zübeyr, Müslümanların hicretten sonra doğan ilk çocuğu olarak bilinir.",
+              "Çok uzun yaşadı; ömrünün sonunda gözleri görmüyordu. Oğlu Abdullah b. Zübeyr Mekke’de Haccâc’ın saldırısıyla şehit edildiğinde, ona sabrı ve hak üzere durmayı öğütlediği, şehadetinden kısa süre sonra hicrî 73’te vefat ettiği anlatılır. Yaklaşık yüz yaşında idi."
+          ],
+          "ders": "Küçük görünen bir fedakârlık büyük bir yolculuğu mümkün kılabilir; zor anda akıl ve cesaretle hizmet etmek imanın göstergesidir."},
+         {"baslik": "Hz. Ümmü Süleym bint Milhân", "tarih": "Vefat: Hz. Osman dönemi civarında (kesin tarih bilinmez); Enes b. Mâlik’in annesi; sabrı ve basireti ile tanınır",
+          "metin": [
+              "Hz. Ümmü Süleym (r.anhâ), Medine’de Hazrec kabilesindendir; asıl adı Rumeysâ veya Gumeysâ olarak geçer. Hz. Enes’in annesidir. Medine’ye gelen ilk Müslümanlar arasında İslâm’ı kabul etti. İlk eşi Mâlik b. Nadr onun Müslüman olmasına karşı çıkıp Şam’a gitti ve orada öldü.",
+              "Sonraki yıllarda henüz müşrik olan Ebû Talha ona evlenme teklif etti. Hz. Ümmü Süleym, “Senin tapındığın put, yerden biten bir ağaçtan yontulmuş; bir marangoz yapmış. Bunu düşünmüyor musun?” diyerek ona İslâm’ı anlattı ve mehir olarak başka bir şey değil, Müslüman olmasını istedi. Ebû Talha iman etti. Hz. Enes, bu evliliği “Mehirlerin en güzeli” diye anlatır (Nesâî).",
+              "Oğlu Ebû Umeyr hastalanıp vefat ettiği gece, eşine bu acı haberi hemen vermedi; önce yemek hazırladı ve süslendi, sonra sabah olunca “Bir topluluk, ödünç verdikleri şeyi geri istediklerinde bundan kaçınırlar mı?” diye sorarak hakikati ona anlattı. Olay Peygamberimize anlatılınca o geceleri için bereket duası etti (Buhârî, Müslim). Daha sonra Abdullah doğdu.",
+              "Savaşlarda yaralılara su taşıyıp tedavi hizmetinde bulundu. Huneyn’de elinde bir hançerle durduğu, “Müşriklerden biri yaklaşırsa karnını yararım” dediği Müslim’de anlatılır. Peygamberimiz evine gelip dinlenir, teri bir şişede toplanıp güzel koku olarak kullanılırdı (Müslim). Peygamberimiz ona hürmet eder, onu sık sık ziyaret ederdi.",
+              "Peygamberimiz bir rüyasında Cennet’e girdiğini ve bir ayak sesi duyduğunu, bunun Rumeysâ olduğunu söylemiştir (Müslim). Hayatı, imanı seçmenin, sabrın ve evlilikte ahlâkın nasıl bir örnek olabileceğini gösterir."
+          ],
+          "ders": "Gerçek zenginlik mehirde değil imandadır; en acı anda bile sabır ve güzel ahlâkı elden bırakmamak insanı Cennet’in yürüyüş sesine ulaştırır."},
+
 
 
 
@@ -5281,7 +5300,7 @@ SAHABE = [
 ]
 
 # Sahâbî sayfalarını kadın / erkek olarak gruplar (menüde iki kart olarak gösterilir)
-_KADIN_SAHABE = ("Hatice", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
+_KADIN_SAHABE = ("Hatice", "Esmâ bint", "Ümmü Süleym", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
 for _sp in SAHABE[0]["sayfalar"]:
     _sp["grup"] = "kadin" if any(_k in _sp["baslik"] for _k in _KADIN_SAHABE) else "erkek"
 
