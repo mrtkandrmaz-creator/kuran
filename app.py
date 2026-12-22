@@ -5251,6 +5251,12 @@ SAHABE = [
      ]},
 ]
 
+# Sahâbî sayfalarını kadın / erkek olarak gruplar (menüde iki kart olarak gösterilir)
+_KADIN_SAHABE = ("Hatice", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
+for _sp in SAHABE[0]["sayfalar"]:
+    _sp["grup"] = "kadin" if any(_k in _sp["baslik"] for _k in _KADIN_SAHABE) else "erkek"
+
+
 # Kur'an'ı Anlıyorum: 30 cüzün konu özeti. (cüz, kapsam, başlık, emoji, konular, ana mesaj, öne çıkan ayet, düşün)
 # Kapsamlar yaygın mushaf cüz bölümlerine göredir; özetler genel çerçevedir, ayrıntı için meale bakınız.
 ANLIYORUM = [
@@ -9329,6 +9335,10 @@ def _sy_git(m, kitap, fark, n):
     _sy_kaydet(m, kitap, sf)
 
 
+def _sh_grup(g):
+    st.session_state["sh_grup"] = g
+
+
 def _kitap_oku(m):
     import html as _h
     _, anahtar, baslik = KITAP_MODULLERI[m]
@@ -9377,14 +9387,31 @@ def _kitap_oku(m):
             st.button(f"▶ Kaldığın yerden devam et: {kt['sayfalar'][sf]['baslik']}", key="sahabe_devam", on_click=_sy_ac, args=(m, son, sf), use_container_width=True, type="primary")
         okunan = set(il.get("okunan", []))
         sayfalar = kt["sayfalar"]
-        for r in range(0, len(sayfalar), 2):
+        grup = st.session_state.get("sh_grup")
+        if grup not in ("erkek", "kadin"):
+            gruplar = [("erkek", "👨", "Erkek sahâbîler", "Ashâbın erkekleri"), ("kadin", "👩", "Kadın sahâbîler", "Mü'min hanımlar ve sahâbiyeler")]
+            with st.container(key="srrow_shg"):
+                for kol, (gk, em, ad_, alt_) in zip(st.columns(2), gruplar):
+                    sayi = sum(1 for p in sayfalar if p.get("grup") == gk)
+                    with kol, st.container(key=f"kart_sr_shg_{gk}"):
+                        st.markdown(f'<div class="dk-k"><div class="sr-ar" style="margin-top:.2rem">{em}</div>'
+                                    f'<div class="es-ok-ad">{ad_}</div><div class="es-an">{alt_} · {sayi} sahâbî</div></div>', unsafe_allow_html=True)
+                        st.button("Aç", key=f"git_sr_shg_{gk}", on_click=_sh_grup, args=(gk,))
+            return
+        diger = "kadin" if grup == "erkek" else "erkek"
+        b1, b2 = st.columns(2)
+        b1.button("◀ Gruplar", key="sh_grup_geri", on_click=_sh_grup, args=(None,), use_container_width=True)
+        b2.button("👩 Kadın sahâbîlere geç" if diger == "kadin" else "👨 Erkek sahâbîlere geç", key="sh_grup_diger", on_click=_sh_grup, args=(diger,), use_container_width=True)
+        st.markdown(f"**{'👩 Kadın sahâbîler' if grup == 'kadin' else '👨 Erkek sahâbîler'}**")
+        liste = [i for i, p in enumerate(sayfalar) if p.get("grup") == grup]
+        for r in range(0, len(liste), 2):
             with st.container(key=f"srrow_sh{r}"):
-                for kol, i in zip(st.columns(2), range(r, min(r + 2, len(sayfalar)))):
+                for kol, i in zip(st.columns(2), liste[r:r + 2]):
                     p = sayfalar[i]
                     with kol, st.container(key=f"kart_sr_sh{i}"):
                         tik = " ✓" if f"sahabe:{i}" in okunan else ""
                         st.markdown(
-                            f'<div class="dk-k"><div class="sr-ar" style="margin-top:.2rem">🌟</div>'
+                            f'<div class="dk-k"><div class="sr-ar" style="margin-top:.2rem">{"👩" if grup == "kadin" else "🌟"}</div>'
                             f'<div class="es-ok-ad">{_h.escape(p["baslik"])}{tik}</div><div class="es-an">{_h.escape(p.get("tarih", ""))}</div></div>',
                             unsafe_allow_html=True)
                         st.button("Aç", key=f"git_sr_sh{i}", on_click=_sy_ac, args=(m, "sahabe", i))

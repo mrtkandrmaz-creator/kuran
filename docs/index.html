@@ -1278,6 +1278,8 @@ function syAc(k, s) { var il = syIl(); syK = k; if (k) { syS = s == null ? (il[k
 function syGit(d) { var kt = V[SYC.v].filter(function (x) { return x.id === syK; })[0]; syS = Math.min(Math.max(syS + d, 0), kt.sayfalar.length - 1); syKaydet(syK, syS); syCiz(); scrollTo(0, 0); }
 function siyer() { if (SYC.v !== "siyer") { SYC = { v: "siyer", p: "sy", ad: "Peygamberimizin Hayatı" }; syK = null; } syCiz(); }
 function sahabe() { if (SYC.v !== "sahabe") { SYC = { v: "sahabe", p: "sh", ad: "Hayâtü's-Sahâbe" }; syK = null; } syCiz(); }
+var shG = null;
+function shGrup(g) { shG = g; syCiz(); window.scrollTo(0, 0); }
 function syCiz() {
   bas.textContent = SYC.ad;
   var il = syIl(), kt = syK && V[SYC.v].filter(function (x) { return x.id === syK; })[0];
@@ -1295,7 +1297,16 @@ function syCiz() {
   if (SYC.v === "sahabe") {
     var sk0 = V.sahabe[0], okn = il.okunan || [], hh = geri() + '<div class="mut">Bir sahâbî seçin. Sayfanın altında önceki ve sonraki sayfa düğmeleri vardır; kaldığın yer kaydedilir.</div>';
     if (il.son) { var s0 = Math.min(il[il.son] || 0, sk0.sayfalar.length - 1); hh += '<button class="btn act" style="width:100%;margin-bottom:10px" onclick="syAc(\'sahabe\',' + s0 + ')">▶ Kaldığın yerden devam et: ' + esc(sk0.sayfalar[s0].baslik) + "</button>"; }
-    hh += '<div class="eg">' + sk0.sayfalar.map(function (p, i) { return '<button class="ec dk" onclick="syAc(\'sahabe\',' + i + ')"><div style="font-size:2rem">🌟</div><b>' + esc(p.baslik) + (okn.indexOf("sahabe:" + i) >= 0 ? " ✓" : "") + '</b><div class="mut">' + esc(p.tarih || "") + "</div></button>"; }).join("") + "</div>";
+    if (shG !== "erkek" && shG !== "kadin") {
+      hh += '<div class="eg">' + [["erkek", "👨", "Erkek sahâbîler", "Ashâbın erkekleri"], ["kadin", "👩", "Kadın sahâbîler", "Mü'min hanımlar ve sahâbiyeler"]].map(function (g) {
+        var n = sk0.sayfalar.filter(function (p) { return p.grup === g[0]; }).length;
+        return '<button class="ec dk" onclick="shGrup(\'' + g[0] + '\')"><div style="font-size:2rem">' + g[1] + "</div><b>" + g[2] + '</b><div class="mut">' + g[3] + " · " + n + " sahâbî</div></button>";
+      }).join("") + "</div>";
+      el(hh); return;
+    }
+    var dg = shG === "erkek" ? "kadin" : "erkek";
+    hh += '<div class="bar2" style="display:flex;gap:8px;margin-bottom:8px"><button class="btn alt" style="flex:1" onclick="shGrup(null)">◀ Gruplar</button><button class="btn alt" style="flex:1" onclick="shGrup(\'' + dg + '\')">' + (dg === "kadin" ? "👩 Kadın sahâbîlere geç" : "👨 Erkek sahâbîlere geç") + "</button></div><b>" + (shG === "kadin" ? "👩 Kadın sahâbîler" : "👨 Erkek sahâbîler") + "</b>";
+    hh += '<div class="eg" style="margin-top:8px">' + sk0.sayfalar.map(function (p, i) { return p.grup !== shG ? "" : '<button class="ec dk" onclick="syAc(\'sahabe\',' + i + ')"><div style="font-size:2rem">' + (shG === "kadin" ? "👩" : "🌟") + "</div><b>" + esc(p.baslik) + (okn.indexOf("sahabe:" + i) >= 0 ? " ✓" : "") + '</b><div class="mut">' + esc(p.tarih || "") + "</div></button>"; }).join("") + "</div>";
     el(hh); return;
   }
   var h2 = geri() + '<div class="mut">İki kitap: Mekke ve Medine hayatı. Her sayfanın altında önceki ve sonraki sayfa düğmeleri vardır; kaldığın yer kaydedilir.</div>';
