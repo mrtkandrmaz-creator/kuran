@@ -1342,8 +1342,8 @@ DUALAR = [
     ('Girişin ve çıkışın hayırlı olması için', 'رَبِّ أَدْخِلْنِي مُدْخَلَ صِدْقٍ وَأَخْرِجْنِي مُخْرَجَ صِدْقٍ وَاجْعَلْ لِي مِنْ لَدُنْكَ سُلْطَانًا نَصِيرًا', "Rabbi edhilnî müdhale sıdkın ve ahricnî muhrace sıdkın vec'al lî min ledünke sultânen nasîrâ.", 'Rabbim! Beni doğru bir girişle girdir, doğru bir çıkışla çıkar ve katından bana yardımcı bir güç ver. (İsrâ, 80)'),
     ('Uyumadan önce (kıyamet günü için)', 'اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ', "Allâhümme kınî azâbeke yevme teb'asü ibâdek.", "Allah'ım! Kullarını dirilteceğin gün beni azabından koru."),
     ('Akşam dualarından', 'اللَّهُمَّ بِكَ أَمْسَيْنَا وَبِكَ أَصْبَحْنَا وَبِكَ نَحْيَا وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ', 'Allâhümme bike emseynâ ve bike asbahnâ ve bike nahyâ ve bike nemûtü ve ileykel-masîr.', "Allah'ım! Seninle akşamladık, seninle sabahladık; seninle yaşar, seninle ölürüz. Dönüş sanadır."),
-    ('Ezandan sonra', 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ', "Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîleh, veb'ashü makâmen mahmûdenillezî veadtehû, inneke lâ tuhliful-mî'âd.", "Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi ve fazîleti ver ve onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır. Şüphesiz sen sözünden dönmezsin. (Son cümle Beyhakî'nin rivayetinde geçer; bazı hadis âlimleri bu eki zayıf bulmuştur.)"),
-    ('Ezandan sonra (uzun hâli)', 'وَأَنَا أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ رَضِيتُ بِاللَّهِ رَبًّا وَبِمُحَمَّدٍ رَسُولًا وَبِالْإِسْلَامِ دِينًا ۝ اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ ۝ اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ', "Ve ene eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh, ve enne Muhammeden abdühû ve resûlüh. Radîtü billâhi rabben ve bi-Muhammedin resûlen ve bil-İslâmi dînâ. ۝ Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. ۝ Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîleh, veb'ashü makâmen mahmûdenillezî veadtehû, inneke lâ tuhliful-mî'âd.", "Sırayla: (1) Müezzinin şehadetini işitince: Ben de Allah'tan başka ilah olmadığına, O'nun tek ve ortaksız olduğuna, Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederim; Rab olarak Allah'tan, elçi olarak Muhammed'den, din olarak İslâm'dan razı oldum (Müslim). (2) Ezan bitince salavat: Allah'ım, Muhammed'e ve âline salât et (Müslim). (3) Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi ve fazîleti ver, onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır; şüphesiz sen sözünden dönmezsin (Buhârî; son cümle Beyhakî'de geçer, bazı hadis âlimleri bu eki zayıf bulmuştur). Kısa hâli de yeterlidir."),
+    ('Ezandan sonra', 'اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَالدَّرَجَةَ الرَّفِيعَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ', "Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîlete ved-dereceter-refî'ah, veb'ashü makâmen mahmûdenillezî veadtehû, inneke lâ tuhliful-mî'âd.", "Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi, fazîleti ve yüce dereceyi ver ve onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır. Şüphesiz sen sözünden dönmezsin. (“Ve'd-dereceter-refî'a” ve son cümle (“inneke lâ tuhliful-mî'âd”) Buhârî'deki asıl metinde yoktur; sonradan eklenen rivayetlerde geçer ve bazı hadis âlimleri bu ekleri zayıf bulmuştur.)"),
+    ('Ezandan sonra (uzun hâli)', 'وَأَنَا أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ رَضِيتُ بِاللَّهِ رَبًّا وَبِمُحَمَّدٍ رَسُولًا وَبِالْإِسْلَامِ دِينًا ۝ اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ ۝ اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَالدَّرَجَةَ الرَّفِيعَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ إِنَّكَ لَا تُخْلِفُ الْمِيعَادَ', "Ve ene eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh, ve enne Muhammeden abdühû ve resûlüh. Radîtü billâhi rabben ve bi-Muhammedin resûlen ve bil-İslâmi dînâ. ۝ Allâhümme salli alâ Muhammedin ve alâ âli Muhammed. ۝ Allâhümme rabbe hâzihid-da'vetit-tâmmeti ves-salâtil-kâimeti âti Muhammeden el-vesîlete vel-fadîlete ved-dereceter-refî'ah, veb'ashü makâmen mahmûdenillezî veadtehû, inneke lâ tuhliful-mî'âd.", "Sırayla: (1) Müezzinin şehadetini işitince: Ben de Allah'tan başka ilah olmadığına, O'nun tek ve ortaksız olduğuna, Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederim; Rab olarak Allah'tan, elçi olarak Muhammed'den, din olarak İslâm'dan razı oldum (Müslim). (2) Ezan bitince salavat: Allah'ım, Muhammed'e ve âline salât et (Müslim). (3) Ey bu eksiksiz çağrının ve kılınacak namazın Rabbi Allah'ım! Muhammed'e vesîleyi, fazîleti ve yüce dereceyi ver, onu vaat ettiğin Makâm-ı Mahmûd'a ulaştır; şüphesiz sen sözünden dönmezsin (Buhârî; “yüce derece” ve son cümle ek rivayetlerde geçer, bazı hadis âlimleri bu ekleri zayıf bulmuştur). Kısa hâli de yeterlidir."),
     ('Abdestten sonra (şehadet)', 'أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ', 'Eşhedü en lâ ilâhe illallâhü vahdehû lâ şerîke leh, ve eşhedü enne Muhammeden abdühû ve resûlüh.', "Allah'tan başka ilah olmadığına, O'nun tek ve ortağı olmadığına, Muhammed'in O'nun kulu ve elçisi olduğuna şahitlik ederim."),
     ('Abdestten sonra (temizlenenlerden olmak)', 'اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ وَاجْعَلْنِي مِنَ الْمُتَطَهِّرِينَ', "Allâhümmec'alnî minet-tevvâbîne vec'alnî minel-mütetahhirîn.", "Allah'ım! Beni çok tevbe edenlerden ve çok temizlenenlerden kıl."),
     ('Rükûda', 'سُبْحَانَ رَبِّيَ الْعَظِيمِ', 'Sübhâne rabbiyel-azîm.', 'Yüce Rabbimi her türlü eksiklikten tenzih ederim.'),
@@ -7636,6 +7636,7 @@ def _zikir_kat(ad: str, tercih: str = ""):
 
 def _zikir_ac(i):
     st.session_state["zk_sec"] = i
+    set_prog("zikir_son", i)
 
 
 def _zikir_liste():
@@ -8301,6 +8302,8 @@ def render_dualar():
 # ======================================================================
 def _sure_ac(no):
     st.session_state["sure_ac"] = no
+    if no:
+        set_prog("sure_son", no)
 
 
 def render_sureler():
@@ -9793,21 +9796,51 @@ def _gezinti(anahtar):
     c2.button("🏠 Ana sayfa", key=f"nav_ana_{anahtar}", on_click=_git, args=("ana",), use_container_width=True)
 
 
+def _ozet_git(hedef: str):
+    """Özet kutusuna dokununca ilgili sayfayı en son kalınan yerde açar."""
+    ss = st.session_state
+    if hedef == "hatim":
+        _serit_devam()
+        return
+    if hedef == "esma":
+        ezber = set(get_prog("esma_ezber", []))
+        ss["esma_alt"] = "kart"
+        ss["esma_kart"] = next((i for i in range(len(ESMA)) if i + 1 not in ezber), 0)
+        ss["esma_acik"] = False
+        _git("esma")
+        return
+    if hedef == "zikir":
+        son = get_prog("zikir_son", None)
+        if isinstance(son, int) and 0 <= son < len(ZIKIRLER):
+            ss["zk_sec"] = son
+        _git("zikir")
+        return
+    ezber = set(get_prog("ezber", []))
+    son = get_prog("sure_son", None)
+    if son not in KISA_SURELER:
+        son = next((n for n in KISA_SURELER if n not in ezber), None)
+    ss["sure_ac"] = son
+    _git("sureler")
+
+
 def _ozet():
     hatim = len(get_prog("hatim", []))
     esma = len(get_prog("esma_ezber", []))
     zikir = sum(get_prog("zikir", {}).get(today(), {}).values()) + sum(get_prog("gorev_say", {}).get(today(), {}).values())
     sure = len(get_prog("ezber", []))
     kutular = [
-        ("Hatim", f"{hatim}/30", "cüz okundu"),
-        ("Ezber esma", f"{esma}/99", "isim"),
-        ("Bugünkü zikir", str(zikir), "adet"),
-        ("Ezber sûre", str(sure), "sûre"),
+        ("h", "hatim", "Hatim", f"{hatim}/30", "cüz okundu", "#0f6b4c"),
+        ("e", "esma", "Ezber esma", f"{esma}/99", "isim", "#2b70c9"),
+        ("z", "zikir", "Bugünkü zikir", str(zikir), "adet", "#d4a017"),
+        ("s", "sure", "Ezber sûre", str(sure), "sûre", "#7a4fb3"),
     ]
-    st.markdown(
-        '<div class="oz">' + "".join(f'<div class="oz-k"><span>{a}</span><b>{b}</b><small>{c}</small></div>' for a, b, c in kutular) + "</div>",
-        unsafe_allow_html=True,
-    )
+    st.markdown("<style>" + "".join(f".st-key-kart_zko{k[0]}{{--c:{k[5]}}}" for k in kutular) + "</style>", unsafe_allow_html=True)
+    for r in range(0, 4, 2):
+        cols = st.columns(2)
+        for col, (k, hedef, a_, b_, c_, _) in zip(cols, kutular[r:r + 2]):
+            with col, st.container(key=f"kart_zko{k}"):
+                st.markdown(f'<div class="oz-k"><span>{a_}</span><b>{b_}</b><small>{c_} · devam et ›</small></div>', unsafe_allow_html=True)
+                st.button(a_, key=f"git_zko{k}", on_click=_ozet_git, args=(hedef,))
 
 
 _SAAT_HTML = """<style>body{margin:0;font-family:system-ui,sans-serif;color:#e8eefc;text-align:right}
