@@ -53,7 +53,7 @@
       "Yâ Rezzâk": 100,
       "Yâ Fettâh": 100,
       "Rabbi innî limâ enzelte": 33,
-      "Rabbişrah lî sadrî": 17
+      "Rabbişrah lî sadrî": 20
     }
   },
   "esma_ezber": [
@@ -130,7 +130,9 @@
       ]
     }
   },
-  "gorev_liste": [],
+  "gorev_liste": [
+    "Rabbişrah lî sadrî"
+  ],
   "gorev_say": {
     "2026-12-19": {
       "Rabbişrah lî sadrî": 501
