@@ -6063,6 +6063,41 @@ GUN_SUNNET = [
     ]),
 ]
 
+# Günün sünneti kartındaki dönüşümlü maddeler (31 madde; her gün farklı ikisi gösterilir). (tür, madde)
+GUN_GENEL = [
+    ("Sünnet", "Yemeğe besmeleyle, sağ elle başla ve önünden ye (Buhârî, Müslim)."),
+    ("Sünnet", "Yemekten sonra Allah'a hamdet; yedirip içirene şükür sünnettir (Tirmizî)."),
+    ("Sünnet", "Uyumadan önce Âyetü'l-Kürsî'yi oku (Buhârî)."),
+    ("Sünnet", "Uyumadan önce İhlâs, Felak ve Nâs'ı okuyup avuçlarına üfle, bedenine sür (Buhârî)."),
+    ("Sünnet", "Evden çıkarken “Bismillâhi tevekkeltü ale'llâh” de (Ebû Dâvûd, Tirmizî)."),
+    ("Sünnet", "Eve girerken besmele çek ve ailene selam ver (Müslim)."),
+    ("Sünnet", "Mescide sağ ayağınla gir, çıkarken sol ayağınla çık ve dua et (Müslim, Ebû Dâvûd)."),
+    ("Sünnet", "Abdestten sonra şehâdet kelimelerini oku (Müslim)."),
+    ("Sünnet", "Misvak kullan; Peygamberimiz onu çok önemserdi (Buhârî, Müslim)."),
+    ("Sünnet", "Kardeşinin yüzüne tebessüm etmek sadakadır (Tirmizî)."),
+    ("Sünnet", "Selamı yay; selamlaşmak sevgiyi artırır (Müslim)."),
+    ("Sünnet", "Güzel söz sadakadır (Buhârî, Müslim)."),
+    ("Sünnet", "Az da olsa devamlı olan amel Allah'a en sevimli olandır; bugün bir sayfa Kur'an oku (Buhârî, Müslim)."),
+    ("Sünnet", "Sabah ve akşam İhlâs, Felak ve Nâs'ı üçer kez oku (Ebû Dâvûd, Tirmizî)."),
+    ("Sünnet", "Duha namazı kıl; her bir eklem için sadaka yerine geçer (Müslim)."),
+    ("Sünnet", "Ezan okunurken müezzinin söylediklerini tekrar et, sonra salavat getirip dua et (Müslim)."),
+    ("Sünnet", "Ezan ile kâmet arasında yapılan dua geri çevrilmez; bu arada dua et (Ebû Dâvûd, Tirmizî)."),
+    ("Sünnet", "Hasta ziyaret et, hâl hatır sor (Buhârî)."),
+    ("Sünnet", "Komşuna iyilik et, rahatsız etmekten sakın (Buhârî, Müslim)."),
+    ("Sünnet", "Anne babana iyilik et, onlar için dua et (Buhârî, Müslim)."),
+    ("Sünnet", "“Sübhânallâhi ve bihamdihî” demeyi yüz kez tekrarla (Buhârî, Müslim)."),
+    ("Sünnet", "Namazlardan sonra 33 kez sübhânallah, elhamdülillah ve 34 kez Allâhu ekber de (Müslim)."),
+    ("Sünnet", "Suyu oturarak ve üç yudumda iç (Müslim, Tirmizî)."),
+    ("Sünnet", "Giyinirken ve taranırken sağdan başla (Buhârî, Müslim)."),
+    ("Sünnet", "Bir ağaç dik ya da su ikram et; faydalanan her canlı için sadaka sevabı vardır (Buhârî, Müslim)."),
+    ("Sünnet", "Peygamberimiz günde yüz kez tevbe ve istiğfar ederdi; sen de istiğfar et (Müslim)."),
+    ("Sünnet", "Salavat getir; Peygamberimize bir salavat getirene Allah on rahmet eder (Müslim)."),
+    ("Sünnet", "Öfkelendiğinde sus (Ahmed b. Hanbel)."),
+    ("Sünnet", "Nâfile namazları evinde kıl; evlerinizi kabir gibi yapmayın (Buhârî, Müslim)."),
+    ("Sünnet", "Yolda insanlara eziyet veren bir şeyi kaldır; bu imanın şubelerindendir (Müslim)."),
+    ("Sünnet", "Gıybetten kaçın ve dilini hayra kullan (Müslim)."),
+]
+
 d = SimpleNamespace(**{k: v for k, v in dict(globals()).items() if k.isupper()})
 
 
@@ -10038,11 +10073,14 @@ def _ana_saat():
 
 
 def _gun_karti():
-    """Ana ekranda haftanın gününe göre küçük bir sünnet / ibadet önerisi kartı."""
+    """Ana ekranda günün sünnet / ibadet kartı: haftanın gününe özel bir madde (haftalar boyunca dönüşümlü) ve her gün farklı iki genel madde."""
+    g = bugun_tr().toordinal() - date(1970, 1, 1).toordinal()
     ad, em, baslik, maddeler = GUN_SUNNET[bugun_tr().weekday()]
+    n = len(GUN_GENEL)
+    secili = [maddeler[(g // 7) % len(maddeler)], GUN_GENEL[(g * 2) % n], GUN_GENEL[(g * 2 + 1) % n]]
     satir = "".join(
         f"<div style='margin-top:4px'><b style='color:{'#5eead4' if t == 'Sünnet' else '#facc15'}'>{t}:</b> {html.escape(m)}</div>"
-        for t, m in maddeler)
+        for t, m in secili)
     st.markdown(
         "<div style='border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:9px 12px;margin:6px 0 10px;"
         "background:rgba(15,27,67,.55);font-size:.8rem;line-height:1.4'>"
