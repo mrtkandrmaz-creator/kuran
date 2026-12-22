@@ -821,7 +821,13 @@ function PK(root, D, start) {
     { ad: "Dua", liste: function () { return D.dualar.map(function (x) { return { b: x[0], ar: x[1], ok: x[2], tr: x[3], k: "Dua · " + x[0] }; }); } },
     { ad: "Esmâ-ül Hüsnâ", liste: function () { return D.esma.map(function (x) { return { b: x[1], ar: x[0], ok: x[1], tr: x[2], k: "Esmâ-ül Hüsnâ" }; }); } },
     { ad: "Zikir", liste: function () { return D.zikir.map(function (x) { return { b: x[0], ar: x[1], ok: x[2], tr: x[3], k: "Zikir" }; }); } },
-    { ad: "Kendi metnim", liste: function () { return [{ b: "Kendi metnim", ar: "", ok: "", tr: "", k: "" }]; } }
+    { ad: "Kendi metnim", liste: function () { return [{ b: "Kendi metnim", ar: "", ok: "", tr: "", k: "" }]; } },
+    { ad: "📖 Günün ayeti", liste: function () {
+      var A = D.dualar.filter(function (x) { return /\([^()]*,\s*\d+/.test(x[3]) && x[1].length <= 190 && x[3].length <= 300; });
+      if (!A.length) return [{ b: "", ar: "", ok: "", tr: "", k: "" }];
+      var x = A[(gunNo() * 7) % A.length], m = x[3].match(/\(([^()]*,\s*\d+[^()]*)\)\s*\.?\s*$/);
+      return [{ b: x[0], ar: x[1], ok: x[2], tr: m ? x[3].replace(m[0], "").trim() : x[3], k: "Kur'an · " + (m ? m[1].trim() : x[0]) }];
+    } }
   ];
   var st = { kay: start || 0, i: 0, tema: 0, okunus: false, gun: 0 }, url = "";
   var css = ".pk{font-family:system-ui,sans-serif;color:#e6efff}.pk select,.pk textarea,.pk input[type=text]{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid rgba(120,160,255,.35);background:#0f1b43;color:#e6efff;font-size:15px;margin:4px 0 8px}" +
@@ -833,7 +839,7 @@ function PK(root, D, start) {
     '<label class="ck" id="pkck"><input type="checkbox" id="pko"> Okunuşu da göster</label><label>Tema</label><div class="tm">' + TEMA.map(function (t, i) { return '<button data-t="' + i + '" style="background:linear-gradient(135deg,' + t.a + ',' + t.b + ')">' + t.ad + '</button>'; }).join("") + '</div>' +
     '<img id="pkimg" alt="Paylaşım kartı"><small>Resme uzun basıp kaydedebilir ya da Paylaş düğmesini kullanabilirsin.</small><div class="bt"><button class="p" id="pkp">📤 Paylaş</button><button id="pkd">⬇️ İndir</button></div></div>';
   var $ = function (s) { return root.querySelector(s); }, sel = $("#pki");
-  function doldur() { var L = KAY[st.kay].liste(); sel.innerHTML = L.map(function (x, i) { return '<option value="' + i + '">' + e(x.b.length > 46 ? x.b.slice(0, 44) + "…" : x.b) + '</option>'; }).join(""); st.i = 0; $("#pks").style.display = (st.kay === 4 || st.kay === 0) ? "none" : ""; $("#pkm").style.display = st.kay === 4 ? "" : "none"; $("#pkg").style.display = st.kay === 0 ? "" : "none"; $("#pkck").style.display = st.kay === 0 ? "none" : ""; }
+  function doldur() { var L = KAY[st.kay].liste(); sel.innerHTML = L.map(function (x, i) { return '<option value="' + i + '">' + e(x.b.length > 46 ? x.b.slice(0, 44) + "…" : x.b) + '</option>'; }).join(""); st.i = 0; $("#pks").style.display = (st.kay === 4 || st.kay === 0 || st.kay === 5) ? "none" : ""; $("#pkm").style.display = st.kay === 4 ? "" : "none"; $("#pkg").style.display = (st.kay === 0 || st.kay === 5) ? "" : "none"; $("#pkck").style.display = st.kay === 0 ? "none" : ""; }
   function satirla(c, m, w) { var k = m.split(/\s+/), s = [], cur = ""; k.forEach(function (x) { var t = cur ? cur + " " + x : x; if (c.measureText(t).width > w && cur) { s.push(cur); cur = x; } else cur = t; }); if (cur) s.push(cur); return s; }
   function sigdir(c, m, font, w, mx, bas, min) { var f = bas; for (; f >= min; f -= 2) { c.font = font.replace("#", f); if (satirla(c, m, w).length <= mx) break; } c.font = font.replace("#", Math.max(f, min)); return { f: Math.max(f, min), s: satirla(c, m, w) }; }
   function gunNo() { var n = new Date(); return Math.floor((n.getTime() - n.getTimezoneOffset() * 60000) / 86400000) + st.gun; }
