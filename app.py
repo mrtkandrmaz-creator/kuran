@@ -7502,15 +7502,43 @@ def _esma_git(d):
     ss["esma_acik"] = False
 
 
+def _alt_ac(anahtar, k):
+    st.session_state[anahtar] = k
+
+
+def _alt_kartlar(anahtar: str, secenekler: list):
+    """Sekmelerin yerine ikili kartlar gösterir. Bir kart seçiliyse onun kimliğini, değilse None döndürür."""
+    ss = st.session_state
+    ac = ss.get(anahtar)
+    if ac not in [s[0] for s in secenekler]:
+        css = "".join(f".st-key-kart_zkx{anahtar}{s[0]}{{--c:{s[4]}}}" for s in secenekler)
+        st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+        for j in range(0, len(secenekler), 2):
+            cols = st.columns(2)
+            for col, s in zip(cols, secenekler[j:j + 2]):
+                with col, st.container(key=f"kart_zkx{anahtar}{s[0]}"):
+                    st.markdown(f'<div class="kz"><div class="kz-ic">{s[1]}</div><div class="kz-t">{s[2]}</div>'
+                                f'<div class="kz-o">{s[3]}</div></div>', unsafe_allow_html=True)
+                    st.button(s[2], key=f"git_zkx{anahtar}{s[0]}", on_click=_alt_ac, args=(anahtar, s[0]))
+        return None
+    st.button("◀ Alt başlıklar", key=f"geri_zkx{anahtar}", on_click=_alt_ac, args=(anahtar, None))
+    st.subheader(next(f"{s[1]} {s[2]}" for s in secenekler if s[0] == ac))
+    return ac
+
+
 def render_esma():
     st.title("✨ Esmâ-ül Hüsnâ")
     st.write("Allah'ın 99 güzel ismini öğrenin, ezberleyin ve kendinizi test edin.")
     ezber = set(get_prog("esma_ezber", []))
     st.progress(len(ezber) / len(ESMA), text=f"Ezberlenen: {len(ezber)}/{len(ESMA)}")
 
-    t1, t2, t3 = st.tabs(["Tümü", "Kartlarla çalış", "Test"])
+    sec = _alt_kartlar("esma_alt", [("tum", "📜", "Tümü", "99 ismi oku, ara ve ezberle", "#2b70c9"),
+                                    ("kart", "🃏", "Kartlarla çalış", "Kartı çevir, ezberle", "#7a4fb3"),
+                                    ("test", "📝", "Test", "Kendini sına", "#d97706")])
+    if sec is None:
+        return
 
-    with t1:
+    if sec == "tum":
         ara = st.text_input("Ara (okunuş veya anlam)")
         onceki = set(ezber)
         liste = [(i, ar, ok, an) for i, (ar, ok, an) in enumerate(ESMA, 1) if not ara or ara.lower() in (ok + an).lower()]
@@ -7532,7 +7560,7 @@ def render_esma():
         if ezber != set(get_prog("esma_ezber", [])):
             set_prog("esma_ezber", sorted(ezber))
 
-    with t2:
+    if sec == "kart":
         ss = st.session_state
         ss.setdefault("esma_kart", 0)
         ss.setdefault("esma_acik", False)
@@ -7545,7 +7573,7 @@ def render_esma():
         c1.button("◀ Önceki", key="esn_onc", on_click=_esma_git, args=(-1,), use_container_width=True)
         c2.button("Sonraki ▶", key="esn_snr", on_click=_esma_git, args=(1,), use_container_width=True)
 
-    with t3:
+    if sec == "test":
         ss = st.session_state
         if "esma_q" not in ss:
             ss.esma_q = random.randrange(len(ESMA))
@@ -8145,19 +8173,24 @@ def render_umre():
 def _sayfa(baslik: str, yerler: list, adab_anahtar: str):
     st.title(baslik)
     st.caption("Harita konumları yaklaşıktır. Ziyaret saatleri ve kurallar değişebilir, gitmeden önce güncel bilgi alın.")
-    t1, t2, t3, t4 = st.tabs(["Gezilecek yerler", "Harita", "Adab ve ipuçları", "Yerlerin hikâyesi"])
-    with t1:
+    sec = _alt_kartlar(f"alt_{adab_anahtar}", [("yer", "📍", "Gezilecek yerler", "Ziyaret yerleri ve notlar", "#b8860b"),
+                                                ("harita", "🗺️", "Harita", "Yerlerin konumu", "#2b9a72"),
+                                                ("adab", "🤲", "Adab ve ipuçları", "Dikkat edilecekler", "#7a4fb3"),
+                                                ("hikaye", "📖", "Yerlerin hikâyesi", "Her yerin hikâyesi, kartlarla", "#8a3dd1")])
+    if sec is None:
+        return
+    if sec == "yer":
         for y in yerler:
             with st.expander(y["ad"]):
                 st.write(y["not"])
                 st.info(f"İpucu: {y['ipucu']}")
-    with t2:
+    if sec == "harita":
         st.map(pd.DataFrame(yerler)[["lat", "lon"]], zoom=11 if adab_anahtar == "mekke" else 11)
         st.table({"Yer": [y["ad"] for y in yerler]})
-    with t3:
+    if sec == "adab":
         for m in ADAB[adab_anahtar]:
             st.markdown(f"- {m}")
-    with t4:
+    if sec == "hikaye":
         _kutsal_liste("Mekke" if adab_anahtar == "mekke" else "Medine", adab_anahtar)
 
 
@@ -8721,10 +8754,11 @@ def _tecvid_test():
 def render_tecvid():
     st.title("🎓 Tecvid Dersleri")
     st.caption("Kur'an'ı kurallarına uygun okumak için temel tecvid bilgileri. Ayrıntılar ve doğru telaffuz için bir hocadan ders almanız önerilir.")
-    t1, t2 = st.tabs(["Dersler", "Test"])
-    with t1:
+    sec = _alt_kartlar("tecvid_alt", [("ders", "📚", "Dersler", "Tecvid kurallarını öğren", "#2b70c9"),
+                                      ("test", "📝", "Test", "Öğrendiklerini sına", "#d97706")])
+    if sec == "ders":
         _tecvid_ders()
-    with t2:
+    elif sec == "test":
         _tecvid_test()
 
 
@@ -9400,9 +9434,12 @@ def render_kissalar():
             st.markdown(f"- {ders}")
         return
     st.caption("Kısa özetlerdir. Ayrıntılar için sûrenin kendisini ve güvenilir tefsir ve siyer kitaplarını okuyun.")
-    t1, t2 = st.tabs(["Sûrelerin kıssaları", "Dinî hikâyeler"])
-    for tab, tur in ((t1, "sure"), (t2, "dini")):
-        with tab:
+    sec = _alt_kartlar("kissa_alt", [("sure", "📜", "Sûrelerin kıssaları", "Kur'an'daki kıssalar", "#b8860b"),
+                                     ("dini", "🌙", "Dinî hikâyeler", "Peygamber ve sahâbe hikâyeleri", "#2b9a72")])
+    if sec is None:
+        return
+    for tab, tur in (("sure", "sure"), ("dini", "dini")):
+        if tab == sec:
             liste = [k for k in d.KISSALAR if k["tur"] == tur]
             for r in range(0, len(liste), 2):
                 with st.container(key=f"srrow_k{tur}{r}"):

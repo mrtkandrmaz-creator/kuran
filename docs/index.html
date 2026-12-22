@@ -435,13 +435,17 @@ function ongunHtml() {
 function ongunIsaret(k, e) { P.og[k] = e.checked; kaydet(); e.parentNode.classList.toggle("done", e.checked); }
 function ongunGit(a) { sec = a; quiz = null; elifba(pozAsama(a)); window.scrollTo(0, 0); }
 /* ---------- Esma ---------- */
-var emod = "liste", ekart = 0, eacik = false;
+var emod = "", ekart = 0, eacik = false;
 function emodSec(m) { emod = m; esma(); }
 function ekGit(d) { ekart = (ekart + d + V.esma.length) % V.esma.length; eacik = false; esma(); }
 function ekAc() { eacik = !eacik; esma(); }
 function esma() {
   bas.textContent = "Esma-ül Hüsna";
-  var sek = '<div class="chp" style="display:flex;gap:6px;margin:6px 0 10px">' + [["liste", "Tümü"], ["kart", "Kartlarla çalış"]].map(function (x) { return '<button class="' + (emod === x[0] ? "on" : "") + '" onclick="emodSec(\'' + x[0] + '\')">' + x[1] + "</button>"; }).join("") + "</div>";
+  if (!emod) {
+    el(geri() + '<div class="eg"><button class="kart kz" style="--c:#2b70c9" onclick="emodSec(\'liste\')"><i>📜</i><b>Tümü</b><span class="kz-o">99 ismi oku, ara ve ezberle</span></button><button class="kart kz" style="--c:#7a4fb3" onclick="emodSec(\'kart\')"><i>🃏</i><b>Kartlarla çalış</b><span class="kz-o">Kartı çevir, ezberle</span></button></div>');
+    return;
+  }
+  var sek = '<button class="btn alt" style="margin-bottom:8px" onclick="emod=\'\';esma()">◀ Alt başlıklar</button>';
   if (emod === "kart") {
     var x = V.esma[ekart];
     el(geri() + sek + '<button class="kart ekk" onclick="ekAc()"><div class="eno2">' + (ekart + 1) + " / " + V.esma.length + "</div>" + ar(x[0], 3.4, "c") + (eacik ? "<b>" + esc(x[1]) + '</b><div class="mut">' + esc(x[2]) + "</div>" : '<div class="eip">👆</div>') + '</button><div class="pg"><button onclick="ekGit(-1)">◀ Önceki</button><button onclick="ekGit(1)">Sonraki ▶</button></div>');
@@ -1259,7 +1263,7 @@ function syCiz() {
   h2 += "<details><summary><b>İçindekiler</b></summary>" + V.siyer.map(function (k) { return "<p><b>" + esc(k.ad) + "</b></p>" + k.sayfalar.map(function (p, i) { return '<button class="btn alt" style="width:100%;text-align:left;margin-bottom:6px" onclick="syAc(\'' + k.id + "'," + i + ')">' + (i + 1) + ". " + esc(p.baslik) + "</button>"; }).join(""); }).join("") + "</details>";
   el(h2);
 }
-var kTab = "sure", kSec = null;
+var kTab = "", kSec = null;
 function kissalar() {
   bas.textContent = "Kıssalar ve Hikâyeler";
   var sec = kSec && V.kissalar.filter(function (k) { return k.id === kSec; })[0];
@@ -1269,7 +1273,11 @@ function kissalar() {
       sec.ozet.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "<b>Dersler</b><ul>" + sec.dersler.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>");
     return;
   }
-  var h = geri() + '<div class="tb"><button class="' + (kTab === "sure" ? "on" : "") + '" onclick="kTab=\'sure\';kissalar()">Sûrelerin kıssaları</button><button class="' + (kTab === "dini" ? "on" : "") + '" onclick="kTab=\'dini\';kissalar()">Dinî hikâyeler</button></div>' +
+  if (!kTab) {
+    el(geri() + '<div class="eg"><button class="kart kz" style="--c:#b8860b" onclick="kTab=\'sure\';kissalar()"><i>📜</i><b>Sûrelerin kıssaları</b><span class="kz-o">Kur\'an\'daki kıssalar</span></button><button class="kart kz" style="--c:#2b9a72" onclick="kTab=\'dini\';kissalar()"><i>🌙</i><b>Dinî hikâyeler</b><span class="kz-o">Peygamber ve sahâbe hikâyeleri</span></button></div>');
+    return;
+  }
+  var h = geri() + '<button class="btn alt" style="margin-bottom:8px" onclick="kTab=\'\';kissalar()">◀ Alt başlıklar</button>' +
     '<div class="mut">Kısa özetlerdir; ayrıntı için sûreyi ve güvenilir tefsir ve siyer kitaplarını okuyun.</div><div class="eg">';
   V.kissalar.filter(function (k) { return k.tur === kTab; }).forEach(function (k) {
     h += '<button class="ec dk" onclick="kSec=\'' + k.id + '\';kissalar()"><div style="font-size:2rem">' + k.emoji + "</div><b>" + esc(k.ad) + '</b><div class="mut">' + esc(k.kaynak) + "</div></button>";
