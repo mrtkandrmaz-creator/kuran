@@ -10133,7 +10133,9 @@ try {
 
 
 _HAT_OKU_JS = """<script>try{const p=window.parent;const s=p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);
-if(s&&u.searchParams.get('p')!==s){u.searchParams.set('p',s);p.location.replace(u.toString());}else if(!s&&u.searchParams.get('p')){p.localStorage.setItem('kuran_profil',u.searchParams.get('p'));}}catch(e){}</script>"""
+u.searchParams.delete('p');u.searchParams.delete('r');u.searchParams.delete('g');
+if(s){u.searchParams.set('p',s);u.searchParams.set('r','1');}else{u.searchParams.set('g','1');}
+p.location.replace(u.toString());}catch(e){}</script>"""
 _HAT_YAZ_JS = """<script>try{window.parent.localStorage.setItem('kuran_profil',__AD__);}catch(e){}</script>"""
 _HAT_SIL_JS = """<script>try{window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
 
@@ -10175,7 +10177,6 @@ def _profil_hatirla():
         return
     if ss.get("_hat_yazildi") != p:
         ss["_hat_yazildi"] = p
-        _url_profil(p)
         if ss.get("_giris_yapildi"):  # tarayıcı kaydı yalnızca bilinçli girişte yazılır; eski bir adres onu ezemez
             ss["_giris_yapildi"] = False
             _js_calistir(_HAT_YAZ_JS.replace("__AD__", json.dumps(p)))
@@ -10194,15 +10195,25 @@ def main(islevler: dict):
     st.set_page_config(page_title=UYGULAMA_ADI, page_icon="📖", layout="wide")
     st.markdown(CSS + "<style>" + KITAP_CSS + "</style>", unsafe_allow_html=True)
     st.session_state.setdefault("sayfa", "ana")
+    if "profil" not in st.session_state and not st.session_state.get("giris_gerek"):
+        # tarayıcının kayıtlı son profili ?p=..&r=1 ile gelir; kısayolda kalmış eski ?p= tek başına geçerli sayılmaz
+        try:
+            qp = st.query_params
+            if qp.get("r") == "1" and qp.get("p"):
+                st.session_state["profil"] = _ad_norm(qp["p"])
+                st.session_state["_hat_ok"] = True
+            elif qp.get("g"):
+                st.session_state["giris_gerek"] = True  # bu cihazda kayıtlı oturum yok: giriş ekranı
+            for k in ("p", "r", "g"):
+                if k in qp:
+                    del qp[k]
+        except Exception:
+            pass
     if st.session_state.get("giris_gerek"):
         if st.session_state.pop("_hat_sil", False):
             _js_calistir(_HAT_SIL_JS)
         giris_ekrani()
         return
-    if "profil" not in st.session_state:  # adresteki ?p= (bu cihazın son profili) varsa o profille aç
-        _p = _url_profil()
-        if _p:
-            st.session_state["profil"] = _ad_norm(_p)  # tarayıcıda kayıtlı son profil varsa ilk çalışmada o üstün gelir
 
     with st.sidebar:
         st.markdown(f"### 📖 {UYGULAMA_ADI}")
