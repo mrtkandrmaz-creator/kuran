@@ -97,6 +97,7 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .cz-sure{text-align:center;font-weight:800;color:var(--g);border:1px solid rgba(184,150,62,.6);border-radius:12px;padding:.2rem .5rem;margin:.6rem 0;background:var(--g2);font-size:1.1rem}
 .cz-sure small{font-weight:600;opacity:.8;font-size:.8rem}
 .cz-bes{text-align:center;font-size:.9em;margin-bottom:.3rem}
+.saat{text-align:right;margin:2px 0 6px}.saat b{display:block;font-size:1.65rem;font-weight:800;letter-spacing:1px;line-height:1;text-shadow:0 0 12px rgba(94,234,212,.55)}.saat small{display:block;font-size:.75rem;opacity:.75;margin-top:3px}
 .srt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.srt button{min-width:0;cursor:pointer;text-align:center;padding:10px 6px;border-radius:16px;color:var(--fg);background:linear-gradient(160deg,#080f2b,#0f1b43);border:1px solid color-mix(in srgb,var(--c) 55%,rgba(94,234,212,.25));box-shadow:0 0 14px color-mix(in srgb,var(--c) 25%,transparent)}.srt i{display:block;font-style:normal;font-size:1.5rem}.srt b{display:block;font-size:.78rem;margin-top:2px}.srt span{display:block;font-size:.72rem;opacity:.8;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mushaf{direction:rtl;margin:.7rem 0;padding:1.4rem 1.15rem 1rem;border-radius:12px;background:linear-gradient(180deg,#fbf4dc,#f1e5bd);box-shadow:inset 0 0 0 5px #fbf4dc,inset 0 0 0 7px #0f6b4c,inset 0 0 0 10px #fbf4dc,inset 0 0 0 11px #b8963e,0 10px 34px rgba(0,0,0,.55);animation:mpg .45s ease}
 @keyframes mpg{from{opacity:.15;transform:perspective(900px) rotateY(14deg) translateX(-14px)}to{opacity:1;transform:none}}
@@ -280,13 +281,20 @@ function anaSerit() {
   function k(c, i, b, s, f) { return '<button style="--c:' + c + '" onclick="' + f + '"><i>' + i + "</i><b>" + b + "</b><span>" + esc(s) + "</span></button>"; }
   return '<div class="srt">' + k("#0f6b4c", "📖", "Kaldığın yer", P.kc ? P.kc + ". cüz · sayfa " + ((P.ks || 0) + 1) : "Kur'an'a başla", "kuran()") + k("#d4a017", "🌟", "Günün esması", e[1], "paylasim()") + k("#2b70c9", vk[0], vk[1] + " vakti", "Tesbihat", "tesbihat()") + "</div>";
 }
+function saatYaz() {
+  var s = document.getElementById("saat"); if (!s) return;
+  var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; }, m = "";
+  try { m = " · " + d.toLocaleDateString("tr-TR-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
+  s.innerHTML = "<b>" + p(d.getHours()) + ":" + p(d.getMinutes()) + "</b><small>" + d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" }) + m + "</small>";
+}
+setInterval(saatYaz, 5000);
 function ana() {
   evde = true; if (window.sureDur) window.sureDur();
   bas.textContent = "Kur'an";
   var pb = pfBilgi(), bg = aToplam(new Date(), new Date());
-  el('<button class="pfs" onclick="profil()"><span class="pfa">' + pb.av + '</span><span class="pfb"><b>' + (pb.ad ? "Merhaba, " + esc(pb.ad) : "Profilini oluştur") + "</b><small>Bugün " + aEtkinlik(bg) + " etkinlik, " + bg.zikir + " zikir · 🔥 " + aSeri() + ' gün</small></span><span class="pfg">›</span></button><p class="mut">İnternetsiz çalışır. İlerlemen yalnızca bu cihazda saklanır.</p>' + anaSerit() + '<div class="grid ana">' + KARTLAR.map(function (k) {
+  el('<div class="saat" id="saat"></div><button class="pfs" onclick="profil()"><span class="pfa">' + pb.av + '</span><span class="pfb"><b>' + (pb.ad ? "Merhaba, " + esc(pb.ad) : "Profilini oluştur") + "</b><small>Bugün " + aEtkinlik(bg) + " etkinlik, " + bg.zikir + " zikir · 🔥 " + aSeri() + ' gün</small></span><span class="pfg">›</span></button><p class="mut">İnternetsiz çalışır. İlerlemen yalnızca bu cihazda saklanır.</p>' + anaSerit() + '<div class="grid ana">' + KARTLAR.map(function (k) {
     return '<button class="kart" style="--c:' + k[4] + '" onclick="' + k[3] + '"><i>' + k[0] + "</i><b>" + k[1] + "</b><span>" + (k[3] === "elifba()" ? ebSay(EP().tamam) + "/" + EBN + " aşama tamamlandı" : k[2]) + "</span></button>";
-  }).join("") + "</div>");
+  }).join("") + "</div>"); saatYaz();
 }
 
 /* ---------- Elifba Yolu ---------- */
