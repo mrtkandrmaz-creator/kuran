@@ -607,7 +607,8 @@ function zGorevYaz() { var b = document.getElementById("zgb"); if (b) b.textCont
 function zGorev() { var ad = V.zikir[P.zi][0]; P.gl = gvListe(); var k = P.gl.indexOf(ad); if (k < 0) P.gl.push(ad); else P.gl.splice(k, 1); kaydet(); zGorevYaz(); }
 function zBilgi(ad) {
   var b = V.zikir_bilgi[ad]; if (!b) return "";
-  return '<div class="box" style="text-align:left;margin-top:10px"><b>📖 Hakkında</b><div class="mut">' + esc(b[0]) + '</div><b style="display:block;margin-top:8px">🕰️ Ne zaman okunur</b><div class="mut">' + esc(b[1]) + '</div><b style="display:block;margin-top:8px">💭 Okurken düşün</b><div class="mut">' + esc(b[2]) + "</div></div>";
+  var E = ["📖 Hakkında:", "🕰️ Ne zaman:", "💭 Düşün:"];
+  return '<div class="box" style="text-align:left;margin-top:8px;padding:7px 11px;font-size:.78rem;line-height:1.35">' + b.slice(0, 3).map(function (t, k) { return '<div style="margin-top:' + (k ? 5 : 0) + 'px"><b>' + E[k] + "</b> " + esc(t) + "</div>"; }).join("") + "</div>";
 }
 function zguncelle() {
   var s = V.zikir[P.zi], hd = zHedef(s), n = zBugun()[s[0]] || 0, tur = Math.floor(n / hd), kalan = n % hd;

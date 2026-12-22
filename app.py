@@ -7799,10 +7799,11 @@ def render_zikir():
         st.markdown(f"<div style='text-align:center;font-size:.92rem'><i>{ok}</i><br><span style='opacity:.75'>{an}</span></div>", unsafe_allow_html=True)
     bilgi = ZIKIR_BILGI.get(ad)
     if bilgi:
-        with st.container(border=True):
-            st.markdown(f"**📖 Hakkında**  \n{bilgi[0]}")
-            st.markdown(f"**🕰️ Ne zaman okunur**  \n{bilgi[1]}")
-            st.markdown(f"**💭 Okurken düşün**  \n{bilgi[2]}")
+        st.markdown(
+            "<div style='border:1px solid rgba(125,211,252,.22);border-radius:12px;padding:7px 11px;font-size:.78rem;line-height:1.35'>"
+            + "".join(f"<div style='margin:{'0' if i == 0 else '5px'} 0 0'><b>{b}</b> {t}</div>" for i, (b, t) in enumerate(
+                zip(("📖 Hakkında:", "🕰️ Ne zaman:", "💭 Düşün:"), bilgi)))
+            + "</div>", unsafe_allow_html=True)
     _zikir_sayac(sec, renk)
     st.button(("✅ Günlük görevlerde (çıkarmak için dokun)" if ad in _gorev_adlari() else "➕ Günlük göreve ekle"),
               key="zk_gorev", on_click=_gorev_degistir, args=(ad,), use_container_width=True)
