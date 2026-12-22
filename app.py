@@ -9801,6 +9801,44 @@ def _ozet():
     )
 
 
+def _serit_devam():
+    ss = st.session_state
+    no = int(get_prog("cuz_son", 1) or 1)
+    il = dict(get_prog("hatim_ilerleme", {}))
+    ss["cuz_mod"] = ss.get("cuz_mod", "📜 Mushaf")
+    _cuz_sec(no, max(int(il.get(str(no), 1)) - 1, 0))
+    _git("cuzler")
+
+
+def _serit_vakit(vid):
+    st.session_state["tb_vakit"] = vid
+    _git("tesbihat")
+
+
+def _ana_serit():
+    """Ana ekranın üstündeki bugüne özel şerit: kaldığın yer, günün esması, şimdiki vakit."""
+    no = int(get_prog("cuz_son", 1) or 1)
+    il = dict(get_prog("hatim_ilerleme", {}))
+    gun = bugun_tr().toordinal() - date(1970, 1, 1).toordinal()
+    esma = ESMA[(gun * 5) % len(ESMA)]
+    try:
+        vid = _simdiki_vakit()
+        vk = next(v for v in NAMAZ_SONRASI if v["id"] == vid)
+    except Exception:
+        vk = None
+    kartlar = [
+        ("srta", "📖", "Kaldığın yer", f"{no}. cüz · sayfa {max(int(il.get(str(no), 1)), 1)}", _serit_devam, ()),
+        ("srtb", "🌟", "Günün esması", esma[1], _git, ("paylasim",)),
+        ("srtc", vk["emoji"] if vk else "🕰️", f"{vk['ad']} vakti" if vk else "Namaz sonrası", "Tesbihat", _serit_vakit if vk else _git, (vk["id"],) if vk else ("tesbihat",)),
+    ]
+    cols = st.columns(3)
+    for col, (k, simge, baslik, aciklama, fn, args) in zip(cols, kartlar):
+        with col, st.container(key=f"kart_{k}"):
+            st.markdown(f'<div class="kt"><div class="kt-ic">{simge}</div><div class="kt-b"><div class="kt-t">{baslik}</div>'
+                        f'<div class="kt-d">{aciklama}</div></div><div class="kt-go">›</div></div>', unsafe_allow_html=True)
+            st.button(baslik, key=f"git_{k}", on_click=fn, args=args)
+
+
 def _profil_seridi():
     b = profil_bilgi()
     bugun = aktivite_toplam(bugun_tr(), bugun_tr())
@@ -9815,8 +9853,8 @@ def _profil_seridi():
 
 
 def ana_sayfa():
-    renk_css = "".join(f".st-key-kart_{k}{{--c:{renk}}}" for _, renk, anahtarlar in GRUPLAR for k in anahtarlar) + ".st-key-kart_profil{--c:#7c3aed}"
-    anahtarlar_ = [f"kart_{k}" for _, _, an in GRUPLAR for k in an] + ["kart_profil"]
+    renk_css = "".join(f".st-key-kart_{k}{{--c:{renk}}}" for _, renk, anahtarlar in GRUPLAR for k in anahtarlar) + ".st-key-kart_profil{--c:#7c3aed}.st-key-kart_srta{--c:#0f6b4c}.st-key-kart_srtb{--c:#d4a017}.st-key-kart_srtc{--c:#2b70c9}"
+    anahtarlar_ = [f"kart_{k}" for _, _, an in GRUPLAR for k in an] + ["kart_profil", "kart_srta", "kart_srtb", "kart_srtc"]
     def _s(son=""):
         return ",".join(f".st-key-{k}{son}" for k in anahtarlar_)
     neon_css = (
@@ -9838,6 +9876,7 @@ def ana_sayfa():
         unsafe_allow_html=True,
     )
     _profil_seridi()
+    _ana_serit()
     _ozet()
     for ad, renk, anahtarlar in GRUPLAR:
         st.markdown(f'<div class="grup" style="--c:{renk}"><i></i>{ad}</div>', unsafe_allow_html=True)
