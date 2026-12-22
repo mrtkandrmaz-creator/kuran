@@ -5906,13 +5906,16 @@ PAYLASIM_JS = r'''function PK(root, D, start) {
     { ad: "Zikir", liste: function () { return D.zikir.map(function (x) { return { b: x[0], ar: x[1], ok: x[2], tr: x[3], k: "Zikir" }; }); } },
     { ad: "Kendi metnim", liste: function () { return [{ b: "Kendi metnim", ar: "", ok: "", tr: "", k: "" }]; } },
     { ad: "📖 Günün ayeti", liste: function () {
-      var A = D.dualar.filter(function (x) { return /\([^()]*,\s*\d+/.test(x[3]) && x[1].length <= 190 && x[3].length <= 300; });
-      if (!A.length) return [{ b: "", ar: "", ok: "", tr: "", k: "" }];
-      var x = A[(gunNo() * 7) % A.length], m = x[3].match(/\(([^()]*,\s*\d+[^()]*)\)\s*\.?\s*$/);
-      return [{ b: x[0], ar: x[1], ok: x[2], tr: m ? x[3].replace(m[0], "").trim() : x[3], k: "Kur'an · " + (m ? m[1].trim() : x[0]) }];
+      return [ayetGun()];
     } }
   ];
   var st = { kay: start || 0, i: 0, tema: 0, okunus: false, gun: 0 }, url = "";
+  function ayetGun() {
+    var A = D.dualar.filter(function (x) { return /\([^()]*,\s*\d+/.test(x[3]) && x[1].length <= 190 && x[3].length <= 300; });
+    if (!A.length) return { b: "", ar: "", ok: "", tr: "", k: "" };
+    var x = A[(gunNo() * 7) % A.length], m = x[3].match(/\(([^()]*,\s*\d+[^()]*)\)\s*\.?\s*$/);
+    return { b: x[0], ar: x[1], ok: x[2], tr: m ? x[3].replace(m[0], "").trim() : x[3], k: "Kur'an · " + (m ? m[1].trim() : x[0]) };
+  }
   var css = ".pk{font-family:system-ui,sans-serif;color:#e6efff}.pk select,.pk textarea,.pk input[type=text]{width:100%;box-sizing:border-box;padding:10px;border-radius:12px;border:1px solid rgba(120,160,255,.35);background:#0f1b43;color:#e6efff;font-size:15px;margin:4px 0 8px}" +
     ".pk label{font-size:12px;color:#9fb3e6}.pk .tm{display:flex;gap:8px;margin:4px 0 10px}.pk .tm button{flex:1;padding:10px 0;border-radius:12px;border:2px solid transparent;color:#fff;font-weight:700;font-size:13px;cursor:pointer}.pk .tm button.on{border-color:#fff}" +
     ".pk .bt{display:flex;gap:8px;margin-top:10px}.pk .bt button{flex:1;padding:13px;border-radius:14px;border:1px solid #5b9bff;background:#0f1b43;color:#e6efff;font-weight:700;font-size:14px;cursor:pointer}.pk .bt .p{background:#2b70c9}" +
@@ -5929,7 +5932,7 @@ PAYLASIM_JS = r'''function PK(root, D, start) {
   function gunSec() {
     var g = gunNo(), du = D.dualar.filter(function (x) { return x[1].length <= 125 && x[3].length <= 175 && x[0].indexOf("uzun") < 0; });
     var d1 = du[(g * 7) % du.length], e1 = D.esma[(g * 5) % D.esma.length], z1 = D.zikir[(g * 11) % D.zikir.length], t = new Date(Date.now() + st.gun * 86400000);
-    return { dua: d1, esma: e1, zikir: z1, tarih: t.getDate() + " " + AY[t.getMonth()] + " " + t.getFullYear() };
+    return { dua: d1, ayet: ayetGun(), esma: e1, zikir: z1, tarih: t.getDate() + " " + AY[t.getMonth()] + " " + t.getFullYear() };
   }
   function gunKart(c, T, W, H) {
     var G = gunSec(); c.textAlign = "center"; c.textBaseline = "alphabetic";
@@ -5942,17 +5945,21 @@ PAYLASIM_JS = r'''function PK(root, D, start) {
     var y = yaz(G.dua[1], 280, AR, 58, 34, 2, T.t, 1.7, 880, "rtl");
     y = yaz(G.dua[3].replace(/\s*\([^()]*\d+[^()]*\)\s*$/, ""), y + 6, "400 #px Georgia,serif", 31, 24, 3, T.t, 1.35, 860);
     c.fillStyle = T.c; c.font = "600 22px system-ui,sans-serif"; c.fillText(G.dua[0].slice(0, 54), W / 2, y + 36);
-    etiket("GÜNÜN ESMÂSI", 640);
-    y = yaz(G.esma[0], 625, AR, 84, 50, 1, T.c, 1.55, 860, "rtl");
+    etiket("GÜNÜN AYETİ", 690);
+    y = yaz(G.ayet.ar, 675, AR, 54, 30, 2, T.t, 1.7, 880, "rtl");
+    y = yaz(G.ayet.tr, y + 6, "400 #px Georgia,serif", 29, 22, 3, T.t, 1.35, 860);
+    c.fillStyle = T.c; c.font = "600 22px system-ui,sans-serif"; c.fillText(G.ayet.k.slice(0, 54), W / 2, y + 36);
+    etiket("GÜNÜN ESMÂSI", 1100);
+    y = yaz(G.esma[0], 1085, AR, 84, 50, 1, T.c, 1.55, 860, "rtl");
     c.fillStyle = T.t; c.font = "700 36px Georgia,serif"; c.fillText(G.esma[1], W / 2, y + 60);
     y = yaz(G.esma[2], y + 66, "400 #px Georgia,serif", 29, 22, 2, T.t, 1.35, 840);
-    etiket("GÜNÜN ZİKRİ", 950);
-    y = yaz(G.zikir[1], 945, AR, 62, 38, 1, T.t, 1.6, 860, "rtl");
+    etiket("GÜNÜN ZİKRİ", 1415);
+    y = yaz(G.zikir[1], 1410, AR, 62, 38, 1, T.t, 1.6, 860, "rtl");
     c.fillStyle = T.c; c.font = "700 32px Georgia,serif"; c.fillText(G.zikir[0] + (G.zikir[4] ? "  ·  " + G.zikir[4] + " defa" : ""), W / 2, y + 62);
     yaz(G.zikir[3], y + 68, "400 #px Georgia,serif", 27, 22, 2, T.t, 1.35, 840);
   }
   function ciz() {
-    var T = TEMA[st.tema], x, W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
+    var T = TEMA[st.tema], x, W = 1080, H = st.kay === 0 ? 1830 : 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; var c = cv.getContext("2d");
     if (st.kay === 4) x = { ar: $("#pka").value.trim(), tr: $("#pkt").value.trim(), ok: "", k: $("#pkc").value.trim() }; else x = KAY[st.kay].liste()[st.i] || { ar: "", tr: "", ok: "", k: "" };
     var g = c.createLinearGradient(0, 0, W, H); g.addColorStop(0, T.a); g.addColorStop(1, T.b); c.fillStyle = g; c.fillRect(0, 0, W, H);
     // sekiz köşeli yıldız deseni
