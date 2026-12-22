@@ -742,13 +742,14 @@ function TTS(root, ar, tr) {
   var css = ".ts{font-family:system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap}.ts button{flex:1;min-width:120px;padding:12px 10px;border-radius:14px;border:1px solid #5b9bff;background:#0f1b43;color:#e6efff;font-weight:700;font-size:14px;cursor:pointer}.ts button.on{background:#2b70c9}.ts select{flex:1 1 100%;box-sizing:border-box;padding:9px;border-radius:12px;border:1px solid rgba(120,160,255,.35);background:#0f1b43;color:#e6efff;font-size:13px}.tsm{font-family:system-ui,sans-serif;font-size:12px;color:#9fb3e6;margin-top:2px;width:100%}";
   root.innerHTML = '<style>' + css + '</style><div class="ts"><button data-k="ar">🔊 Arapçasını dinle</button><button data-k="tr">🔊 Meali dinle</button><button data-k="st">⏹ Durdur</button>' +
     '<select id="tsp" aria-label="Ses tonu"><option value="0.72">Ton: Derin erkek sesi</option><option value="0.85">Ton: Orta</option><option value="1">Ton: Normal</option></select><select id="tsa" aria-label="Arapça ses"></select><select id="tst" aria-label="Türkçe ses"></select><div class="tsm" id="tsm"></div></div>';
+  if (!ar) { var ab = root.querySelector('[data-k="ar"]'), as = root.querySelector("#tsa"); if (ab) ab.remove(); if (as) as.remove(); var tb = root.querySelector('[data-k="tr"]'); if (tb) tb.textContent = "🔊 Dinle"; }
   var S = window.speechSynthesis, msg = root.querySelector("#tsm"), gen = 0;
   if (!S || !window.SpeechSynthesisUtterance) { root.querySelector(".ts").innerHTML = '<div class="tsm">Bu tarayıcı sesli okumayı desteklemiyor.</div>'; return; }
   function puan(v) { var n = (v.name + " " + v.voiceURI).toLowerCase(), p = 0; if (/neural|natural|premium|enhanced|online|wavenet/.test(n)) p += 6; if (/google/.test(n)) p += 3; if (/maged|majed|tarik|hamed|naayf|shakir|fahad|salem|tolga|ahmet|cem\b|male|erkek|-b\b|-d\b/.test(n)) p += 8; if (/hoda|laila|zariyah|yelda|filiz|emel|female|kad[ıi]n|zira|salma|amina/.test(n)) p -= 4; if (v.localService === false) p += 1; return p; }
   function ses(dil) { return (S.getVoices() || []).filter(function (x) { return x.lang && x.lang.toLowerCase().replace("_", "-").indexOf(dil) === 0; }).sort(function (a, b) { return puan(b) - puan(a); }); }
   function doldur() {
     [["#tsa", "ar", "ar"], ["#tst", "tr", "tr"]].forEach(function (z) {
-      var s = root.querySelector(z[0]), L = ses(z[1]), kay = ""; try { kay = localStorage.getItem("kuran_ses_" + z[2]) || ""; } catch (e) {}
+      var s = root.querySelector(z[0]), L = ses(z[1]), kay = ""; if (!s) return; try { kay = localStorage.getItem("kuran_ses_" + z[2]) || ""; } catch (e) {}
       s.style.display = L.length ? "" : "none"; if (!L.length) return;
       s.innerHTML = L.map(function (v) { return '<option value="' + v.voiceURI.replace(/"/g, "") + '"' + (v.voiceURI === kay ? " selected" : "") + '>' + (z[1] === "ar" ? "Arapça: " : "Türkçe: ") + v.name.replace(/</g, "") + '</option>'; }).join("");
     });
@@ -1307,11 +1308,16 @@ function syCiz() {
     aKaydet(SYC.v, syK + ":" + syS);
     var h = geri("syAc(null)") + (SYC.v === "sahabe" ? "" : '<div class="bar"><div style="width:' + (100 * (syS + 1) / n) + '%"></div></div><div class="mut">' + esc(kt.ad) + " · Sayfa " + (syS + 1) + " / " + n + '</div>') + '<article class="syf" lang="tr"><div class="syn">' + esc(kt.ad) + (SYC.v === "sahabe" ? "" : " · " + (syS + 1) + ". sayfa") + '</div><h3 class="syb">' + esc(p.baslik) + "</h3>" +
       (p.tarih ? '<span class="syt">' + esc(p.tarih) + "</span>" : "") + p.metin.map(function (m, i) { return '<p class="syp' + (i === 0 ? " ilk" : "") + '">' + esc(m) + "</p>"; }).join("") +
-      (p.ders ? '<div class="syd"><b>Bu sayfadan:</b> ' + esc(p.ders) + "</div>" : "") + '' + (SYC.v === "sahabe" ? "" : '<div class="syn2">— ' + (syS + 1) + " —</div>") + "</article>" +
+      (p.ders ? '<div class="syd"><b>Bu sayfadan:</b> ' + esc(p.ders) + "</div>" : "") + '' + (SYC.v === "sahabe" ? "" : '<div class="syn2">— ' + (syS + 1) + " —</div>") + "</article><div class=\"mut\">🎧 Dinle: cihazının Türkçe sesiyle sayfayı baştan sona okur.</div><div id=\"ttsr\"></div>" +
       (SYC.v === "sahabe" ? "" : '<div class="pg"><button ' + (syS === 0 ? "disabled" : "") + ' onclick="syGit(-1)">◀ Önceki sayfa</button><button ' + (syS === n - 1 ? "disabled" : "") + ' onclick="syGit(1)">Sonraki sayfa ▶</button></div>');
     if (syS === n - 1 && SYC.v !== "sahabe") { h += '<div class="msg">' + esc(kt.ad) + " kitabını bitirdiniz. Allah razı olsun.</div>"; if (kt.id === "mekke") h += '<p><button class="btn act" onclick="syAc(\'medine\',0)">🌴 Medine Hayatı kitabına geç</button></p>'; }
     h += '<p>' + (SYC.v === "sahabe" ? '<button class="btn alt" onclick="syAc(null)">📚 Menü</button> ' : "") + '<button class="btn alt" onclick="ana()">🏠 Ana sayfa</button></p>';
-    el(h); return;
+    el(h);
+    var tm = [p.baslik].concat(p.metin, p.ders ? ["Bu sayfadan: " + p.ders] : []).join("\n");
+    [["(r.anhâ)", "radıyallahu anhâ"], ["(r.a.)", "radıyallahu anh"], ["(r.anhüm)", "radıyallahu anhüm"], ["(s.a.v.)", "sallallahu aleyhi ve sellem"], ["(a.s.)", "aleyhisselam"], ["r.anhâ", "radıyallahu anhâ"], ["r.a.", "radıyallahu anh"]].forEach(function (z) { tm = tm.split(z[0]).join(z[1]); });
+    tm = tm.split("Hz. ").join("Hazreti ").split(" b. ").join(" bin ");
+    TTS(document.getElementById("ttsr"), "", tm);
+    return;
   }
   if (SYC.v === "sahabe") {
     var sk0 = V.sahabe[0], okn = il.okunan || [], hh = geri() + '<div class="mut">Bir sahâbî seçin. Sayfanın altında önceki ve sonraki sayfa düğmeleri vardır; kaldığın yer kaydedilir.</div>';

@@ -6014,13 +6014,14 @@ TTS_JS = r'''function TTS(root, ar, tr) {
   var css = ".ts{font-family:system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap}.ts button{flex:1;min-width:120px;padding:12px 10px;border-radius:14px;border:1px solid #5b9bff;background:#0f1b43;color:#e6efff;font-weight:700;font-size:14px;cursor:pointer}.ts button.on{background:#2b70c9}.ts select{flex:1 1 100%;box-sizing:border-box;padding:9px;border-radius:12px;border:1px solid rgba(120,160,255,.35);background:#0f1b43;color:#e6efff;font-size:13px}.tsm{font-family:system-ui,sans-serif;font-size:12px;color:#9fb3e6;margin-top:2px;width:100%}";
   root.innerHTML = '<style>' + css + '</style><div class="ts"><button data-k="ar">🔊 Arapçasını dinle</button><button data-k="tr">🔊 Meali dinle</button><button data-k="st">⏹ Durdur</button>' +
     '<select id="tsp" aria-label="Ses tonu"><option value="0.72">Ton: Derin erkek sesi</option><option value="0.85">Ton: Orta</option><option value="1">Ton: Normal</option></select><select id="tsa" aria-label="Arapça ses"></select><select id="tst" aria-label="Türkçe ses"></select><div class="tsm" id="tsm"></div></div>';
+  if (!ar) { var ab = root.querySelector('[data-k="ar"]'), as = root.querySelector("#tsa"); if (ab) ab.remove(); if (as) as.remove(); var tb = root.querySelector('[data-k="tr"]'); if (tb) tb.textContent = "🔊 Dinle"; }
   var S = window.speechSynthesis, msg = root.querySelector("#tsm"), gen = 0;
   if (!S || !window.SpeechSynthesisUtterance) { root.querySelector(".ts").innerHTML = '<div class="tsm">Bu tarayıcı sesli okumayı desteklemiyor.</div>'; return; }
   function puan(v) { var n = (v.name + " " + v.voiceURI).toLowerCase(), p = 0; if (/neural|natural|premium|enhanced|online|wavenet/.test(n)) p += 6; if (/google/.test(n)) p += 3; if (/maged|majed|tarik|hamed|naayf|shakir|fahad|salem|tolga|ahmet|cem\b|male|erkek|-b\b|-d\b/.test(n)) p += 8; if (/hoda|laila|zariyah|yelda|filiz|emel|female|kad[ıi]n|zira|salma|amina/.test(n)) p -= 4; if (v.localService === false) p += 1; return p; }
   function ses(dil) { return (S.getVoices() || []).filter(function (x) { return x.lang && x.lang.toLowerCase().replace("_", "-").indexOf(dil) === 0; }).sort(function (a, b) { return puan(b) - puan(a); }); }
   function doldur() {
     [["#tsa", "ar", "ar"], ["#tst", "tr", "tr"]].forEach(function (z) {
-      var s = root.querySelector(z[0]), L = ses(z[1]), kay = ""; try { kay = localStorage.getItem("kuran_ses_" + z[2]) || ""; } catch (e) {}
+      var s = root.querySelector(z[0]), L = ses(z[1]), kay = ""; if (!s) return; try { kay = localStorage.getItem("kuran_ses_" + z[2]) || ""; } catch (e) {}
       s.style.display = L.length ? "" : "none"; if (!L.length) return;
       s.innerHTML = L.map(function (v) { return '<option value="' + v.voiceURI.replace(/"/g, "") + '"' + (v.voiceURI === kay ? " selected" : "") + '>' + (z[1] === "ar" ? "Arapça: " : "Türkçe: ") + v.name.replace(/</g, "") + '</option>'; }).join("");
     });
@@ -9455,6 +9456,17 @@ def _sh_grup(g):
     st.session_state["sh_grup"] = g
 
 
+def _sy_seslendir(p):
+    """Kitap sayfasını (başlık, metin, ders) cihazın Türkçe sesiyle dinletir."""
+    parca = [p["baslik"]] + list(p["metin"]) + ([("Bu sayfadan: " + p["ders"])] if p.get("ders") else [])
+    metin = "\n".join(parca)
+    for k, v in (("(r.anhâ)", "radıyallahu anhâ"), ("(r.a.)", "radıyallahu anh"), ("(r.anhüm)", "radıyallahu anhüm"),
+                 ("(s.a.v.)", "sallallahu aleyhi ve sellem"), ("(a.s.)", "aleyhisselam"), ("r.anhâ", "radıyallahu anhâ"), ("r.a.", "radıyallahu anh")):
+        metin = metin.replace(k, v)
+    metin = metin.replace("Hz. ", "Hazreti ").replace(" b. ", " bin ").replace(" ö. ", " vefat ")
+    _dua_ses("", metin)
+
+
 def _kitap_oku(m):
     import html as _h
     _, anahtar, baslik = KITAP_MODULLERI[m]
@@ -9483,6 +9495,8 @@ def _kitap_oku(m):
         if not sh:
             html += f'<div class="sy-pn">— {sf + 1} —</div>'
         st.markdown(html + "</div>", unsafe_allow_html=True)
+        st.caption("🎧 Dinle: cihazının Türkçe sesiyle sayfayı baştan sona okur.")
+        _sy_seslendir(p)
         c1, c2 = st.columns(2)
         if m == "sahabe":
             c1.empty(); c2.empty()
