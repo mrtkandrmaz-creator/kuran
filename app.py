@@ -5247,12 +5247,31 @@ SAHABE = [
               "Hicrî 20’de Medine’de vefat etti ve Cennetü’l-Bakî’ye defnedildi. Cenaze namazını Hz. Ömer kıldırdı. Hayatı, değerin soyda değil takvâda olduğunu ve cömertliğin imanın güzel bir meyvesi olduğunu hatırlatır."
           ],
           "ders": "Soy ve makam değil takvâ üstünlük sebebidir; en güzel servet de ihtiyaç sahibinin eline değen sadakadır."},
+         {"baslik": "Hz. Hafsa bint Ömer", "tarih": "Vefat: yaklaşık 45/665; Mü’minlerin annelerinden; Hz. Ömer’in kızı; Kur’an sahifelerinin emîni",
+          "metin": [
+              "Hz. Hafsa (r.anhâ), Hz. Ömer’in kızıdır. Okuma yazma bilen az sayıdaki kadından biri olarak anılır. İlk eşi Huneys b. Huzâfe ile Medine’ye hicret etti. Eşi Bedir’de yaralandı ve kısa süre sonra vefat edince genç yaşta dul kaldı.",
+              "Hz. Ömer kızına uygun bir eş ararken önce Hz. Osman’a, sonra Hz. Ebû Bekir’e teklifte bulundu; ikisi de o sırada olumlu cevap vermedi ve Hz. Ömer buna çok üzüldü. Sonra Peygamberimiz (s.a.v.) Hz. Hafsa’yı istedi. Hz. Ebû Bekir, daha önce susmasının sebebinin Peygamberimizin onu anmış olduğunu bilmesi ve bu sırrı açmak istememesi olduğunu söyledi (Buhârî). Böylece Hz. Hafsa “Mü’minlerin annesi” oldu.",
+              "İbadete düşkündü. Çok oruç tutup çok namaz kıldığı rivayet edilir. Peygamberimizin hanımlarından olarak hadis rivayet etti ve ilim ehlinin kendisine başvurduğu bir hanımdı.",
+              "Hz. Ebû Bekir döneminde Yemâme Savaşı’ndan sonra Kur’an ayetleri sahifelerde bir araya getirildi. Bu sahifeler Hz. Ebû Bekir’de, sonra Hz. Ömer’de kaldı; Hz. Ömer’in vefatıyla Hz. Hafsa’nın yanında muhafaza edildi. Hz. Osman Mushaf’ı çoğaltmak istediğinde bu sahifeleri ondan istedi, çoğaltıldıktan sonra Hz. Hafsa’ya geri gönderdi (Buhârî).",
+              "Hicrî 45 civarında (bazı kaynaklara göre daha erken) vefat etti ve Cennetü’l-Bakî’ye defnedildi. Kur’an’ın korunmasında emânet bekçiliği yapan bu hanımın hayatı, ilmin ve emânetin kadınlar eliyle de korunduğunu gösterir."
+          ],
+          "ders": "Emânete sahip çıkmak ve ilme değer vermek, bir toplumun en kıymetli mirasını geleceğe taşır."},
+         {"baslik": "Hz. Ümmü Eymen (Bereke)", "tarih": "Vefat: Peygamberimizden sonra (tarihi konusunda rivayetler farklıdır); Peygamberimizi çocukken büyüten Habeşli hanım",
+          "metin": [
+              "Hz. Ümmü Eymen (r.anhâ), asıl adıyla Bereke, Habeşli idi. Peygamberimizin babası Abdullah’ın cariyesiydi ve Hz. Âmine’nin yanında yaşadı. Peygamberimiz küçükken annesi Âmine vefat edince onu büyüten kişi oldu. Peygamberimiz ona sonraki yıllarda da hep “Anne” anlamında hitap ederdi; bir rivayette “Ümmü Eymen benim annemden sonraki annemdir” buyurduğu anlatılır.",
+              "Peygamberimiz peygamber olunca ilk iman edenler arasında yer aldı. Peygamberimiz onu azat etti. Önce Ubeyd b. Zeyd ile evlendi ve oğlu Eymen doğdu; sonra Peygamberimizin azatlısı Zeyd b. Hârise ile evlendi ve Üsâme’yi dünyaya getirdi. Bu yüzden Peygamberimizin yakın aile çevresinden sayılırdı.",
+              "Medine’ye hicret etti. Uhud ve Hayber gibi savaşlarda cephenin gerisinde su taşıyıcılığı ve yaralıları tedavi gibi hizmetlerde bulundu. Peygamberimizin ona gösterdiği sevgi ve saygı sahâbe arasında bilinirdi.",
+              "Peygamberimizin vefatından sonra Hz. Ebû Bekir ve Hz. Ömer onu ziyarete gittiğinde ağladığını gördüler. Nedenini sorunca, “Allah’ın Resûlü için Allah katında daha hayırlı olanı biliyorum; fakat gökten vahyin kesilmesine ağlıyorum” dedi. Bu söz üzerine ikisi de onunla birlikte ağladı (Müslim).",
+              "Hayatı boyunca vefa ve hizmetle yaşadı. Peygamberimizin çocukluğundan vefatına kadar yanında olan bu mütevazı hanım, sevginin ve vefanın en güzel örneklerinden biridir."
+          ],
+          "ders": "Gerçek değer, makam ve zenginlikte değil; sevgi, sadakat ve hizmette gizlidir. Küçük görünen hizmetler büyük sevgiler doğurur."},
+
 
      ]},
 ]
 
 # Sahâbî sayfalarını kadın / erkek olarak gruplar (menüde iki kart olarak gösterilir)
-_KADIN_SAHABE = ("Hatice", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
+_KADIN_SAHABE = ("Hatice", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
 for _sp in SAHABE[0]["sayfalar"]:
     _sp["grup"] = "kadin" if any(_k in _sp["baslik"] for _k in _KADIN_SAHABE) else "erkek"
 
