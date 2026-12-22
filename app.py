@@ -9843,18 +9843,55 @@ def _ozet():
                 st.button(a_, key=f"git_zko{k}", on_click=_ozet_git, args=(hedef,))
 
 
-_SAAT_HTML = """<style>body{margin:0;font-family:system-ui,sans-serif;color:#e8eefc;text-align:right}
-#s{font-size:24px;font-weight:800;letter-spacing:1px;line-height:1.1;text-shadow:0 0 12px rgba(94,234,212,.55)}
-#t{font-size:12px;opacity:.8;margin-top:2px}#h{font-size:11px;opacity:.6}</style><div id="s"></div><div id="t"></div><div id="h"></div>
-<script>function g(){var d=new Date(),p=function(n){return(n<10?"0":"")+n};document.getElementById("s").textContent=p(d.getHours())+":"+p(d.getMinutes());
+_SAAT_HTML = """<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#e8eefc}
+.w{border:1px solid rgba(125,211,252,.25);border-radius:14px;background:linear-gradient(160deg,#080f2b,#0f1b43);padding:7px 8px 6px;box-shadow:0 0 14px rgba(94,234,212,.12)}
+.u{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#s{font-size:26px;font-weight:800;letter-spacing:1px;line-height:1;text-shadow:0 0 12px rgba(94,234,212,.55);font-variant-numeric:tabular-nums}
+.r{text-align:right;line-height:1.25}#t{font-size:11px;opacity:.75}#rm{font-size:12px;font-weight:700;color:#facc15}
+.v{display:flex;gap:3px;margin-top:6px}.k{flex:1 1 0;min-width:0;text-align:center;line-height:1.15;padding:3px 0;border-radius:8px}
+.k small{display:block;font-size:9.5px;opacity:.7;white-space:nowrap}.k b{display:block;font-size:12.5px;font-variant-numeric:tabular-nums}
+.on{background:rgba(94,234,212,.18);box-shadow:0 0 8px rgba(94,234,212,.35)}.on b{color:#5eead4}</style>
+<div class="w"><div class="u"><div id="s"></div><div class="r"><div id="rm"></div><div id="t"></div></div></div><div class="v" id="v"></div></div>
+<script>var V=__VAKIT__;
+function ram(){var d=new Date(),f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{month:"numeric",day:"numeric"});
+for(var i=0;i<400;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i),p=f.formatToParts(x),m=0,g=0;
+p.forEach(function(q){if(q.type=="month")m=+q.value;if(q.type=="day")g=+q.value});
+if(m==9&&g==1)return i}return -1}
+function g(){var d=new Date(),p=function(n){return(n<10?"0":"")+n},su=d.getHours()*60+d.getMinutes();
+document.getElementById("s").textContent=p(d.getHours())+":"+p(d.getMinutes());
 document.getElementById("t").textContent=d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
-var m="";try{m=d.toLocaleDateString("tr-TR-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
-document.getElementById("h").textContent=m}g();setInterval(g,5000)</script>"""
+var n=-1;try{n=ram()}catch(e){}
+document.getElementById("rm").textContent=n<0?"":n==0?"Bugün Ramazan'ın 1. günü":"Ramazan'a "+n+" gün";
+if(V){var on=-1;V.forEach(function(q,i){if(i>0&&q[1]<=su)on=i});
+document.getElementById("v").innerHTML=V.map(function(q,i){return '<div class="k'+(i==on?" on":"")+'"><small>'+q[0]+'</small><b>'+p(Math.floor(q[1]/60))+":"+p(q[1]%60)+"</b></div>"}).join("")}}
+g();setInterval(g,5000)</script>"""
+
+
+def _vakit_satiri():
+    """Günlük vakit satırı için [(ad, dakika)] listesi; alınamazsa None (çevrimiçi; Diyanet yöntemi, kayıtlı il)."""
+    ss = st.session_state
+    if time.time() < ss.get("_imsak_bekle", 0):
+        return None
+    try:
+        t = _vakitler(get_prog("sehir", "İstanbul"), "Turkey")["timings"]
+
+        def dk(x):
+            s, m = (int(y) for y in t[x].split(" ")[0].split(":"))
+            return s * 60 + m
+
+        fajr, aksam = dk("Fajr"), dk("Maghrib")
+        teh = (fajr - (fajr + 1440 - aksam) // 3) % 1440  # gecenin son üçte biri
+        return [("Teheccüd", teh), ("İmsak", fajr), ("Güneş", dk("Sunrise")), ("Öğle", dk("Dhuhr")),
+                ("İkindi", dk("Asr")), ("Akşam", aksam), ("Yatsı", dk("Isha"))]
+    except Exception:
+        ss["_imsak_bekle"] = time.time() + 120
+        return None
 
 
 def _ana_saat():
     import streamlit.components.v1 as components
-    components.html(_SAAT_HTML, height=72)
+    v = _vakit_satiri()
+    components.html(_SAAT_HTML.replace("__VAKIT__", json.dumps(v)), height=100 if v else 62)
 
 
 def _serit_devam():

@@ -281,11 +281,19 @@ function anaSerit() {
   function k(c, i, b, s, f) { return '<button style="--c:' + c + '" onclick="' + f + '"><i>' + i + "</i><b>" + b + "</b><span>" + esc(s) + "</span></button>"; }
   return '<div class="srt">' + k("#0f6b4c", "📖", "Kaldığın yer", P.kc ? P.kc + ". cüz · sayfa " + ((P.ks || 0) + 1) : "Kur'an'a başla", "kuran()") + k("#d4a017", "🌟", "Günün esması", e[1], "paylasim()") + k("#2b70c9", vk[0], vk[1] + " vakti", "Tesbihat", "tesbihat()") + "</div>";
 }
+function ramGun() {
+  var d = new Date(), f = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura", { month: "numeric", day: "numeric" });
+  for (var i = 0; i < 400; i++) {
+    var m = 0, g = 0; f.formatToParts(new Date(d.getFullYear(), d.getMonth(), d.getDate() + i)).forEach(function (q) { if (q.type === "month") m = +q.value; if (q.type === "day") g = +q.value; });
+    if (m === 9 && g === 1) return i;
+  }
+  return -1;
+}
 function saatYaz() {
   var s = document.getElementById("saat"); if (!s) return;
   var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; }, m = "";
   try { m = " · " + d.toLocaleDateString("tr-TR-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
-  s.innerHTML = "<b>" + p(d.getHours()) + ":" + p(d.getMinutes()) + "</b><small>" + d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" }) + "</small><small>" + m.replace(" · ", "") + "</small>";
+  s.innerHTML = "<b>" + p(d.getHours()) + ":" + p(d.getMinutes()) + "</b><small>" + d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" }) + "</small><small>" + m.replace(" · ", "") + "</small>" + (function () { var n = -1; try { n = ramGun(); } catch (e) {} return n < 0 ? "" : '<small style="color:#facc15;font-weight:700;opacity:1">' + (n === 0 ? "Bugün Ramazan\'ın 1. günü" : "Ramazan\'a " + n + " gün") + "</small>"; })();
 }
 setInterval(saatYaz, 5000); saatYaz();
 function ana() {
