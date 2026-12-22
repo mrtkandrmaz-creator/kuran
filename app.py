@@ -5292,6 +5292,25 @@ SAHABE = [
               "Peygamberimiz bir rüyasında Cennet’e girdiğini ve bir ayak sesi duyduğunu, bunun Rumeysâ olduğunu söylemiştir (Müslim). Hayatı, imanı seçmenin, sabrın ve evlilikte ahlâkın nasıl bir örnek olabileceğini gösterir."
           ],
           "ders": "Gerçek zenginlik mehirde değil imandadır; en acı anda bile sabır ve güzel ahlâkı elden bırakmamak insanı Cennet’in yürüyüş sesine ulaştırır."},
+         {"baslik": "Hz. Rukiyye bint Muhammed", "tarih": "Vefat: 2/624, Bedir günlerinde; Peygamberimizin kızı; Hz. Osman’ın eşi; iki hicret sahibi",
+          "metin": [
+              "Hz. Rukiyye (r.anhâ), Peygamberimizin (s.a.v.) Hz. Hatice’den olan kızıdır. Başlangıçta Ebû Leheb’in oğlu Utbe ile nişanlıydı. İslâm’ın gelmesiyle Ebû Leheb ve karısı Peygamberimize düşmanlık edince Utbe onu boşadı. Daha sonra Hz. Osman ile evlendi.",
+              "Mekke’de müşriklerin baskısı arttığında Hz. Osman ve Hz. Rukiyye Habeşistan’a hicret eden ilk Müslümanlar arasında yer aldı. Orada bir süre kaldılar; Peygamberimiz onların haberini alamayınca merak edip onları sordu. Sonra tekrar Mekke’ye döndüler, ardından Medine’ye hicret ettiler. Bu sebeple “iki hicret sahibi” olarak anılır.",
+              "Medine’de hastalandı. Bedir’e çıkıldığında Peygamberimiz Hz. Osman’a, hasta eşinin başında kalmasını söyledi. Peygamberimiz, onun Bedir’e katılanlar gibi sevap ve ganimet payını alacağını bildirdi (Buhârî).",
+              "Hicretin 2. yılında Ramazan’ın Bedir günlerinde vefat etti. Bedir zaferinin müjdesi Medine’ye geldiğinde onu defnetmek üzereydiler. Peygamberimiz Bedir’den dönünce kızının vefatına çok üzüldü ve kabrine giderek ona dua etti (rivayet). Cennetü’l-Bakî’ye defnedildi.",
+              "Hz. Osman daha sonra Peygamberimizin diğer kızı Hz. Ümmü Gülsüm ile evlendi; bu sebeple ona “iki nur sahibi” (Zinnûreyn) denir. Hayatı, hastalıkta sabrı ve imanla yapılan hicretin kıymetini hatırlatır."
+          ],
+          "ders": "Hastalıkta sabır, hicretteki fedakârlık kadar kıymetlidir; Allah bir kuluna hem zorluk hem de güzel bir karşılık hazırlar."},
+         {"baslik": "Hz. Safiyye bint Abdülmuttalib", "tarih": "Vefat: 20/641; Peygamberimizin halası; Hz. Hamza’nın kız kardeşi; cesaretiyle tanınır",
+          "metin": [
+              "Hz. Safiyye (r.anhâ), Abdülmuttalib’in kızı ve Peygamberimizin (s.a.v.) halasıdır; Hz. Hamza’nın kız kardeşi, Zübeyr b. Avvâm’ın annesidir. İslâm’a ilk giren hanımlar arasındadır. Ailesinin bir çoğu kendisi gibi Müslüman olurken bazı akrabaları İslâm’a karşı çıkmıştı. O, imanında sebat etti.",
+              "Medine’ye hicret etti. Uhud Savaşı’nda Müslümanlar zor anlar yaşarken, kardeşi Hz. Hamza’nın şehit edildiğini ve müşriklerin cesedine kötülük ettiğini duydu. Cenazeyi görmeye geldiğinde Peygamberimiz, oğlu Zübeyr’e onu geri çevirmesini söyledi. Ancak Hz. Safiyye “Kardeşime yapılanı duydum; bu, Allah yolunda olan bir şeydir, sabrederim” dedi. Peygamberimiz izin verince kardeşinin başına gelip “İnnâ lillâhi ve innâ ileyhi râciûn” dedi ve ona kefen olarak iki elbise getirdi (rivayet).",
+              "Hendek Savaşı sırasında kadınların ve çocukların bulunduğu hisarın etrafında dolaşan bir Yahudi casusu fark ettiği ve rivayete göre (İbn İshak) onu bir direkle etkisiz hâle getirdiği anlatılır. Bu olay, kadınların da gerektiğinde savunmada cesaret gösterdiğinin bir örneği olarak aktarılır.",
+              "Peygamberimiz ona hep hürmet gösterdi, onu ziyaret ederdi. Hz. Ömer döneminde de saygı gördü. Siyasî işlerden uzak durup, evinde ve hayır işlerinde vakit geçirdi.",
+              "Hicretin 20. yılı civarında, yaklaşık 73 yaşındayken Medine’de vefat etti ve Cennetü’l-Bakî’ye defnedildi. Hayatı, sevgi ve kardeşlik bağının imanla birleştiğinde gösterdiği metanetin ve cesaretin örneğidir."
+          ],
+          "ders": "Acı karşısında sabır ve tehlike karşısında cesaret, imanı olgun bir kalbin iki kanadıdır."},
+
 
 
 
@@ -5300,7 +5319,7 @@ SAHABE = [
 ]
 
 # Sahâbî sayfalarını kadın / erkek olarak gruplar (menüde iki kart olarak gösterilir)
-_KADIN_SAHABE = ("Hatice", "Esmâ bint", "Ümmü Süleym", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
+_KADIN_SAHABE = ("Hatice", "Rukiyye", "Safiyye", "Esmâ bint", "Ümmü Süleym", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
 for _sp in SAHABE[0]["sayfalar"]:
     _sp["grup"] = "kadin" if any(_k in _sp["baslik"] for _k in _KADIN_SAHABE) else "erkek"
 
