@@ -336,7 +336,7 @@
     }
   },
   "sahabe_ilerleme": {
-    "sahabe": 2,
+    "sahabe": 25,
     "sahabe_maks": 32,
     "son": "sahabe",
     "okunan": [
@@ -361,7 +361,8 @@
       "sahabe:18",
       "sahabe:19",
       "sahabe:31",
-      "sahabe:24"
+      "sahabe:24",
+      "sahabe:25"
     ]
   },
   "gorev_liste": [
