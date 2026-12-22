@@ -306,7 +306,7 @@ function ana() {
   evde = true; if (window.sureDur) window.sureDur();
   bas.textContent = "Kur'an";
   var pb = pfBilgi(), bg = aToplam(new Date(), new Date());
-  el('<button class="pfs" onclick="profil()"><span class="pfa">' + pb.av + '</span><span class="pfb"><b>' + (pb.ad ? "Merhaba, " + esc(pb.ad) : "Profilini oluştur") + "</b><small>Bugün " + aEtkinlik(bg) + " etkinlik, " + bg.zikir + " zikir · 🔥 " + aSeri() + ' gün</small></span><span class="pfg">›</span></button><p class="mut">İnternetsiz çalışır. İlerlemen yalnızca bu cihazda saklanır.</p>' + anaSerit() + gunKarti() + '<div class="grid ana">' + KARTLAR.map(function (k) {
+  el(gunKarti() + '<button class="pfs" onclick="profil()"><span class="pfa">' + pb.av + '</span><span class="pfb"><b>' + (pb.ad ? "Merhaba, " + esc(pb.ad) : "Profilini oluştur") + "</b><small>Bugün " + aEtkinlik(bg) + " etkinlik, " + bg.zikir + " zikir · 🔥 " + aSeri() + ' gün</small></span><span class="pfg">›</span></button><p class="mut">İnternetsiz çalışır. İlerlemen yalnızca bu cihazda saklanır.</p>' + anaSerit() + '<div class="grid ana">' + KARTLAR.map(function (k) {
     return '<button class="kart" style="--c:' + k[4] + '" onclick="' + k[3] + '"><i>' + k[0] + "</i><b>" + k[1] + "</b><span>" + (k[3] === "elifba()" ? ebSay(EP().tamam) + "/" + EBN + " aşama tamamlandı" : k[2]) + "</span></button>";
   }).join("") + "</div>");
 }

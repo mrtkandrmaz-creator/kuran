@@ -10124,9 +10124,9 @@ def ana_sayfa():
         "<p>Elifbadan hatme, namaz vakitlerinden umre rehberine tek yerde.</p></div>",
         unsafe_allow_html=True,
     )
+    _gun_karti()
     _profil_seridi()
     _ana_serit()
-    _gun_karti()
     _ozet()
     for ad, renk, anahtarlar in GRUPLAR:
         st.markdown(f'<div class="grup" style="--c:{renk}"><i></i>{ad}</div>', unsafe_allow_html=True)
