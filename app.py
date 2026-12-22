@@ -5238,6 +5238,16 @@ SAHABE = [
               "Hz. Sümeyye’nin hayatı, kadın veya erkek, güçlü veya güçsüz herkesin imanda aynı değere sahip olduğunu hatırlatır. Maddî gücü, makamı ve koruyucusu olmayan bir kadın, imanını koruyarak İslâm tarihinde adını ilk sıraya yazdırdı."
           ],
           "ders": "İman, güç ve makamla değil sabır ve kararlılıkla korunur; en zayıf görünenin duruşu da en büyük şahitliği yapabilir."},
+         {"baslik": "Hz. Zeyneb bint Cahş", "tarih": "Vefat: 20/641; Mü’minlerin annelerinden; cömertliğiyle tanınan hanım",
+          "metin": [
+              "Hz. Zeyneb (r.anhâ), Peygamberimizin halası Ümeyme’nin kızıdır. Kureyş’in asil bir ailesine mensuptu, İslâm’a erken girdi ve Medine’ye hicret etti. Peygamberimiz onu, azatlısı ve evlatlığı Zeyd b. Hârise ile evlendirdi. Bu evlilik, soy ve sosyal sınıf farkının İslâm’da üstünlük sebebi olmadığını göstermesi bakımından önemliydi.",
+              "Evlilik uzun sürmedi ve boşanmayla sonuçlandı. Ahzâb sûresinde bu konuya dair ayetler (36-37) nâzil oldu. İddeti bittikten sonra Allah’ın bildirmesiyle Peygamberimizle evlendi ve “Mü’minlerin annesi” oldu. Bu evlilikle, evlatlığın gerçek evlat hükmünde olmadığı ve boşanmış eşiyle evlenmenin sakıncası bulunmadığı uygulamayla da gösterilmiş oldu.",
+              "Cömertliği ve el emeğiyle tanınırdı. Deri işler, kazandığını ihtiyaç sahiplerine sadaka olarak dağıtırdı. Peygamberimizin “Bana en çabuk kavuşacak olanınız, eli en uzun olanınızdır” sözünü eşleri başta elleriyle ölçerek anlamıştı; Peygamberimizden sonra ilk vefat eden Hz. Zeyneb olunca sözün, sadakada cömert olmak anlamına geldiği anlaşıldı (Müslim).",
+              "Hz. Âişe, onu dindarlığı, takvâsı, doğru sözlülüğü, akrabasını gözetmesi ve çok sadaka vermesiyle över. Kazancını kendine saklamayıp Allah yolunda harcardı.",
+              "Hicrî 20’de Medine’de vefat etti ve Cennetü’l-Bakî’ye defnedildi. Cenaze namazını Hz. Ömer kıldırdı. Hayatı, değerin soyda değil takvâda olduğunu ve cömertliğin imanın güzel bir meyvesi olduğunu hatırlatır."
+          ],
+          "ders": "Soy ve makam değil takvâ üstünlük sebebidir; en güzel servet de ihtiyaç sahibinin eline değen sadakadır."},
+
      ]},
 ]
 
