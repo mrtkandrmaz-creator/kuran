@@ -7339,7 +7339,7 @@ def _cuz_sayfalari(no: int):
     return sayfalar
 
 
-def _cuz_oku(no):
+def _cuz_oku(no, mushaf=False):
     ss = st.session_state
     k = _kuran_metni()
     sayfalar = _cuz_sayfalari(no)
@@ -7371,8 +7371,15 @@ def _cuz_oku(no):
         parcalar.append(f'{goster} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span> ')
         if okunus_ac:
             ok_parca.append(f"{okunus_c(metin, sn, an)} <sup>({an})</sup>")
-    st.markdown(f'<div class="ar cz-metin" style="font-size:{boyut}rem">{"".join(parcalar)}</div>', unsafe_allow_html=True)
-    if okunus_ac:
+    if mushaf:
+        ilk_sure = k["ad"][sayfalar[sf][0][0] - 1]
+        st.markdown(
+            f'<div class="mushaf"><div class="mh"><span>الجزء {str(no).translate(_AR_RAKAM)}</span><span>{ilk_sure}</span></div>'
+            f'<div class="ar cz-metin" style="font-size:{boyut}rem">{"".join(parcalar)}</div>'
+            f'<div class="mf">﴿ {str(sf + 1).translate(_AR_RAKAM)} ﴾</div></div>', unsafe_allow_html=True)
+    else:
+        st.markdown(f'<div class="ar cz-metin" style="font-size:{boyut}rem">{"".join(parcalar)}</div>', unsafe_allow_html=True)
+    if okunus_ac and not mushaf:
         st.caption(OKUNUS_NOT)
         st.markdown("<div style='line-height:1.9;font-size:1.05rem'><i>" + " ".join(ok_parca) + "</i></div>", unsafe_allow_html=True)
     gezgin("alt")
@@ -7400,13 +7407,13 @@ def render_cuzler():
     secim = st.selectbox("Cüz seçin", secenekler, key="cuz_sec", on_change=lambda: ss.update(cuz_sf=0))
     no = secenekler.index(secim) + 1
     _, ad, sure_no, ayet_no = CUZLER[no - 1]
-    mod = st.radio("Görünüm", ["📖 Oku", "🎧 Ses, okunuş ve meal"], horizontal=True, key="cuz_mod", label_visibility="collapsed")
-    if mod.startswith("📖"):
+    mod = st.radio("Görünüm", ["📜 Mushaf", "📖 Oku", "🎧 Ses, okunuş ve meal"], horizontal=True, key="cuz_mod", label_visibility="collapsed")
+    if not mod.startswith("🎧"):
         with st.expander("Yazı ayarları"):
             st.select_slider("Yazı boyutu", options=[1.6, 1.9, 2.2, 2.6, 3.0], value=2.2, key="cuz_boy")
             st.checkbox("Okunuşu altta göster", key="cuz_ok")
             st.caption("Kur'an metni uygulamanın içindedir, internet gerekmez. Ses, okunuş ve meal için internet gerekir. Metin: Tanzil Projesi (tanzil.net), CC BY 3.0.")
-        _cuz_oku(no)
+        _cuz_oku(no, mushaf=mod.startswith("📜"))
     else:
         _cuz_detay(no)
 
@@ -8877,6 +8884,16 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 .cz-sure{text-align:center;font-weight:800;color:#1b7f5a;border:1px solid rgba(184,150,62,.6);border-radius:12px;padding:.2rem .5rem;margin:.6rem 0;background:rgba(184,150,62,.12)}
 .cz-sure small{font-weight:600;opacity:.8;font-size:.8rem}
 .cz-bes{text-align:center;font-size:.9em;margin-bottom:.3rem}
+.mushaf{direction:rtl;margin:.7rem 0;padding:1.4rem 1.15rem 1rem;border-radius:12px;background:linear-gradient(180deg,#fbf4dc,#f1e5bd);box-shadow:inset 0 0 0 5px #fbf4dc,inset 0 0 0 7px #0f6b4c,inset 0 0 0 10px #fbf4dc,inset 0 0 0 11px #b8963e,0 10px 34px rgba(0,0,0,.55);animation:mpg .45s ease}
+@keyframes mpg{from{opacity:.15;transform:perspective(900px) rotateY(14deg) translateX(-14px)}to{opacity:1;transform:none}}
+.mushaf .mh{display:flex;justify-content:space-between;font-size:.95rem;color:#6b5420!important;border-bottom:1px solid rgba(184,150,62,.65);padding-bottom:.35rem;margin-bottom:.6rem}
+.mushaf .mh span{color:#6b5420!important}
+.mushaf .cz-metin{border:0!important;background:none!important;padding:0!important;box-shadow:none!important;color:#1d1a14!important;line-height:2.4;text-align:justify;text-align-last:center;font-family:'Amiri','Scheherazade New','Noto Naskh Arabic','Traditional Arabic',serif}
+.mushaf .cz-sure{background:linear-gradient(90deg,#0f6b4c,#17996b,#0f6b4c)!important;color:#f7e6a6!important;border:2px solid #b8963e!important;border-radius:10px;font-size:1.35rem;margin:.7rem 0;box-shadow:0 0 0 3px #fbf4dc,0 0 0 4px #b8963e}
+.mushaf .cz-sure small{color:#ecdca4!important}
+.mushaf .cz-bes{text-align:center;color:#1d1a14!important}
+.mushaf .cz-no{color:#8a6a1a!important;font-size:.78em}
+.mushaf .mf{text-align:center;margin-top:.7rem;color:#6b5420!important;font-size:1.05rem;border-top:1px solid rgba(184,150,62,.65);padding-top:.4rem}
 .cz-no{color:#b8963e;font-size:.8em;white-space:nowrap}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-cz_"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}

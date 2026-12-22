@@ -97,6 +97,16 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .cz-sure{text-align:center;font-weight:800;color:var(--g);border:1px solid rgba(184,150,62,.6);border-radius:12px;padding:.2rem .5rem;margin:.6rem 0;background:var(--g2);font-size:1.1rem}
 .cz-sure small{font-weight:600;opacity:.8;font-size:.8rem}
 .cz-bes{text-align:center;font-size:.9em;margin-bottom:.3rem}
+.mushaf{direction:rtl;margin:.7rem 0;padding:1.4rem 1.15rem 1rem;border-radius:12px;background:linear-gradient(180deg,#fbf4dc,#f1e5bd);box-shadow:inset 0 0 0 5px #fbf4dc,inset 0 0 0 7px #0f6b4c,inset 0 0 0 10px #fbf4dc,inset 0 0 0 11px #b8963e,0 10px 34px rgba(0,0,0,.55);animation:mpg .45s ease}
+@keyframes mpg{from{opacity:.15;transform:perspective(900px) rotateY(14deg) translateX(-14px)}to{opacity:1;transform:none}}
+.mushaf .mh{display:flex;justify-content:space-between;font-size:.95rem;color:#6b5420!important;border-bottom:1px solid rgba(184,150,62,.65);padding-bottom:.35rem;margin-bottom:.6rem}
+.mushaf .mh span{color:#6b5420!important}
+.mushaf .cz-metin{border:0!important;background:none!important;padding:0!important;box-shadow:none!important;color:#1d1a14!important;line-height:2.4;text-align:justify;text-align-last:center;font-family:'Amiri','Scheherazade New','Noto Naskh Arabic','Traditional Arabic',serif}
+.mushaf .cz-sure{background:linear-gradient(90deg,#0f6b4c,#17996b,#0f6b4c)!important;color:#f7e6a6!important;border:2px solid #b8963e!important;border-radius:10px;font-size:1.35rem;margin:.7rem 0;box-shadow:0 0 0 3px #fbf4dc,0 0 0 4px #b8963e}
+.mushaf .cz-sure small{color:#ecdca4!important}
+.mushaf .cz-bes{text-align:center;color:#1d1a14!important}
+.mushaf .cz-no{color:#8a6a1a!important;font-size:.78em}
+.mushaf .mf{text-align:center;margin-top:.7rem;color:#6b5420!important;font-size:1.05rem;border-top:1px solid rgba(184,150,62,.65);padding-top:.4rem}
 .cz-no{color:#b8963e;font-size:.8em;white-space:nowrap}
 .hmg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px}
 .hmk{height:3.8rem;border-radius:14px;border:1.5px solid rgba(27,127,90,.55);background:linear-gradient(to top,rgba(27,127,90,.78) var(--o),var(--card) var(--o));color:var(--fg);font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0}
@@ -498,11 +508,16 @@ function kuran() {
     if (x[1] === 1) { m += '<div class="cz-sure">' + esc(KQ.ad[x[0] - 1]) + " · <small>" + esc(KQ.tr[x[0] - 1]) + "</small></div>"; if (x[0] !== 1 && x[0] !== 9) m += '<div class="cz-bes">بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>'; }
     m += esc(x[1] === 1 && x[0] !== 1 && x[0] !== 9 ? x[2].split(" ").slice(4).join(" ") : x[2]) + ' <span class="cz-no">﴿' + arRakam(x[1]) + "﴾</span> ";
   });
-  h += pg + '<div class="ar cz-metin">' + m + "</div>" + pg;
+  var mu = P.km !== 0;
+  h += '<div class="tb chp" style="margin:0 0 8px"><button class="' + (mu ? "on" : "") + '" onclick="kMushaf(1)">📜 Mushaf</button><button class="' + (mu ? "" : "on") + '" onclick="kMushaf(0)">📖 Düz</button></div>';
+  h += pg + (mu ? '<div class="mushaf" id="msf"><div class="mh"><span>الجزء ' + arRakam(kCuz) + "</span><span>" + esc(KQ.ad[sy[kSf][0][0] - 1]) + '</span></div><div class="ar cz-metin">' + m + '</div><div class="mf">﴿ ' + arRakam(kSf + 1) + " ﴾</div></div>" : '<div class="ar cz-metin">' + m + "</div>") + pg;
   if (kSf === sy.length - 1 && kCuz < 30) h += '<p><button class="btn act" onclick="kuranCuz(' + (kCuz + 1) + ')">' + (kCuz + 1) + ". cüze geç ▶</button></p>";
-  h += '<div class="mut">Metin: Tanzil Projesi (tanzil.net), CC BY 3.0.</div>';
+  h += '<div class="mut">Metin: Tanzil Projesi (tanzil.net), CC BY 3.0. Mushaf modunda sayfayı sağa kaydırınca sonraki, sola kaydırınca önceki sayfaya geçer.</div>';
   el(h);
+  var ms = document.getElementById("msf");
+  if (ms) { var tx = 0; ms.addEventListener("touchstart", function (e) { tx = e.changedTouches[0].clientX; }, { passive: true }); ms.addEventListener("touchend", function (e) { var dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 70) { if (dx > 0 && kSf < sy.length - 1) kuranSf(1); else if (dx < 0 && kSf > 0) kuranSf(-1); } }, { passive: true }); }
 }
+function kMushaf(v) { P.km = v; kaydet(); kuran(); }
 function kuranCuz(n) { kCuz = n; kSf = 0; kuran(); scrollTo(0, 0); }
 function kuranSf(d) { kSf += d; kuran(); scrollTo(0, 0); }
 /* ---------- Hatim takibi ---------- */
