@@ -8823,6 +8823,14 @@ CSS = """
 .eyn.sel{outline:3px solid #2b70c9;outline-offset:2px}
 .eyh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:4px 0}
 .eyh-a{font-size:1.9rem;direction:rtl;min-width:7.5rem}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_srt"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.5rem!important}
+[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_srt"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_srt"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
+[class*="st-key-kart_srt"] .kt{flex-direction:column;text-align:center;gap:6px}
+[class*="st-key-kart_srt"] .kt-ic{width:44px;height:44px;font-size:1.5rem}
+[class*="st-key-kart_srt"] .kt-go{display:none}
+[class*="st-key-kart_srt"] .kt-b{width:100%}
+[class*="st-key-kart_srt"] .kt-t{font-size:.8rem}
+[class*="st-key-kart_srt"] .kt-d{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kt-go{margin-left:auto;flex:none;font-size:1.7rem;line-height:1;opacity:.3;transition:transform .14s ease,opacity .14s ease,color .14s ease}
 [class*="st-key-kart_"]:hover .kt-go{opacity:1;color:var(--c);transform:translateX(4px)}
 .st-key-zk_halka{position:relative;width:min(176px,50vw);margin:0 auto}
