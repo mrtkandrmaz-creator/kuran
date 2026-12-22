@@ -10132,12 +10132,12 @@ try {
 """
 
 
-_HAT_OKU_JS = """<script>try{const p=window.parent;const s=p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);
+_HAT_OKU_JS = """<script>try{const p=window.parent;const s=p.sessionStorage.getItem('kuran_profil_sekme')||p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);
 u.searchParams.delete('p');u.searchParams.delete('r');u.searchParams.delete('g');
 if(s){u.searchParams.set('p',s);u.searchParams.set('r','1');}else{u.searchParams.set('g','1');}
 p.location.replace(u.toString());}catch(e){}</script>"""
-_HAT_YAZ_JS = """<script>try{window.parent.localStorage.setItem('kuran_profil',__AD__);}catch(e){}</script>"""
-_HAT_SIL_JS = """<script>try{window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
+_HAT_YAZ_JS = """<script>try{window.parent.sessionStorage.setItem('kuran_profil_sekme',__AD__);__LS__}catch(e){}</script>"""
+_HAT_SIL_JS = """<script>try{window.parent.sessionStorage.removeItem('kuran_profil_sekme');window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
 
 
 def _js_calistir(kod: str):
@@ -10149,18 +10149,19 @@ def _js_calistir(kod: str):
         pass
 
 
-def _url_profil(deger=None, sil=False):
+def _url_profil(deger=None, sil=False, anahtar="p"):
     """Adres çubuğundaki ?p= değerini okur / yazar / siler (yenilemede profil korunur)."""
     try:
         qp = st.query_params
         if sil:
-            if "p" in qp:
-                del qp["p"]
+            for k in ("p", "r"):
+                if k in qp:
+                    del qp[k]
             return None
         if deger is None:
-            return qp.get("p")
-        if qp.get("p") != deger:
-            qp["p"] = deger
+            return qp.get(anahtar)
+        if qp.get(anahtar) != deger:
+            qp[anahtar] = deger
     except Exception:
         pass
     return None
@@ -10177,9 +10178,13 @@ def _profil_hatirla():
         return
     if ss.get("_hat_yazildi") != p:
         ss["_hat_yazildi"] = p
-        if ss.get("_giris_yapildi"):  # tarayıcı kaydı yalnızca bilinçli girişte yazılır; eski bir adres onu ezemez
+        _url_profil(p)  # her sekme/kısayol kendi profilini adresinde taşır (?p=..&r=1)
+        _url_profil("1", anahtar="r")
+        ls = ""
+        if ss.get("_giris_yapildi"):  # cihazın "son giriş" kaydı yalnızca bilinçli girişte yazılır
             ss["_giris_yapildi"] = False
-            _js_calistir(_HAT_YAZ_JS.replace("__AD__", json.dumps(p)))
+            ls = "window.parent.localStorage.setItem('kuran_profil',__AD__);"
+        _js_calistir(_HAT_YAZ_JS.replace("__LS__", ls).replace("__AD__", json.dumps(p)))
 
 
 def _uygulama_adi():
@@ -10204,9 +10209,8 @@ def main(islevler: dict):
                 st.session_state["_hat_ok"] = True
             elif qp.get("g"):
                 st.session_state["giris_gerek"] = True  # bu cihazda kayıtlı oturum yok: giriş ekranı
-            for k in ("p", "r", "g"):
-                if k in qp:
-                    del qp[k]
+            if "g" in qp:
+                del qp["g"]
         except Exception:
             pass
     if st.session_state.get("giris_gerek"):
