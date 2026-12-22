@@ -219,7 +219,7 @@ h2.h2{font-size:1.3rem}
 </style>
 </head>
 <body>
-<div class="wrap"><header class="hero" id="hd"><div style="flex:1"><h1 id="bas">Kur'an</h1><div class="sub">İnternetsiz öğrenme ve ibadet rehberi</div></div><div class="ar hz">القرآن</div><span class="offline" id="durum"></span></header><main id="app"></main></div>
+<div class="wrap"><div class="saat" id="saat"></div><header class="hero" id="hd"><div style="flex:1"><h1 id="bas">Kur'an</h1><div class="sub">İnternetsiz öğrenme ve ibadet rehberi</div></div><div class="ar hz">القرآن</div><span class="offline" id="durum"></span></header><main id="app"></main></div>
 <div class="mp" id="mp" hidden><span id="mpt"></span><button onclick="sureOnce()" aria-label="Önceki ayet">⏮</button><button id="mpp" onclick="sureTog()" aria-label="Duraklat">⏸</button><button onclick="sureSonra()" aria-label="Sonraki ayet">⏭</button><button onclick="sureDur()" aria-label="Durdur">⏹</button></div>
 <div class="toast" id="ts" hidden></div>
 <script src="data.js"></script>
@@ -285,16 +285,16 @@ function saatYaz() {
   var s = document.getElementById("saat"); if (!s) return;
   var d = new Date(), p = function (n) { return (n < 10 ? "0" : "") + n; }, m = "";
   try { m = " · " + d.toLocaleDateString("tr-TR-u-ca-islamic-umalqura", { day: "numeric", month: "long", year: "numeric" }); } catch (e) {}
-  s.innerHTML = "<b>" + p(d.getHours()) + ":" + p(d.getMinutes()) + "</b><small>" + d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" }) + m + "</small>";
+  s.innerHTML = "<b>" + p(d.getHours()) + ":" + p(d.getMinutes()) + "</b><small>" + d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric", weekday: "long" }) + "</small><small>" + m.replace(" · ", "") + "</small>";
 }
-setInterval(saatYaz, 5000);
+setInterval(saatYaz, 5000); saatYaz();
 function ana() {
   evde = true; if (window.sureDur) window.sureDur();
   bas.textContent = "Kur'an";
   var pb = pfBilgi(), bg = aToplam(new Date(), new Date());
-  el('<div class="saat" id="saat"></div><button class="pfs" onclick="profil()"><span class="pfa">' + pb.av + '</span><span class="pfb"><b>' + (pb.ad ? "Merhaba, " + esc(pb.ad) : "Profilini oluştur") + "</b><small>Bugün " + aEtkinlik(bg) + " etkinlik, " + bg.zikir + " zikir · 🔥 " + aSeri() + ' gün</small></span><span class="pfg">›</span></button><p class="mut">İnternetsiz çalışır. İlerlemen yalnızca bu cihazda saklanır.</p>' + anaSerit() + '<div class="grid ana">' + KARTLAR.map(function (k) {
+  el('<button class="pfs" onclick="profil()"><span class="pfa">' + pb.av + '</span><span class="pfb"><b>' + (pb.ad ? "Merhaba, " + esc(pb.ad) : "Profilini oluştur") + "</b><small>Bugün " + aEtkinlik(bg) + " etkinlik, " + bg.zikir + " zikir · 🔥 " + aSeri() + ' gün</small></span><span class="pfg">›</span></button><p class="mut">İnternetsiz çalışır. İlerlemen yalnızca bu cihazda saklanır.</p>' + anaSerit() + '<div class="grid ana">' + KARTLAR.map(function (k) {
     return '<button class="kart" style="--c:' + k[4] + '" onclick="' + k[3] + '"><i>' + k[0] + "</i><b>" + k[1] + "</b><span>" + (k[3] === "elifba()" ? ebSay(EP().tamam) + "/" + EBN + " aşama tamamlandı" : k[2]) + "</span></button>";
-  }).join("") + "</div>"); saatYaz();
+  }).join("") + "</div>");
 }
 
 /* ---------- Elifba Yolu ---------- */

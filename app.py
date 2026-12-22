@@ -9810,16 +9810,17 @@ def _ozet():
 
 
 _SAAT_HTML = """<style>body{margin:0;font-family:system-ui,sans-serif;color:#e8eefc;text-align:right}
-#s{font-size:26px;font-weight:800;letter-spacing:1px;line-height:1;text-shadow:0 0 12px rgba(94,234,212,.55)}
-#t{font-size:12px;opacity:.75;margin-top:3px}</style><div id="s"></div><div id="t"></div>
+#s{font-size:24px;font-weight:800;letter-spacing:1px;line-height:1.1;text-shadow:0 0 12px rgba(94,234,212,.55)}
+#t{font-size:12px;opacity:.8;margin-top:2px}#h{font-size:11px;opacity:.6}</style><div id="s"></div><div id="t"></div><div id="h"></div>
 <script>function g(){var d=new Date(),p=function(n){return(n<10?"0":"")+n};document.getElementById("s").textContent=p(d.getHours())+":"+p(d.getMinutes());
-var m="";try{m=" · "+d.toLocaleDateString("tr-TR-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
-document.getElementById("t").textContent=d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"})+m}g();setInterval(g,5000)</script>"""
+document.getElementById("t").textContent=d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
+var m="";try{m=d.toLocaleDateString("tr-TR-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"})}catch(e){}
+document.getElementById("h").textContent=m}g();setInterval(g,5000)</script>"""
 
 
 def _ana_saat():
     import streamlit.components.v1 as components
-    components.html(_SAAT_HTML, height=62)
+    components.html(_SAAT_HTML, height=72)
 
 
 def _serit_devam():
@@ -9896,7 +9897,6 @@ def ana_sayfa():
         "<p>Elifbadan hatme, namaz vakitlerinden umre rehberine tek yerde.</p></div>",
         unsafe_allow_html=True,
     )
-    _ana_saat()
     _profil_seridi()
     _ana_serit()
     _ozet()
@@ -10145,6 +10145,7 @@ def main(islevler: dict):
     if st.session_state.get("_prog_kirli") and time.time() - st.session_state.get("_prog_son", 0) > GH_ARALIK:
         kaydet_bulut_arka()
 
+    _ana_saat()
     sayfa = st.session_state.sayfa
     if sayfa == "ana":
         ana_sayfa()
