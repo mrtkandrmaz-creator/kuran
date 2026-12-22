@@ -10016,6 +10016,7 @@ def _giris(ad=None, anahtar="giris_ad"):
         del ss[k]
     ss["profil"] = p
     ss["_hat_ok"] = True
+    ss["_giris_yapildi"] = True
 
 
 @st.cache_data(ttl=60, show_spinner=False)
@@ -10132,7 +10133,7 @@ try {
 
 
 _HAT_OKU_JS = """<script>try{const p=window.parent;const s=p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);
-if(s&&u.searchParams.get('p')!==s){u.searchParams.set('p',s);p.location.replace(u.toString());}}catch(e){}</script>"""
+if(s&&u.searchParams.get('p')!==s){u.searchParams.set('p',s);p.location.replace(u.toString());}else if(!s&&u.searchParams.get('p')){p.localStorage.setItem('kuran_profil',u.searchParams.get('p'));}}catch(e){}</script>"""
 _HAT_YAZ_JS = """<script>try{window.parent.localStorage.setItem('kuran_profil',__AD__);}catch(e){}</script>"""
 _HAT_SIL_JS = """<script>try{window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
 
@@ -10175,7 +10176,9 @@ def _profil_hatirla():
     if ss.get("_hat_yazildi") != p:
         ss["_hat_yazildi"] = p
         _url_profil(p)
-        _js_calistir(_HAT_YAZ_JS.replace("__AD__", json.dumps(p)))
+        if ss.get("_giris_yapildi"):  # tarayıcı kaydı yalnızca bilinçli girişte yazılır; eski bir adres onu ezemez
+            ss["_giris_yapildi"] = False
+            _js_calistir(_HAT_YAZ_JS.replace("__AD__", json.dumps(p)))
 
 
 def _uygulama_adi():
