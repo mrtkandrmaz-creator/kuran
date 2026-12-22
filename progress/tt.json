@@ -119,6 +119,9 @@
       ],
       "elifba": [
         "0"
+      ],
+      "kuran": [
+        "1:0"
       ]
     }
   },
@@ -136,5 +139,8 @@
     "ad": "Tugba",
     "av": "👧"
   },
-  "cuz_son": 1
+  "cuz_son": 1,
+  "hatim_ilerleme": {
+    "1": 1
+  }
 }
