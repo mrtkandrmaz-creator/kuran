@@ -7659,6 +7659,24 @@ def _zikir_halka(sayi: int, hedef: int, renk: str) -> str:
     )
 
 
+def _elle_ekle(anahtar: str, uygula):
+    """Küçük 'elle say' satırı: sayı girilip eklenir (zikirmatik, görev ve tesbihat sayaçları için)."""
+    def tamam():
+        try:
+            n = int(st.session_state.get(f"{anahtar}_n", 0) or 0)
+        except Exception:
+            n = 0
+        if n > 0:
+            uygula(min(n, 100000))
+        st.session_state[f"{anahtar}_n"] = 0
+
+    with st.container(key=f"elle_{anahtar}"):
+        c1, c2, c3 = st.columns([2, 2, 3])
+        c1.number_input("Elle say", min_value=0, max_value=100000, value=0, step=1, key=f"{anahtar}_n", label_visibility="collapsed")
+        c2.button("＋ Ekle", key=f"{anahtar}_b", on_click=tamam, use_container_width=True)
+        c3.caption("elle say")
+
+
 @st.fragment
 def _zikir_sayac(sec: int, renk: str):
     """Sayaç bölümü: dokunuşlarda yalnızca bu parça yeniden çalışır, bu yüzden hızlıdır."""
@@ -7696,6 +7714,7 @@ def _zikir_sayac(sec: int, renk: str):
     if sayi >= hedef:
         st.success("Hedefe ulaştınız, Allah kabul etsin! 🤲")
     st.button("↶ Geri al", key="zk_geri_al", on_click=degis, args=(-1,), disabled=sayi == 0, use_container_width=True)
+    _elle_ekle("zk_el", degis)
 
 
 def _zikir_bugun_sifirla():
@@ -7898,6 +7917,7 @@ def _gorev_sayac(ad: str, renk: str):
     if sayi >= GOREV_HEDEF:
         st.success("Bugünün görevi tamam, Allah kabul etsin! 🤲")
     st.button("↶ Geri al", key="zk_geri_al", on_click=degis, args=(-1,), disabled=sayi == 0, use_container_width=True)
+    _elle_ekle("gv_el", degis)
 
 
 def render_gorevler():
@@ -8839,6 +8859,14 @@ CSS = """
 .kt-go{margin-left:auto;flex:none;font-size:1.7rem;line-height:1;opacity:.3;transition:transform .14s ease,opacity .14s ease,color .14s ease}
 [class*="st-key-kart_"]:hover .kt-go{opacity:1;color:var(--c);transform:translateX(4px)}
 .st-key-zk_halka{position:relative;width:min(176px,50vw);margin:0 auto}
+[class*="st-key-elle_"]{margin:6px 0 2px}
+[class*="st-key-elle_"] [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;gap:.4rem!important;align-items:center}
+[class*="st-key-elle_"] [data-testid="stColumn"],[class*="st-key-elle_"] [data-testid="column"]{min-width:0!important}
+[class*="st-key-elle_"] input{height:32px;min-height:32px;padding:0 8px;font-size:.85rem}
+[class*="st-key-elle_"] [data-testid="stNumberInput"] button{display:none}
+[class*="st-key-elle_"] [data-testid="stNumberInput"] [data-baseweb="input"]{min-height:32px;height:32px}
+[class*="st-key-elle_"] .stButton button{min-height:32px;height:32px;padding:0 8px;font-size:.8rem}
+[class*="st-key-elle_"] [data-testid="stCaptionContainer"]{font-size:.7rem;opacity:.7;margin:0}
 .st-key-zk_halka [class*="st-key-zk_art"]{position:absolute;inset:0;margin:0;z-index:5;width:100%;height:100%}
 .st-key-zk_halka [class*="st-key-zk_art"] [data-testid="stButton"],.st-key-zk_halka button{width:100%;height:100%;min-height:0;opacity:0;border-radius:50%;cursor:pointer;touch-action:manipulation}
 .st-key-zk_halka:active svg{transform:scale(.97)}.st-key-zk_halka svg{transition:transform .08s}
@@ -9069,6 +9097,11 @@ def _tb_say(i, adet):
     st.session_state[k] = min(st.session_state.get(k, 0) + 1, adet)
 
 
+def _tb_ekle(i, adet, n):
+    k = f"tbc_{i}"
+    st.session_state[k] = min(st.session_state.get(k, 0) + n, adet)
+
+
 def _tb_ayar(i, deger):
     st.session_state[f"tbc_{i}"] = deger
 
@@ -9105,6 +9138,8 @@ def _tb_odak(adimlar, yapildi):
         if adet > 1:
             st.button("✓ Tamamlandı" if bitti else "＋1", key="tbo_say", on_click=_tb_odak_say, args=(od, adet), disabled=bitti,
                       type="secondary" if bitti else "primary", use_container_width=True)
+            if not bitti:
+                _elle_ekle("tbe_od", lambda n, od=od, adet=adet: _tb_ekle(od, adet, n))
         else:
             st.button("↺ Geri al" if bitti else "✓ Okudum", key="tbo_say", on_click=_tb_ayar if bitti else _tb_odak_say,
                       args=(od, 0) if bitti else (od, 1), type="secondary" if bitti else "primary", use_container_width=True)
@@ -9224,6 +9259,8 @@ def render_tesbihat():
                 b1.button("✓ Tamamlandı" if bitti else f"＋1   ·   {c} / {adet}", key=f"tbs_{i}", on_click=_tb_say, args=(i, adet),
                           disabled=bitti, type="secondary" if bitti else "primary", use_container_width=True)
                 b2.button("↺", key=f"tbr_{i}", on_click=_tb_ayar, args=(i, 0), help="Sıfırla", use_container_width=True)
+                if not bitti:
+                    _elle_ekle(f"tbe_{i}", lambda n, i=i, adet=adet: _tb_ekle(i, adet, n))
             else:
                 st.button("↺ Geri al" if bitti else "✓ Okudum", key=f"tbs_{i}", on_click=_tb_ayar, args=(i, 0 if bitti else 1),
                           type="secondary" if bitti else "primary", use_container_width=True)

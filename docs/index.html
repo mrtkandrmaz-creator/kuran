@@ -98,6 +98,7 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .cz-sure small{font-weight:600;opacity:.8;font-size:.8rem}
 .cz-bes{text-align:center;font-size:.9em;margin-bottom:.3rem}
 .saat{text-align:right;margin:2px 0 6px}.saat b{display:block;font-size:1.65rem;font-weight:800;letter-spacing:1px;line-height:1;text-shadow:0 0 12px rgba(94,234,212,.55)}.saat small{display:block;font-size:.75rem;opacity:.75;margin-top:3px}
+.elle{display:flex;gap:6px;align-items:center;margin:8px 0 2px}.elle input{width:76px;height:32px;padding:0 8px;border-radius:10px;border:1px solid var(--bd,rgba(125,211,252,.3));background:transparent;color:inherit;font-size:.85rem}.elle button{height:32px;padding:0 12px;border-radius:10px;font-size:.8rem;min-width:0;width:auto}.elle small{opacity:.65;font-size:.7rem}
 .srt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.srt button{min-width:0;cursor:pointer;text-align:center;padding:10px 6px;border-radius:16px;color:var(--fg);background:linear-gradient(160deg,#080f2b,#0f1b43);border:1px solid color-mix(in srgb,var(--c) 55%,rgba(94,234,212,.25));box-shadow:0 0 14px color-mix(in srgb,var(--c) 25%,transparent)}.srt i{display:block;font-style:normal;font-size:1.5rem}.srt b{display:block;font-size:.78rem;margin-top:2px}.srt span{display:block;font-size:.72rem;opacity:.8;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mushaf{direction:rtl;margin:.7rem 0;padding:1.4rem 1.15rem 1rem;border-radius:12px;background:linear-gradient(180deg,#fbf4dc,#f1e5bd);box-shadow:inset 0 0 0 5px #fbf4dc,inset 0 0 0 7px #0f6b4c,inset 0 0 0 10px #fbf4dc,inset 0 0 0 11px #b8963e,0 10px 34px rgba(0,0,0,.55);animation:mpg .45s ease}
 @keyframes mpg{from{opacity:.15;transform:perspective(900px) rotateY(14deg) translateX(-14px)}to{opacity:1;transform:none}}
@@ -602,13 +603,18 @@ function zAra(q) { q = q.trim().toLowerCase(); Array.prototype.forEach.call(docu
 function zBas() { P.zi = null; zikir(); }
 function zAc(i) { P.zi = i; kaydet(); zikir(); }
 function zListe() { P.zi = null; kaydet(); zikir(); }
+function elleH(fn, x) { return '<div class="elle"><input type="number" inputmode="numeric" min="1" max="100000" placeholder="adet" aria-label="Elle say"><button class="btn alt" onclick="' + fn + "(" + (x === undefined ? "" : x + ",") + 'elleAl(this))">＋ Ekle</button><small>elle say</small></div>'; }
+function elleAl(b) { var i = b.parentNode.querySelector("input"), n = Math.floor(+i.value) || 0; i.value = ""; return Math.min(Math.max(n, 0), 100000); }
+function zElle(n) { if (n > 0) zekle(n); }
+function gvElle(n) { if (n > 0) gvEkle(n); }
+function tbElle(i, n) { if (n <= 0) return; if (P.tcg !== bugunStr()) { P.tc = {}; P.tcg = bugunStr(); } P.tc = P.tc || {}; var a = V.tesbihat[i]; P.tc[i] = Math.min((P.tc[i] || 0) + n, a.adet); kaydet(); var y = window.scrollY; tesbihat(); window.scrollTo(0, y); }
 function zsayac() {
   var s = V.zikir[P.zi], c = zKat(s[0]), hd = zHedef(s);
   el(geri("zListe()") + "<h3>" + c[1] + " " + esc(s[0]) + '</h3><div class="mut">Temalar: ' + esc(zTemalar(s[0])) + '</div><div class="box c">' + ar(s[1], 1.7, "c") + "<div><b>" + esc(s[2]) + '</b></div><div class="mut">' + esc(s[3]) + "</div></div>" + zBilgi(s[0]) + '<div class="box c">' +
     '<button class="ring" id="zring" onpointerdown="zart(event)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();zart()}" aria-label="Say"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="zr" style="stroke:' + c[2] + '" cx="60" cy="60" r="52" stroke-dasharray="' + RC.toFixed(1) + '" stroke-dashoffset="' + RC.toFixed(1) + '"/></svg>' +
     '<div class="rc"><div class="zk" id="zn">0</div><div class="mut" id="zh"></div></div></button><div class="mut" style="text-align:center">Saymak için daireye dokun</div>' +
     '<div class="mut" style="margin-top:10px">Hedef seç</div><div class="hd">' + [33, 41, 100].map(function (v) { return '<button class="' + (hd === v ? "on" : "") + '" onclick="zHedefSec(' + v + ')">' + v + "</button>"; }).join("") + '</div>' +
-    '<button class="btn alt" style="width:100%;margin-top:10px" onclick="zekle(-1)">↶ Geri al</button></div><p><button class="btn alt" id="zgb" style="width:100%" onclick="zGorev()"></button></p>');
+    '<button class="btn alt" style="width:100%;margin-top:10px" onclick="zekle(-1)">↶ Geri al</button>' + elleH("zElle") + '</div><p><button class="btn alt" id="zgb" style="width:100%" onclick="zGorev()"></button></p>');
   zGorevYaz(); zguncelle();
 }
 function zGorevYaz() { var b = document.getElementById("zgb"); if (b) b.textContent = gvListe().indexOf(V.zikir[P.zi][0]) >= 0 ? "✅ Günlük görevlerde (çıkarmak için dokun)" : "➕ Günlük göreve ekle"; }
@@ -694,7 +700,7 @@ function gvSayac() {
   el(geri("gvKapat()") + "<h3>" + f.em + " " + esc(f.ad) + '</h3><div class="mut">Günlük görev hedefi ' + GVH + '. Sayaç her gün sıfırdan başlar.</div><div class="box c">' + (f.ar ? ar(f.ar, f.sure ? 1.4 : 1.7, "c") : '<span class="mut">Yükleniyor…</span>') + (f.sure ? "" : "<div><b>" + esc(f.ok) + '</b></div><div class="mut">' + esc(f.an) + "</div>") + '</div><div class="box c">' +
     '<button class="ring" id="zring" onpointerdown="gvArt(event)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();gvEkle(1)}" aria-label="Say"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="zr" style="stroke:' + f.renk + '" cx="60" cy="60" r="52" stroke-dasharray="' + RC.toFixed(1) + '" stroke-dashoffset="' + RC.toFixed(1) + '"/></svg>' +
     '<div class="rc"><div class="zk" id="zn">0</div><div class="mut" id="zh"></div></div></button><div class="mut" style="text-align:center">Saymak için daireye dokun</div>' +
-    '<button class="btn alt" style="width:100%;margin-top:10px" onclick="gvEkle(-1)">↶ Geri al</button></div><p><button class="btn alt" onclick="gvCikar()">Bu görevi listeden çıkar</button></p>');
+    '<button class="btn alt" style="width:100%;margin-top:10px" onclick="gvEkle(-1)">↶ Geri al</button>' + elleH("gvElle") + '</div><p><button class="btn alt" onclick="gvCikar()">Bu görevi listeden çıkar</button></p>');
   gvGuncelle();
 }
 function gvGuncelle() {
@@ -1151,7 +1157,7 @@ function tesbihat() {
     h += '<article class="tbk od' + (done ? " done" : "") + '"><div class="tbdots">' + T.map(function (x, j) { return '<i class="' + (j === oi ? "on" : ((P.tc[j] || 0) >= x.adet ? "ok" : "")) + '"></i>'; }).join("") + '</div><div class="tbt"><span class="tbn">' + (done ? "✓" : oi + 1) + '</span><div class="tbs">' + esc(a.ad) + "</div></div>" +
       (a.ar ? '<div class="tba">' + ar(a.ar, 2.2, "c") + '</div><div class="tbo">' + esc(a.ok) + '</div><div class="tbm">' + esc(a.an) + "</div>" : "") + (a.not ? '<div class="tbd">' + esc(a.not) + "</div>" : "") +
       '<div class="tbsay">' + c + "<small> / " + a.adet + '</small></div><div class="tbr"><i style="width:' + Math.round(100 * c / a.adet) + '%"></i></div><div class="tbj"><button class="btn tbg' + (done ? " alt" : "") + '" onclick="tbOdSay(' + oi + ')">' + (done ? (a.adet > 1 ? "✓ Tamamlandı" : "↺ Geri al") : (a.adet > 1 ? "＋1" : "✓ Okudum")) + "</button></div></article>" +
-      '<div class="tbnav"><button class="btn alt" ' + (oi === 0 ? "disabled" : "") + ' onclick="tbOdGit(' + (oi - 1) + ')">◀ Önceki</button><button class="btn alt" style="flex:0 0 56px" aria-label="Sıfırla" onclick="tbSet(' + oi + ',0)">↺</button><button class="btn alt" ' + (oi >= T.length - 1 ? "disabled" : "") + ' onclick="tbOdGit(' + (oi + 1) + ')">Sonraki ▶</button></div>';
+      '' + (done ? "" : elleH("tbElle", oi)) + '<div class="tbnav"><button class="btn alt" ' + (oi === 0 ? "disabled" : "") + ' onclick="tbOdGit(' + (oi - 1) + ')">◀ Önceki</button><button class="btn alt" style="flex:0 0 56px" aria-label="Sıfırla" onclick="tbSet(' + oi + ',0)">↺</button><button class="btn alt" ' + (oi >= T.length - 1 ? "disabled" : "") + ' onclick="tbOdGit(' + (oi + 1) + ')">Sonraki ▶</button></div>';
     T = [];
   }
   T.forEach(function (a, i) {
@@ -1159,7 +1165,7 @@ function tesbihat() {
     h += '<article class="tbk' + (done ? " done" : "") + '"><div class="tbt"><span class="tbn">' + (done ? "✓" : i + 1) + '</span><div class="tbs">' + esc(a.ad) + "</div>" + (a.adet > 1 ? '<span class="tbp">' + a.adet + "×</span>" : "") + "</div>" +
       (a.ar ? '<div class="tba">' + ar(a.ar, 1.7, "c") + '</div><div class="tbo">' + esc(a.ok) + '</div><div class="tbm">' + esc(a.an) + "</div>" : "") +
       (a.not ? '<div class="tbd">' + esc(a.not) + "</div>" : "") +
-      (a.adet > 1 ? '<div class="tbr"><i style="width:' + Math.round(100 * c / a.adet) + '%"></i></div><div class="tbj"><button class="btn tbg" ' + (done ? "disabled" : "") + ' onclick="tbSay(' + i + ')">' + (done ? "✓ Tamamlandı" : "＋1 · " + c + " / " + a.adet) + '</button><button class="btn alt tbz" aria-label="Sıfırla" onclick="tbSet(' + i + ',0)">↺</button></div>'
+      (a.adet > 1 ? '<div class="tbr"><i style="width:' + Math.round(100 * c / a.adet) + '%"></i></div><div class="tbj"><button class="btn tbg" ' + (done ? "disabled" : "") + ' onclick="tbSay(' + i + ')">' + (done ? "✓ Tamamlandı" : "＋1 · " + c + " / " + a.adet) + '</button><button class="btn alt tbz" aria-label="Sıfırla" onclick="tbSet(' + i + ',0)">↺</button></div>' + (done ? "" : elleH("tbElle", i))
         : '<div class="tbj"><button class="btn tbg' + (done ? " alt" : "") + '" onclick="tbSet(' + i + "," + (done ? 0 : 1) + ')">' + (done ? "↺ Geri al" : "✓ Okudum") + "</button></div>") + "</article>";
   });
   el(h + tbVakitHtml());
