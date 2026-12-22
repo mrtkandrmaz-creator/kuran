@@ -7433,6 +7433,72 @@ ILLER = [
     "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Uşak", "Van", "Yalova", "Yozgat", "Zonguldak",
 ]
 
+IL_KONUM = {
+    "Adana": (37.00, 35.32), "Adıyaman": (37.76, 38.28), "Afyonkarahisar": (38.76, 30.54), "Ağrı": (39.72, 43.05),
+    "Aksaray": (38.37, 34.03), "Amasya": (40.65, 35.83), "Ankara": (39.93, 32.86), "Antalya": (36.90, 30.70),
+    "Ardahan": (41.11, 42.70), "Artvin": (41.18, 41.82), "Aydın": (37.85, 27.84), "Balıkesir": (39.65, 27.89),
+    "Bartın": (41.64, 32.34), "Batman": (37.88, 41.13), "Bayburt": (40.26, 40.23), "Bilecik": (40.14, 29.98),
+    "Bingöl": (38.88, 40.50), "Bitlis": (38.40, 42.11), "Bolu": (40.73, 31.61), "Burdur": (37.72, 30.29),
+    "Bursa": (40.19, 29.06), "Çanakkale": (40.15, 26.41), "Çankırı": (40.60, 33.62), "Çorum": (40.55, 34.95),
+    "Denizli": (37.78, 29.09), "Diyarbakır": (37.91, 40.24), "Düzce": (40.84, 31.16), "Edirne": (41.68, 26.56),
+    "Elazığ": (38.67, 39.22), "Erzincan": (39.75, 39.49), "Erzurum": (39.90, 41.27), "Eskişehir": (39.78, 30.52),
+    "Gaziantep": (37.07, 37.38), "Giresun": (40.91, 38.39), "Gümüşhane": (40.46, 39.48), "Hakkâri": (37.58, 43.74),
+    "Hatay": (36.40, 36.35), "Iğdır": (39.92, 44.04), "Isparta": (37.76, 30.55), "İstanbul": (41.01, 28.98),
+    "İzmir": (38.42, 27.14), "Kahramanmaraş": (37.58, 36.94), "Karabük": (41.20, 32.63), "Karaman": (37.18, 33.22),
+    "Kars": (40.60, 43.10), "Kastamonu": (41.38, 33.78), "Kayseri": (38.72, 35.49), "Kilis": (36.72, 37.12),
+    "Kırıkkale": (39.85, 33.52), "Kırklareli": (41.74, 27.23), "Kırşehir": (39.15, 34.16), "Kocaeli": (40.77, 29.94),
+    "Konya": (37.87, 32.48), "Kütahya": (39.42, 29.98), "Malatya": (38.35, 38.31), "Manisa": (38.61, 27.43),
+    "Mardin": (37.31, 40.74), "Mersin": (36.81, 34.64), "Muğla": (37.22, 28.36), "Muş": (38.74, 41.49),
+    "Nevşehir": (38.62, 34.71), "Niğde": (37.97, 34.68), "Ordu": (40.98, 37.88), "Osmaniye": (37.07, 36.25),
+    "Rize": (41.02, 40.52), "Sakarya": (40.76, 30.40), "Samsun": (41.29, 36.33), "Şanlıurfa": (37.16, 38.79),
+    "Siirt": (37.93, 41.94), "Sinop": (42.03, 35.15), "Sivas": (39.75, 37.02), "Şırnak": (37.52, 42.46),
+    "Tekirdağ": (40.98, 27.51), "Tokat": (40.31, 36.55), "Trabzon": (41.00, 39.72), "Tunceli": (39.11, 39.55),
+    "Uşak": (38.68, 29.41), "Van": (38.49, 43.38), "Yalova": (40.65, 29.27), "Yozgat": (39.82, 34.80),
+    "Zonguldak": (41.46, 31.80),
+}
+
+
+def _en_yakin_il(lat: float, lon: float):
+    """Koordinata en yakın ili ve uzaklığını (km) verir."""
+    import math
+
+    def uzak(p):
+        dy = (p[0] - lat) * 111.0
+        dx = (p[1] - lon) * 111.0 * math.cos(math.radians((p[0] + lat) / 2))
+        return math.hypot(dx, dy)
+
+    il = min(IL_KONUM, key=lambda k: uzak(IL_KONUM[k]))
+    return il, uzak(IL_KONUM[il])
+
+
+def _konum_al():
+    """Tarayıcının bulduğu konumu (adresteki lat/lon) alır: Türkiye'deyse en yakın ili seçer, yurt dışındaysa koordinatı saklar."""
+    try:
+        qp = st.query_params
+        if "lat" not in qp or "lon" not in qp:
+            return
+        lat, lon = float(qp["lat"]), float(qp["lon"])
+        del qp["lat"]
+        del qp["lon"]
+    except Exception:
+        try:
+            for k in ("lat", "lon"):
+                if k in st.query_params:
+                    del st.query_params[k]
+        except Exception:
+            pass
+        return
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        return
+    il, km = _en_yakin_il(lat, lon)
+    set_prog("konum", {"lat": round(lat, 3), "lon": round(lon, 3)})
+    if km <= 250:
+        set_prog("sehir", il)
+        set_prog("konum_oto", "il")
+    else:
+        set_prog("konum_oto", "koordinat")
+
+
 VAKITLER = [("Fajr", "İmsak"), ("Sunrise", "Güneş"), ("Dhuhr", "Öğle"), ("Asr", "İkindi"), ("Maghrib", "Akşam"), ("Isha", "Yatsı")]
 
 # aladhan API için şehir adlarının Latin harfli karşılığı
@@ -7464,6 +7530,7 @@ def render_namaz():
         ulke = st.text_input("Ülke (İngilizce)", "Saudi Arabia")
     if mod == "Türkiye" and sehir != get_prog("sehir"):
         set_prog("sehir", sehir)
+        set_prog("konum_oto", "")
 
     try:
         veri = _vakitler(sehir, ulke)
@@ -9852,8 +9919,17 @@ _SAAT_HTML = """<style>*{box-sizing:border-box}body{margin:0;font-family:system-
 .v{display:flex;gap:3px;margin-top:6px}.k{flex:1 1 0;min-width:0;text-align:center;line-height:1.15;padding:3px 0;border-radius:8px}
 .k small{display:block;font-size:9.5px;opacity:.7;white-space:nowrap}.k b{display:block;font-size:12.5px;font-variant-numeric:tabular-nums}
 .on{background:rgba(94,234,212,.18);box-shadow:0 0 8px rgba(94,234,212,.35)}.on b{color:#5eead4}</style>
-<div class="w"><div class="u"><div><div id="s"></div><div id="c">📍 __SEHIR__</div></div><div class="r"><div id="rm"></div><div id="t"></div></div></div><div class="v" id="v"></div></div>
+<div class="w"><div class="u"><div><div id="s"></div><div id="c" onclick="konum(1)" style="cursor:pointer">📍 __SEHIR__ ⟳</div></div><div class="r"><div id="rm"></div><div id="t"></div></div></div><div class="v" id="v"></div></div>
 <script>var V=__VAKIT__;
+var K=__KONUM__;
+function gelen(c){var la=c.coords.latitude,lo=c.coords.longitude;if(K&&Math.abs(K[0]-la)<.3&&Math.abs(K[1]-lo)<.3)return;
+try{var n=+(window.parent.sessionStorage.getItem("kuran_kn")||0);if(n>=3)return;window.parent.sessionStorage.setItem("kuran_kn",n+1);
+var u=new URL(window.parent.location.href);u.searchParams.set("lat",la.toFixed(3));u.searchParams.set("lon",lo.toFixed(3));window.parent.location.replace(u.toString())}catch(e){}}
+function konum(z){if(!navigator.geolocation)return;if(z){try{window.parent.sessionStorage.setItem("kuran_kn",0)}catch(e){}}
+navigator.geolocation.getCurrentPosition(gelen,function(){},{timeout:12000,maximumAge:600000})}
+try{navigator.permissions.query({name:"geolocation"}).then(function(r){var d=0;try{d=window.parent.localStorage.getItem("kuran_konum_soruldu")}catch(e){}
+if(r.state=="granted"||(r.state=="prompt"&&!d&&!K)){try{window.parent.localStorage.setItem("kuran_konum_soruldu","1")}catch(e){}konum(0)}})}catch(e){}
+
 function ram(){var d=new Date(),f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{month:"numeric",day:"numeric"});
 for(var i=0;i<400;i++){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i),p=f.formatToParts(x),m=0,g=0;
 p.forEach(function(q){if(q.type=="month")m=+q.value;if(q.type=="day")g=+q.value});
@@ -9869,12 +9945,21 @@ g();setInterval(g,5000)</script>"""
 
 
 def _vakit_satiri():
-    """Günlük vakit satırı için [(ad, dakika)] listesi; alınamazsa None (çevrimiçi; Diyanet yöntemi, kayıtlı il)."""
+    """Günlük vakit satırı: ([(ad, dakika)], etiket). Alınamazsa (None, etiket). Çevrimiçi; Diyanet yöntemi."""
     ss = st.session_state
+    sehir = get_prog("sehir", "İstanbul")
+    oto = get_prog("konum_oto", "")
+    kon = get_prog("konum", None) or {}
+    etiket = f"{sehir} · otomatik" if oto == "il" else sehir
     if time.time() < ss.get("_imsak_bekle", 0):
-        return None
+        return None, etiket
     try:
-        t = _vakitler(get_prog("sehir", "İstanbul"), "Turkey")["timings"]
+        if oto == "koordinat" and kon:
+            t = get_json("https://api.aladhan.com/v1/timings",
+                         (("latitude", f"{kon['lat']:.2f}"), ("longitude", f"{kon['lon']:.2f}"), ("method", "13")))["data"]["timings"]
+            etiket = "Konumum · otomatik"
+        else:
+            t = _vakitler(sehir, "Turkey")["timings"]
 
         def dk(x):
             s, m = (int(y) for y in t[x].split(" ")[0].split(":"))
@@ -9883,10 +9968,20 @@ def _vakit_satiri():
         fajr, aksam = dk("Fajr"), dk("Maghrib")
         teh = (fajr - (fajr + 1440 - aksam) // 3) % 1440  # gecenin son üçte biri
         return [("Teheccüd", teh), ("İmsak", fajr), ("Güneş", dk("Sunrise")), ("Öğle", dk("Dhuhr")),
-                ("İkindi", dk("Asr")), ("Akşam", aksam), ("Yatsı", dk("Isha"))]
+                ("İkindi", dk("Asr")), ("Akşam", aksam), ("Yatsı", dk("Isha"))], etiket
     except Exception:
         ss["_imsak_bekle"] = time.time() + 120
-        return None
+        return None, etiket
+
+
+def _ana_saat():
+    import streamlit.components.v1 as components
+    v, etiket = _vakit_satiri()
+    kon = get_prog("konum", None) or {}
+    k = [kon["lat"], kon["lon"]] if kon else None
+    kod = (_SAAT_HTML.replace("__VAKIT__", json.dumps(v)).replace("__KONUM__", json.dumps(k))
+           .replace("__SEHIR__", html.escape(str(etiket)) if v else "vakitler alınamadı"))
+    components.html(kod, height=112 if v else 72)
 
 
 def _ana_saat():
@@ -10217,6 +10312,7 @@ def main(islevler: dict):
     if st.session_state.get("_prog_kirli") and time.time() - st.session_state.get("_prog_son", 0) > GH_ARALIK:
         kaydet_bulut_arka()
 
+    _konum_al()
     _ana_saat()
     sayfa = st.session_state.sayfa
     if sayfa == "ana":
