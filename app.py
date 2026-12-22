@@ -10093,7 +10093,7 @@ try {
 
 
 _HAT_OKU_JS = """<script>try{const p=window.parent;const s=p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);
-if(s&&!u.searchParams.get('p')){u.searchParams.set('p',s);p.location.replace(u.toString());}}catch(e){}</script>"""
+if(s&&u.searchParams.get('p')!==s){u.searchParams.set('p',s);p.location.replace(u.toString());}}catch(e){}</script>"""
 _HAT_YAZ_JS = """<script>try{window.parent.localStorage.setItem('kuran_profil',__AD__);}catch(e){}</script>"""
 _HAT_SIL_JS = """<script>try{window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
 
@@ -10160,8 +10160,7 @@ def main(islevler: dict):
     if "profil" not in st.session_state:  # adresteki ?p= (bu cihazın son profili) varsa o profille aç
         _p = _url_profil()
         if _p:
-            st.session_state["profil"] = _ad_norm(_p)
-            st.session_state["_hat_ok"] = True
+            st.session_state["profil"] = _ad_norm(_p)  # tarayıcıda kayıtlı son profil varsa ilk çalışmada o üstün gelir
 
     with st.sidebar:
         st.markdown(f"### 📖 {UYGULAMA_ADI}")
