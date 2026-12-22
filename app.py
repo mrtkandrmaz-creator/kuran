@@ -6024,6 +6024,45 @@ TTS_JS = r'''function TTS(root, ar, tr) {
 }
 '''
 
+# Haftanın günü kartı: (gün adı, emoji, başlık, [(tür, madde)]) — Pazartesi'den başlar. tür: "Sünnet" (hadisle bildirilen) / "Öneri"
+GUN_SUNNET = [
+    ("Pazartesi", "🌙", "Nâfile oruç günü", [
+        ("Sünnet", "Pazartesi ve perşembe nâfile oruç tutmak; amellerin bu günlerde Allah'a arz edildiği bildirilir (Müslim, Tirmizî)."),
+        ("Sünnet", "Pazartesi günü Peygamberimizin dünyaya geldiği ve ilk vahyin geldiği gün olarak anılır; çokça salavat getir (Müslim)."),
+        ("Öneri", "Sabah ve akşam zikirlerini aksatma."),
+    ]),
+    ("Salı", "🤝", "Sadaka ve iyilik günü", [
+        ("Öneri", "Bir ihtiyaç sahibine sadaka ver; küçük de olsa devamlı olan amel Allah'a sevimlidir (Buhârî, Müslim)."),
+        ("Öneri", "Bir akrabanı ya da komşunu ara, hâlini hatırını sor."),
+        ("Öneri", "Yüz kez istiğfar et."),
+    ]),
+    ("Çarşamba", "🤲", "Dua ve ezber günü", [
+        ("Sünnet", "Peygamberimizin Hendek'te çarşamba günü öğle ile ikindi arasında dua ettiği ve duasının kabul edildiği rivayet edilir (Ahmed b. Hanbel)."),
+        ("Öneri", "Bir kısa sûre ya da bir esmâ ezberle, geçmişi tekrar et."),
+        ("Öneri", "Dualarını yaz, haftanın isteklerini bir kez gözden geçir."),
+    ]),
+    ("Perşembe", "🌙", "Nâfile oruç ve Cuma'ya hazırlık", [
+        ("Sünnet", "Pazartesi gibi perşembe de nâfile oruç sünnetidir (Tirmizî, Nesâî)."),
+        ("Sünnet", "Peygamberimiz seferlere çoğunlukla perşembe çıkmayı severdi (Buhârî)."),
+        ("Öneri", "Cuma hazırlığı: elbiseni hazırla, tırnak ve saç bakımını yap, Kehf sûresini okumaya niyetlen."),
+    ]),
+    ("Cuma", "🕌", "Haftanın bayramı", [
+        ("Sünnet", "Gusül almak, güzel koku sürmek, misvak kullanmak ve mescide erken gitmek (Buhârî, Müslim)."),
+        ("Sünnet", "Kehf sûresini okumak; iki Cuma arasını nûrla aydınlatacağı bildirilir (Hâkim, Beyhakî)."),
+        ("Sünnet", "Bu gün çokça salavat getirmek (Ebû Dâvûd, Nesâî) ve duanın kabul edildiği saati aramak (Buhârî, Müslim)."),
+    ]),
+    ("Cumartesi", "🕋", "Mescid ziyareti günü", [
+        ("Sünnet", "Peygamberimiz her cumartesi Kubâ Mescidi'ne gelir, orada namaz kılardı (Buhârî, Müslim)."),
+        ("Öneri", "Yakınındaki bir mescidi ziyaret et, iki rekât namaz kıl."),
+        ("Öneri", "Ailenle birlikte bir sayfa Kur'an oku."),
+    ]),
+    ("Pazar", "👨\u200d👩\u200d👧", "Aile ve ziyaret günü", [
+        ("Sünnet", "Hasta ziyaret etmek ve akrabayı gözetmek (Buhârî, Müslim)."),
+        ("Öneri", "Haftalık hatim ve ezber hedefini gözden geçir."),
+        ("Öneri", "Önümüzdeki hafta için bir güzel amel seç ve niyet et."),
+    ]),
+]
+
 d = SimpleNamespace(**{k: v for k, v in dict(globals()).items() if k.isupper()})
 
 
@@ -9998,6 +10037,19 @@ def _ana_saat():
     components.html(_SAAT_HTML.replace("__VAKIT__", json.dumps(v)).replace("__SEHIR__", sehir if v else "konum yok"), height=112 if v else 72)
 
 
+def _gun_karti():
+    """Ana ekranda haftanın gününe göre küçük bir sünnet / ibadet önerisi kartı."""
+    ad, em, baslik, maddeler = GUN_SUNNET[bugun_tr().weekday()]
+    satir = "".join(
+        f"<div style='margin-top:4px'><b style='color:{'#5eead4' if t == 'Sünnet' else '#facc15'}'>{t}:</b> {html.escape(m)}</div>"
+        for t, m in maddeler)
+    st.markdown(
+        "<div style='border:1px solid rgba(125,211,252,.22);border-radius:14px;padding:9px 12px;margin:6px 0 10px;"
+        "background:rgba(15,27,67,.55);font-size:.8rem;line-height:1.4'>"
+        f"<div style='font-weight:800;font-size:.9rem'>{em} {ad} · {html.escape(baslik)}</div>{satir}</div>",
+        unsafe_allow_html=True)
+
+
 def _serit_devam():
     ss = st.session_state
     no = int(get_prog("cuz_son", 1) or 1)
@@ -10074,6 +10126,7 @@ def ana_sayfa():
     )
     _profil_seridi()
     _ana_serit()
+    _gun_karti()
     _ozet()
     for ad, renk, anahtarlar in GRUPLAR:
         st.markdown(f'<div class="grup" style="--c:{renk}"><i></i>{ad}</div>', unsafe_allow_html=True)
