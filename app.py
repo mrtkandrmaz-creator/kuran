@@ -5265,6 +5265,16 @@ SAHABE = [
               "Hayatı boyunca vefa ve hizmetle yaşadı. Peygamberimizin çocukluğundan vefatına kadar yanında olan bu mütevazı hanım, sevginin ve vefanın en güzel örneklerinden biridir."
           ],
           "ders": "Gerçek değer, makam ve zenginlikte değil; sevgi, sadakat ve hizmette gizlidir. Küçük görünen hizmetler büyük sevgiler doğurur."},
+         {"baslik": "Hz. Zeyneb bint Muhammed", "tarih": "Vefat: 8/629; Peygamberimizin en büyük kızı; sabrı ve vefasıyla tanınır",
+          "metin": [
+              "Hz. Zeyneb (r.anhâ), Peygamberimizin (s.a.v.) Hz. Hatice’den olan en büyük kızıdır. Peygamberlik gelmeden önce teyzesinin oğlu Ebü’l-Âs b. Rebî ile evlendi. Peygamberimiz peygamber olunca, Hz. Hatice’nin ardından iman edenler arasında yer aldı. Eşi ise Mekke’de müşrik olarak kaldı.",
+              "Müşrikler Peygamberimize eziyet edince, Ebü’l-Âs’a “Karını boşa” diye baskı yaptılar; o ise bunu kabul etmedi. Hz. Zeyneb bir süre Mekke’de kaldı. Müslümanlar Medine’ye hicret edince Peygamberimiz Hz. Zeyneb’i yanına almak istedi, ancak ayrılık kolay olmadı.",
+              "Bedir Savaşı’nda Ebü’l-Âs esir düşünce Hz. Zeyneb fidye olarak bir gerdanlık gönderdi; bu, annesi Hz. Hatice’nin düğününde ona hediye ettiği gerdanlıktı. Peygamberimiz gerdanlığı görünce Hz. Hatice’yi hatırlayıp çok duygulandı. Sahâbîlerin izniyle Ebü’l-Âs’ı fidyesiz serbest bıraktı. Karşılığında Ebü’l-Âs’ın, Hz. Zeyneb’in Medine’ye gitmesine engel olmamasını şart koşulduğu rivayet edilir.",
+              "Hz. Zeyneb Medine’ye hicret ederken yolda müşriklerden Hebbâr b. Esved’in saldırısına uğradı, bineğinden düştü ve rivayete göre hamileliği sebebiyle çocuğunu düşürdü. Bu yolculuktan sonra sağlığı bir daha tam düzelmedi. Peygamberimiz onun hakkında “O benim kızımdır; benim uğrumda en çok eziyet çekenlerdendir” buyurmuştur (rivayet).",
+              "Ebü’l-Âs sonraki yıllarda Müslüman olarak Medine’ye geldi ve Hz. Zeyneb’le yeniden bir araya geldi. Ancak Hz. Zeyneb hicretin 8. yılında vefat etti. Cenazesini yıkayan hanımlara Peygamberimizin, yıkama sırasında sağ taraftan başlamalarını ve bir elbisesini kefen olarak kullanmalarını söylediği Buhârî ve Müslim’de nakledilir."
+          ],
+          "ders": "Sabır, imanın sınandığı yerde ayakta kalmaktır; hem aile bağını hem imanı korumak büyük bir vefa ister."},
+
 
 
      ]},
