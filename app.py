@@ -8024,7 +8024,7 @@ def _tema_kartlari(kats, onek, ss_anahtar, renkler, prog_anahtar):
                 sim, isim = "📿", "Tümü"
             with col, st.container(key=f"kart_zkt{onek}{i}"):
                 st.markdown(
-                    f'<div class="kz kz-tm{" kz-sel" if kats[i] == secili else ""}"><div class="kz-ic">{sim}</div>'
+                    f'<div class="kz{" kz-sel" if kats[i] == secili else ""}"><div class="kz-ic">{sim}</div>'
                     f'<div class="kz-t">{html.escape(isim)}</div><div class="kz-d">{sayi} zikir{" ✓" if kats[i] == secili else ""}</div></div>',
                     unsafe_allow_html=True)
                 st.button(kats[i], key=f"git_zkt{onek}{i}", on_click=_tema_sec, args=(ss_anahtar, prog_anahtar, kats[i]))
@@ -9182,7 +9182,6 @@ CSS = """
 .kz-tm{min-height:0;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:9px;row-gap:1px;text-align:left;align-items:center;justify-items:start}
 .kz-tm .kz-ic{width:36px;height:36px;font-size:1.25rem;grid-row:1/3}.kz-tm .kz-t{font-size:.85rem;text-align:left}
 .kz-tm .kz-d{font-size:.7rem}
-[class*="st-key-kart_zkt"]{padding:8px 9px!important}
 [class*="st-key-kart_zkt"]:has(.kz-sel){outline:2px solid var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--c) 28%,transparent),rgba(128,128,128,.06))!important}
 .kz-d{font-size:.78rem;font-weight:700;color:var(--c)}
 html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stMainBlockContainer"]{overflow-x:hidden!important;max-width:100vw}
