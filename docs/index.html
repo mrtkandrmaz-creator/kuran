@@ -82,6 +82,9 @@ h2.h2{margin:6px 0 10px;font-size:1.3rem}
 .opt.sel .ob{background:var(--g);color:#fff}.opt.ok .ob{background:var(--ok);color:#fff}.opt.bad .ob{background:var(--bad);color:#fff}
 .srch{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);margin-bottom:12px}
 .kart.kz{align-items:center;text-align:center;min-width:0;border-top:4px solid var(--c);background:linear-gradient(165deg,color-mix(in srgb,var(--c) 10%,var(--card)),var(--card));gap:4px;padding:12px 8px;min-height:9.2rem}
+.kart.kz-tm{display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:9px;row-gap:1px;text-align:left;min-height:0;padding:8px 9px;align-items:center}
+.kart.kz-tm i{grid-row:1/3;width:36px;height:36px;font-size:1.25rem}.kart.kz-tm b{font-size:.85rem;line-height:1.2}.kart.kz-tm .kz-d{font-size:.7rem;color:var(--c)}
+.kart.kz-sel{outline:2px solid var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--c) 28%,var(--card)),var(--card))}
 .kart.kz i{font-style:normal;font-size:1.6rem;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--c) 18%,transparent)}
 .kart.kz b{font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}
 .kz-o{opacity:.7;font-size:.74rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -590,8 +593,8 @@ function zikir() {
   if (zkat !== zTumu() && !V.zikir_kat.some(function (t) { return zLab(t) === zkat; })) zkat = zTumu();
   if (P.zi != null) return zsayac();
   var b = zBugun(), top = 0, say = 0; for (var k in b) { top += b[k]; if (b[k]) say++; }
-  var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div><div class="tb chp" style="overflow-x:auto;flex-wrap:nowrap">' +
-    [zTumu()].concat(V.zikir_kat.map(zLab)).map(function (c) { return '<button style="white-space:nowrap;flex:none;min-height:0" class="' + (c === zkat ? "on" : "") + '" onclick="zSec(this)">' + esc(c) + "</button>"; }).join("") +
+  var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div><div class="eg" id="ztm">' +
+    [zTumu()].concat(V.zikir_kat.map(zLab)).map(function (c, i) { var t = i ? V.zikir_kat[i - 1] : null, sec = c === zkat; return '<button class="kart kz kz-tm' + (sec ? " kz-sel" : "") + '" style="--c:' + (t ? t[2] : "#22d3ee") + '" onclick="zSecK(' + i + ')"><i>' + (t ? t[1] : "📿") + "</i><b>" + esc(t ? t[0] : "Tümü") + '</b><span class="kz-d">' + (t ? t[3].length : V.zikir.length) + " zikir" + (sec ? " ✓" : "") + "</span></button>"; }).join("") +
     '</div><input id="zq" type="search" placeholder="🔍 Zikir ara" oninput="zAra(this.value)" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px"><div class="eg" id="zg">';
   V.zikir.forEach(function (x, i) {
     var c = zKat(x[0]); if (zkat !== zTumu() && !V.zikir_kat.some(function (t) { return zLab(t) === zkat && t[3].indexOf(x[0]) >= 0; })) return;
@@ -604,6 +607,7 @@ function zikir() {
   el(h + "</div>");
 }
 function zBugunSifir() { if (P.zc) delete P.zc[bugunStr()]; kaydet(); zikir(); }
+function zSecK(i) { zkat = i ? zLab(V.zikir_kat[i - 1]) : zTumu(); P.zk = zkat; kaydet(); zikir(); }
 function zSec(b) { zkat = b.textContent; P.zk = zkat; kaydet(); zikir(); var o = document.querySelector(".tb .on"); if (o) o.scrollIntoView({ inline: "center", block: "nearest" }); }
 function zAra(q) { q = q.trim().toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll("#zg .kart"), function (k) { k.hidden = q && k.getAttribute("data-q").indexOf(q) < 0; }); }
 function zBas() { P.zi = null; zikir(); }

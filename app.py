@@ -632,7 +632,7 @@ ZIKIRLER = [
     ("Ya Allah", "يَا اللَّهُ", "Yâ Allah", "Ey Allah!", 100),
     ("Lâ ilâhe illallâh Muhammedün Resûlullâh", "لَا إِلَٰهَ إِلَّا اللَّهُ مُحَمَّدٌ رَسُولُ اللَّهِ", "Lâ ilâhe illallâh, Muhammedün Resûlullâh", "Allah'tan başka ilah yoktur, Muhammed Allah'ın elçisidir. (Kelime-i tevhid)", 100),
     ("Âmentü", "آمَنْتُ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ وَالْيَوْمِ الْآخِرِ وَالْقَدَرِ خَيْرِهِ وَشَرِّهِ مِنَ اللَّهِ تَعَالَىٰ وَالْبَعْثِ بَعْدَ الْمَوْتِ", "Âmentü billâhi ve melâiketihî ve kütübihî ve rusülihî vel-yevmil-âhiri ve bil-kaderi hayrihî ve şerrihî minallâhi teâlâ vel-ba'sü ba'del-mevt", "Allah'a, meleklerine, kitaplarına, peygamberlerine, âhiret gününe, kaderin hayrının ve şerrinin Allah'tan olduğuna ve ölümden sonra dirilmeye inandım.", 7),
-    ("İhlâs Sûresi", "قُلْ هُوَ اللَّهُ أَحَدٌ", "Kul hüvallâhü ehad", "De ki: O, Allah'tır, bir tektir. (İhlâs, 1)", 11),
+    ("İhlâs Sûresi", "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ", "Kul hüvallâhü ehad. Allâhüs-samed. Lem yelid ve lem yûled. Ve lem yekün lehû küfüven ehad.", "De ki: O, Allah'tır, bir tektir. Allah Samed'dir (her şey O'na muhtaç, O hiçbir şeye muhtaç değildir). O doğurmamış ve doğurulmamıştır. Hiçbir şey O'na denk değildir. (İhlâs, 1-4)", 11),
     ("Lâ ilâhe illallâh (500)", "لَا إِلَٰهَ إِلَّا اللَّهُ", "Lâ ilâhe illallâh", "Allah'tan başka ilah yoktur. En faziletli zikirlerdendir.", 500),
     ("Allâhümme salli (kısa salavat)", "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ", "Sallallâhü aleyhi ve sellem", "Allah ona salât ve selam etsin.", 100),
     ("Hasbünallâh (Âl-i İmrân 173)", "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ نِعْمَ الْمَوْلَىٰ وَنِعْمَ النَّصِيرُ", "Hasbünallâhü ve ni'mel-vekîl, ni'mel-mevlâ ve ni'men-nasîr", "Allah bize yeter, O ne güzel vekil, ne güzel dost ve ne güzel yardımcıdır.", 100),
@@ -656,8 +656,8 @@ ZIKIRLER = [
     ("Yâ Selâm", "يَا سَلَامُ", "Yâ Selâm", "Ey selamet veren, her eksiklikten uzak olan! (Allah'ın isimlerinden)", 100),
     ("Eûzü kelimâtillâhit-tâmmât", "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", "Eûzü bi kelimâtillâhit-tâmmâti min şerri mâ halak", "Yarattığı şeylerin şerrinden Allah'ın eksiksiz kelimelerine sığınırım. (Müslim)", 3),
     ("Eûzü billâhi mineş-şeytânir racîm", "أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ", "Eûzü billâhi mineş-şeytânir-racîm", "Kovulmuş şeytandan Allah'a sığınırım.", 33),
-    ("Felak Sûresi", "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِنْ شَرِّ مَا خَلَقَ", "Kul eûzü bi rabbil felak, min şerri mâ halak", "De ki: Yarattığı şeylerin şerrinden sabahın Rabbine sığınırım. (Felak, 1-2)", 3),
-    ("Nâs Sûresi", "قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَٰهِ النَّاسِ", "Kul eûzü bi rabbin-nâs, melikin-nâs, ilâhin-nâs", "De ki: İnsanların Rabbine, insanların melikine, insanların ilahına sığınırım. (Nâs, 1-3)", 3),
+    ("Felak Sûresi", "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ", "Kul eûzü bi rabbil felak. Min şerri mâ halak. Ve min şerri gâsikın izâ vekab. Ve min şerrin neffâsâti fil ukad. Ve min şerri hâsidin izâ hased.", "De ki: Yarattığı şeylerin şerrinden, karanlığı çöktüğü zaman gecenin şerrinden, düğümlere üfleyenlerin şerrinden ve haset ettiği zaman hasetçinin şerrinden sabahın Rabbine sığınırım. (Felak, 1-5)", 3),
+    ("Nâs Sûresi", "قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ", "Kul eûzü bi rabbin nâs. Melikin nâs. İlâhin nâs. Min şerril vesvâsil hannâs. Ellezî yüvesvisü fî sudûrin nâs. Minel cinneti ven nâs.", "De ki: İnsanların Rabbine, insanların Melikine, insanların İlâhına, sinsi vesvesecinin şerrinden sığınırım; o ki insanların gönüllerine vesvese verir; cinlerden de insanlardan da. (Nâs, 1-6)", 3),
     ("Şükür duası (Allâhümme mâ asbaha bî)", "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ", "Allâhümme mâ asbaha bî min ni'metin ev bi ehadin min halkıke fe minke vahdeke lâ şerîke leke, fe lekel hamdü ve lekeş-şükr", "Allah'ım! Bende ya da yarattıklarından birinde sabaha çıkan her nimet yalnız sendendir, ortağın yoktur. Hamd de şükür de sanadır. (Ebû Dâvûd)", 3),
     ("Elhamdülillâhi alâ külli hâl", "الْحَمْدُ لِلَّهِ عَلَىٰ كُلِّ حَالٍ", "Elhamdülillâhi alâ külli hâl", "Her hâlde hamd Allah'adır.", 100),
     ("Elhamdülillâhi rabbil âlemîn", "الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ", "Elhamdülillâhi rabbil âlemîn", "Hamd, âlemlerin Rabbi Allah'a mahsustur. (Fâtiha, 2)", 100),
@@ -755,7 +755,7 @@ ZIKIR_TEMALARI = [
     ("Aile ve evlat", "👨‍👩‍👧", "#be185d", ["Furkân 74 (aile duası)", "Hayırlı evlat duası", "Anne baba için dua", "Rabbenâğfir lî ve li-vâlideyye"]),
     ("Salavat", "🌹", "#c2410c", ["Salavat", "Salât-ı Ibrâhîmiyye", "Allâhümme salli (kısa salavat)"]),
     ("Hacet", "🤲", "#4f46e5", ["Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)", "Yâ Fettâh", "Rabbi innî limâ enzelte", "Rabbenâ âtinâ", "Ya Allah"]),
-    ("Tevhid ve iman", "☝️", "#1d4ed8", ["Lâ ilâhe illallah", "Lâ ilâhe illallahü vahdehû", "Lâ ilâhe illallâh Muhammedün Resûlullâh", "Lâ ilâhe illallâh (500)", "Kelime-i şehâdet", "Âmentü"]),
+    ("Tevhid ve iman", "☝️", "#1d4ed8", ["Lâ ilâhe illallah", "Lâ ilâhe illallahü vahdehû", "Lâ ilâhe illallâh Muhammedün Resûlullâh", "Lâ ilâhe illallâh (500)", "Kelime-i şehâdet", "Âmentü", "İhlâs Sûresi"]),
     ("Âhiret ve hüsn-i hâtime", "🌅", "#475569", ["Hüsn-i hâtime duası", "Rabbenâ âtinâ", "Rabbenâğfir lî ve li-vâlideyye", "Kelime-i şehâdet"]),
     ("Rabbenâ duaları", "🕌", "#9333ea", ["Rabbenâ âtinâ", "Rabbenâ zalemnâ enfüsenâ", "Rabbenâğfir lî ve li-vâlideyye", "Rabbenâ lâ tüziğ kulûbenâ",
         "Rabbenâğfir lenâ zünûbenâ (Âl-i İmrân 193)", "Rabbenâ lâ tüâhiznâ (Bakara 286)", "Mâide duası (Rabbenâ enzil aleynâ)",
@@ -8000,6 +8000,32 @@ def _daha_cok_dugme(anahtar: str, goster: int, toplam: int, adim: int = 24):
         st.button(f"⬇ Daha fazla göster ({toplam - goster} kaldı)", key=anahtar + "_btn", on_click=_daha_cok, args=(anahtar, adim), use_container_width=True)
 
 
+def _tema_sec(ss_anahtar, prog_anahtar, kat):
+    st.session_state[ss_anahtar] = kat
+    set_prog(prog_anahtar, kat)
+
+
+def _tema_kartlari(kats, onek, ss_anahtar, renkler, prog_anahtar):
+    """Tema çubuğu yerine yan yana ikili küçük kartlar; seçilen kart vurgulu kalır ve hatırlanır."""
+    secili = st.session_state.get(ss_anahtar, kats[0])
+    st.markdown("<style>" + "".join(f".st-key-kart_zkt{onek}{i}{{--c:{r}}}" for i, r in enumerate(renkler)) + "</style>",
+                unsafe_allow_html=True)
+    for j in range(0, len(kats), 2):
+        cols = st.columns(2)
+        for col, i in zip(cols, range(j, min(j + 2, len(kats)))):
+            ad, _, sayi = kats[i].rpartition(" · ")
+            sim, _, isim = ad.partition(" ")
+            if ad.startswith("Tümü"):
+                sim, isim = "📿", "Tümü"
+            with col, st.container(key=f"kart_zkt{onek}{i}"):
+                st.markdown(
+                    f'<div class="kz kz-tm{" kz-sel" if kats[i] == secili else ""}"><div class="kz-ic">{sim}</div>'
+                    f'<div class="kz-t">{html.escape(isim)}</div><div class="kz-d">{sayi} zikir{" ✓" if kats[i] == secili else ""}</div></div>',
+                    unsafe_allow_html=True)
+                st.button(kats[i], key=f"git_zkt{onek}{i}", on_click=_tema_sec, args=(ss_anahtar, prog_anahtar, kats[i]))
+    return secili
+
+
 def render_zikir():
     st.title("📿 Günlük Zikir")
     gun = today()
@@ -8017,13 +8043,14 @@ def render_zikir():
         hedefler_l = get_prog("zikir_hedef", {})
         kats = [f"Tümü · {len(ZIKIRLER)}"] + [f"{k[1]} {k[0]} · {len(k[3])}" for k in ZIKIR_TEMALARI]
         ss0 = st.session_state
-        if "zk_kat" not in ss0:  # sayaçtan dönünce seçilen tema korunur
-            ss0["zk_kat"] = ss0.get("zk_kat_s", kats[0]) if ss0.get("zk_kat_s") in kats else kats[0]
+        if ss0.get("zk_kat_s") not in kats:  # seçilen tema kart olarak işaretli kalır; kalıcı saklanır
+            kayit = get_prog("zk_tema", "")
+            ss0["zk_kat_s"] = kayit if kayit in kats else kats[0]
         if "zk_ara" not in ss0:
             ss0["zk_ara"] = ss0.get("zk_ara_s", "")
-        kat = st.radio("Tema", kats, key="zk_kat", horizontal=True, label_visibility="collapsed") or kats[0]
+        kat = _tema_kartlari(kats, "zt", "zk_kat_s", ["#22d3ee"] + [k[2] for k in ZIKIR_TEMALARI], "zk_tema")
         q = st.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara", label_visibility="collapsed") or ""
-        ss0["zk_kat_s"] = kat
+        ss0["zk_ara_s"] = q
         ss0["zk_ara_s"] = q
         q = q.strip().lower()
         idx = []
@@ -9138,6 +9165,11 @@ CSS = """
 .kz-o{opacity:.7;font-size:.74rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .kz-bar{width:100%;height:5px;border-radius:9px;background:rgba(128,128,128,.22);margin-top:auto;overflow:hidden}
 .kz-bar i{display:block;height:100%;background:var(--c);border-radius:9px}
+.kz-tm{min-height:0;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:9px;row-gap:1px;text-align:left;align-items:center;justify-items:start}
+.kz-tm .kz-ic{width:36px;height:36px;font-size:1.25rem;grid-row:1/3}.kz-tm .kz-t{font-size:.85rem;text-align:left}
+.kz-tm .kz-d{font-size:.7rem}
+[class*="st-key-kart_zkt"]{padding:8px 9px!important}
+[class*="st-key-kart_zkt"]:has(.kz-sel){outline:2px solid var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--c) 28%,transparent),rgba(128,128,128,.06))!important}
 .kz-d{font-size:.78rem;font-weight:700;color:var(--c)}
 html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stMainBlockContainer"]{overflow-x:hidden!important;max-width:100vw}
 :is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]),:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) [data-testid="stRadio"]{max-width:100%!important;min-width:0!important;overflow:hidden}
@@ -10181,7 +10213,7 @@ _SAAT_HTML = """<style>*{box-sizing:border-box}body{margin:0;font-family:system-
 #c{font-size:10px;opacity:.7;margin-top:2px;white-space:nowrap}.r{text-align:right;line-height:1.25}#t{font-size:11px;opacity:.75}#rm{font-size:12px;font-weight:700;color:#facc15}
 .v{display:flex;gap:3px;margin-top:6px}.k{flex:1 1 0;min-width:0;text-align:center;line-height:1.15;padding:3px 0;border-radius:8px}
 .k small{display:block;font-size:9.5px;opacity:.7;white-space:nowrap}.k b{display:block;font-size:12.5px;font-variant-numeric:tabular-nums}
-.on{background:rgba(94,234,212,.18);box-shadow:0 0 8px rgba(94,234,212,.35)}.on b{color:#5eead4}</style>
+.on{background:rgba(94,234,212,.2);box-shadow:0 0 10px rgba(94,234,212,.5);animation:p 2.4s ease-in-out infinite}.on b{color:#5eead4;text-shadow:0 0 8px rgba(94,234,212,.8)}@keyframes p{50%{box-shadow:0 0 18px rgba(94,234,212,.85)}}</style>
 <div class="w"><div class="u"><div><div id="s"></div><div id="c">📍 __SEHIR__</div></div><div class="r"><div id="rm"></div><div id="t"></div></div></div><div class="v" id="v"></div></div>
 <script>var V=__VAKIT__;
 function ram(){var d=new Date(),f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{month:"numeric",day:"numeric"});
@@ -10193,9 +10225,18 @@ document.getElementById("s").textContent=p(d.getHours())+":"+p(d.getMinutes());
 document.getElementById("t").textContent=d.toLocaleDateString("tr-TR",{day:"numeric",month:"long",year:"numeric",weekday:"long"});
 var n=-1;try{n=ram()}catch(e){}
 document.getElementById("rm").textContent=n<0?"":n==0?"Bugün Ramazan'ın 1. günü":"Ramazan'a "+n+" gün";
-if(V){var on=-1;V.forEach(function(q,i){if(i>0&&q[1]<=su)on=i});
+if(V){var on=V.length-1;V.forEach(function(q,i){if(q[1]<=su)on=i});
 document.getElementById("v").innerHTML=V.map(function(q,i){return '<div class="k'+(i==on?" on":"")+'"><small>'+q[0]+'</small><b>'+p(Math.floor(q[1]/60))+":"+p(q[1]%60)+"</b></div>"}).join("")}}
 g();setInterval(g,5000)</script>"""
+
+
+@st.cache_data(ttl=60 * 60 * 6, show_spinner=False)
+def _vakit_kisa(sehir: str, gun: str) -> dict:
+    """Ana ekran şeridi için günlük vakitler; kısa zaman aşımıyla (ekranı bekletmesin), günde bir kez alınır."""
+    r = requests.get("https://api.aladhan.com/v1/timingsByCity",
+                     params={"city": _latin(sehir), "country": "Turkey", "method": "13"}, timeout=4)
+    r.raise_for_status()
+    return r.json()["data"]["timings"]
 
 
 def _vakit_satiri():
@@ -10203,8 +10244,9 @@ def _vakit_satiri():
     ss = st.session_state
     if time.time() < ss.get("_imsak_bekle", 0):
         return None
+    sehir = get_prog("sehir", "İstanbul")
     try:
-        t = _vakitler(get_prog("sehir", "İstanbul"), "Turkey")["timings"]
+        t = _vakit_kisa(sehir, str(bugun_tr()))
 
         def dk(x):
             s, m = (int(y) for y in t[x].split(" ")[0].split(":"))
@@ -10212,11 +10254,14 @@ def _vakit_satiri():
 
         fajr, aksam = dk("Fajr"), dk("Maghrib")
         teh = (fajr - (fajr + 1440 - aksam) // 3) % 1440  # gecenin son üçte biri
-        return [("Teheccüd", teh), ("İmsak", fajr), ("Güneş", dk("Sunrise")), ("Öğle", dk("Dhuhr")),
-                ("İkindi", dk("Asr")), ("Akşam", aksam), ("Yatsı", dk("Isha"))]
+        liste = [("Teheccüd", teh), ("İmsak", fajr), ("Güneş", dk("Sunrise")), ("Öğle", dk("Dhuhr")),
+                 ("İkindi", dk("Asr")), ("Akşam", aksam), ("Yatsı", dk("Isha"))]
+        ss["_vakit_son"] = (sehir, liste)
+        return liste
     except Exception:
         ss["_imsak_bekle"] = time.time() + 120
-        return None
+        son = ss.get("_vakit_son")
+        return son[1] if son and son[0] == sehir else None
 
 
 def _ana_saat():
