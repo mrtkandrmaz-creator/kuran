@@ -687,6 +687,14 @@ ZIKIRLER = [
     ("Bismillâhi tevekkeltü alallâh", "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "Bismillâhi tevekkeltü alallâhi, lâ havle ve lâ kuvvete illâ billâh", "Allah'ın adıyla, Allah'a tevekkül ettim. Güç ve kuvvet ancak Allah'tandır. (Ebû Dâvûd, Tirmizî)", 3),
     ("Bismikellâhümme emûtü ve ahyâ", "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "Bismikellâhümme emûtü ve ahyâ", "Allah'ım! Senin adınla ölür (uyurum) ve dirilirim (uyanırım). (Buhârî)", 1),
     ("Allâhümme kınî azâbeke", "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ", "Allâhümme kınî azâbeke yevme teb'asü ibâdek", "Allah'ım! Kullarını dirilttiğin gün beni azabından koru. (Ebû Dâvûd, Tirmizî)", 3),
+    ("Yolculukta hayır ve takvâ duası", "اللَّهُمَّ إِنَّا نَسْأَلُكَ فِي سَفَرِنَا هَٰذَا الْبِرَّ وَالتَّقْوَىٰ وَمِنَ الْعَمَلِ مَا تَرْضَىٰ", "Allâhümme innâ nes'elüke fî seferinâ hâzel birre vet-takvâ ve minel ameli mâ terdâ", "Allah'ım! Bu yolculuğumuzda senden iyilik, takvâ ve razı olacağın amelleri isteriz. (Müslim)", 3),
+    ("Yolculuktan dönüş duası", "آيِبُونَ تَائِبُونَ عَابِدُونَ لِرَبِّنَا حَامِدُونَ", "Âyibûne tâibûne âbidûne li-rabbinâ hâmidûn", "Dönenleriz, tövbe edenleriz, ibadet edenleriz, Rabbimize hamd edenleriz. (Müslim)", 3),
+    ("Bismillâhi ve alâ bereketillâh", "بِسْمِ اللَّهِ وَعَلَىٰ بَرَكَةِ اللَّهِ", "Bismillâhi ve alâ bereketillâh", "Allah'ın adıyla ve Allah'ın bereketi üzerine. (Ebû Dâvûd, Tirmizî)", 3),
+    ("Yemek sonrası duası (Elhamdülillâhillezî et'amenâ)", "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا وَجَعَلَنَا مُسْلِمِينَ", "Elhamdülillâhillezî et'amenâ ve sekânâ ve cealenâ müslimîn", "Bizi yediren, içiren ve Müslümanlardan kılan Allah'a hamdolsun. (Ebû Dâvûd, Tirmizî)", 3),
+    ("Allâhümme bârik lehüm (misafir duası)", "اللَّهُمَّ بَارِكْ لَهُمْ فِيمَا رَزَقْتَهُمْ وَاغْفِرْ لَهُمْ وَارْحَمْهُمْ", "Allâhümme bârik lehüm fîmâ razaktehüm vağfir lehüm verhamhüm", "Allah'ım! Onlara verdiğin rızıkta bereket ver, onları bağışla ve onlara merhamet et. (Müslim)", 3),
+    ("Hasta ziyareti duası (Es'elüllâhel azîm)", "أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ", "Es'elüllâhel azîme rabbel arşil azîmi en yeşfiyek", "Yüce arşın Rabbi olan yüce Allah'tan sana şifa vermesini dilerim. (Ebû Dâvûd, Tirmizî; yedi kez)", 7),
+    ("Lâ be's tahûrun inşâallah", "لَا بَأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ", "Lâ be's, tahûrun inşâallah", "Bir sakınca yok, inşallah (bu hastalık günahlara) arınma olur. (Buhârî)", 3),
+    ("Allâhümme lâ sehle illâ mâ cealtehû sehlâ", "اللَّهُمَّ لَا سَهْلَ إِلَّا مَا جَعَلْتَهُ سَهْلًا وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلًا", "Allâhümme lâ sehle illâ mâ cealtehû sehlâ ve ente tec'alül hazne izâ şi'te sehlâ", "Allah'ım! Senin kolay kıldığından başkası kolay değildir; sen dilersen zoru da kolay kılarsın. (İbn Hibbân)", 11),
 ]
 
 # Zikir temaları (niyete göre): (başlık, simge, renk, zikir adları). Bir zikir birden çok temada olabilir.
@@ -780,8 +788,11 @@ ZIKIR_TEMALARI = [
         "Âmennâ duası (Âl-i İmrân 53)", "Âl-i İmrân 191 (Rabbenâ mâ halakte)", "Furkân 74 (aile duası)", "Bakara 127 (Rabbenâ tekabbel minnâ)", "Yûnus 85-86 (Rabbenâ lâ tec'alnâ fitne)", "Âl-i İmrân 16 (Rabbenâ innenâ âmennâ)"]),
     ("Sabah ve akşam", "🌄", "#ea580c", ["Bismillâhillezî lâ yedurru", "Hasbiyallâhü lâ ilâhe illâ hû", "Sübhânallahi ve bihamdihî"]),
     ("Namaz sonrası tesbih", "🕋", "#0d9488", ["Sübhânallah", "Elhamdülillah", "Allahu Ekber"]),
-    ("Yolculuk", "🧳", "#0284c7", ["Binek duası (Zuhruf 13-14)", "Mü'minûn 29 (Rabbi enzilnî)", "Bismillâhi tevekkeltü alallâh"]),
+    ("Yolculuk", "🧳", "#0284c7", ["Binek duası (Zuhruf 13-14)", "Mü'minûn 29 (Rabbi enzilnî)", "Bismillâhi tevekkeltü alallâh", "Yolculukta hayır ve takvâ duası", "Yolculuktan dönüş duası"]),
     ("Gece ve uyku", "🌙", "#6d28d9", ["Bismikellâhümme emûtü ve ahyâ", "Allâhümme kınî azâbeke", "İhlâs Sûresi"]),
+    ("Yemek ve sofra", "🍽️", "#65a30d", ["Bismillâhi ve alâ bereketillâh", "Yemek sonrası duası (Elhamdülillâhillezî et'amenâ)", "Allâhümme bârik lehüm (misafir duası)"]),
+    ("Hasta ve ziyaret", "🏥", "#dc2626", ["Hasta ziyareti duası (Es'elüllâhel azîm)", "Lâ be's tahûrun inşâallah", "Şifa duası (Allâhümme rabben-nâs)"]),
+    ("Sınav ve kolaylık", "🎓", "#7c3aed", ["Rabbişrah lî sadrî", "Rabbi zidnî ilmâ", "Allâhümme lâ sehle illâ mâ cealtehû sehlâ"]),
 ]
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
