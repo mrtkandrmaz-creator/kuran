@@ -9238,7 +9238,7 @@ CSS = """
 .kz-tm{min-height:0;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:9px;row-gap:1px;text-align:left;align-items:center;justify-items:start}
 .kz-tm .kz-ic{width:36px;height:36px;font-size:1.25rem;grid-row:1/3}.kz-tm .kz-t{font-size:.85rem;text-align:left}
 .kz-tm .kz-d{font-size:.7rem}
-[class*="st-key-kart_zkt"]:has(.kz-sel){outline:2px solid var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--c) 28%,transparent),rgba(128,128,128,.06))!important}
+[class*="st-key-kart_zkt"]:has(.kz-sel),[class*="st-key-kart_zkpf"]:has(.kz-sel){outline:2px solid var(--c);box-shadow:0 0 16px color-mix(in srgb,var(--c) 55%,transparent);background:linear-gradient(165deg,color-mix(in srgb,var(--c) 28%,transparent),rgba(128,128,128,.06))!important}
 .kz-d{font-size:.78rem;font-weight:700;color:var(--c)}
 html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stMainBlockContainer"]{overflow-x:hidden!important;max-width:100vw}
 :is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]),:is([class*="st-key-zk_kat"],[class*="st-key-dk_kat"],[class*="st-key-tb_vakit"],[class*="st-key-tb_mod"]) [data-testid="stRadio"]{max-width:100%!important;min-width:0!important;overflow:hidden}
@@ -10533,11 +10533,31 @@ def _profil_secici(anahtar: str):
             col.button("👤 " + ad, key=f"{anahtar}_{ad}", on_click=_profil_sec, args=(ad,), use_container_width=True)
 
 
+def _profil_kartlari():
+    """Açılışta kayıtlı profilleri yan yana ikili kartlar olarak gösterir; karta dokunan o profille girer."""
+    liste = _kayitli_profiller()
+    son = st.session_state.get("son_profil")
+    renk = ["#1b7f5a", "#2b70c9", "#b8860b", "#9333ea", "#c0392b", "#0e7490", "#be185d", "#4f46e5"]
+    st.markdown("<style>" + "".join(f".st-key-kart_zkpf{i}{{--c:{renk[i % len(renk)]}}}" for i in range(len(liste))) + "</style>",
+                unsafe_allow_html=True)
+    for j in range(0, len(liste), 2):
+        cols = st.columns(2)
+        for col, i in zip(cols, range(j, min(j + 2, len(liste)))):
+            ad = liste[i]
+            son_mu = ad == son
+            with col, st.container(key=f"kart_zkpf{i}"):
+                st.markdown(
+                    f'<div class="kz{" kz-sel" if son_mu else ""}"><div class="kz-ic">👤</div>'
+                    f'<div class="kz-t">{html.escape(ad)}</div><div class="kz-d">{"son giriş ✓" if son_mu else "dokun ve gir"}</div></div>',
+                    unsafe_allow_html=True)
+                st.button(ad, key=f"git_zkpf{i}", on_click=_profil_sec, args=(ad,))
+
+
 def giris_ekrani():
     st.markdown(
-        '<div class="hero"><h1>Kur\'an Öğreniyorum</h1><p>Oturum kapatıldı. Devam etmek için profil adını yaz.</p></div>',
+        '<div class="hero"><h1>Kur\'an Öğreniyorum</h1><p>Profilini seç, ilerlemen kaldığın yerden devam etsin.</p></div>',
         unsafe_allow_html=True)
-    _profil_secici("giris_sec")
+    _profil_kartlari()
     st.markdown("**veya yeni profil aç**")
     st.text_input("Profil adı", key="giris_ad", help="Harf, rakam, - ve _ kullanın. Her profilin ilerlemesi ayrı tutulur.", max_chars=30)
     st.button("Giriş yap", key="giris_btn", on_click=_giris, type="primary", use_container_width=True)
@@ -10603,9 +10623,9 @@ try {
 """
 
 
-_HAT_OKU_JS = """<script>try{const p=window.parent;const s=p.sessionStorage.getItem('kuran_profil_sekme')||p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);
-u.searchParams.delete('p');u.searchParams.delete('r');u.searchParams.delete('g');
-if(s){u.searchParams.set('p',s);u.searchParams.set('r','1');}else{u.searchParams.set('g','1');}
+_HAT_OKU_JS = """<script>try{const p=window.parent;const s=p.sessionStorage.getItem('kuran_profil_sekme');const l=p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);
+u.searchParams.delete('p');u.searchParams.delete('r');u.searchParams.delete('g');u.searchParams.delete('l');
+if(s){u.searchParams.set('p',s);u.searchParams.set('r','1');}else{u.searchParams.set('g','1');if(l)u.searchParams.set('l',l);}
 p.location.replace(u.toString());}catch(e){}</script>"""
 _HAT_YAZ_JS = """<script>try{window.parent.sessionStorage.setItem('kuran_profil_sekme',__AD__);__LS__}catch(e){}</script>"""
 _HAT_SIL_JS = """<script>try{window.parent.sessionStorage.removeItem('kuran_profil_sekme');window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
@@ -10679,9 +10699,12 @@ def main(islevler: dict):
                 st.session_state["profil"] = _ad_norm(qp["p"])
                 st.session_state["_hat_ok"] = True
             elif qp.get("g"):
-                st.session_state["giris_gerek"] = True  # bu cihazda kayıtlı oturum yok: giriş ekranı
-            if "g" in qp:
-                del qp["g"]
+                st.session_state["giris_gerek"] = True  # uygulama yeni açıldı: profil kartlarından seçilir
+                if qp.get("l"):
+                    st.session_state["son_profil"] = _ad_norm(qp["l"])
+            for k in ("g", "l"):
+                if k in qp:
+                    del qp[k]
         except Exception:
             pass
     if st.session_state.get("giris_gerek"):
