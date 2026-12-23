@@ -272,6 +272,7 @@ var KARTLAR = [
   ["⬇️", "İndirilenler", "Namaz sûreleri, Yâsîn, Fetih, Mülk, Nebe, Vâkıa, Cuma", "indirilenler()", "#c2410c"],
   ["🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "tesbihat()", "#2b70c9"],
   ["📚", "Kıssalar ve Hikâyeler", "Sûre kıssaları, dinî hikâyeler", "kissalar()", "#a0522d"],
+  ["⚔️", "Savaşlar ve Seferler", "Bedir, Uhud, Hendek, Mekke’nin fethi… hikâyeleriyle", "savaslar()", "#b45309"],
   ["🕌", "Peygamberimizin Hayatı", "Mekke ve Medine hayatı, iki kitap", "siyer()", "#b8963e"],
   ["🌟", "Hayâtü's-Sahâbe", "Sahâbenin hayatı, menüden seçerek", "sahabe()", "#2b70c9"],
   ["💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları ve görselleri", "anliyorum()", "#0e7490"],
@@ -1367,6 +1368,23 @@ function kissalar() {
     '<div class="mut">Kısa özetlerdir; ayrıntı için sûreyi ve güvenilir tefsir ve siyer kitaplarını okuyun.</div><div class="eg">';
   V.kissalar.filter(function (k) { return k.tur === kTab; }).forEach(function (k) {
     h += '<button class="ec dk" onclick="kSec=\'' + k.id + '\';kissalar()"><div style="font-size:2rem">' + k.emoji + "</div><b>" + esc(k.ad) + '</b><div class="mut">' + esc(k.kaynak) + "</div></button>";
+  });
+  el(h + "</div>");
+}
+var sSec = null;
+function savaslar() {
+  bas.textContent = "Savaşlar ve Seferler";
+  var liste = V.kissalar.filter(function (k) { return k.tur === "savas"; }).sort(function (a, b) { return a.sira - b.sira; });
+  var sec = sSec && liste.filter(function (k) { return k.id === sSec; })[0];
+  if (sec) {
+    aKaydet("kissa", sec.id);
+    el('<button class="btn" onclick="sSec=null;savaslar()">◀ Tüm savaşlar</button><h3>' + sec.emoji + " " + esc(sec.ad) + '</h3><div class="mut">' + esc(sec.kaynak) + "</div>" +
+      sec.ozet.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + "<b>Dersler</b><ul>" + sec.dersler.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + "</ul>");
+    return;
+  }
+  var h = geri() + '<div class="mut">Peygamberimiz (s.a.v.) dönemindeki savaşlar ve seferler, kronolojik sırayla. Kısa özetlerdir; ayrıntı için güvenilir siyer kitaplarını okuyun.</div><div class="eg">';
+  liste.forEach(function (k) {
+    h += '<button class="ec dk" onclick="sSec=\'' + k.id + '\';savaslar()"><div style="font-size:2rem">' + k.emoji + "</div><b>" + esc(k.ad) + '</b><div class="mut">' + esc(k.kaynak) + "</div></button>";
   });
   el(h + "</div>");
 }

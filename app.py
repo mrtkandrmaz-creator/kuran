@@ -2215,7 +2215,7 @@ KISSALAR = [
          "Hz. Ömer yaralandığında, kendisinden sonraki halifeyi belirleyecek şûra toplanana kadar namazı kıldırma görevini ona vermiştir; bu da ona duyulan güveni gösterir. Hicretin 38. yılında Medine'de vefat etti. Süheyb'in hikâyesi, dünya malının geçici, Allah rızasının ise baki olduğunu hatırlatan en etkili örneklerden biridir.",
      ],
      "dersler": ["Dinin için mal feda edilir; fedâkârlık kaybettirmez.", "Hak karşılığı kaybolmaz, Allah daha hayırlısını verir.", "Dünya malı, bir gün bırakılacak bir emanettir.", "Allah rızası için yapılan fedâkârlık ödüllendirilir.", "Cömertlik, kazanılan nimetin şükrünü eda etmenin bir yoludur."]},
-    {"id": "bedir", "tur": "dini", "emoji": "⚔️", "ad": "Bedir Savaşı", "kaynak": "Enfâl, 5-19; Âl-i İmrân, 123-126; siyer",
+    {"id": "bedir", "tur": "savas", "sira": 1, "emoji": "⚔️", "ad": "Bedir Savaşı", "kaynak": "Enfâl, 5-19; Âl-i İmrân, 123-126; siyer",
      "ozet": [
          "Bedir Savaşı, hicretin ikinci yılında, Ramazan ayının on yedinci günü yapıldı ve Müslümanların ilk büyük savaşıdır. Mekke'de Müslümanlara yapılan baskı ve mallarına el konulması sebebiyle Muhâcirler yurtlarından ve mallarından edilmişlerdi. Ebû Süfyân'ın idaresinde Şam'dan dönen büyük bir Kureyş ticaret kervanı Medine yakınlarından geçecekti. Peygamberimiz (s.a.v.) bu kervanı takip etmek için çıktı. Ebû Süfyân durumu fark edip yön değiştirdi, kervanı kurtardı ve Mekke'den yardım istedi. Bunun üzerine Ebû Cehil önderliğinde yaklaşık bin kişilik bir ordu yola çıktı.",
          "Müslümanların sayısı yaklaşık 313'tü; yanlarında yetmiş kadar deve ve iki üç at vardı. Peygamberimiz yolda, çıkılan şeyin bir kervan olmadığını, güçlü bir orduyla karşılaşacaklarını öğrendi ve sahabîlerle istişare etti. Hz. Ebû Bekir ve Hz. Ömer güzel sözler söyledi; Mikdâd b. Amr, “Biz Mûsâ'nın kavmi gibi ‘Git sen ve Rabbin savaşın, biz burada oturacağız’ demeyiz; sen ve Rabbin savaşın, biz de seninle savaşırız” dedi (Buhârî). Ensâr adına Sa'd b. Muâz da, “Seni doğru bildik, sana biat ettik; bizi nereye götürürsen seninle geliriz; denize girsen seninle gireriz” karşılığını verdi. Enfâl sûresi, bu sırada bir grubun savaş fikrinden hoşlanmayıp korku duyduğunu da bildirir.",
@@ -2229,7 +2229,15 @@ KISSALAR = [
          "Bedir'e katılanlara “Bedir ehli” denir. Hâtıb b. Ebî Beltaa hadisinde Peygamberimiz, Allah'ın Bedir ehline bakıp “Dilediğinizi yapın, sizi bağışladım” buyurduğunu bildirmiştir (Buhârî). Bedir Savaşı, sayıca az olan bir topluluğun, ihlâs, tevekkül ve dua ile Allah'ın yardımıyla büyük bir zafere ulaştığını gösteren, Kur'an'da “Furkan günü” (hak ile bâtılın ayrıldığı gün) diye anılan önemli bir olaydır.",
      ],
      "dersler": ["Sayıdan çok iman, ihlâs ve tevekkül önemlidir.", "Esire bile adaletle ve merhametle davranmak İslâm ahlâkındandır.", "Dua ile birlikte çalışmak ve istişare etmek gerekir.", "Faydalı öneri, kimden gelirse gelsin kabul edilmelidir.", "Allah'ın yardımı, sabır ve samimiyetle gelir."]},
-    {"id": "uhud", "tur": "dini", "emoji": "🏔️", "ad": "Uhud Savaşı", "kaynak": "Âl-i İmrân, 121-175; siyer",
+    {"id": "melekler", "tur": "savas", "sira": 2, "emoji": "⛰️", "ad": "Bedir ve Melekler Tepesi", "kaynak": "Enfâl, 9; Âl-i İmrân, 123-125; siyer; Buhârî, Müslim",
+     "ozet": [
+         "Medine’nin yaklaşık 150 km güneybatısında, hicretin 2. yılında (17 Ramazan) yapılan Bedir Savaşı’nın alanıdır. Savaş alanına bakan tepeye halk arasında “Melekler Tepesi” (Cebel-i Melâike) denir. Bedir’de kuyuların bulunduğu vadi, şehitlik ve savaş alanını gören tepeler yer alır. Tepenin adı halk geleneğinden gelir; savaşta meleklerin yardıma geldiği Kur’an’da bildirilmiştir, ancak tepenin hangi nokta olduğu konusunda kaynaklarda farklı anlatımlar vardır.",
+         "Enfâl sûresinde Allah, Bedir’de müminlere “ardı ardına bin melekle” yardım edeceğini bildirir (Enfâl, 9); Âl-i İmrân sûresi de Bedir’de Allah’ın müminlere yardımını anar (Âl-i İmrân, 123-125). İslâm tarihinin ilk büyük zaferi olması ve savaşa katılanların (Bedir ehli) Peygamberimizin övgüsüne mazhar olması bu yeri kutsal kılar.",
+         "Müslümanlar yaklaşık 313 kişiydi; karşılarında yaklaşık bin kişilik Kureyş ordusu vardı. Savaş sabahı Peygamberimiz çadırında uzun uzun dua etti: “Allah’ım, bu küçük topluluğu helâk edersen yeryüzünde sana ibadet edilmez.” Ridası omzundan düşünceye kadar ellerini açıp yalvardı; Hz. Ebû Bekir ridayı omzuna koyup “Yâ Resûlallah, Rabbine yeterince yalvardın; O vaadini yerine getirecektir” dedi (Buhârî, Müslim). Hemen ardından Peygamberimiz sevinçle çadırdan çıktı ve Kamer sûresindeki “Yakında o topluluk bozguna uğrayacak” ayetini okudu.",
+         "Sahâbîlerden biri, savaş sırasında önünde giden bir müşriğin üstünde bir kamçı sesi ve bir atlının “Haydî Hayzûm, ileri!” diye seslendiğini işittiğini; sonra müşriğin yüzüstü düştüğünü anlattı. Peygamberimiz buna, “Doğru söyledin; bu üçüncü gökten gelen yardımdır” buyurdu (Müslim). Rivayetlere göre melekler beyaz sarıklı, atlı olarak savaşın içinde yer aldı. Müslümanlardan on dördü şehit oldu; Bedir’de bulunanlara Peygamberimiz ayrı bir değer verdi ve Bedir ehli için, Allah’ın onlara “dilediğinizi yapın, sizi bağışladım” buyurduğu rivayet edildi (Buhârî).",
+     ],
+     "dersler": ["Sıkıntıda Allah’a dua etmek ve O’na güvenmek, yardımı yakınlaştırır.", "Zafer sayıdan ve silahtan değil, Allah’ın yardımından gelir.", "Bedir ehlinin değeri, imanda öncülüğün ve fedakârlığın kıymetini gösterir.", "Kur’an’da bildirilen yardım, müminin kalbine huzur verir."]},
+    {"id": "uhud", "tur": "savas", "sira": 3, "emoji": "🏔️", "ad": "Uhud Savaşı", "kaynak": "Âl-i İmrân, 121-175; siyer",
      "ozet": [
          "Bedir'deki yenilginin acısını çıkarmak isteyen Mekkeliler, hicretin üçüncü yılı Şevval ayında yaklaşık üç bin kişilik bir orduyla Medine'ye yöneldi. Ordunun başında Ebû Süfyân vardı; yanlarında iki yüz süvari, yedi yüz zırhlı asker ve kadınlar bulunuyordu. Peygamberimiz (s.a.v.) ashabıyla istişare etti. Kendisi şehir içinde savunma yapmayı uygun görmüştü; ancak Bedir'e katılamayan ve savaşmak isteyen gençlerin çoğunluğunun görüşü üzerine şehir dışına, Uhud Dağı'nın eteğine çıkıldı.",
          "Yolda münafıkların başı Abdullah b. Übey, Müslüman ordusunun yaklaşık üçte biri olan üç yüz kişiyle geri döndü. Böylece Müslümanlar yaklaşık yedi yüz kişiyle Uhud Dağı'nın eteğinde karşılık verdi. Peygamberimiz, Uhud'u arkasına alıp, ordusunu dizdi. Arkadan dolanılmaması için Aynayn Tepesi'ne elli okçuyu yerleştirdi ve onlara, “Biz kazansak da kaybetsek de sizi çağırmadıkça yerinizden ayrılmayın” diye tembihledi (Buhârî).",
@@ -2242,7 +2250,7 @@ KISSALAR = [
          "Peygamberimiz'e, bu kadar zorluğa rağmen, “Onlara karşı yumuşak davrandın; eğer kaba ve katı yürekli olsaydın etrafından dağılırlardı” buyrulur; yani yenilgiden sonra bile affetmek ve istişareye devam etmek öğütlenir (Âl-i İmrân, 159). Ertesi gün Peygamberimiz yaralı sahabîlerle düşmanı Hamrâülesed'e kadar takip etti; Allah bu davranışı da Kur'an'da övdü (Âl-i İmrân, 172-174). Uhud, kaybedilen bir savaşın bile, ibret ve olgunlaşma için bir ders olabileceğini gösterir.",
      ],
      "dersler": ["Komutanın emri titizlikle uygulanmalı.", "Yenilgiden ibret alınır, ümit kesilmez.", "Dünyaya tamah etmek, başarıyı kaybettirebilir.", "Zor anda Allah'a güvenmek ve birlikte kalmak gerekir.", "Hata yapanları affetmek ve istişareyi sürdürmek, liderliğin gereğidir."]},
-    {"id": "hendek", "tur": "dini", "emoji": "🛡️", "ad": "Hendek Savaşı", "kaynak": "Ahzâb, 9-25; siyer",
+    {"id": "hendek", "tur": "savas", "sira": 5, "emoji": "🛡️", "ad": "Hendek Savaşı", "kaynak": "Ahzâb, 9-25; siyer",
      "ozet": [
          "Hicretin beşinci yılında Bedir ve Uhud'dan sonra Medine'ye karşı üçüncü büyük saldırı geldi. Medine'den çıkarılan Nadîroğulları'nın önderleri Mekke'ye gidip Kureyş'i savaşa teşvik etti, sonra Gatafân ve başka kabileleri de kendi yanlarına çektiler. Kaynaklarda “Ahzâb”, yani birleşik gruplar denilen bu ordunun sayısı on bin civarında anılır. Medine'yi savunan Müslümanların sayısı ise yaklaşık üç bindi.",
          "Peygamberimiz (s.a.v.) bu büyük tehdit karşısında sahabîlerle istişare etti. Selmân-ı Fârisî, doğduğu ülkede düşman gelince şehrin etrafına hendek kazıldığını anlattı ve bu plan uygun bulundu. Medine'nin üç tarafı evler, hurmalıklar ve kayalıklarla kısmen korunuyordu; açık olan kuzey kesime hendek kazılması kararlaştırıldı. Hendek, Araplar arasında o zamana kadar pek bilinmeyen bir savunma yöntemiydi. Çalışma, bölgeler paylaştırılarak yürütüldü.",
@@ -2256,7 +2264,7 @@ KISSALAR = [
          "Peygamberimiz bu olaydan sonra, “Bundan sonra biz onlarla savaşırız, onlar bize savaş açamazlar” buyurdu (Buhârî). Gerçekten de Kureyş bundan sonra Medine'ye bir daha büyük bir saldırı düzenleyemedi. Hendek Savaşı, Müslümanların hem akılcı plan, hem tevekkül, hem de sabırla nasıl en büyük tehlikeyi atlattığını gösteren bir olaydır.",
      ],
      "dersler": ["Akılcı plan yapmak ve istişare etmek önemlidir.", "Zorlukta sabır ve dua, mü'minin en büyük sığınağıdır.", "Faydalı fikir kimden gelirse gelsin kabul edilmelidir.", "Lider, zahmeti ve açlığı halkıyla birlikte paylaşır.", "Büyük sıkıntı, imanı sağlam olanları daha da güçlendirir."]},
-    {"id": "hudeybiye", "tur": "dini", "emoji": "🖋️", "ad": "Hudeybiye Antlaşması", "kaynak": "Fetih, 1-29; Buhârî",
+    {"id": "hudeybiye", "tur": "savas", "sira": 6, "emoji": "🖋️", "ad": "Hudeybiye Antlaşması", "kaynak": "Fetih, 1-29; Buhârî",
      "ozet": [
          "Hicretin altıncı yılında Peygamberimiz (s.a.v.) rüyasında Müslümanların Mescid-i Harâm'a güvenle, saçlarını tıraş etmiş ya da kısaltmış olarak girdiğini gördü. Bu rüya, Fetih sûresinde de mealen şöyle haber verilir: “Allah, Resûlü'nün rüyasını gerçekten doğru çıkardı: Allah dilerse güven içinde, başlarınızı tıraş etmiş ya da kısaltmış olarak, korkmadan Mescid-i Harâm'a gireceksiniz” (Fetih, 27). Bunun üzerine Peygamberimiz, yaklaşık bin dört yüz sahabîyle umre için Mekke'ye yola çıktı. Savaş niyetleri yoktu; yanlarında kurbanlık develer vardı, kılıçlarını kınlarında taşıyorlardı ve ihrama girmişlerdi.",
          "Mekkeliler bu durumu duyunca Müslümanların şehre girmesine izin vermemeye karar verdi. Hâlid b. Velîd'in komutasındaki süvariler yola çıktı. Peygamberimiz, çatışmadan kaçınmak için yolunu değiştirdi. Yolda devesi Kasvâ, Mekke'ye yakın bir yerde çöktü. Sahabîler devenin inat ettiğini düşündü; Peygamberimiz ise, “Onu Fil'i durduran Allah durdurdu” buyurdu ve Kureyş'in Allah'ın haram kıldığı şeylere saygı göstermeyi isteyeceği her teklifi kabul edeceğini söyledi (Buhârî). Böylece Hudeybiye'de konakladılar.",
@@ -2268,7 +2276,7 @@ KISSALAR = [
          "Hz. Ömer, sonradan o günkü itirazı için sadaka verdiğini, oruç tuttuğunu ve namaz kıldığını anlatır. Antlaşmanın bir maddesi gereği Hüzâa kabilesi Müslümanların, Bekir oğulları ise Kureyş'in müttefiki olmuştu. Bekir oğulları Hüzâa'ya saldırdığında Kureyş de buna destek verdi. Mekkelilerin antlaşmayı bozması ise hicretin sekizinci yılında Mekke'nin kan dökülmeden fethine yol açtı. Hudeybiye, görünüşteki geri adımın uzun vadede en büyük zafere dönüşebileceğini gösteren bir olaydır.",
      ],
      "dersler": ["Uzun vadeli hayır için kısa vadeli taviz verilebilir.", "Barış, dinin yayılmasına yardım eder.", "Peygamber'e teslimiyet, zorlu anlarda bile hayırlıdır.", "İstişare ve danışmak, doğru çözümü bulmaya yardım eder.", "Sabır ve güven, görünürdeki yenilgiyi apaçık bir fetihe çevirebilir."]},
-    {"id": "fetih", "tur": "dini", "emoji": "🕊️", "ad": "Mekke'nin Fethi", "kaynak": "Nasr sûresi; Fetih; siyer",
+    {"id": "fetih", "tur": "savas", "sira": 9, "emoji": "🕊️", "ad": "Mekke'nin Fethi", "kaynak": "Nasr sûresi; Fetih; siyer",
      "ozet": [
          "Hicretin altıncı yılında Peygamberimiz (s.a.v.) ile Mekkeliler arasında Hudeybiye Antlaşması yapıldı. Bu antlaşmaya göre taraflar on yıl savaşmayacak, kabileler isteyen tarafın müttefiki olabilecekti. Hüzâa kabilesi Müslümanların, Bekir oğulları ise Kureyş'in müttefiki oldu. Yaklaşık iki yıl sonra Bekir oğulları Hüzâa'ya gece baskın yaptı; Kureyş de silah ve adam yardımıyla onlara destek verdi. Bu, antlaşmanın fiilen bozulması anlamına geliyordu.",
          "Hüzâalılar durumu Medine'ye bildirdi. Mekkeliler hata yaptıklarını anlayıp Ebû Süfyân'ı antlaşmayı yenilemek için Medine'ye gönderdi; ancak bu girişim sonuç vermedi. Peygamberimiz hazırlıkları gizli yürüttü. Hicretin sekizinci yılında Ramazan ayında yaklaşık on bin kişilik orduyla yola çıktı. Amaç, kan dökmeden Mekke'yi almaktı.",
@@ -2504,7 +2512,7 @@ KISSALAR = [
          "Medine'nin eski adı Yesrib'di; Peygamberimiz'in gelişiyle şehir “Medînetü'n-Nebî” (Peygamber şehri), kısaca Medine olarak anılmaya başladı. Bu hikâye, yeni bir toplumun temelinin ibadet, kardeşlik ve çalışma üzerine atıldığını gösterir. Aynı zamanda başında bulunan kişinin kendisini diğerlerinden üstün tutmadan, çalışmanın tam ortasında yer aldığını da anlatır.",
      ],
      "dersler": ["Önder, çalışmada ve zorlukta herkese örnek olmalıdır.", "Mescit; ibadetin, ilmin ve dayanışmanın merkezidir.", "Allah'ın emrine teslim olmak, kişisel tercihlerin üstündedir.", "Kardeşlik, toplumun temelini sağlamlaştırır.", "Yetim hakkına titizlikle riayet edilmelidir."]},
-    {"id": "muta", "tur": "dini", "emoji": "🚩", "ad": "Mûte Savaşı", "kaynak": "Buhârî, Meğâzî 44",
+    {"id": "muta", "tur": "savas", "sira": 8, "emoji": "🚩", "ad": "Mûte Savaşı", "kaynak": "Buhârî, Meğâzî 44",
      "ozet": [
          "Hicretin sekizinci yılında Peygamberimiz (s.a.v.), Bizans sınırına bağlı Busra emirine mektup götüren elçisi Hâris b. Umeyr’in öldürülmesi üzerine, üç bin kişilik bir ordu gönderdi. Elçinin öldürülmesi savaş sebebi sayılırdı. Ordunun komutası için sırasıyla üç kişi belirledi.",
          "Peygamberimiz şöyle buyurdu: “Komutan Zeyd b. Hârise’dir. O şehit düşerse Cafer b. Ebî Tâlib, o da şehit düşerse Abdullah b. Revâha komuta edecektir.” Bu sıralamayı Buhârî rivayet eder. Ordu yola çıkarken Peygamberimiz onları uğurladı ve çocuklara, kadınlara, yaşlılara, ibadet edenlere dokunulmamasını öğütledi.",
@@ -2515,7 +2523,7 @@ KISSALAR = [
          "Mûte, İslâm’ın ilk büyük kuzey seferidir ve komuta zinciri, vefa ve sabır açısından ibret doludur.",
      ],
      "dersler": ["Liderlik bir emanettir; sırayla ve ehline verilir.", "Şehitlerin ardından sabır ve bağlılık göstermek gerekir.", "Akıllıca geri çekilmek de bir stratejidir ve cesarete aykırı değildir.", "Elçiye saldırmak büyük bir haksızlıktır."]},
-    {"id": "hayber", "tur": "dini", "emoji": "🏰", "ad": "Hayber Seferi", "kaynak": "Fetih, 15-21; siyer; Buhârî, Müslim",
+    {"id": "hayber", "tur": "savas", "sira": 7, "emoji": "🏰", "ad": "Hayber Seferi", "kaynak": "Fetih, 15-21; siyer; Buhârî, Müslim",
      "ozet": [
          "Hudeybiye’den dönen Müslümanlar, hicretin 7. yılı başında (Muharrem) Hayber’e yöneldi. Medine’nin yaklaşık 150 km kuzeyindeki bu bölge, kalelerle korunan verimli bir vahaydı. Medine’den sürülen bazı Yahudi kabilelerin ileri gelenleri burada toplanmış, Gatafan kabilesiyle birlikte Müslümanlara karşı yeni bir saldırı planlıyordu. Peygamberimiz (s.a.v.) yaklaşık bin dört yüz kişilik bir orduyla, Hudeybiye’de bulunmuş sahâbîlerle sefere çıktı. Gece yürüdüler; sabah olunca Hayber halkı tarlalarına çıktığında karşılarında İslâm ordusunu gördü ve şaşkınlıkla “Muhammed ve ordusu!” diye bağırarak kalelere kaçtı.",
          "Hayber’in birçok kalesi vardı: Nâim, Kamûs, Katîbe, Şıkk gibi. Müslümanlar önce yakın kaleleri tek tek aldı. Kamûs Kalesi uzun süre direnince, Peygamberimiz sancağı önce Hz. Ebû Bekir’e, sonra Hz. Ömer’e verdi; ikisi de sonuç alamadı. Bunun üzerine Peygamberimiz şöyle buyurdu: “Yarın sancağı, Allah ve Resûlü’nü seven ve Allah ve Resûlü’nün de sevdiği bir kimseye vereceğim; Allah onun eliyle fethi nasip edecek.” Sahâbîler o gece sancağın kime verileceğini merak ederek geçirdi (Buhârî, Müslim).",
@@ -2524,7 +2532,7 @@ KISSALAR = [
          "Hayber’in fethi sırasında Habeşistan’a hicret eden Hz. Cafer ve arkadaşları Medine’ye dönmüştü. Peygamberimiz Cafer’i kucaklayıp alnından öptü ve “Hayber’in fethine mi, yoksa Cafer’in gelişine mi daha çok sevindiğimi bilemiyorum” buyurdu (rivayet; Hâkim). Hayber ganimetleri, Hudeybiye’de bulunan sahâbîlere dağıtıldı. Kur’an’da, Hudeybiye’den sonra Müslümanlara yakın bir fethin müjdelendiği haber verilir (Fetih, 18-21). Hayber, Müslümanların güvenliğini sağlayan ve İslâm devletini güçlendiren bir dönüm noktası oldu.",
      ],
      "dersler": ["Sancak sahibi olmak, Allah ve Resûlü sevgisiyle olur.", "Görev, güçle olduğu kadar tevekkül ve duayla da başarılır.", "Fethedilen halka adil davranılır, geçim yolları kapatılmaz.", "Kötülüğe karşı dikkatli olmak, tedbiri bırakmamak gerekir.", "İnsanın hidayete ermesi, dünya malından daha değerlidir."]},
-    {"id": "huneyn", "tur": "dini", "emoji": "🏹", "ad": "Huneyn Savaşı", "kaynak": "Tevbe, 25-27; siyer; Buhârî, Müslim",
+    {"id": "huneyn", "tur": "savas", "sira": 10, "emoji": "🏹", "ad": "Huneyn Savaşı", "kaynak": "Tevbe, 25-27; siyer; Buhârî, Müslim",
      "ozet": [
          "Mekke’nin fethinden hemen sonra, hicretin 8. yılı Şevval ayında, Taif yakınlarında yaşayan Hevâzin ve Sakîf kabileleri Müslümanlara karşı büyük bir ordu topladı. Komutanları Mâlik b. Avf, savaşçılarını yanlarına kadın, çocuk ve hayvanlarını da alarak getirtmişti; amacı askerlerin kaçmasını önlemekti. Peygamberimiz (s.a.v.) yaklaşık on iki bin kişilik bir orduyla yola çıktı: Medine’den gelen on bin kişi ile Mekke’nin fethinden sonra katılan iki bin kişi. Müslümanlar ilk kez bu kadar kalabalık bir ordu olmuşlardı.",
          "Ordudan bazı kişiler, “Bugün sayımız azlığından dolayı yenilmeyiz” dedi. Bu söz, Kur’an’da şöyle hatırlatılır: “Andolsun, Allah size birçok yerde yardım etti; Huneyn günü de… Çokluğunuz sizi böbürlendirmişti, ama size hiçbir yararı olmadı; yeryüzü bütün genişliğine rağmen size dar geldi, sonra arkanızı dönüp kaçtınız” (Tevbe, 25). Müslümanlar, sabahın karanlığında vadiden geçerken, Hevâzin okçularının pusuya yattığı yamaçlardan yağan oklara hazırlıksız yakalandı. Atlar ürktü, saflar dağıldı.",
@@ -2534,7 +2542,7 @@ KISSALAR = [
          "Hevâzin’den bir heyet gelerek Müslüman oldu ve esirlerin iadesini istedi. Peygamberimiz, onların bir kısmı kendisine süt emziren Hevâzin kabilesinden olduğunu hatırlatarak, hak sahiplerinin rızasını alıp esirleri geri verdi (Buhârî). Mâlik b. Avf da sonradan Müslüman oldu ve Peygamberimiz ona hem esirlerini hem de mal verdi. Huneyn, çokluğa güvenmenin ve ganimete tamah etmenin tehlikesini, ama Peygamber’e bağlılığın, tevekkül ve birlikte kalmanın gücünü gösteren bir derstir.",
      ],
      "dersler": ["Çokluğa ve güce güvenmek yenilgi getirir; güven yalnız Allah’adır.", "Zor anda liderin yerinde durması, ordunun yeniden toparlanmasını sağlar.", "Davet ve çağrı, gönülleri birleştirir.", "Ganimet ve dünya payı gönüllere kırgınlık sokabilir; adaletle ve sevgiyle yönetilir.", "Düşmanın esirlerine merhametle davranmak, düşmanlığı dostluğa çevirebilir."]},
-    {"id": "tebuk", "tur": "dini", "emoji": "🌵", "ad": "Tebük Seferi", "kaynak": "Tevbe, 38-42, 81-96, 117-118; siyer; Buhârî, Müslim",
+    {"id": "tebuk", "tur": "savas", "sira": 11, "emoji": "🌵", "ad": "Tebük Seferi", "kaynak": "Tevbe, 38-42, 81-96, 117-118; siyer; Buhârî, Müslim",
      "ozet": [
          "Hicretin 9. yılı Receb ayında, Medine’ye Bizans’ın saldırı hazırlığı yaptığı haberi ulaştı. Mevsim son derece sıcaktı, kıtlık vardı, hurmalar olgunlaşmak üzereydi ve Tebük, Medine’den yaklaşık 700 km uzaktaydı. Peygamberimiz (s.a.v.) diğer seferlerden farklı olarak yönü ve zorluğu açıkça bildirdi ve herkesi hazırlanmaya çağırdı. Bu zor şartlar yüzünden bu sefere “Gazve-i Usre” (güçlük seferi), orduya da “Ceyşü’l-Usre” adı verildi. Yaklaşık otuz bin kişilik bir ordu toplandı.",
          "Sahâbîler bu sefer için ellerinden gelen her şeyi getirdi. Hz. Ebû Bekir malının tamamını getirdi; Peygamberimiz “Ailene ne bıraktın?” deyince “Onlara Allah’ı ve Resûlü’nü bıraktım” dedi. Hz. Ömer malının yarısını getirdi. Hz. Osman, ordunun donanımına yüzlerce deve ve büyük bir miktar altın bağışladı; Peygamberimiz “Bundan sonra Osman’a yapacağı hiçbir şey zarar vermez” buyurdu (Tirmizî). Hz. Abdurrahman b. Avf da büyük bir bağışta bulundu. Kadınlar da takılarını getirdi. Buna karşılık yoksul sahâbîlerden yedi kişi binek bulamadığı için ağlayarak geri döndü; onlara “Bekkâîn” (ağlayanlar) denir ve Kur’an’da övülürler (Tevbe, 92).",
@@ -2543,7 +2551,7 @@ KISSALAR = [
          "Medine’ye dönerken Peygamberimiz, “Medine’de kalanlar var ki, siz hangi vadiye girip hangi yolu aştıysanız, onlar da sizinle beraberdi; onları mazeret alıkoydu” buyurdu (Buhârî). Medine’de Mescid-i Dırâr olayı da bu seferin ardından yaşandı: Münafıklar, Kuba Mescidi’ne karşı kendi adlarına bir mescit yapıp fesat çıkarmayı amaçlamıştı; Kur’an buranın mescit olmadığını bildirdi ve yıkılması istendi (Tevbe, 107-108). Tebük, Peygamberimizin son gazvesi oldu. Bu sefer, imanda samimiyetin ve fedakârlığın, nifak ile ayrılma sınavı olduğunu gösterdi.",
      ],
      "dersler": ["Zor günlerde malı ve canı Allah yoluna harcamak imanın göstergesidir.", "Doğruluk, kişiyi en ağır sınavda bile kurtarır.", "Bahaneyle geri kalmak, nifakın alametlerindendir.", "Mazereti olanlar, niyetleriyle sefere katılmış sayılır.", "Tövbe, samimi olunca kabul edilir ve gönülleri rahatlatır."]},
-    {"id": "recimaune", "tur": "dini", "emoji": "📖", "ad": "Recî ve Bi’r-i Maûne Faciası", "kaynak": "Âl-i İmrân, 169-170; siyer; Buhârî, Müslim",
+    {"id": "recimaune", "tur": "savas", "sira": 4, "emoji": "📖", "ad": "Recî ve Bi’r-i Maûne Faciası", "kaynak": "Âl-i İmrân, 169-170; siyer; Buhârî, Müslim",
      "ozet": [
          "Uhud’dan sonraki aylarda, hicretin 4. yılı Safer ayında Peygamberimize bazı kabilelerden gelen heyetler, halklarına İslâm’ı öğretecek öğretmenler istedi. Peygamberimiz (s.a.v.) iyi niyetle bu isteğe karşılık verdi. Adal ve Kâre kabilelerinden gelen heyetin isteği üzerine, Buhârî’deki rivayete göre, Âsım b. Sâbit komutasında on kadar sahâbî gönderildi (Recî); Âmir b. Tufeyl’in daveti üzerine de Mündhir b. Amr komutasında yetmişe yakın kurrâ (Kur’an okuyucuları ve öğretmenleri) Bi’r-i Maûne’ye gitti. İki olayda da kabileler ihanet etti.",
          "Recî’de, Hüzeyl kabilesinin yüze yakın okçusu sahâbîleri kuşattı. Âsım b. Sâbit, “Ben bugün kâfirin güvencesine girmem” diyerek teslim olmayı reddetti ve savaşarak şehit düştü. Müşrikler Âsım’ın başını Sülâfe bint Sa’d’a satmak istedi; çünkü Sülâfe, Uhud’da oğullarını öldürdüğü için Âsım’ın kafatasında şarap içmeye yemin etmişti. Rivayete göre Allah, Âsım’ın cesedinin üzerine bir arı sürüsü gönderdi, müşrikler ona yaklaşamadı ve akşam bastıran bir sel ceset götürdü (rivayet). Bundan dolayı Âsım’a “Hamiyyü’d-Debr” (arıların koruduğu) denir.",
@@ -5856,7 +5864,6 @@ KUTSAL_YERLER = [
      "ozellik": "Bir kısmı Harem sınırı içinde, bir kısmı dışındadır. Burada bugün bir mescit vardır. Mekke'de bulunanlar dışarıdaki kısmından ihrama girebilir.",
      "neden": "Peygamberimiz ve sahabe, Hicretin altıncı yılında umre için buraya ihramlı olarak gelmiş ve Mekke'ye giremeyerek burada antlaşma yapmıştır.",
      "hikaye": "Peygamberimiz, rüyasında Kâbe'yi güvenle tavaf ettiğini görünce yaklaşık 1400 sahabeyle umre için Mekke'ye yöneldi. Müşrikler girişe izin vermedi. Hudeybiye'de ağaç altında sahabe, Peygamberimize bağlılık sözü verdi (Bey'at-ı Rıdvan). Sonunda yapılan antlaşma ilk anda zor görünse de Mekke'nin fethine giden yolu açtı. Ertesi yıl Müslümanlar umrelerini yaptı.", "hikaye2": "Müşrikler arabulucu olarak Süheyl b. Amr'ı gönderdi. Antlaşma metninde “Rahmân ve Rahîm olan Allah'ın adıyla” yerine “Allah'ım senin adınla”, “Muhammed Resûlullah” yerine “Muhammed b. Abdullah” yazılmasını istediler. Peygamberimiz bunları kabul etti. Sahabe şaşırdı, fakat Peygamberimiz kurbanlarını kesip tıraş olunca onlar da uydu. Fetih sûresi bu antlaşmadan sonra “Gerçekten sana apaçık bir fetih verdik” diyerek indi."},
-    {"sehir": "Medine", "ad": "Bedir ve Melekler Tepesi", "emoji": "⛰️", "nedir": "Medine’nin yaklaşık 150 km güneybatısında, hicretin 2. yılında (17 Ramazan) yapılan Bedir Savaşı’nın alanıdır. Savaş alanına bakan tepeye halk arasında “Melekler Tepesi” (Cebel-i Melâike) denir.", "ozellik": "Bedir’de kuyuların bulunduğu vadi, şehitlik ve savaş alanını gören tepeler yer alır. Tepenin adı halk geleneğinden gelir; savaşta meleklerin yardıma geldiği Kur’an’da bildirilmiştir, ancak tepenin hangi nokta olduğu konusunda kaynaklarda farklı anlatımlar vardır.", "neden": "Enfâl sûresinde Allah, Bedir’de müminlere “ardı ardına bin melekle” yardım edeceğini bildirir (Enfâl, 9); Âl-i İmrân sûresi de Bedir’de Allah’ın müminlere yardımını anar (Âl-i İmrân, 123-125). İslâm tarihinin ilk büyük zaferi olması ve savaşa katılanların (Bedir ehli) Peygamberimizin övgüsüne mazhar olması bu yeri kutsal kılar.", "hikaye": "Müslümanlar yaklaşık 313 kişiydi; karşılarında yaklaşık bin kişilik Kureyş ordusu vardı. Savaş sabahı Peygamberimiz çadırında uzun uzun dua etti: “Allah’ım, bu küçük topluluğu helâk edersen yeryüzünde sana ibadet edilmez.” Ridası omzundan düşünceye kadar ellerini açıp yalvardı; Hz. Ebû Bekir ridayı omzuna koyup “Yâ Resûlallah, Rabbine yeterince yalvardın; O vaadini yerine getirecektir” dedi (Buhârî, Müslim). Hemen ardından Peygamberimiz sevinçle çadırdan çıktı ve Kamer sûresindeki “Yakında o topluluk bozguna uğrayacak” ayetini okudu.", "hikaye2": "Sahâbîlerden biri, savaş sırasında önünde giden bir müşriğin üstünde bir kamçı sesi ve bir atlının “Haydî Hayzûm, ileri!” diye seslendiğini işittiğini; sonra müşriğin yüzüstü düştüğünü anlattı. Peygamberimiz buna, “Doğru söyledin; bu üçüncü gökten gelen yardımdır” buyurdu (Müslim). Rivayetlere göre melekler beyaz sarıklı, atlı olarak savaşın içinde yer aldı. Müslümanlardan on dördü şehit oldu; Bedir’de bulunanlara Peygamberimiz ayrı bir değer verdi ve Bedir ehli için, Allah’ın onlara “dilediğinizi yapın, sizi bağışladım” buyurduğu rivayet edildi (Buhârî)."},
 ]
 
 
@@ -5953,7 +5960,7 @@ ILMIHAL = [
 
 
 # 3B harita için yaklaşık koordinatlar (enlem, boylam, Wikipedia madde adı)
-KUTSAL_KONUM = {"Mescid-i Haram": [21.4225, 39.8257, "Masjid al-Haram"], "Kâbe": [21.4225, 39.8262, "Kaaba"], "Hacerülesved": [21.42245, 39.82628, "Black Stone"], "Makâm-ı İbrâhîm": [21.42253, 39.82633, "Maqam Ibrahim"], "Zemzem Kuyusu": [21.4223, 39.8264, "Well of Zamzam"], "Safâ ve Merve": [21.4219, 39.8275, "Safa and Marwa"], "Hıcr (Hatîm)": [21.4228, 39.8261, "Hijr Ismail"], "Cebel-i Nûr (Hira Mağarası)": [21.4572, 39.8586, "Cave of Hira"], "Cebel-i Sevr": [21.3794, 39.8497, "Jabal Thawr"], "Cennetü'l-Muallâ": [21.4326, 39.8329, "Jannat al-Mu'alla"], "Arafat": [21.3549, 39.9842, "Mount Arafat"], "Mina": [21.4133, 39.8933, "Mina, Saudi Arabia"], "Müzdelife": [21.3833, 39.94, "Muzdalifah"], "Mescid-i Cin": [21.43, 39.83, "Masjid al-Jinn"], "Mescid-i Beyat (Akabe)": [21.4166, 39.873, ""], "Mescid-i Nemire (Arafat)": [21.3556, 39.9625, "Namirah Mosque"], "Mevlid-i Nebî (Mekke Kütüphanesi)": [21.4262, 39.8278, ""], "Mescid-i Nebevî": [24.4672, 39.6111, "Prophet's Mosque"], "Ravza-i Mutahhara": [24.4672, 39.6115, "Rawdah"], "Kubâ Mescidi": [24.4393, 39.6171, "Quba Mosque"], "Kıbleteyn Mescidi": [24.48, 39.579, "Masjid al-Qiblatayn"], "Cennetü'l-Bakî": [24.4673, 39.6141, "Al-Baqi'"], "Uhud Dağı ve Şehitliği": [24.5008, 39.6125, "Mount Uhud"], "Hendek ve Yedi Mescitler": [24.4833, 39.595, "Seven Mosques"], "Cuma Mescidi": [24.457, 39.619, ""], "Zülhuleyfe (Ebyâr-ı Ali) Mikatı": [24.4139, 39.5442, "Dhu al-Hulayfah"], "Mescid-i Fetih": [24.4797, 39.5953, "Seven Mosques"], "Mescid-i Gamâme": [24.467, 39.609, "Al-Ghamama Mosque"], "Bedir ve Melekler Tepesi": [23.7364, 38.7706, ""]}
+KUTSAL_KONUM = {"Mescid-i Haram": [21.4225, 39.8257, "Masjid al-Haram"], "Kâbe": [21.4225, 39.8262, "Kaaba"], "Hacerülesved": [21.42245, 39.82628, "Black Stone"], "Makâm-ı İbrâhîm": [21.42253, 39.82633, "Maqam Ibrahim"], "Zemzem Kuyusu": [21.4223, 39.8264, "Well of Zamzam"], "Safâ ve Merve": [21.4219, 39.8275, "Safa and Marwa"], "Hıcr (Hatîm)": [21.4228, 39.8261, "Hijr Ismail"], "Cebel-i Nûr (Hira Mağarası)": [21.4572, 39.8586, "Cave of Hira"], "Cebel-i Sevr": [21.3794, 39.8497, "Jabal Thawr"], "Cennetü'l-Muallâ": [21.4326, 39.8329, "Jannat al-Mu'alla"], "Arafat": [21.3549, 39.9842, "Mount Arafat"], "Mina": [21.4133, 39.8933, "Mina, Saudi Arabia"], "Müzdelife": [21.3833, 39.94, "Muzdalifah"], "Mescid-i Cin": [21.43, 39.83, "Masjid al-Jinn"], "Mescid-i Beyat (Akabe)": [21.4166, 39.873, ""], "Mescid-i Nemire (Arafat)": [21.3556, 39.9625, "Namirah Mosque"], "Mevlid-i Nebî (Mekke Kütüphanesi)": [21.4262, 39.8278, ""], "Mescid-i Nebevî": [24.4672, 39.6111, "Prophet's Mosque"], "Ravza-i Mutahhara": [24.4672, 39.6115, "Rawdah"], "Kubâ Mescidi": [24.4393, 39.6171, "Quba Mosque"], "Kıbleteyn Mescidi": [24.48, 39.579, "Masjid al-Qiblatayn"], "Cennetü'l-Bakî": [24.4673, 39.6141, "Al-Baqi'"], "Uhud Dağı ve Şehitliği": [24.5008, 39.6125, "Mount Uhud"], "Hendek ve Yedi Mescitler": [24.4833, 39.595, "Seven Mosques"], "Cuma Mescidi": [24.457, 39.619, ""], "Zülhuleyfe (Ebyâr-ı Ali) Mikatı": [24.4139, 39.5442, "Dhu al-Hulayfah"], "Mescid-i Fetih": [24.4797, 39.5953, "Seven Mosques"], "Mescid-i Gamâme": [24.467, 39.609, "Al-Ghamama Mosque"]}
 
 # Yerlere eklenen yerel fotoğraflar (docs/foto/ içinde). Kaynak/lisans bilgisi kullanıcıdan alınmalıdır.
 KUTSAL_FOTO = {
@@ -9998,6 +10005,35 @@ def render_kissalar():
                                 st.button("Aç", key=f"git_sr_{k['id']}", on_click=_kissa_ac, args=(k["id"],))
 
 
+def render_savaslar():
+    st.title("⚔️ Savaşlar ve Seferler")
+    kid = st.session_state.get("kissa_ac")
+    liste = sorted([k for k in d.KISSALAR if k["tur"] == "savas"], key=lambda k: k["sira"])
+    sec = next((k for k in liste if k["id"] == kid), None)
+    if sec:
+        st.button("◀ Tüm savaşlar", key="savas_geri", on_click=_kissa_ac, args=(None,))
+        aktivite_kaydet("kissa", sec["id"])
+        st.subheader(f"{sec['emoji']} {sec['ad']}")
+        st.caption(sec["kaynak"])
+        for p in sec["ozet"]:
+            st.write(p)
+        st.markdown("**Dersler**")
+        for ders in sec["dersler"]:
+            st.markdown(f"- {ders}")
+        return
+    st.caption("Peygamberimiz (s.a.v.) dönemindeki savaşlar ve seferler, kronolojik sırayla. Kısa özetlerdir; ayrıntı için güvenilir siyer kitaplarını okuyun.")
+    for r in range(0, len(liste), 2):
+        with st.container(key=f"srrow_sv{r}"):
+            for kol, k in zip(st.columns(2), liste[r:r + 2]):
+                with kol:
+                    with st.container(key=f"kart_sr_{k['id']}"):
+                        st.markdown(
+                            f'<div class="dk-k"><div class="sr-ar" style="margin-top:.2rem">{k["emoji"]}</div>'
+                            f'<div class="es-ok-ad">{k["ad"]}</div><div class="es-an">{k["kaynak"]}</div></div>',
+                            unsafe_allow_html=True)
+                        st.button("Aç", key=f"git_sr_{k['id']}", on_click=_kissa_ac, args=(k["id"],))
+
+
 def _anl_ac(n: int):
     st.session_state["anl_cuz"] = n
 
@@ -10265,6 +10301,7 @@ KARTLAR = {
     "tecvid": ("🎓", "Tecvid Dersleri", "Med, nun sâkin, kalkale ve test", "render_tecvid"),
     "anliyorum": ("💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları, görsel ve özet", "render_anliyorum"),
     "kissalar": ("📚", "Kıssalar ve Hikâyeler", "Sûre kıssaları, dinî hikâyeler", "render_kissalar"),
+    "savaslar": ("⚔️", "Savaşlar ve Seferler", "Bedir, Uhud, Hendek, Mekke’nin fethi… hikâyeleriyle", "render_savaslar"),
     "siyer": ("🕌", "Peygamberimizin Hayatı", "Mekke ve Medine hayatı, iki kitap", "render_siyer"),
     "sahabe": ("🌟", "Hayâtü's-Sahâbe", "Sahâbenin hayatı, menüden seçerek", "render_sahabe"),
     "profil": ("👤", "Profilim", "Günlük, haftalık, aylık, yıllık", "render_profil"),
@@ -10287,7 +10324,7 @@ KARTLAR = {
 
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
-    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "sahabe", "tecvid", "sureler", "hatim"]),
+    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "tecvid", "sureler", "hatim"]),
     ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
