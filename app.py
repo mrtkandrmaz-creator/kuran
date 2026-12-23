@@ -10257,6 +10257,10 @@ def _ozet_git(hedef: str):
             ss["zk_sec"] = son
         _git("zikir")
         return
+    if hedef == "gorev":
+        ss.pop("gv_ac", None)
+        _git("gorevler")
+        return
     ezber = set(get_prog("ezber", []))
     son = get_prog("sure_son", None)
     if son not in KISA_SURELER:
@@ -10269,12 +10273,14 @@ def _ozet():
     hatim = len(get_prog("hatim", []))
     esma = len(get_prog("esma_ezber", []))
     zikir = sum(get_prog("zikir", {}).get(today(), {}).values()) + sum(get_prog("gorev_say", {}).get(today(), {}).values())
-    sure = len(get_prog("ezber", []))
+    gl = _gorev_adlari()
+    gsay = get_prog("gorev_say", {}).get(today(), {})
+    gtamam = sum(1 for x in gl if gsay.get(x, 0) >= GOREV_HEDEF)
     kutular = [
         ("h", "hatim", "Hatim", f"{hatim}/30", "cüz okundu", "#0f6b4c"),
         ("e", "esma", "Ezber esma", f"{esma}/99", "isim", "#2b70c9"),
         ("z", "zikir", "Bugünkü zikir", str(zikir), "adet", "#d4a017"),
-        ("s", "sure", "Ezber sûre", str(sure), "sûre", "#7a4fb3"),
+        ("s", "gorev", "Günlük görev", f"{gtamam}/{len(gl)}" if gl else "Ekle", "görev tamam" if gl else "henüz görev yok", "#16a34a"),
     ]
     st.markdown("<style>" + "".join(f".st-key-kart_zko{k[0]}{{--c:{k[5]}}}" for k in kutular) + "</style>", unsafe_allow_html=True)
     for r in range(0, 4, 2):
