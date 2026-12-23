@@ -585,7 +585,7 @@ function zKat(ad) { if (zkat !== zTumu()) { for (var j = 0; j < V.zikir_kat.leng
 function zTemalar(ad) { return V.zikir_kat.filter(function (t) { return t[3].indexOf(ad) >= 0; }).map(function (t) { return t[0]; }).join(", "); }
 function zLab(t) { return t[1] + " " + t[0] + " · " + t[3].length; }
 function zTumu() { return "Tümü · " + V.zikir.length; }
-var zkat = P.zk || "";
+var zkat = P.zk || "", zacik = false;
 function zHedef(x) { P.zh = P.zh || {}; return P.zh[x[0]] || x[4]; }
 function zHedefSec(v) { P.zh = P.zh || {}; P.zh[V.zikir[P.zi][0]] = v; kaydet(); zsayac(); }
 function zikir() {
@@ -593,10 +593,10 @@ function zikir() {
   if (zkat !== zTumu() && !V.zikir_kat.some(function (t) { return zLab(t) === zkat; })) zkat = zTumu();
   if (P.zi != null) return zsayac();
   var b = zBugun(), top = 0, say = 0; for (var k in b) { top += b[k]; if (b[k]) say++; }
-  var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div><div class="eg" id="ztm">' +
-    [zTumu()].concat(V.zikir_kat.map(zLab)).map(function (c, i) { var t = i ? V.zikir_kat[i - 1] : null, sec = c === zkat; return '<button class="kart kz kz-tm' + (sec ? " kz-sel" : "") + '" style="--c:' + (t ? t[2] : "#22d3ee") + '" onclick="zSecK(' + i + ')"><i>' + (t ? t[1] : "📿") + "</i><b>" + esc(t ? t[0] : "Tümü") + '</b><span class="kz-d">' + (t ? t[3].length : V.zikir.length) + " zikir" + (sec ? " ✓" : "") + "</span></button>"; }).join("") +
-    '</div><input id="zq" type="search" placeholder="🔍 Zikir ara" oninput="zAra(this.value)" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px"><div class="eg" id="zg">';
-  V.zikir.forEach(function (x, i) {
+  var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div>' + (zacik ? '<button class="btn alt" onclick="zTemaGeri()">← Temalar</button><h3 style="margin:8px 0">' + esc(zkat.replace(/ · \d+$/, "")) + "</h3>" : '<div class="mut">Önce bir tema seçin; zikirleri ayrı sayfada açılır.</div><div class="eg" id="ztm">' +
+    [zTumu()].concat(V.zikir_kat.map(zLab)).map(function (c, i) { var t = i ? V.zikir_kat[i - 1] : null, sec = c === zkat; return '<button class="kart kz kz-tm' + (sec ? " kz-sel" : "") + '" style="--c:' + (t ? t[2] : "#22d3ee") + '" onclick="zSecK(' + i + ')"><i>' + (t ? t[1] : "📿") + "</i><b>" + esc(t ? t[0] : "Tümü") + '</b><span class="kz-d">' + (t ? t[3].length : V.zikir.length) + " zikir" + (sec ? " ✓" : "") + "</span></button>"; }).join("") + "</div>") +
+    (zacik ? '<input id="zq" type="search" placeholder="🔍 Zikir ara" oninput="zAra(this.value)" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px">' : "") + '<div class="eg" id="zg">';
+  if (zacik) V.zikir.forEach(function (x, i) {
     var c = zKat(x[0]); if (zkat !== zTumu() && !V.zikir_kat.some(function (t) { return zLab(t) === zkat && t[3].indexOf(x[0]) >= 0; })) return;
     var hh = zHedef(x), n = b[x[0]] || 0, d = n >= hh ? "✓ " + n + "/" + hh : (n ? n + "/" + hh : "hedef " + hh);
     h += '<button class="kart kz' + (n >= hh ? " kz-ok" : "") + '" data-q="' + esc((x[0] + " " + x[2] + " " + x[3]).toLowerCase()) + '" style="--c:' + c[2] + '" onclick="zAc(' + i + ')"><i>' + c[1] + "</i><b>" + esc(x[0]) + '</b><span class="kz-o">' + esc(x[2]) + '</span><div class="kz-bar"><u style="width:' + Math.min(100, Math.round(100 * n / hh)) + '%"></u></div><em>' + d + "</em></button>";
@@ -607,7 +607,8 @@ function zikir() {
   el(h + "</div>");
 }
 function zBugunSifir() { if (P.zc) delete P.zc[bugunStr()]; kaydet(); zikir(); }
-function zSecK(i) { zkat = i ? zLab(V.zikir_kat[i - 1]) : zTumu(); P.zk = zkat; kaydet(); zikir(); }
+function zTemaGeri() { zacik = false; zikir(); }
+function zSecK(i) { zkat = i ? zLab(V.zikir_kat[i - 1]) : zTumu(); zacik = true; P.zk = zkat; kaydet(); zikir(); }
 function zSec(b) { zkat = b.textContent; P.zk = zkat; kaydet(); zikir(); var o = document.querySelector(".tb .on"); if (o) o.scrollIntoView({ inline: "center", block: "nearest" }); }
 function zAra(q) { q = q.trim().toLowerCase(); Array.prototype.forEach.call(document.querySelectorAll("#zg .kart"), function (k) { k.hidden = q && k.getAttribute("data-q").indexOf(q) < 0; }); }
 function zBas() { P.zi = null; zikir(); }

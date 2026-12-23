@@ -8000,8 +8000,13 @@ def _daha_cok_dugme(anahtar: str, goster: int, toplam: int, adim: int = 24):
         st.button(f"⬇ Daha fazla göster ({toplam - goster} kaldı)", key=anahtar + "_btn", on_click=_daha_cok, args=(anahtar, adim), use_container_width=True)
 
 
+def _zikir_temalar():
+    st.session_state["zk_tema_acik"] = False
+
+
 def _tema_sec(ss_anahtar, prog_anahtar, kat):
     st.session_state[ss_anahtar] = kat
+    st.session_state["zk_tema_acik"] = True
     set_prog(prog_anahtar, kat)
 
 
@@ -8048,41 +8053,50 @@ def render_zikir():
             ss0["zk_kat_s"] = kayit if kayit in kats else kats[0]
         if "zk_ara" not in ss0:
             ss0["zk_ara"] = ss0.get("zk_ara_s", "")
-        kat = _tema_kartlari(kats, "zt", "zk_kat_s", ["#22d3ee"] + [k[2] for k in ZIKIR_TEMALARI], "zk_tema")
-        q = st.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara", label_visibility="collapsed") or ""
-        ss0["zk_ara_s"] = q
-        ss0["zk_ara_s"] = q
-        q = q.strip().lower()
-        idx = []
-        for i, (ad, ar, ok, an, hedef) in enumerate(ZIKIRLER):
-            if not kat.startswith("Tümü") and not any(kat.startswith(f"{t[1]} {t[0]} ·") and ad in t[3] for t in ZIKIR_TEMALARI):
-                continue
-            if q and q not in (ad + " " + ok + " " + an).lower():
-                continue
-            idx.append(i)
-        if not idx:
-            st.info("Eşleşen zikir yok.")
-        toplam_k = len(idx)
-        idx = idx[:_sinir("zk_lim", (kat, q), toplam_k)]
-        css = "".join(f".st-key-kart_zk{i}{{--c:{_zikir_kat(ZIKIRLER[i][0], kat)[2]}}}" for i in idx)
-        st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
-        for j in range(0, len(idx), 2):
-            cols = st.columns(2)
-            for col, i in zip(cols, idx[j:j + 2]):
-                ad, ar, ok, an, hedef = ZIKIRLER[i]
-                hedef = int(hedefler_l.get(ad, hedef))
-                n = bugun.get(ad, 0)
-                durum = f"✓ {n}/{hedef}" if n >= hedef else (f"{n}/{hedef}" if n else f"hedef {hedef}")
-                yuzde = min(100, int(100 * n / hedef)) if hedef else 0
-                with col, st.container(key=f"kart_zk{i}"):
-                    st.markdown(
-                        f'<div class="kz{" kz-ok" if n >= hedef else ""}"><div class="kz-ic">{_zikir_kat(ad, kat)[1]}</div>'
-                        f'<div class="kz-t">{ad}</div><div class="kz-o">{ok}</div>'
-                        f'<div class="kz-bar"><i style="width:{yuzde}%"></i></div><div class="kz-d">{durum}</div></div>',
-                        unsafe_allow_html=True,
-                    )
-                    st.button(ad, key=f"git_zk{i}", on_click=_zikir_ac, args=(i,))
-        _daha_cok_dugme("zk_lim", len(idx), toplam_k)
+        acik = bool(ss0.get("zk_tema_acik"))
+        kat = ss0.get("zk_kat_s", kats[0])
+        if not acik:
+            st.caption("Önce bir tema seçin; seçtiğiniz temanın zikirleri ayrı sayfada açılır.")
+            _tema_kartlari(kats, "zt", "zk_kat_s", ["#22d3ee"] + [k[2] for k in ZIKIR_TEMALARI], "zk_tema")
+        else:
+            st.button("← Temalar", key="zk_temalara", on_click=_zikir_temalar)
+            ad_t, _, sayi_t = kat.rpartition(" · ")
+            st.markdown(f"### {ad_t}")
+            q = st.text_input("Ara", key="zk_ara", placeholder="🔍 Zikir ara", label_visibility="collapsed") or ""
+            ss0["zk_ara_s"] = q
+            ss0["zk_ara_s"] = q
+            q = q.strip().lower()
+            idx = []
+            for i, (ad, ar, ok, an, hedef) in enumerate(ZIKIRLER):
+                if not kat.startswith("Tümü") and not any(kat.startswith(f"{t[1]} {t[0]} ·") and ad in t[3] for t in ZIKIR_TEMALARI):
+                    continue
+                if q and q not in (ad + " " + ok + " " + an).lower():
+                    continue
+                idx.append(i)
+            if not idx:
+                st.info("Eşleşen zikir yok.")
+            toplam_k = len(idx)
+            idx = idx[:_sinir("zk_lim", (kat, q), toplam_k)]
+            css = "".join(f".st-key-kart_zk{i}{{--c:{_zikir_kat(ZIKIRLER[i][0], kat)[2]}}}" for i in idx)
+            st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+            for j in range(0, len(idx), 2):
+                cols = st.columns(2)
+                for col, i in zip(cols, idx[j:j + 2]):
+                    ad, ar, ok, an, hedef = ZIKIRLER[i]
+                    hedef = int(hedefler_l.get(ad, hedef))
+                    n = bugun.get(ad, 0)
+                    durum = f"✓ {n}/{hedef}" if n >= hedef else (f"{n}/{hedef}" if n else f"hedef {hedef}")
+                    yuzde = min(100, int(100 * n / hedef)) if hedef else 0
+                    with col, st.container(key=f"kart_zk{i}"):
+                        st.markdown(
+                            f'<div class="kz{" kz-ok" if n >= hedef else ""}"><div class="kz-ic">{_zikir_kat(ad, kat)[1]}</div>'
+                            f'<div class="kz-t">{ad}</div><div class="kz-o">{ok}</div>'
+                            f'<div class="kz-bar"><i style="width:{yuzde}%"></i></div><div class="kz-d">{durum}</div></div>',
+                            unsafe_allow_html=True,
+                        )
+                        st.button(ad, key=f"git_zk{i}", on_click=_zikir_ac, args=(i,))
+            _daha_cok_dugme("zk_lim", len(idx), toplam_k)
+
         if bugun:
             with st.expander("Bugünün özeti"):
                 st.table({"Zikir": list(bugun.keys()), "Sayı": list(bugun.values())})
