@@ -5454,6 +5454,15 @@ SAHABE = [
               "Cömertliğiyle de tanınırdı. Rivayete göre Hz. Ömer’in gönderdiği bir kese dirhemi kısa sürede ihtiyaç sahiplerine dağıttı. Ömrünün sonunda daha çok evinde ibadetle meşgul olduğu aktarılır. Hicretin 54. yılı civarında Medine’de vefat ettiği söylenir; tarihi hakkında kaynaklarda farklı rivayetler vardır. Hayatı, sadelik, fedakârlık ve eş olarak vefa konusunda bir örnektir."
           ],
           "ders": "Gönül büyüklüğü, hakkından vazgeçerek bile yuvayı ve huzuru korumayı bilmektir."},
+         {"baslik": "Hz. Ümmü Habîbe", "tarih": "Vefat: 44/664 civarı (Medine); müminlerin annelerinden; Ebû Süfyân’ın kızı, Habeşistan muhacirlerinden",
+          "metin": [
+              "Hz. Ümmü Habîbe (r.anhâ), asıl adı Remle, Mekke’nin ileri gelenlerinden Ebû Süfyân’ın kızıdır. Babası İslâm’ın ilk yıllarında Müslümanlara karşı en sert tavır alanlardan biri olduğu hâlde, Remle genç yaşta Müslüman oldu. Eşi Übeydullah b. Cahş ile birlikte, Kureyş’in baskısı artınca Habeşistan’a hicret etti. Ailesinden, evinden ve baba ocağından kopmak onun için kolay değildi; ama imanını her şeyin önünde tuttu.",
+              "Habeşistan’da eşi Übeydullah, rivayete göre İslâm’dan dönüp Hristiyan oldu. Bu, Ümmü Habîbe için çok ağır bir imtihandı: Yabancı bir ülkede, kocasız, babasız, yurdundan uzak kalmıştı. Yine de dininden vazgeçmedi. Rivayete göre bu dönemde gördüğü rüyada kocasının kötü hâlde olduğunu gördü ve kısa sürede Übeydullah’ın vefat ettiği haberini aldı. Sabrı ve metaneti, hicret edenler arasında örnek gösterilir.",
+              "Peygamberimiz, Habeşistan’da yalnız kalan bu mümin kadının durumunu öğrenince, Habeş Necâşîsi aracılığıyla ona evlilik teklif etti (hicretin 6. veya 7. yılı). Rivayete göre nikâhı Necâşî’nin huzurunda kıyıldı, mehri de Necâşî tarafından verildi. Ümmü Habîbe daha sonra Medine’ye gelerek Peygamberimizin evine katıldı. Böylece Ebû Süfyân’ın kızı, İslâm’ın en yakın çevresine girmiş oldu.",
+              "Hudeybiye Antlaşması’nın ardından babası Ebû Süfyân antlaşmayı yenilemek için Medine’ye geldiğinde kızının evine uğradı. Tam oturacağı sırada Ümmü Habîbe, Peygamberimizin yatağını katlayıp kaldırdı. Babası sebebini sorunca, “Bu Resûlullah’ın yatağıdır; sen ise müşriksin, necissin; onun yatağına oturmanı istemem” dedi (İbn Hişâm, İbn Sa’d; rivayet). Babasına duyduğu sevgiye rağmen imanı kan bağından önde tuttuğunu gösteren meşhur bir olaydır.",
+              "Babası Ebû Süfyân vefat ettiğinde üçüncü günde sarı bir koku sürünüp, “Benim kokuya ihtiyacım yok; ancak Peygamberimizden işittim: Allah’a ve âhiret gününe inanan bir kadın, bir ölü için üç günden fazla yas tutamaz; ancak kocası için dört ay on gün” dedi (Buhârî, Müslim). Hicretin 44. yılı civarında Medine’de vefat ettiği rivayet edilir. Hadis rivayet eden sahâbîlerdendir."
+          ],
+          "ders": "İman, kan bağından da çevre baskısından da önce gelir; ama anne babaya saygıyı bırakmadan yaşanabilir."},
 
 
 
@@ -5463,7 +5472,7 @@ SAHABE = [
 ]
 
 # Sahâbî sayfalarını kadın / erkek olarak gruplar (menüde iki kart olarak gösterilir)
-_KADIN_SAHABE = ("Sevde", "Hatice", "Rukiyye", "Safiyye", "Esmâ bint", "Ümmü Süleym", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
+_KADIN_SAHABE = ("Ümmü Habîbe", "Sevde", "Hatice", "Rukiyye", "Safiyye", "Esmâ bint", "Ümmü Süleym", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
 for _sp in SAHABE[0]["sayfalar"]:
     _sp["grup"] = "kadin" if any(_k in _sp["baslik"] for _k in _KADIN_SAHABE) else "erkek"
 
