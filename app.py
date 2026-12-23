@@ -5463,6 +5463,15 @@ SAHABE = [
               "Babası Ebû Süfyân vefat ettiğinde üçüncü günde sarı bir koku sürünüp, “Benim kokuya ihtiyacım yok; ancak Peygamberimizden işittim: Allah’a ve âhiret gününe inanan bir kadın, bir ölü için üç günden fazla yas tutamaz; ancak kocası için dört ay on gün” dedi (Buhârî, Müslim). Hicretin 44. yılı civarında Medine’de vefat ettiği rivayet edilir. Hadis rivayet eden sahâbîlerdendir."
           ],
           "ders": "İman, kan bağından da çevre baskısından da önce gelir; ama anne babaya saygıyı bırakmadan yaşanabilir."},
+         {"baslik": "Hz. Esmâ bint Umeys", "tarih": "Vefat: 40/660 civarı; Cafer’in eşi, Habeşistan muhacirlerinden; “iki hicret sahibi”",
+          "metin": [
+              "Hz. Esmâ bint Umeys (r.anhâ), Has’am kabilesindendir ve Hz. Meymûne’nin anne bir kız kardeşidir. İslâm’ın ilk yıllarında eşi Cafer b. Ebî Tâlib ile birlikte Müslüman oldu. Mekke’de baskılar artınca kocasıyla Habeşistan’a hicret eden muhacirler arasında yer aldı. Orada Abdullah, Muhammed ve Avn adlı çocukları dünyaya geldi.",
+              "Hayber’in fethi sıralarında Habeşistan muhacirleri Medine’ye döndü. Bir gün Esmâ, Hz. Hafsa’nın evinde bulunurken Hz. Ömer geldi ve “Biz size göre Resûlullah’a daha yakınız; biz sizden önce hicret ettik” dedi. Esmâ bundan çok incindi ve cevap verdi: “Hayır, vallahi; siz Resûlullah’ın yanında idiniz, aç olanınızı doyurdu, cahilinizi uyardı; biz ise Habeşistan’da uzak ve düşman bir ülkede, Allah ve Resûlü uğruna idik.” Peygamberimize durumu anlattığında, “Onun hakkı sizden fazla değildir; onun ve arkadaşlarının bir hicreti var, sizin ise iki hicretiniz var” buyurdu (Buhârî, Müslim). Esmâ bu sözden büyük sevinç duydu.",
+              "Mûte Savaşı’nda eşi Cafer şehit düştüğünde Esmâ, deri tabaklayıp hamur yoğuruyor, çocuklarını yıkıyordu. Peygamberimiz evine gelip şehadet haberini verince Esmâ sabretti. Peygamberimiz, Cafer’in çocuklarının başlarını okşayıp onlara dua etti ve yakınlarına yemek yapılmasını istedi (Ebû Dâvûd, İbn Mâce). Bu olay, ağır bir kayıp karşısında sükûnetin ve ümmet olarak dayanışmanın örnek bir sahnesi olarak anlatılır.",
+              "Cafer’den sonra Hz. Ebû Bekir ile evlendi; Veda Haccı yolunda Zülhuleyfe’de oğlu Muhammed b. Ebû Bekir doğdu. Esmâ, hacda ne yapacağını sorduğunda Peygamberimiz ona yıkanıp ihrama girmesini söyledi (Müslim). Hz. Ebû Bekir hastalığında onun yıkamasını vasiyet etmiş, Esmâ da vasiyeti yerine getirmiştir (rivayet). Sonrasında Hz. Ali ile evlendi, çocuğu Muhammed Hz. Ali’nin terbiyesinde yetişti.",
+              "Peygamberimizden birçok hadis rivayet etti. Hz. Ömer’in dahi bazı konularda ona danıştığı ve rüya yorumunda bilgisini takdir ettiği anlatılır (rivayet). Hicretin 40. yılı civarında vefat ettiği kaydedilir. Hayatı; hicretin zorluğuna, ağır yasa, yeniden evlenmeye ve çocuk yetiştirmeye sabırla katlanan bir kadının örneğidir."
+          ],
+          "ders": "Haksızlık hissettiğinde nezaketle hakkını savunmak ve zor günlerde sabırla çocuk yetiştirmek, olgun imanın işaretidir."},
 
 
 
