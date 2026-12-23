@@ -151,7 +151,7 @@
     "2026-12-23": {
       "Lâ ilâhe illallah": 34,
       "Lâ ilâhe illallahü vahdehû": 33,
-      "Lâ ilâhe illallâh Muhammedün Resûlullâh": 94
+      "Lâ ilâhe illallâh Muhammedün Resûlullâh": 100
     }
   },
   "zikir_hedef": {
@@ -404,5 +404,5 @@
   },
   "umre_tavaf_savt": 7,
   "umre_say_savt": 1,
-  "zikir_son": 25
+  "zikir_son": 26
 }
