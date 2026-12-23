@@ -5445,6 +5445,15 @@ SAHABE = [
               "Hz. Osman’ın hilâfetinin son yıllarında, hicretin 32. yılı civarında Şam’da vefat etti. Hayatı, ibadetle aile hakkı arasında dengeyi kurmanın ve ilmi paylaşmanın güzel bir örneğidir."
           ],
           "ders": "Dinde denge; ibadete olduğu kadar aileye, nefse ve topluma karşı sorumluluklara da hakkını vermektir."},
+         {"baslik": "Hz. Sevde bint Zem’a", "tarih": "Vefat: 54/674 civarı (Medine); müminlerin annelerinden; Hz. Hatice’den sonra Peygamberimizin eşi",
+          "metin": [
+              "Hz. Sevde (r.anhâ), Kureyş’in Âmir b. Lüey koluna mensup Zem’a b. Kays’ın kızıdır. İslâm’ın ilk yıllarında, Mekke’de Müslüman olan hanımlardandır. İlk eşi Sekrân b. Amr ile birlikte baskılardan kurtulmak için Habeşistan’a hicret eden Müslümanlar arasında yer aldığı rivayet edilir. Gurbetin zorluğunu, evinden ve yurdundan uzakta imanını koruyarak göğüsledi.",
+              "Eşi Sekrân’ın vefatından sonra yalnız kaldı. Peygamberimizin sevgili eşi Hz. Hatice’nin vefatı, hem Peygamberimiz hem de evdeki küçük kızları için ağır bir yas dönemiydi. Rivayete göre bu sıkıntılı günlerde Peygamberimiz, Sevde ile evlendi (nübüvvetin onuncu yılı civarı). Bu evlilik, onun için bir sığınak, Peygamberimizin evi için de çocuklara analık yapacak şefkatli bir hanım demekti.",
+              "Hz. Sevde’nin en çok anılan yönlerinden biri güler yüzü ve şakacı tabiatıdır. Rivayete göre zaman zaman Peygamberimizi gülümsetir, evde yumuşak bir hava oluştururdu. Hz. Âişe, ondan söz ederken “Sevde’nin yaratılışındaki neşe ve yumuşaklık gibi bir hâl istemezdim” dercesine bir takdirle bahsetmiştir (rivayet). Kendi yaşının ilerlemesine rağmen evin huzuruna katkısı büyüktü.",
+              "Yaşlandığında Peygamberimizin kendisini boşayabileceğinden endişe etti. Bunun üzerine kendi nöbet gününü Hz. Âişe’ye bağışladı ve Peygamberimizden yalnızca eşi olarak kalmayı istedi. Peygamberimiz de onu boşamadı, Hz. Âişe’nin gününden de onun adına faydalandı (Buhârî, Müslim). Bazı müfessirlere göre Nisâ sûresindeki karı-koca arasında uzlaşmaya dair ayet bu olayla ilişkilendirilir (Nisâ, 128).",
+              "Cömertliğiyle de tanınırdı. Rivayete göre Hz. Ömer’in gönderdiği bir kese dirhemi kısa sürede ihtiyaç sahiplerine dağıttı. Ömrünün sonunda daha çok evinde ibadetle meşgul olduğu aktarılır. Hicretin 54. yılı civarında Medine’de vefat ettiği söylenir; tarihi hakkında kaynaklarda farklı rivayetler vardır. Hayatı, sadelik, fedakârlık ve eş olarak vefa konusunda bir örnektir."
+          ],
+          "ders": "Gönül büyüklüğü, hakkından vazgeçerek bile yuvayı ve huzuru korumayı bilmektir."},
 
 
 
@@ -5454,7 +5463,7 @@ SAHABE = [
 ]
 
 # Sahâbî sayfalarını kadın / erkek olarak gruplar (menüde iki kart olarak gösterilir)
-_KADIN_SAHABE = ("Hatice", "Rukiyye", "Safiyye", "Esmâ bint", "Ümmü Süleym", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
+_KADIN_SAHABE = ("Sevde", "Hatice", "Rukiyye", "Safiyye", "Esmâ bint", "Ümmü Süleym", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
 for _sp in SAHABE[0]["sayfalar"]:
     _sp["grup"] = "kadin" if any(_k in _sp["baslik"] for _k in _KADIN_SAHABE) else "erkek"
 
