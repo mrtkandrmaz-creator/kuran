@@ -5472,6 +5472,15 @@ SAHABE = [
               "Peygamberimizden birçok hadis rivayet etti. Hz. Ömer’in dahi bazı konularda ona danıştığı ve rüya yorumunda bilgisini takdir ettiği anlatılır (rivayet). Hicretin 40. yılı civarında vefat ettiği kaydedilir. Hayatı; hicretin zorluğuna, ağır yasa, yeniden evlenmeye ve çocuk yetiştirmeye sabırla katlanan bir kadının örneğidir."
           ],
           "ders": "Haksızlık hissettiğinde nezaketle hakkını savunmak ve zor günlerde sabırla çocuk yetiştirmek, olgun imanın işaretidir."},
+         {"baslik": "Hz. Cüveyriyye bint Hâris", "tarih": "Vefat: 50/670 civarı (Medine); müminlerin annelerinden; Müstalikoğulları reisinin kızı",
+          "metin": [
+              "Hz. Cüveyriyye (r.anhâ), Huzâa’nın Müstalikoğulları koluna mensup, kabilenin reisi Hâris b. Ebî Dırâr’ın kızıdır. Asıl adı Berre idi; Peygamberimiz bu ismin “iyilik yapmış” anlamına gelmesinden dolayı kendini beğenmek gibi bir çağrışım yapacağını düşünerek ona Cüveyriyye adını verdi (Müslim). Genç yaşında, kabilesinin Müslümanlarla yaşadığı çatışmanın içinde buldu kendini.",
+              "Hicretin 5. veya 6. yılında Müslümanlar, Müstalikoğulları’nın Medine’ye saldırı hazırlığı yaptığı haberi üzerine Müreysî’ye yürüdü. Kısa süren çatışmanın sonunda çok sayıda kişi esir düştü; Cüveyriyye de bunlar arasındaydı ve sahâbî Sâbit b. Kays’ın payına düştü. Sâbit ile hürriyetine karşılık belirli bir bedel ödemek üzere anlaştı (mükâtebe). Bu bedeli kendisi ödeyemeyeceği için Peygamberimizin huzuruna çıkıp yardım istedi.",
+              "Peygamberimiz, bedeli kendisinin ödeyip onunla evlenmeyi teklif etti; Cüveyriyye de kabul etti (Ebû Dâvûd, Ahmed). Hz. Âişe anlatıyor: “Müslümanlar, Müstalikoğulları’nın Resûlullah’ın akrabası olduğunu duyunca elleri altındaki esirleri serbest bıraktılar. Bu evlilik yüzünden yüz aile azat edildi. Cüveyriyye’den daha fazla kavmine hayırlı olan bir kadın görmedim.” Böylece bir evlilik, yüzlerce insanın hürriyetine vesile oldu.",
+              "Hz. Cüveyriyye’nin ibadetteki titizliği de anlatılır. Bir sabah Peygamberimiz, namazdan sonra onu zikir hâlinde bırakıp çıktı; kuşluğa doğru döndüğünde hâlâ aynı yerde olduğunu görünce şöyle buyurdu: “Senden ayrıldığımdan beri dört kelime söyledim; onları senin bu sabahtan beri söylediklerinle tartsalar, ağır basarlar: Sübhânallâhi ve bihamdihî adede halkıhî ve ridâ nefsihî ve zinete arşihî ve midâde kelimâtih” (Müslim). Bu dua, günlük zikirler arasında da yer alır.",
+              "Peygamberimizin vefatından sonra uzun yıllar yaşadı, kavmi içinde saygı gördü. Hicretin 50. yılı civarında, Hz. Muâviye döneminde Medine’de vefat ettiği rivayet edilir; bazı kaynaklar 56. yılı gösterir. Hayatı, esaretten özgürlüğe, kabile savaşından barışa uzanan bir yolculuğu ve zikir sevgisini gösterir."
+          ],
+          "ders": "Küçük bir iyilik ve doğru bir adım, yüzlerce kişiye hayır vesilesi olabilir."},
 
 
 
@@ -5481,7 +5490,7 @@ SAHABE = [
 ]
 
 # Sahâbî sayfalarını kadın / erkek olarak gruplar (menüde iki kart olarak gösterilir)
-_KADIN_SAHABE = ("Ümmü Habîbe", "Sevde", "Hatice", "Rukiyye", "Safiyye", "Esmâ bint", "Ümmü Süleym", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
+_KADIN_SAHABE = ("Cüveyriyye", "Ümmü Habîbe", "Sevde", "Hatice", "Rukiyye", "Safiyye", "Esmâ bint", "Ümmü Süleym", "Hafsa", "Ümmü Eymen", "Fâtıma", "Âişe", "Ümmü Seleme", "Nesîbe", "Hansâ", "Sümeyye", "Zeyneb")
 for _sp in SAHABE[0]["sayfalar"]:
     _sp["grup"] = "kadin" if any(_k in _sp["baslik"] for _k in _KADIN_SAHABE) else "erkek"
 
