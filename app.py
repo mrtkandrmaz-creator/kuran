@@ -682,6 +682,11 @@ ZIKIRLER = [
     ("Bakara 127 (Rabbenâ tekabbel minnâ)", "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ", "Rabbenâ tekabbel minnâ, inneke entes-semî'ul alîm", "Rabbimiz! Bizden kabul buyur. Şüphesiz sen işitirsin, bilirsin. (Bakara, 127)", 11),
     ("Yûnus 85-86 (Rabbenâ lâ tec'alnâ fitne)", "رَبَّنَا لَا تَجْعَلْنَا فِتْنَةً لِّلْقَوْمِ الظَّالِمِينَ وَنَجِّنَا بِرَحْمَتِكَ مِنَ الْقَوْمِ الْكَافِرِينَ", "Rabbenâ lâ tec'alnâ fitneten lil-kavmiz-zâlimîn, ve neccinâ bi rahmetike minel kavmil kâfirîn", "Rabbimiz! Bizi zalimler topluluğu için bir imtihan yapma, rahmetinle bizi kâfirler topluluğundan kurtar. (Yûnus, 85-86)", 11),
     ("Âl-i İmrân 16 (Rabbenâ innenâ âmennâ)", "رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ", "Rabbenâ innenâ âmennâ fağfir lenâ zünûbenâ ve kınâ azâben-nâr", "Rabbimiz! Biz iman ettik; günahlarımızı bağışla ve bizi ateş azabından koru. (Âl-i İmrân, 16)", 11),
+    ("Binek duası (Zuhruf 13-14)", "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنقَلِبُونَ", "Sübhânellezî sehhara lenâ hâzâ ve mâ künnâ lehû mukrinîn, ve innâ ilâ rabbinâ le münkalibûn", "Bunu bizim buyruğumuza veren Allah'ı tesbih ederiz; yoksa biz buna güç yetiremezdik. Şüphesiz biz Rabbimize döneceğiz. (Zuhruf, 13-14)", 3),
+    ("Mü'minûn 29 (Rabbi enzilnî)", "رَبِّ أَنزِلْنِي مُنزَلًا مُّبَارَكًا وَأَنتَ خَيْرُ الْمُنزِلِينَ", "Rabbi enzilnî münzelen mübâreken ve ente hayrul münzilîn", "Rabbim! Beni bereketli bir yere indir; sen konuklayanların en hayırlısısın. (Mü'minûn, 29)", 3),
+    ("Bismillâhi tevekkeltü alallâh", "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", "Bismillâhi tevekkeltü alallâhi, lâ havle ve lâ kuvvete illâ billâh", "Allah'ın adıyla, Allah'a tevekkül ettim. Güç ve kuvvet ancak Allah'tandır. (Ebû Dâvûd, Tirmizî)", 3),
+    ("Bismikellâhümme emûtü ve ahyâ", "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا", "Bismikellâhümme emûtü ve ahyâ", "Allah'ım! Senin adınla ölür (uyurum) ve dirilirim (uyanırım). (Buhârî)", 1),
+    ("Allâhümme kınî azâbeke", "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ", "Allâhümme kınî azâbeke yevme teb'asü ibâdek", "Allah'ım! Kullarını dirilttiğin gün beni azabından koru. (Ebû Dâvûd, Tirmizî)", 3),
 ]
 
 # Zikir temaları (niyete göre): (başlık, simge, renk, zikir adları). Bir zikir birden çok temada olabilir.
@@ -773,6 +778,10 @@ ZIKIR_TEMALARI = [
         "Rabbenâğfir lenâ zünûbenâ (Âl-i İmrân 193)", "Rabbenâ lâ tüâhiznâ (Bakara 286)", "Mâide duası (Rabbenâ enzil aleynâ)",
         "Sabır ve sebat duası (Bakara 250)", "Kehf 10 (Rabbenâ âtinâ min ledünke rahmeten)", "Müslüman nesil duası (Bakara 128)",
         "Âmennâ duası (Âl-i İmrân 53)", "Âl-i İmrân 191 (Rabbenâ mâ halakte)", "Furkân 74 (aile duası)", "Bakara 127 (Rabbenâ tekabbel minnâ)", "Yûnus 85-86 (Rabbenâ lâ tec'alnâ fitne)", "Âl-i İmrân 16 (Rabbenâ innenâ âmennâ)"]),
+    ("Sabah ve akşam", "🌄", "#ea580c", ["Bismillâhillezî lâ yedurru", "Hasbiyallâhü lâ ilâhe illâ hû", "Sübhânallahi ve bihamdihî"]),
+    ("Namaz sonrası tesbih", "🕋", "#0d9488", ["Sübhânallah", "Elhamdülillah", "Allahu Ekber"]),
+    ("Yolculuk", "🧳", "#0284c7", ["Binek duası (Zuhruf 13-14)", "Mü'minûn 29 (Rabbi enzilnî)", "Bismillâhi tevekkeltü alallâh"]),
+    ("Gece ve uyku", "🌙", "#6d28d9", ["Bismikellâhümme emûtü ve ahyâ", "Allâhümme kınî azâbeke", "İhlâs Sûresi"]),
 ]
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
