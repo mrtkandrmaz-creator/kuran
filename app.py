@@ -1542,6 +1542,29 @@ SAY_NOT = (
 )
 
 # Farz namazlardan sonra yapılan tesbihat. Her adım: ad, Arapça, okunuş (None ise okunuş motoru üretir), anlam, adet, not.
+
+def _ya_allah_serisi():
+    """“Yâ Cemîlü yâ Allah, Yâ Karîbü yâ Allah…” zikri: önce Cemîl, Karîb, Mücîb; sonra Esmâ-i hüsnâ sırasıyla “Yâ … yâ Allah”."""
+    import re as _re
+    def ar(x):
+        if x.startswith("ال"):
+            x = x[2:]
+            x = x[1:] if x[:1] == "ْ" else x
+            k = x.find("ّ")
+            if 0 <= k <= 2:
+                x = x[:k] + x[k + 1:]
+        return x
+    def tr(x):
+        return _re.sub(r"^(El|Er|Ed|Es|Eş|Ez|En|Et|Ül)-", "", x)
+    basa = [("جَمِيلُ", "Cemîlü"), ("قَرِيبُ", "Karîbü"), ("مُجِيبُ", "Mücîbü")]
+    rest = [(ar(e[0]), tr(e[1])) for e in ESMA[1:] if e[1] != "El-Mucîb"]
+    liste = basa + rest
+    return (" ۝ ".join(f"يَا {x} يَا اللَّهُ" for x, _ in liste),
+            " · ".join(f"Yâ {y} yâ Allah" for _, y in liste))
+
+
+_YA_ALLAH_AR, _YA_ALLAH_OK = _ya_allah_serisi()
+
 TESBIHAT = [
     {"ad": "Istiğfar", "ar": "أَسْتَغْفِرُ اللَّهَ", "ok": "Estağfirullâh.", "an": "Allah'tan bağışlanma dilerim.", "adet": 3, "not": "Selam verdikten sonra üç defa."},
     {"ad": "Selam duası", "ar": "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
@@ -1560,8 +1583,9 @@ TESBIHAT = [
      "an": "Allah'tan başka ilah yoktur; tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır, O her şeye kadirdir.", "adet": 1, "not": "Üç tesbihle 99 olur; bu söz yüzü tamamlar."},
     {"ad": "İhlâs, Felak ve Nâs", "ar": "", "ok": "", "an": "", "adet": 1,
      "not": "İhlâs, Felak ve Nâs sûrelerini birer kez oku (sabah ve akşam namazlarından sonra üçer kez okunması tavsiye edilir). Metinleri Kısa Sûreler bölümünde var."},
-    {"ad": "Yâ Cemîlü yâ Allah (zikir)", "ar": "يَا جَمِيلُ يَا اللَّهُ", "ok": "Yâ Cemîlü yâ Allah.", "an": "Ey güzel olan, ey Allah! (Allah güzeldir, güzeli sever, hadis: Müslim, Îmân 147)", "adet": 1,
-     "not": "İsteğe bağlı zikirdir. Dilediğin kadar tekrar edebilirsin."},
+    {"ad": "Yâ Cemîlü yâ Allah (esmâ ile zikir)", "ar": _YA_ALLAH_AR, "ok": _YA_ALLAH_OK,
+     "an": "Ey güzel olan Allah'ım! Ey yakın olan! Ey duaları kabul eden! … (Allah'ın güzel isimleriyle O'na yönelip “Yâ … yâ Allah” diye seslenme.) Cemîl ismi hakkında hadis: Müslim, Îmân 147.", "adet": 1,
+     "not": "İsteğe bağlı zikirdir. Cemîl, Karîb, Mücîb ile başlar, ardından Esmâ-i hüsnâ sırasıyla devam eder. Dilediğin kadarını, dilediğin sayıda okuyabilirsin."},
     {"ad": "Dua", "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
      "ok": "Rabbenâ âtinâ fid-dünyâ haseneten ve fil-âhirati haseneten ve kınâ azâben-nâr.",
      "an": "Rabbimiz! Bize dünyada da iyilik ver, âhirette de iyilik ver ve bizi ateş azabından koru. (Bakara, 201)", "adet": 1,
@@ -9556,10 +9580,20 @@ def render_tesbihat():
     st.title("🧎 Namaz Tesbihatı")
     st.caption("Farz namazlardan sonra yaygın olarak okunan sıra. Okunuşlar yaklaşık yazılmıştır.")
     ss = st.session_state
-    if ss.get("tbc_gun") != today():  # her takvim günü işaretler sıfırlanır
+    # İşaretler profile kaydedilir; giriş/çıkış veya yenilemede silinmez, yalnızca vakit değişince (veya yeni gün) sıfırlanır.
+    jeton = f"{today()}|{_simdiki_vakit()}"
+    kayit = get_prog("tb_kayit", {})
+    kayit = kayit if isinstance(kayit, dict) and kayit.get("t") == jeton else {"t": jeton, "d": {}}
+    if ss.get("tb_jeton") != jeton:
         for k in [k for k in ss if str(k).startswith("tbc_")]:
             del ss[k]
-        ss["tbc_gun"] = today()
+        ss["tb_jeton"] = jeton
+    for k, v in kayit["d"].items():
+        ss.setdefault(k, v)
+    simdi_d = {k: ss[k] for k in ss if str(k).startswith("tbc_") and not str(k).startswith("tbc_s")}
+    birlesik = {**kayit["d"], **simdi_d}
+    if birlesik != kayit["d"] or get_prog("tb_kayit", {}) != {"t": jeton, "d": birlesik}:
+        set_prog("tb_kayit", {"t": jeton, "d": birlesik})
     adimlar = d.TESBIHAT
     yapildi = [ss.get(f"tbc_{i}", 0) >= a["adet"] for i, a in enumerate(adimlar)]
     n = sum(yapildi)
