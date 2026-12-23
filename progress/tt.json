@@ -68,7 +68,7 @@
       "Lâ ilâhe illallâh (500)": 100,
       "Kelime-i şehâdet": 33,
       "Âmennâ duası (Âl-i İmrân 53)": 33,
-      "Radîtü billâhi rabben": 2
+      "Radîtü billâhi rabben": 3
     }
   },
   "esma_ezber": [
@@ -174,7 +174,7 @@
   "hatim_ilerleme": {
     "1": 2
   },
-  "zikir_son": 95,
+  "zikir_son": 96,
   "zikir_hedef": {
     "Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)": 33,
     "Lâ ilâhe illallâh (500)": 100
