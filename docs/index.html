@@ -1446,28 +1446,15 @@ function savaslar() {
   var liste = V.kissalar.filter(function (k) { return k.tur === "savas"; }).sort(function (a, b) { return a.sira - b.sira; });
   var sec = sSec && liste.filter(function (k) { return k.id === sSec; })[0];
   if (sec) {
-    var sy = savasSayfalari(sec), n = sy.length + 1, h = geri("sSec=null;savaslar()");
-    sSf = Math.min(Math.max(sSf, 0), n - 1);
-    aKaydet("kissa", sec.id + ":" + sSf);
-    var metin;
-    h += '<div class="bar"><div style="width:' + (100 * (sSf + 1) / n) + '%"></div></div><div class="mut">' + esc(sec.ad) + " · Sayfa " + (sSf + 1) + " / " + n + '</div><article class="syf sv-an" id="svp" lang="tr"><div class="syn">' + esc(sec.kaynak) + "</div>";
-    if (sSf === 0) h += '<h3 class="syb">' + sec.emoji + " " + esc(sec.ad) + "</h3>";
-    if (sSf < sy.length) {
-      h += sy[sSf].map(function (m, i) { return '<p class="syp' + (i === 0 ? " ilk" : "") + '">' + esc(m) + "</p>"; }).join("");
-      metin = (sSf === 0 ? [sec.ad] : []).concat(sy[sSf]).join("\n");
-    } else {
-      h += '<h3 class="syb">Bu hikâyeden dersler</h3>' + sec.dersler.map(function (d) { return '<div class="syd">' + esc(d) + "</div>"; }).join("");
-      metin = "Bu hikâyeden dersler. " + sec.dersler.join(" ");
-    }
-    h += '<div class="syn2">— ' + (sSf + 1) + ' —</div></article><div class="pg"><button ' + (sSf === 0 ? "disabled" : "") + ' onclick="savasGit(-1)">◀ Önceki sayfa</button><button ' + (sSf === n - 1 ? "disabled" : "") + ' onclick="savasGit(1)">Sonraki sayfa ▶</button></div><div class="mut">📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer.</div>';
-    if (sSf === n - 1) h += '<div class="msg">' + esc(sec.ad) + " hikâyesini bitirdiniz. Allah razı olsun.</div>";
-    h += '<div class="mut">🎧 Dinle: bu sayfayı okur.</div><div id="ttsr"></div>';
+    var sy = savasSayfalari(sec), h = geri("sSec=null;savaslar()");
+    aKaydet("kissa", sec.id);
+    var par = [].concat.apply([], sy);
+    h += '<article class="syf" lang="tr"><div class="syn">' + esc(sec.kaynak) + '</div><h3 class="syb">' + sec.emoji + " " + esc(sec.ad) + "</h3>" +
+      par.map(function (m, i) { return '<p class="syp' + (i === 0 ? " ilk" : "") + '">' + esc(m) + "</p>"; }).join("") +
+      '<h3 class="syb">Bu hikâyeden dersler</h3>' + sec.dersler.map(function (d) { return '<div class="syd">' + esc(d) + "</div>"; }).join("") + "</article>";
+    h += '<div class="mut">🎧 Dinle: hikâyeyi baştan sona okur.</div><div id="ttsr"></div>';
     el(h);
-    var ar = document.getElementById("svp"), tx = 0, ty = 0;
-    if (ar) {
-      ar.addEventListener("touchstart", function (e) { tx = e.changedTouches[0].clientX; ty = e.changedTouches[0].clientY; }, { passive: true });
-      ar.addEventListener("touchend", function (e) { var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty; if (Math.abs(dx) > 60 && Math.abs(dx) > 1.5 * Math.abs(dy)) { if (dx < 0 && sSf < n - 1) savasGit(1); else if (dx > 0 && sSf > 0) savasGit(-1); } }, { passive: true });
-    }
+    var metin = [sec.ad].concat(par, ["Bu hikâyeden dersler."], sec.dersler).join("\n");
     TTS(document.getElementById("ttsr"), "", metin);
     return;
   }
