@@ -8870,24 +8870,54 @@ def _ses_temizle(m: str) -> str:
     return re.sub(r"[ \t]+", " ", m).strip()
 
 
+def _ses_parcalari(metin: str, lim: int = 420) -> list:
+    """Metni paragraf/cümle sınırlarından ~lim karakterlik parçalara böler (paralel üretim için)."""
+    out = []
+    for par in [x.strip() for x in metin.split("\n") if x.strip()]:
+        cur = ""
+        for c in re.split(r"(?<=[.!?])\s+", par):
+            if cur and len(cur) + len(c) + 1 > lim:
+                out.append(cur)
+                cur = c
+            else:
+                cur = (cur + " " + c).strip()
+        if cur:
+            out.append(cur)
+    return out
+
+
 @st.cache_data(show_spinner=False, max_entries=80, ttl=7 * 86400)
 def _edge_ses(metin: str, ses: str = "tr-TR-AhmetNeural", hiz: str = "-4%") -> bytes:
-    """Microsoft'un doğal (neural) Türkçe erkek sesi 'Ahmet' ile mp3 üretir (internet gerekir)."""
+    """Microsoft'un doğal Türkçe erkek sesi 'Ahmet' ile mp3 üretir (internet gerekir).
+    Metin parçalara bölünüp parçalar AYNI ANDA üretilir; böylece bekleme birkaç kat kısalır."""
     import asyncio
     import edge_tts
 
-    async def _ic():
-        out = bytearray()
-        async for p in edge_tts.Communicate(metin, ses, rate=hiz).stream():
-            if p["type"] == "audio":
-                out += p["data"]
-        return bytes(out)
+    async def _tek(parca, sem):
+        async with sem:
+            for deneme in range(2):
+                try:
+                    out = bytearray()
+                    async for p in edge_tts.Communicate(parca, ses, rate=hiz).stream():
+                        if p["type"] == "audio":
+                            out += p["data"]
+                    if out:
+                        return bytes(out)
+                except Exception:
+                    if deneme:
+                        raise
+            raise RuntimeError("boş ses")
+
+    async def _hepsi():
+        sem = asyncio.Semaphore(8)
+        return await asyncio.gather(*[_tek(p, sem) for p in _ses_parcalari(metin)])
 
     loop = asyncio.new_event_loop()
     try:
-        veri = loop.run_until_complete(asyncio.wait_for(_ic(), 180))
+        parcalar = loop.run_until_complete(asyncio.wait_for(_hepsi(), 120))
     finally:
         loop.close()
+    veri = b"".join(parcalar)
     if not veri:
         raise RuntimeError("boş ses")
     return veri
