@@ -8893,7 +8893,9 @@ def _ses_duygu(parca: str):
 def _ses_sade(m: str) -> str:
     """Tırnakları atar; Türkçe telaffuz için ince k/g ('Kâbe', 'kâfir', 'gâvur') 'Kyabe' biçiminde yazılır."""
     m = re.sub(r"[“”‘’\"«»]", "", m)
-    return re.sub(r"([KkGg])â", lambda x: x.group(1) + "ya", m)
+    m = re.sub(r"([KkGg]|\b[Ll]|(?<=i)l(?=âh))â", lambda x: x.group(1) + "ya", m)
+    # şapkalı ünlüleri düz yaz: sese şapka işareti verilirse 'Kâbe' yanlış ('Kebe') okunabiliyor
+    return m.translate(str.maketrans("âîûÂÎÛ", "aiuAİU"))
 
 
 _KISALTMA_SON = re.compile(r"(?:^|\s)(?:Hz|b|ö|vb|bk|bkz|M|Ö|ra|s\.a\.v|r\.a|a\.s)\.$")
@@ -9014,7 +9016,7 @@ def _ses_deposu():
 
 def _ses_anahtar(cum: tuple) -> str:
     import hashlib
-    return hashlib.md5(json.dumps(cum, ensure_ascii=False).encode("utf-8")).hexdigest()
+    return hashlib.md5(("v3" + json.dumps(cum, ensure_ascii=False)).encode("utf-8")).hexdigest()
 
 
 def _edge_ses(cum: tuple):
