@@ -791,7 +791,7 @@ function TTS(root, ar, tr) {
   var KAYNAK = /Buhârî|Müslim|Tirmizî|Nesâî|Ebû Dâvûd|İbn |Ahmed|Taberî|Hâkim|Muvatta|Beyhakî|Dârimî|rivayet|[0-9]|âyet|sûre|vb\.|bk\./;
   function temizle(m) {
     [["(r.anhâ)", " radıyallahu anhâ"], ["(r.a.)", " radıyallahu anh"], ["(r.anhüm)", " radıyallahu anhüm"], ["(s.a.v.)", " sallallahu aleyhi ve sellem"], ["(a.s.)", " aleyhisselam"], ["r.anhâ", "radıyallahu anhâ"], ["r.a.", "radıyallahu anh"], ["s.a.v.", "sallallahu aleyhi ve sellem"]].forEach(function (z) { m = m.split(z[0]).join(z[1]); });
-    m = m.replace(/([KkGg])â/g, "$1yâ"); m = m.replace(/\bHz\. /g, "Hazreti ").replace(/ b\. /g, " bin ").replace(/ ö\. /g, " vefat ").replace(/\bvb\./g, "ve benzeri").replace(/\bM\. ?Ö\. ?/g, "milattan önce ");
+    m = m.replace(/([KkGg])â/g, "$1ya"); m = m.replace(/\bHz\. /g, "Hazreti ").replace(/ b\. /g, " bin ").replace(/ ö\. /g, " vefat ").replace(/\bvb\./g, "ve benzeri").replace(/\bM\. ?Ö\. ?/g, "milattan önce ");
     m = m.replace(/\s*\(([^()]*)\)/g, function (all, ic) { return KAYNAK.test(ic) ? "" : all; });
     m = m.replace(/[“”‘’"«»]/g, "").replace(/…/g, ".").replace(/\s[—–-]\s/g, ", ").replace(/[ \t]+/g, " ");
     return m;
