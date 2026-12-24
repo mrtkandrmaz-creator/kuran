@@ -9019,6 +9019,54 @@ def _ses_anahtar(cum: tuple) -> str:
     return hashlib.md5(("v4" + json.dumps(cum, ensure_ascii=False)).encode("utf-8")).hexdigest()
 
 
+_SES_DEPO_VARSAYILAN = "mrtkandrmaz-creator/kuran"
+
+
+def _ses_depo_repo() -> str:
+    try:
+        return st.secrets["GITHUB_REPO"]
+    except Exception:
+        return _SES_DEPO_VARSAYILAN
+
+
+def _ses_depo_oku(anahtar: str):
+    """Önceden üretilmiş sesi GitHub 'ses' sürümünden (release) okur; yoksa None. (mp3, zaman çizelgesi)"""
+    try:
+        taban = f"https://github.com/{_ses_depo_repo()}/releases/download/ses/{anahtar}"
+        j = requests.get(taban + ".json", timeout=15)
+        if j.status_code != 200:
+            return None
+        m = requests.get(taban + ".mp3", timeout=60)
+        if m.status_code != 200 or not m.content:
+            return None
+        return m.content, j.json()
+    except Exception:
+        return None
+
+
+def _ses_depo_yaz(anahtar: str, veri: bytes, tl) -> None:
+    """Üretilen sesi bir sonraki kullanıcı beklemesin diye GitHub 'ses' sürümüne yükler (token yoksa atlanır)."""
+    try:
+        c = _gh()
+        if not c:
+            return
+        h = _gh_h(c)
+        u = f"https://api.github.com/repos/{c['repo']}"
+        r = requests.get(f"{u}/releases/tags/ses", headers=h, timeout=20)
+        if r.status_code == 404:
+            r = requests.post(f"{u}/releases", headers=h, timeout=20,
+                              json={"tag_name": "ses", "name": "Önceden üretilmiş sesler", "body": "Ahmet sesi önbelleği (otomatik).", "prerelease": True})
+        r.raise_for_status()
+        rid = r.json()["id"]
+        yuk = f"https://uploads.github.com/repos/{c['repo']}/releases/{rid}/assets"
+        for ad, icerik, tur in ((anahtar + ".mp3", veri, "audio/mpeg"), (anahtar + ".json", json.dumps(tl).encode("utf-8"), "application/json")):
+            hh = dict(h)
+            hh["Content-Type"] = tur
+            requests.post(yuk, params={"name": ad}, headers=hh, data=icerik, timeout=120).raise_for_status()
+    except Exception:
+        pass
+
+
 def _edge_ses(cum: tuple):
     """Önbellekli (mp3, zaman çizelgesi); aynı metin başka iş parçacığında üretiliyorsa onu bekler."""
     dep = _ses_deposu()
@@ -9037,7 +9085,11 @@ def _edge_ses(cum: tuple):
                 return dep["d"][anahtar]
         raise RuntimeError("ses üretilemedi")
     try:
-        sonuc = _edge_uret(cum)
+        sonuc = _ses_depo_oku(anahtar)
+        if sonuc is None:
+            sonuc = _edge_uret(cum)
+            if _kalici_mi(anahtar):
+                threading.Thread(target=_ses_depo_yaz, args=(anahtar, sonuc[0], sonuc[1]), daemon=True).start()
         with dep["kilit"]:
             dep["d"][anahtar] = sonuc
             while len(dep["d"]) > 12:
@@ -9067,6 +9119,77 @@ def _edge_onyukle(cum: tuple):
         except Exception:
             pass
     threading.Thread(target=_is, daemon=True).start()
+
+
+def _ses_isleri():
+    """Önceden üretilecek tüm sesler: (ad, cum)."""
+    isler = []
+    for k in d.KISSALAR:
+        if k["tur"] == "savas":
+            sy = _savas_sayfalari(k)
+            isler.append((k["ad"], _ses_cumleleri([x for pg in sy for x in pg] + ["Bu hikâyeden dersler."] + list(k["dersler"]), (k["ad"],))))
+        else:
+            isler.append((k["ad"], _ses_cumleleri(list(k["ozet"]) + ["Bu kıssadan çıkan dersler."] + list(k["dersler"]), (k["ad"],))))
+    for m in ("sahabe", "siyer"):
+        for kt in _kitaplar(m).values():
+            for pg in kt["sayfalar"]:
+                isler.append((pg["baslik"], _ses_cumleleri(_kitap_par(pg), (pg["baslik"],))))
+    return isler
+
+
+def _kalici_mi(anahtar: str) -> bool:
+    """Yalnızca hazır depoya girecek (savaş, kıssa, sahâbe/siyer sayfa) sesler yüklenir; rastgele birleşimler yüklenmez."""
+    import sys
+    kume = getattr(sys, "_kuran_ses_kume", None)
+    if kume is None:
+        try:
+            kume = {_ses_anahtar(c) for _, c in _ses_isleri()}
+        except Exception:
+            return False
+        sys._kuran_ses_kume = kume
+    return anahtar in kume
+
+
+def _ses_toplu_baslat(isler):
+    import sys
+    dur = getattr(sys, "_kuran_ses_toplu", None)
+    if dur and dur.get("calisiyor"):
+        return
+    dur = {"calisiyor": True, "bitti": 0, "toplam": len(isler), "hata": 0, "son": ""}
+    sys._kuran_ses_toplu = dur
+
+    def _is():
+        for ad, cum in isler:
+            if not cum:
+                dur["bitti"] += 1
+                continue
+            try:
+                _edge_ses(cum)
+                dur["son"] = ad
+            except Exception:
+                dur["hata"] += 1
+            dur["bitti"] += 1
+            time.sleep(1)
+        dur["calisiyor"] = False
+    threading.Thread(target=_is, daemon=True).start()
+
+
+def _ses_toplu_panel():
+    import sys
+    import importlib.util
+    with st.expander("🎙️ Ses deposu (yönetici)"):
+        if importlib.util.find_spec("edge_tts") is None or not _gh():
+            st.caption("Bunun için Ahmet paketi ve GitHub ayarı (Secrets) gerekir.")
+            return
+        st.caption("Tüm savaş, kıssa, sahâbe ve siyer seslerini önceden üretip GitHub'daki 'ses' sürümüne yükler. "
+                   "Arka planda sırayla çalışır (birkaç saat sürebilir); sonra herkes bekleme olmadan dinler. Uygulama yeniden başlarsa tekrar başlat; hazır olanlar atlanır.")
+        dur = getattr(sys, "_kuran_ses_toplu", None)
+        if st.button("▶ Hepsini önceden üret", key="ses_toplu_basla", disabled=bool(dur and dur.get("calisiyor"))):
+            _ses_toplu_baslat(_ses_isleri())
+            dur = getattr(sys, "_kuran_ses_toplu", None)
+        if dur:
+            st.progress(dur["bitti"] / max(dur["toplam"], 1), text=f"{dur['bitti']}/{dur['toplam']} · hata {dur['hata']} · son: {dur['son']}")
+            st.button("Yenile", key="ses_toplu_yenile")
 
 
 _AHMET_JS = """<script>(function(){try{var w=window.parent,d=w.document;
@@ -10476,6 +10599,7 @@ def render_profil():
             st.write(f"{ic} {ad_}: **{tum[t]}**")
         st.write(f"📿 Zikir: **{tum['zikir']}** adet")
     st.caption("Veriler günlük kaydedilir ve profil koduna bağlıdır. GitHub ayarı açıksa bulutta saklanır.")
+    _ses_toplu_panel()
     st.button("🚪 Oturumu kapat", key="cikis_profil", on_click=_cikis, use_container_width=True)
 
 
