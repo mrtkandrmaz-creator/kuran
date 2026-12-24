@@ -172,7 +172,8 @@
     "2026-12-24": {
       "kissa": [
         "uhud:0",
-        "bedir:0"
+        "bedir:0",
+        "hayber:0"
       ]
     }
   },
@@ -213,7 +214,7 @@
   },
   "zk_tema": "💰 Bolluk ve rızık · 11",
   "savas_son": {
-    "id": "bedir",
+    "id": "hayber",
     "sf": 0
   }
 }
