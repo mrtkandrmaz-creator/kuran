@@ -10510,6 +10510,12 @@ def _sv_par(sec, sayfalar, sf):
     return list(sec["dersler"]), ("Bu hikâyeden dersler.",)
 
 
+def _sv_devam(kid, sf):
+    ss = st.session_state
+    ss["kissa_ac"], ss["sv_id"], ss["sv_sf"] = kid, kid, sf
+    ss["ah_calis"], ss["ah_acik"] = False, None
+
+
 def _sv_git(fark, n):
     ss = st.session_state
     ss["sv_sf"] = min(max(int(ss.get("sv_sf", 0)) + fark, 0), n - 1)
@@ -10540,6 +10546,8 @@ def render_savaslar():
         n = len(sayfalar) + 1
         sf = min(max(int(ss.get("sv_sf", 0)), 0), n - 1)
         aktivite_kaydet("kissa", f"{sec['id']}:{sf}")
+        if get_prog("savas_son", {}) != {"id": sec["id"], "sf": sf}:
+            set_prog("savas_son", {"id": sec["id"], "sf": sf})
         st.button("◀ Tüm savaşlar", key="savas_geri", on_click=_kissa_ac, args=(None,))
         st.progress((sf + 1) / n, text=f"{sec['ad']} · Sayfa {sf + 1} / {n}")
         html = f'<div class="sy-sf sv-an" lang="tr"><div class="sy-no">{_h.escape(sec["kaynak"])}</div>'
@@ -10571,6 +10579,12 @@ def render_savaslar():
         st.caption("🎙️ Dinle'ye basınca Ahmet bu sayfayı okur; bitince sonraki sayfaya geçip devam eder.")
         return
     st.caption("Peygamberimiz (s.a.v.) dönemindeki savaşlar ve seferler, kronolojik sırayla. Kısa özetlerdir; ayrıntı için güvenilir siyer kitaplarını okuyun.")
+    _son = get_prog("savas_son", {})
+    _ks = next((k for k in liste if k["id"] == _son.get("id")), None)
+    if _ks:
+        _sy = int(_son.get("sf", 0))
+        st.button(f"▶ Kaldığın yerden devam et: {_ks['ad']} · {_sy + 1}. sayfa", key="sv_devam", on_click=_sv_devam,
+                  args=(_ks["id"], _sy), use_container_width=True, type="primary")
     for r in range(0, len(liste), 2):
         with st.container(key=f"srrow_sv{r}"):
             for kol, k in zip(st.columns(2), liste[r:r + 2]):
