@@ -10207,6 +10207,7 @@ def _sy_kaydet(m, kitap, sf):
 def _sy_ac(m, kitap, sf=None):
     ss = st.session_state
     ss[m + "_kitap"] = kitap
+    ss[m + "_tum"] = False
     if kitap:
         if sf is None:
             sf = int(get_prog(KITAP_MODULLERI[m][1], {}).get(kitap, 0))
@@ -10218,6 +10219,14 @@ def _sy_git(m, kitap, fark, n):
     sf = min(max(st.session_state.get(m + "_sf", 0) + fark, 0), n - 1)
     st.session_state[m + "_sf"] = sf
     _sy_kaydet(m, kitap, sf)
+
+
+_TUM_N = 5
+
+
+def _sy_tum(m, acik):
+    st.session_state[m + "_tum"] = acik
+    st.session_state["ah_calis"], st.session_state["ah_acik"] = False, None
 
 
 def _sh_grup(g):
@@ -10250,6 +10259,28 @@ def _kitap_oku(m):
         aktivite_kaydet(m, f"{kid}:{sf}")
         st.button("📚 Menü" if m == "sahabe" else "📚 Kitap listesi", key=f"{m}_kitaplar", on_click=_sy_ac, args=(m, None))
         sh = m == "sahabe"
+        if ss.get(m + "_tum"):
+            import html as _h2
+            grup = kt["sayfalar"][sf:sf + _TUM_N]
+            st.button("📖 Sayfa sayfa oku", key=f"{m}_tum_kapat", on_click=_sy_tum, args=(m, False), use_container_width=True)
+            _par, _no, _x = [], 0, ""
+            for pg in grup:
+                _y, _no = _sp(pg["baslik"], _no)
+                _par.append(pg["baslik"])
+                _x += f'<div class="sy-bas" style="margin-top:1.2rem;font-size:1.15rem">{_y}</div>'
+                for i, mt in enumerate(_kitap_par(pg)):
+                    _y, _no = _sp(mt, _no)
+                    _par.append(mt)
+                    _x += f'<div class="{"sy-ders" if mt.startswith("Bu sayfadan: ") else "sy-p"}">{_y}</div>'
+            st.markdown(f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h2.escape(kt["ad"])} · {sf + 1}–{sf + len(grup)} / {n}</div>{_x}</div>', unsafe_allow_html=True)
+            st.caption(f"🎙️ Bu sayfadan başlayarak {len(grup)} sayfa tek ses dosyası olarak hazırlanır (ilk seferde yarım dakika kadar sürebilir). "
+                       "Ekran kapansa da okuma sürer; kilit ekranından duraklatabilirsin. Tekrar girince kaldığın yerden devam eder.")
+            _ahmet_dinle(_par, (), kayit=f"tm:{m}:{kid}:{sf}", baslik=f"{kt['ad']} · {sf + 1}–{sf + len(grup)}")
+            if sf + _TUM_N < n:
+                st.button(f"Sonraki {_TUM_N} sayfa ▶", key=f"{m}_tum_snr", on_click=_sy_git, args=(m, kid, _TUM_N, n), use_container_width=True)
+            if sf > 0:
+                st.button(f"◀ Önceki {_TUM_N} sayfa", key=f"{m}_tum_onc", on_click=_sy_git, args=(m, kid, -_TUM_N, n), use_container_width=True)
+            return
         if not sh:
             st.progress((sf + 1) / n, text=f"{kt['ad']} · Sayfa {sf + 1} / {n}")
         html = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(kt["ad"]) if sh else _h.escape(kt["ad"]) + f" · {sf + 1}. sayfa"}</div><div class="sy-bas">{_h.escape(p["baslik"])}</div>'
@@ -10273,6 +10304,7 @@ def _kitap_oku(m):
         st.markdown(html + "</div>", unsafe_allow_html=True)
         st.caption("🎙️ Dinle'ye basınca Ahmet sayfayı okur; okunan cümle ➤ ile işaretlenir.")
         _sy_seslendir(p, oto=True)
+        st.button(f"🎧 Bu sayfadan sonraki {_TUM_N} sayfayı kesintisiz dinle (ekran kapanınca da sürer)", key=f"{m}_tum_ac", on_click=_sy_tum, args=(m, True), use_container_width=True)
         c1, c2 = st.columns(2)
         if m == "sahabe":
             c1.empty(); c2.empty()
