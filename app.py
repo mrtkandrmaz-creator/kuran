@@ -8886,8 +8886,7 @@ def _ses_parcalari(metin: str, lim: int = 420) -> list:
     return out
 
 
-@st.cache_data(show_spinner=False, max_entries=80, ttl=7 * 86400)
-def _edge_ses(metin: str, ses: str = "tr-TR-AhmetNeural", hiz: str = "-4%") -> bytes:
+def _edge_uret(metin: str, ses: str = "tr-TR-AhmetNeural", hiz: str = "-4%") -> bytes:
     """Microsoft'un doğal Türkçe erkek sesi 'Ahmet' ile mp3 üretir (internet gerekir).
     Metin parçalara bölünüp parçalar AYNI ANDA üretilir; böylece bekleme birkaç kat kısalır."""
     import asyncio
@@ -8921,6 +8920,94 @@ def _edge_ses(metin: str, ses: str = "tr-TR-AhmetNeural", hiz: str = "-4%") -> b
     if not veri:
         raise RuntimeError("boş ses")
     return veri
+
+
+def _ses_deposu():
+    """Süreç boyunca (script yeniden çalışsa da) kalan ses önbelleği."""
+    import sys
+    from collections import OrderedDict
+    dep = getattr(sys, "_kuran_ses_deposu", None)
+    if dep is None:
+        dep = {"d": OrderedDict(), "kilit": threading.Lock(), "ucta": {}}
+        sys._kuran_ses_deposu = dep
+    return dep
+
+
+def _edge_ses(metin: str) -> bytes:
+    """Önbellekli ses; aynı metin başka iş parçacığında üretiliyorsa onu bekler."""
+    import hashlib
+    dep = _ses_deposu()
+    anahtar = hashlib.md5(metin.encode("utf-8")).hexdigest()
+    with dep["kilit"]:
+        if anahtar in dep["d"]:
+            dep["d"].move_to_end(anahtar)
+            return dep["d"][anahtar]
+        olay = dep["ucta"].get(anahtar)
+        if olay is None:
+            dep["ucta"][anahtar] = threading.Event()
+    if olay is not None:
+        olay.wait(120)
+        with dep["kilit"]:
+            if anahtar in dep["d"]:
+                return dep["d"][anahtar]
+        raise RuntimeError("ses üretilemedi")
+    try:
+        veri = _edge_uret(metin)
+        with dep["kilit"]:
+            dep["d"][anahtar] = veri
+            while len(dep["d"]) > 60:
+                dep["d"].popitem(last=False)
+        return veri
+    finally:
+        with dep["kilit"]:
+            ev = dep["ucta"].pop(anahtar, None)
+        if ev:
+            ev.set()
+
+
+def _edge_onyukle(metin: str):
+    """Sonraki sayfanın sesini arka planda hazırlar; sayfa geçişinde bekleme olmaz."""
+    import hashlib
+    import importlib.util
+    if importlib.util.find_spec("edge_tts") is None:
+        return
+    dep = _ses_deposu()
+    anahtar = hashlib.md5(metin.encode("utf-8")).hexdigest()
+    with dep["kilit"]:
+        if anahtar in dep["d"] or anahtar in dep["ucta"]:
+            return
+
+    def _is():
+        try:
+            _edge_ses(metin)
+        except Exception:
+            pass
+    threading.Thread(target=_is, daemon=True).start()
+
+
+_AHMET_ILERLE_JS = """<script>(function(){try{var d=window.parent.document;if(d.__ahO)return;d.__ahO=1;
+function bagla(){var a=d.querySelector('audio');if(!a||a.__ahE)return;a.__ahE=1;a.addEventListener('ended',function(){
+var b=d.querySelector('.st-key-sv_snr button');if(b&&!b.disabled)setTimeout(function(){b.click();},300);});}
+bagla();new MutationObserver(bagla).observe(d.body,{childList:true,subtree:true});}catch(e){}})();</script>"""
+
+
+def _ahmet_oto(metin: str, sonraki: str = None, ilerle: bool = False) -> bool:
+    """Düğmesiz: sayfa açılınca Ahmet (doğal erkek ses) otomatik başlar. Başarısızsa False döner (cihaz sesi devreye girer)."""
+    import importlib.util
+    import streamlit.components.v1 as components
+    if importlib.util.find_spec("edge_tts") is None:
+        return False
+    try:
+        with st.spinner("🎙️ Ahmet hazırlanıyor…"):
+            ses = _edge_ses(_ses_temizle(metin))
+    except Exception:
+        return False
+    st.audio(ses, format="audio/mp3", autoplay=True)
+    if sonraki:
+        _edge_onyukle(_ses_temizle(sonraki))
+    if ilerle:
+        components.html(_AHMET_ILERLE_JS, height=0)
+    return True
 
 
 def _dogal_ses(metin: str):
@@ -10015,7 +10102,7 @@ def _sh_grup(g):
     st.session_state["sh_grup"] = g
 
 
-def _sy_seslendir(p):
+def _sy_seslendir(p, oto=False):
     """Kitap sayfasını (başlık, metin, ders) cihazın Türkçe sesiyle dinletir."""
     parca = [p["baslik"]] + list(p["metin"]) + ([("Bu sayfadan: " + p["ders"])] if p.get("ders") else [])
     metin = "\n".join(parca)
@@ -10023,6 +10110,8 @@ def _sy_seslendir(p):
                  ("(s.a.v.)", "sallallahu aleyhi ve sellem"), ("(a.s.)", "aleyhisselam"), ("r.anhâ", "radıyallahu anhâ"), ("r.a.", "radıyallahu anh")):
         metin = metin.replace(k, v)
     metin = metin.replace("Hz. ", "Hazreti ").replace(" b. ", " bin ").replace(" ö. ", " vefat ")
+    if oto and _ahmet_oto(metin):
+        return
     _dogal_ses(metin)
     _dua_ses("", metin)
 
@@ -10055,8 +10144,8 @@ def _kitap_oku(m):
         if not sh:
             html += f'<div class="sy-pn">— {sf + 1} —</div>'
         st.markdown(html + "</div>", unsafe_allow_html=True)
-        st.caption("🎧 Dinle: cihazının Türkçe sesiyle sayfayı baştan sona okur.")
-        _sy_seslendir(p)
+        st.caption("🎙️ Ahmet sayfayı otomatik okur." if sh else "🎧 Dinle: cihazının Türkçe sesiyle sayfayı baştan sona okur.")
+        _sy_seslendir(p, oto=sh)
         c1, c2 = st.columns(2)
         if m == "sahabe":
             c1.empty(); c2.empty()
@@ -10279,6 +10368,12 @@ def _savas_sayfalari(k):
     return sf
 
 
+def _sv_metin(sec, sayfalar, sf):
+    if sf < len(sayfalar):
+        return "\n".join(([sec["ad"]] if sf == 0 else []) + sayfalar[sf])
+    return "Bu hikâyeden dersler. " + " ".join(sec["dersler"])
+
+
 def _sv_git(fark, n):
     ss = st.session_state
     ss["sv_sf"] = min(max(int(ss.get("sv_sf", 0)) + fark, 0), n - 1)
@@ -10331,9 +10426,14 @@ def render_savaslar():
         components.html(_SV_KAYDIR_JS, height=0)
         if sf == n - 1:
             st.success(f"{sec['ad']} hikâyesini bitirdiniz. Allah razı olsun.")
-        st.caption("🎧 Dinle: bu sayfayı okur.")
-        _dogal_ses(metin)
-        _dua_ses("", metin)
+        oto = st.toggle("🎙️ Ahmet okusun; sayfa bitince kendiliğinden sonrakine geçsin", value=True, key="sv_oto")
+        if oto:
+            sonraki = _sv_metin(sec, sayfalar, sf + 1) if sf + 1 < n else None
+            if not _ahmet_oto(metin, sonraki, ilerle=sf < n - 1):
+                st.caption("Ahmet sesi şu an alınamadı; cihaz sesiyle dinleyebilirsin:")
+                _dua_ses("", metin)
+        else:
+            _dua_ses("", metin)
         return
     st.caption("Peygamberimiz (s.a.v.) dönemindeki savaşlar ve seferler, kronolojik sırayla. Kısa özetlerdir; ayrıntı için güvenilir siyer kitaplarını okuyun.")
     for r in range(0, len(liste), 2):
