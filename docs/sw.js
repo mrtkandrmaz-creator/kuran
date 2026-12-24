@@ -1,5 +1,5 @@
 // Çevrimdışı önbellek: ilk açılışta dosyalar kaydedilir, sonra internetsiz çalışır.
-var CACHE = "kuran-offline-v157";
+var CACHE = "kuran-offline-v158";
 var DOSYALAR = ["./", "index.html", "data.js", "okunus.js", "sureler.js", "kuran.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "foto/kabe-1.jpg", "foto/kabe-2.jpg", "foto/kabe-3.jpg"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(DOSYALAR); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) {
