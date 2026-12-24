@@ -8991,23 +8991,44 @@ var b=d.querySelector('.st-key-sv_snr button');if(b&&!b.disabled)setTimeout(func
 bagla();new MutationObserver(bagla).observe(d.body,{childList:true,subtree:true});}catch(e){}})();</script>"""
 
 
-def _ahmet_oto(metin: str, sonraki: str = None, ilerle: bool = False) -> bool:
-    """Düğmesiz: sayfa açılınca Ahmet (doğal erkek ses) otomatik başlar. Başarısızsa False döner (cihaz sesi devreye girer)."""
+def _ah_dur():
+    st.session_state["ah_calis"] = False
+    st.session_state["ah_acik"] = None
+
+
+def _ahmet_dinle(metin: str, sonraki: str = None, surekli: bool = False):
+    """'🎙️ Dinle' düğmesi: basınca SADECE Ahmet (doğal erkek ses) okur, otomatik başlamaz.
+    surekli=True (Savaşlar): bir kez basınca sayfa bitince sonrakine geçip okumaya devam eder; ⏹ Durdur ile kesilir."""
+    import hashlib
     import importlib.util
     import streamlit.components.v1 as components
+    ss = st.session_state
+    anahtar = hashlib.md5(metin.encode("utf-8")).hexdigest()[:12]
     if importlib.util.find_spec("edge_tts") is None:
-        return False
+        st.caption("🎙️ Ahmet sesi kurulum bekliyor; uygulama yeniden başlayınca Dinle düğmesi çalışır.")
+        return
+    calis = bool(surekli and ss.get("ah_calis"))
+    c1, c2 = st.columns(2)
+    if c1.button("🎙️ Dinle", key="ah_dinle", use_container_width=True, type="primary"):
+        ss["ah_acik"] = anahtar
+        if surekli:
+            ss["ah_calis"] = True
+            calis = True
+    if surekli and calis:
+        c2.button("⏹ Durdur", key="ah_dur", on_click=_ah_dur, use_container_width=True)
+    if ss.get("ah_acik") != anahtar and not calis:
+        return
     try:
         with st.spinner("🎙️ Ahmet hazırlanıyor…"):
             ses = _edge_ses(_ses_temizle(metin))
     except Exception:
-        return False
+        st.caption("Ahmet sesi şu an alınamadı (internet ya da ses servisi). Biraz sonra tekrar dene.")
+        return
     st.audio(ses, format="audio/mp3", autoplay=True)
     if sonraki:
         _edge_onyukle(_ses_temizle(sonraki))
-    if ilerle:
+    if surekli and sonraki:
         components.html(_AHMET_ILERLE_JS, height=0)
-    return True
 
 
 def _dogal_ses(metin: str):
@@ -10110,7 +10131,8 @@ def _sy_seslendir(p, oto=False):
                  ("(s.a.v.)", "sallallahu aleyhi ve sellem"), ("(a.s.)", "aleyhisselam"), ("r.anhâ", "radıyallahu anhâ"), ("r.a.", "radıyallahu anh")):
         metin = metin.replace(k, v)
     metin = metin.replace("Hz. ", "Hazreti ").replace(" b. ", " bin ").replace(" ö. ", " vefat ")
-    if oto and _ahmet_oto(metin):
+    if oto:
+        _ahmet_dinle(metin)
         return
     _dogal_ses(metin)
     _dua_ses("", metin)
@@ -10144,7 +10166,7 @@ def _kitap_oku(m):
         if not sh:
             html += f'<div class="sy-pn">— {sf + 1} —</div>'
         st.markdown(html + "</div>", unsafe_allow_html=True)
-        st.caption("🎙️ Ahmet sayfayı otomatik okur." if sh else "🎧 Dinle: cihazının Türkçe sesiyle sayfayı baştan sona okur.")
+        st.caption("🎙️ Dinle'ye basınca Ahmet sayfayı okur." if sh else "🎧 Dinle: cihazının Türkçe sesiyle sayfayı baştan sona okur.")
         _sy_seslendir(p, oto=sh)
         c1, c2 = st.columns(2)
         if m == "sahabe":
@@ -10399,6 +10421,7 @@ def render_savaslar():
     if sec:
         if ss.get("sv_id") != sec["id"]:
             ss["sv_id"], ss["sv_sf"] = sec["id"], 0
+            ss["ah_calis"], ss["ah_acik"] = False, None
         sayfalar = _savas_sayfalari(sec)
         n = len(sayfalar) + 1
         sf = min(max(int(ss.get("sv_sf", 0)), 0), n - 1)
@@ -10426,14 +10449,8 @@ def render_savaslar():
         components.html(_SV_KAYDIR_JS, height=0)
         if sf == n - 1:
             st.success(f"{sec['ad']} hikâyesini bitirdiniz. Allah razı olsun.")
-        oto = st.toggle("🎙️ Ahmet okusun; sayfa bitince kendiliğinden sonrakine geçsin", value=True, key="sv_oto")
-        if oto:
-            sonraki = _sv_metin(sec, sayfalar, sf + 1) if sf + 1 < n else None
-            if not _ahmet_oto(metin, sonraki, ilerle=sf < n - 1):
-                st.caption("Ahmet sesi şu an alınamadı; cihaz sesiyle dinleyebilirsin:")
-                _dua_ses("", metin)
-        else:
-            _dua_ses("", metin)
+        _ahmet_dinle(metin, _sv_metin(sec, sayfalar, sf + 1) if sf + 1 < n else None, surekli=True)
+        st.caption("🎙️ Dinle'ye basınca Ahmet bu sayfayı okur; bitince sonraki sayfaya geçip devam eder.")
         return
     st.caption("Peygamberimiz (s.a.v.) dönemindeki savaşlar ve seferler, kronolojik sırayla. Kısa özetlerdir; ayrıntı için güvenilir siyer kitaplarını okuyun.")
     for r in range(0, len(liste), 2):
