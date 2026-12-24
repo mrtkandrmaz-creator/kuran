@@ -11132,14 +11132,15 @@ def _ozet_git(hedef: str):
 
 
 def _ozet():
-    hatim = len(get_prog("hatim", []))
+    _zb = get_prog("zikir", {}).get(today(), {})
+    zcesit = sum(1 for v in _zb.values() if isinstance(v, (int, float)) and v > 0)
     esma = len(get_prog("esma_ezber", []))
     zikir = sum(get_prog("zikir", {}).get(today(), {}).values()) + sum(get_prog("gorev_say", {}).get(today(), {}).values())
     gl = _gorev_adlari()
     gsay = get_prog("gorev_say", {}).get(today(), {})
     gtamam = sum(1 for x in gl if gsay.get(x, 0) >= GOREV_HEDEF)
     kutular = [
-        ("h", "hatim", "Hatim", f"{hatim}/30", "cüz okundu", "#0f6b4c"),
+        ("h", "zikir", "Günlük zikir", f"{zcesit}/{len(ZIKIRLER)}", "zikir çekildi", "#0f6b4c"),
         ("e", "esma", "Ezber esma", f"{esma}/99", "isim", "#2b70c9"),
         ("z", "zikir", "Bugünkü zikir", str(zikir), "adet", "#d4a017"),
         ("s", "gorev", "Günlük görev", f"{gtamam}/{len(gl)}" if gl else "Ekle", "görev tamam" if gl else "henüz görev yok", "#16a34a"),
