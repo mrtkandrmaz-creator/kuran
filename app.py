@@ -10229,19 +10229,9 @@ def _kitap_par(p):
     return list(p["metin"]) + ([("Bu sayfadan: " + p["ders"])] if p.get("ders") else [])
 
 
-def _sy_seslendir(p, oto=False):
-    """Kitap sayfasını (başlık, metin, ders) cihazın Türkçe sesiyle dinletir."""
-    parca = [p["baslik"]] + list(p["metin"]) + ([("Bu sayfadan: " + p["ders"])] if p.get("ders") else [])
-    metin = "\n".join(parca)
-    for k, v in (("(r.anhâ)", "radıyallahu anhâ"), ("(r.a.)", "radıyallahu anh"), ("(r.anhüm)", "radıyallahu anhüm"),
-                 ("(s.a.v.)", "sallallahu aleyhi ve sellem"), ("(a.s.)", "aleyhisselam"), ("r.anhâ", "radıyallahu anhâ"), ("r.a.", "radıyallahu anh")):
-        metin = metin.replace(k, v)
-    metin = metin.replace("Hz. ", "Hazreti ").replace(" b. ", " bin ").replace(" ö. ", " vefat ")
-    if oto:
-        _ahmet_dinle(_kitap_par(p), on=(p["baslik"],), kayit="sh:" + p["baslik"], baslik=p["baslik"])
-        return
-    _dogal_ses(metin)
-    _dua_ses("", metin)
+def _sy_seslendir(p, oto=True):
+    """Kitap sayfasını yalnızca Ahmet (doğal erkek ses) okur; okunan cümle ekranda işaretlenir."""
+    _ahmet_dinle(_kitap_par(p), on=(p["baslik"],), kayit="sh:" + p["baslik"], baslik=p["baslik"])
 
 
 def _kitap_oku(m):
@@ -10265,7 +10255,7 @@ def _kitap_oku(m):
         html = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(kt["ad"]) if sh else _h.escape(kt["ad"]) + f" · {sf + 1}. sayfa"}</div><div class="sy-bas">{_h.escape(p["baslik"])}</div>'
         if p.get("tarih"):
             html += f'<span class="sy-tar">{_h.escape(p["tarih"])}</span>'
-        if sh:
+        if True:
             _no = 0
             for i, mt in enumerate(p["metin"]):
                 _x, _no = _sp(mt, _no)
@@ -10281,8 +10271,8 @@ def _kitap_oku(m):
         if not sh:
             html += f'<div class="sy-pn">— {sf + 1} —</div>'
         st.markdown(html + "</div>", unsafe_allow_html=True)
-        st.caption("🎙️ Dinle'ye basınca Ahmet sayfayı okur." if sh else "🎧 Dinle: cihazının Türkçe sesiyle sayfayı baştan sona okur.")
-        _sy_seslendir(p, oto=sh)
+        st.caption("🎙️ Dinle'ye basınca Ahmet sayfayı okur; okunan cümle ➤ ile işaretlenir.")
+        _sy_seslendir(p, oto=True)
         c1, c2 = st.columns(2)
         if m == "sahabe":
             c1.empty(); c2.empty()
@@ -10456,12 +10446,19 @@ def render_kissalar():
         aktivite_kaydet("kissa", sec["id"])
         st.subheader(f"{sec['emoji']} {sec['ad']}")
         st.caption(sec["kaynak"])
-        for p in sec["ozet"]:
-            st.write(p)
-        st.markdown("**Dersler**")
+        import html as _h
+        _no = 0
+        _x = ""
+        for i, mt in enumerate(sec["ozet"]):
+            _y, _no = _sp(mt, _no)
+            _x += f'<div class="sy-p{" ilk" if i == 0 else ""}">{_y}</div>'
+        _y, _no = _sp("Bu kıssadan çıkan dersler.", _no)
+        _x += f'<div class="sy-bas" style="margin-top:1rem;font-size:1.1rem">{_y}</div>'
         for ders in sec["dersler"]:
-            st.markdown(f"- {ders}")
-        st.caption("🎧 Dinle: cihazının Türkçe sesiyle hikâyeyi baştan sona okur.")
+            _y, _no = _sp(ders, _no)
+            _x += f'<div class="sy-ders">{_y}</div>'
+        st.markdown(f'<div class="sy-sf" lang="tr">{_x}</div>', unsafe_allow_html=True)
+        st.caption("🎙️ Dinle'ye basınca Ahmet hikâyeyi okur; okunan cümle ➤ ile işaretlenir, kaldığın yerden devam edersin.")
         _kissa_dinle(sec)
         return
     st.caption("Kısa özetlerdir. Ayrıntılar için sûrenin kendisini ve güvenilir tefsir ve siyer kitaplarını okuyun.")
@@ -10485,9 +10482,7 @@ def render_kissalar():
 
 
 def _kissa_dinle(k):
-    parca = [k["ad"]] + list(k["ozet"]) + ["Bu kıssadan çıkan dersler: " + " ".join(k["dersler"])]
-    _dogal_ses("\n".join(parca))
-    _dua_ses("", "\n".join(parca))
+    _ahmet_dinle(list(k["ozet"]) + ["Bu kıssadan çıkan dersler."] + list(k["dersler"]), (k["ad"],), kayit="ks:" + k["id"], baslik=k["ad"])
 
 
 def _savas_sayfalari(k):
