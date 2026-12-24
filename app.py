@@ -10584,7 +10584,7 @@ def render_savaslar():
     sec = next((k for k in liste if k["id"] == kid), None)
     if sec:
         if ss.get("sv_id") != sec["id"]:
-            ss["sv_id"], ss["sv_sf"], ss["sv_tum"] = sec["id"], 0, False
+            ss["sv_id"], ss["sv_sf"], ss["sv_tum"] = sec["id"], 0, True
             ss["ah_calis"], ss["ah_acik"] = False, None
         sayfalar = _savas_sayfalari(sec)
         n = len(sayfalar) + 1
@@ -10594,16 +10594,21 @@ def render_savaslar():
             set_prog("savas_son", {"id": sec["id"], "sf": sf})
         st.button("◀ Tüm savaşlar", key="savas_geri", on_click=_kissa_ac, args=(None,))
         if ss.get("sv_tum"):
-            st.button("📖 Sayfa sayfa oku", key="sv_tum_kapat", on_click=_sv_tum, args=(False,), use_container_width=True)
-            _tp = [x for pg in sayfalar for x in pg] + list(sec["dersler"])
+            _tp = [x for pg in sayfalar for x in pg] + ["Bu hikâyeden dersler."] + list(sec["dersler"])
+            _edge_onyukle(_ses_cumleleri(_tp, (sec["ad"],)))  # Dinle'ye basınca beklememek için arka planda hazırla
             _h2 = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(sec["kaynak"])}</div><div class="sy-bas">{sec["emoji"]} {_h.escape(sec["ad"])}</div>'
             _no = 0
             for i, mt in enumerate(_tp):
                 _x, _no = _sp(mt, _no)
-                _h2 += f'<div class="sy-p{" ilk" if i == 0 else ""}">{_x}</div>'
+                if mt == "Bu hikâyeden dersler.":
+                    _h2 += f'<div class="sy-bas" style="margin-top:1rem;font-size:1.1rem">{_x}</div>'
+                elif mt in sec["dersler"]:
+                    _h2 += f'<div class="sy-ders">{_x}</div>'
+                else:
+                    _h2 += f'<div class="sy-p{" ilk" if i == 0 else ""}">{_x}</div>'
             st.markdown(_h2 + "</div>", unsafe_allow_html=True)
-            st.caption("🎙️ Tüm hikâye tek ses dosyası olarak hazırlanır (ilk seferde yarım dakika kadar sürebilir). Ekran kapansa da okuma sürer; "
-                       "kilit ekranından duraklatabilirsin. Tekrar girip Dinle'ye basınca kaldığın yerden devam eder.")
+            st.caption("🎙️ Dinle'ye basınca Ahmet hikâyeyi baştan sona okur; okunan cümle ➤ ile işaretlenir. Ekran kapansa da okuma sürer, "
+                       "tekrar girip Dinle'ye basınca kaldığın yerden devam eder.")
             _ahmet_dinle(_tp, (sec["ad"],), kayit=f"svt:{sec['id']}", baslik=sec["ad"])
             return
         st.progress((sf + 1) / n, text=f"{sec['ad']} · Sayfa {sf + 1} / {n}")
