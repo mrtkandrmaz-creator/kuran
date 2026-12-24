@@ -174,7 +174,8 @@
         "uhud:0",
         "bedir:0",
         "hayber:0",
-        "hayber:1"
+        "hayber:1",
+        "hayber:2"
       ]
     }
   },
@@ -216,6 +217,6 @@
   "zk_tema": "💰 Bolluk ve rızık · 11",
   "savas_son": {
     "id": "hayber",
-    "sf": 1
+    "sf": 2
   }
 }
