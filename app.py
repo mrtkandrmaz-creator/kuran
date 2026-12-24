@@ -8907,7 +8907,9 @@ def _ses_duygu(parca: str):
 
 
 def _ses_sade(m: str) -> str:
-    return re.sub(r"[“”‘’\"«»]", "", m)
+    """Tırnakları atar; Türkçe telaffuz için ince k/g ünsüzlerini ('Kâbe', 'kâfir', 'gâvur') 'Kyâbe' biçiminde yazar."""
+    m = re.sub(r"[“”‘’\"«»]", "", m)
+    return re.sub(r"([KkGg])â", lambda x: x.group(1) + "yâ", m)
 
 
 def _edge_uret(metin: str, ses: str = "tr-TR-AhmetNeural") -> bytes:
