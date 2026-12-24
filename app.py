@@ -9631,6 +9631,7 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 .sy-tar{display:inline-block;padding:.1rem .65rem;border-radius:999px;background:rgba(27,127,90,.16);font-size:.8rem;font-weight:700;margin-bottom:.4rem}
 .sy-p{font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;line-height:1.75;margin:0;text-indent:1.5em;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;word-spacing:-.02em}
 .sy-p.ilk{text-indent:0}
+.sv-an{animation:svSayfa .28s ease-out}@keyframes svSayfa{from{opacity:.25;transform:translateX(14px)}to{opacity:1;transform:none}}
 .sy-pn{text-align:center;font-family:Georgia,serif;font-size:.85rem;opacity:.65;margin-top:1rem;letter-spacing:.2em}
 .sy-p.ilk::first-letter{font-size:2.6rem;font-weight:800;float:left;line-height:1;margin:.12rem .4rem 0 0;color:#1b7f5a}
 .sy-ders{margin-top:1rem;padding:.7rem .9rem;border-radius:14px;background:rgba(27,127,90,.12);border-left:4px solid #1b7f5a;font-size:.95rem;line-height:1.55}
@@ -10233,23 +10234,76 @@ def _kissa_dinle(k):
     _dua_ses("", "\n".join(parca))
 
 
+def _savas_sayfalari(k):
+    """Hikâyeyi kitap sayfalarına böler: her sayfa yaklaşık 200 kelime; son sayfa dersler."""
+    sf, cur, w = [], [], 0
+    for p in k["ozet"]:
+        n = len(p.split())
+        if cur and w + n > 230:
+            sf.append(cur)
+            cur, w = [], 0
+        cur.append(p)
+        w += n
+    if cur:
+        sf.append(cur)
+    return sf
+
+
+def _sv_git(fark, n):
+    ss = st.session_state
+    ss["sv_sf"] = min(max(int(ss.get("sv_sf", 0)) + fark, 0), n - 1)
+
+
+_SV_KAYDIR_JS = """<script>(function(){try{var d=window.parent.document;if(d.__svK)return;d.__svK=1;var x=0,y=0;
+function git(s){var b=d.querySelector(s+' button');if(b&&!b.disabled)b.click();}
+d.addEventListener('touchstart',function(e){x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY;},{passive:true});
+d.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
+if(Math.abs(dx)>70&&Math.abs(dx)>1.6*Math.abs(dy)){git(dx<0?'.st-key-sv_snr':'.st-key-sv_onc');}},{passive:true});
+d.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+if(e.key==='ArrowRight')git('.st-key-sv_snr');else if(e.key==='ArrowLeft')git('.st-key-sv_onc');});}catch(e){}})();</script>"""
+
+
 def render_savaslar():
+    import html as _h
+    import streamlit.components.v1 as components
     st.title("⚔️ Savaşlar ve Seferler")
-    kid = st.session_state.get("kissa_ac")
+    ss = st.session_state
+    kid = ss.get("kissa_ac")
     liste = sorted([k for k in d.KISSALAR if k["tur"] == "savas"], key=lambda k: k["sira"])
     sec = next((k for k in liste if k["id"] == kid), None)
     if sec:
+        if ss.get("sv_id") != sec["id"]:
+            ss["sv_id"], ss["sv_sf"] = sec["id"], 0
+        sayfalar = _savas_sayfalari(sec)
+        n = len(sayfalar) + 1
+        sf = min(max(int(ss.get("sv_sf", 0)), 0), n - 1)
+        aktivite_kaydet("kissa", f"{sec['id']}:{sf}")
         st.button("◀ Tüm savaşlar", key="savas_geri", on_click=_kissa_ac, args=(None,))
-        aktivite_kaydet("kissa", sec["id"])
-        st.subheader(f"{sec['emoji']} {sec['ad']}")
-        st.caption(sec["kaynak"])
-        for p in sec["ozet"]:
-            st.write(p)
-        st.markdown("**Dersler**")
-        for ders in sec["dersler"]:
-            st.markdown(f"- {ders}")
-        st.caption("🎧 Dinle: cihazının Türkçe sesiyle hikâyeyi baştan sona okur.")
-        _kissa_dinle(sec)
+        st.progress((sf + 1) / n, text=f"{sec['ad']} · Sayfa {sf + 1} / {n}")
+        html = f'<div class="sy-sf sv-an" lang="tr"><div class="sy-no">{_h.escape(sec["kaynak"])}</div>'
+        if sf == 0:
+            html += f'<div class="sy-bas">{sec["emoji"]} {_h.escape(sec["ad"])}</div>'
+        if sf < len(sayfalar):
+            for i, mt in enumerate(sayfalar[sf]):
+                html += f'<div class="sy-p{" ilk" if i == 0 else ""}">{_h.escape(mt)}</div>'
+            metin = "\n".join(([sec["ad"]] if sf == 0 else []) + sayfalar[sf])
+        else:
+            html += '<div class="sy-bas">Bu hikâyeden dersler</div>'
+            for dr in sec["dersler"]:
+                html += f'<div class="sy-ders">{_h.escape(dr)}</div>'
+            metin = "Bu hikâyeden dersler. " + " ".join(sec["dersler"])
+        html += f'<div class="sy-pn">— {sf + 1} —</div></div>'
+        st.markdown(html, unsafe_allow_html=True)
+        c1, c2 = st.columns(2)
+        c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_sv_git, args=(-1, n), disabled=sf == 0, use_container_width=True)
+        c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_sv_git, args=(1, n), disabled=sf == n - 1, use_container_width=True)
+        st.caption("📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer.")
+        components.html(_SV_KAYDIR_JS, height=0)
+        if sf == n - 1:
+            st.success(f"{sec['ad']} hikâyesini bitirdiniz. Allah razı olsun.")
+        st.caption("🎧 Dinle: bu sayfayı okur.")
+        _dogal_ses(metin)
+        _dua_ses("", metin)
         return
     st.caption("Peygamberimiz (s.a.v.) dönemindeki savaşlar ve seferler, kronolojik sırayla. Kısa özetlerdir; ayrıntı için güvenilir siyer kitaplarını okuyun.")
     for r in range(0, len(liste), 2):
