@@ -8866,12 +8866,12 @@ def _ses_temizle(m: str) -> str:
     m = m.replace(" b. ", " bin ").replace(" ö. ", " vefat ")
     kaynak = re.compile(r"Buhârî|Müslim|Tirmizî|Nesâî|Ebû Dâvûd|İbn |Ahmed|Taberî|Hâkim|Muvatta|Beyhakî|Dârimî|rivayet|[0-9]|âyet|sûre|vb\.|bk\.")
     m = re.sub(r"\s*\(([^()]*)\)", lambda x: "" if kaynak.search(x.group(1)) else x.group(0), m)
-    m = re.sub(r"[“”‘’\"«»]", "", m).replace("…", ".")
+    m = m.replace("…", ".")
     return re.sub(r"[ \t]+", " ", m).strip()
 
 
-def _ses_parcalari(metin: str, lim: int = 420) -> list:
-    """Metni paragraf/cümle sınırlarından ~lim karakterlik parçalara böler (paralel üretim için)."""
+def _ses_parcalari(metin: str, lim: int = 260) -> list:
+    """Metni paragraf/cümle sınırlarından ~lim karakterlik parçalara böler (paralel + duygulu üretim için)."""
     out = []
     for par in [x.strip() for x in metin.split("\n") if x.strip()]:
         cur = ""
@@ -8886,24 +8886,60 @@ def _ses_parcalari(metin: str, lim: int = 420) -> list:
     return out
 
 
-def _edge_uret(metin: str, ses: str = "tr-TR-AhmetNeural", hiz: str = "-4%") -> bytes:
+_SES_HIZ = 15  # % — 1.15 kat hız
+
+
+def _ses_duygu(parca: str):
+    """Parçanın içeriğine göre (hız %, perde Hz, ses şiddeti %) seçer: anlatıcı gibi duygulu okuma."""
+    p = parca.lower()
+    hiz, perde, ses = _SES_HIZ, 0, 0
+    if re.search(r"şehit|şehâdet|yaralan|öldür|ağla|gözyaş|hüzün|üzül|cenaze|vefat|acı|mağlup|bozgun|kan ", p):
+        hiz, perde, ses = _SES_HIZ - 8, -4, -3          # ağır, hüzünlü
+    if re.search(r"zafer|müjde|fetih|tekbir|hamd|sevin|bayram|nusret|galip|ferah|kavuş", p):
+        hiz, perde, ses = _SES_HIZ + 3, 3, 10           # coşkulu
+    if re.search(r"dua |dua et|allah'ım|rabbim|yâ rab|yalvar|niyaz|bağışla|sığın", p):
+        hiz, perde, ses = _SES_HIZ - 6, -2, 0           # içten, yavaş
+    if "“" in parca or "\"" in parca:
+        hiz, perde, ses = hiz + 2, perde + 4, ses + 8   # konuşma: canlı, biraz yüksek
+    if "!" in parca:
+        perde, ses = perde + 3, ses + 8
+    return f"{hiz:+d}%", f"{perde:+d}Hz", f"{ses:+d}%"
+
+
+def _ses_sade(m: str) -> str:
+    return re.sub(r"[“”‘’\"«»]", "", m)
+
+
+def _edge_uret(metin: str, ses: str = "tr-TR-AhmetNeural") -> bytes:
     """Microsoft'un doğal Türkçe erkek sesi 'Ahmet' ile mp3 üretir (internet gerekir).
-    Metin parçalara bölünüp parçalar AYNI ANDA üretilir; böylece bekleme birkaç kat kısalır."""
+    Metin parçalanıp parçalar AYNI ANDA, her biri kendi duygusuyla (hız/perde/şiddet) üretilir."""
     import asyncio
     import edge_tts
 
     async def _tek(parca, sem):
+        hiz, perde, siddet = _ses_duygu(parca)
         async with sem:
-            for deneme in range(2):
+            for deneme in range(3):
                 try:
                     out = bytearray()
-                    async for p in edge_tts.Communicate(parca, ses, rate=hiz).stream():
+                    async for p in edge_tts.Communicate(_ses_sade(parca), ses, rate=hiz, pitch=perde, volume=siddet).stream():
                         if p["type"] == "audio":
                             out += p["data"]
                     if out:
                         return bytes(out)
                 except Exception:
-                    if deneme:
+                    if deneme == 1:
+                        # duygu ayarını reddederse düz ayarla dene
+                        try:
+                            out = bytearray()
+                            async for p in edge_tts.Communicate(_ses_sade(parca), ses, rate=f"+{_SES_HIZ}%").stream():
+                                if p["type"] == "audio":
+                                    out += p["data"]
+                            if out:
+                                return bytes(out)
+                        except Exception:
+                            pass
+                    if deneme == 2:
                         raise
             raise RuntimeError("boş ses")
 
@@ -8913,7 +8949,7 @@ def _edge_uret(metin: str, ses: str = "tr-TR-AhmetNeural", hiz: str = "-4%") -> 
 
     loop = asyncio.new_event_loop()
     try:
-        parcalar = loop.run_until_complete(asyncio.wait_for(_hepsi(), 120))
+        parcalar = loop.run_until_complete(asyncio.wait_for(_hepsi(), 150))
     finally:
         loop.close()
     veri = b"".join(parcalar)
