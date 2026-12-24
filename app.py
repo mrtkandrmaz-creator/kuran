@@ -6369,7 +6369,7 @@ PAYLASIM_JS = r'''function PK(root, D, start) {
 TTS_JS = r'''function TTS(root, ar, tr) {
   var css = ".ts{font-family:system-ui,sans-serif;display:flex;gap:8px;flex-wrap:wrap}.ts button{flex:1;min-width:104px;padding:12px 10px;border-radius:14px;border:1px solid #5b9bff;background:#0f1b43;color:#e6efff;font-weight:700;font-size:14px;cursor:pointer}.ts button.on{background:#2b70c9}.ts select{flex:1 1 30%;min-width:0;box-sizing:border-box;padding:9px;border-radius:12px;border:1px solid rgba(120,160,255,.35);background:#0f1b43;color:#e6efff;font-size:13px}.ts select.w{flex:1 1 100%}.tsm{font-family:system-ui,sans-serif;font-size:12px;color:#9fb3e6;margin-top:2px;width:100%}";
   root.innerHTML = '<style>' + css + '</style><div class="ts"><button data-k="ar">🔊 Arapçasını dinle</button><button data-k="tr">🔊 Meali dinle</button><button data-k="du">⏸ Duraklat</button><button data-k="st">⏹ Durdur</button>' +
-    '<select id="tsh" aria-label="Okuma hızı"><option value="0.8">Hız: Yavaş</option><option value="0.92" selected>Hız: Rahat</option><option value="1.05">Hız: Normal</option><option value="1.2">Hız: Hızlı</option></select>' +
+    '<select id="tss" class="w" aria-label="Ses stili"><option value="d" selected>Ses stili: Doğal</option><option value="a">Ses stili: Etkileyici erkek anlatıcı</option></select><select id="tsh" aria-label="Okuma hızı"><option value="0.8">Hız: Yavaş</option><option value="0.85">Hız: Anlatıcı</option><option value="0.92" selected>Hız: Rahat</option><option value="1.05">Hız: Normal</option><option value="1.2">Hız: Hızlı</option></select>' +
     '<select id="tsp" aria-label="Ses tonu"><option value="0.8">Ton: Kalın</option><option value="0.92">Ton: Orta</option><option value="1" selected>Ton: Doğal</option></select>' +
     '<select id="tsa" class="w" aria-label="Arapça ses"></select><select id="tst" class="w" aria-label="Türkçe ses"></select><div class="tsm" id="tsm"></div></div>';
   if (!ar) { var ab = root.querySelector('[data-k="ar"]'), as = root.querySelector("#tsa"); if (ab) ab.remove(); if (as) as.remove(); var tb = root.querySelector('[data-k="tr"]'); if (tb) tb.textContent = "🔊 Dinle"; }
@@ -6392,9 +6392,24 @@ TTS_JS = r'''function TTS(root, ar, tr) {
       s.innerHTML = L.map(function (v) { return '<option value="' + v.voiceURI.replace(/"/g, "") + '"' + (v.voiceURI === kay ? " selected" : "") + '>' + (z[1] === "ar" ? "Arapça: " : "Türkçe: ") + v.name.replace(/</g, "") + '</option>'; }).join("");
     });
   }
-  ["tsp", "tsh"].forEach(function (id) { try { var t = localStorage.getItem("kuran_ses_" + id); if (t) root.querySelector("#" + id).value = t; } catch (e) {} });
-  doldur(); if (S.addEventListener) S.addEventListener("voiceschanged", doldur); else S.onvoiceschanged = doldur;
-  root.addEventListener("change", function (ev) { var t = ev.target; if (t.id === "tsp" || t.id === "tsh") { try { localStorage.setItem("kuran_ses_" + t.id, t.value); } catch (e) {} } if (t.id === "tsa" || t.id === "tst") { try { localStorage.setItem("kuran_ses_" + (t.id === "tsa" ? "ar" : "tr"), t.value); } catch (e) {} } });
+  var ERKEK = /ahmet|tolga|cem\b|mehmet|male|erkek|maged|majed|tarik|hamed|naayf|shakir|fahad|salem|-b\b|-d\b/i, stil = "d";
+  function uygulaStil(kay) {
+    stil = root.querySelector("#tss").value; try { if (kay) localStorage.setItem("kuran_ses_tss", stil); } catch (e) {}
+    if (stil !== "a") { msg.textContent = ""; return; }
+    root.querySelector("#tsh").value = "0.85"; root.querySelector("#tsp").value = "0.8";
+    var bulundu = [];
+    [["#tst", "tr"], ["#tsa", "ar"]].forEach(function (z) {
+      var s = root.querySelector(z[0]); if (!s) return;
+      var m = ses(z[1]).filter(function (v) { return ERKEK.test(v.name + " " + v.voiceURI); })[0];
+      if (m) { s.value = m.voiceURI; bulundu.push(m.name); try { localStorage.setItem("kuran_ses_" + z[1], m.voiceURI); } catch (e) {} }
+    });
+    msg.textContent = bulundu.length ? "Erkek ses seçildi: " + bulundu.join(", ") : "Cihazında erkek Türkçe ses görünmüyor; mevcut ses daha kalın tonda ve yavaş okunacak. İstersen aşağıdan başka bir ses seçebilirsin.";
+  }
+  ["tsp", "tsh", "tss"].forEach(function (id) { try { var t = localStorage.getItem("kuran_ses_" + id); if (t) root.querySelector("#" + id).value = t; } catch (e) {} });
+  doldur(); if (S.addEventListener) S.addEventListener("voiceschanged", function () { doldur(); if (stil === "a") uygulaStil(false); }); else S.onvoiceschanged = doldur;
+  root.querySelector("#tss").addEventListener("change", function () { uygulaStil(true); });
+  if (root.querySelector("#tss").value === "a") uygulaStil(false);
+  root.addEventListener("change", function (ev) { var t = ev.target; if (t.id === "tsp" || t.id === "tsh") { if (stil === "a") { stil = "d"; root.querySelector("#tss").value = "d"; try { localStorage.setItem("kuran_ses_tss", "d"); } catch (e) {} }  try { localStorage.setItem("kuran_ses_" + t.id, t.value); } catch (e) {} } if (t.id === "tsa" || t.id === "tst") { try { localStorage.setItem("kuran_ses_" + (t.id === "tsa" ? "ar" : "tr"), t.value); } catch (e) {} } });
   var KAYNAK = /Buhârî|Müslim|Tirmizî|Nesâî|Ebû Dâvûd|İbn |Ahmed|Taberî|Hâkim|Muvatta|Beyhakî|Dârimî|rivayet|[0-9]|âyet|sûre|vb\.|bk\./;
   function temizle(m) {
     [["(r.anhâ)", " radıyallahu anhâ"], ["(r.a.)", " radıyallahu anh"], ["(r.anhüm)", " radıyallahu anhüm"], ["(s.a.v.)", " sallallahu aleyhi ve sellem"], ["(a.s.)", " aleyhisselam"], ["r.anhâ", "radıyallahu anhâ"], ["r.a.", "radıyallahu anh"], ["s.a.v.", "sallallahu aleyhi ve sellem"]].forEach(function (z) { m = m.split(z[0]).join(z[1]); });
@@ -6403,15 +6418,15 @@ TTS_JS = r'''function TTS(root, ar, tr) {
     m = m.replace(/[“”‘’"«»]/g, "").replace(/…/g, ".").replace(/\s[—–-]\s/g, ", ").replace(/[ \t]+/g, " ");
     return m;
   }
-  function bol(m, tur) {
+  function bol(m, lim) {
     var out = [];
     m.split(/\n+/).forEach(function (par) {
       par = par.trim(); if (!par) return;
       var cum = par.split(/(?<=[.!?؟])\s+/), tmp = "", son = [];
-      cum.forEach(function (c) { c = c.trim(); if (!c) return; if (tmp && (tmp + " " + c).length > (tur ? 190 : 150)) { son.push(tmp); tmp = c; } else tmp = tmp ? tmp + " " + c : c; });
+      cum.forEach(function (c) { c = c.trim(); if (!c) return; if (tmp && (tmp + " " + c).length > lim) { son.push(tmp); tmp = c; } else tmp = tmp ? tmp + " " + c : c; });
       if (tmp) son.push(tmp);
       var enler = [];
-      son.forEach(function (c) { while (c.length > 240) { var k = c.lastIndexOf(", ", 200); if (k < 60) k = c.lastIndexOf(" ", 200); if (k < 60) k = 200; enler.push(c.slice(0, k + 1).trim()); c = c.slice(k + 1).trim(); } if (c) enler.push(c); });
+      son.forEach(function (c) { while (c.length > lim + 60) { var k = c.lastIndexOf(", ", lim + 10); if (k < 60) k = c.lastIndexOf(" ", lim + 10); if (k < 60) k = lim; enler.push(c.slice(0, k + 1).trim()); c = c.slice(k + 1).trim(); } if (c) enler.push(c); });
       enler.forEach(function (c, j) { out.push({ t: c, son: j === enler.length - 1 }); });
     });
     return out;
@@ -6429,7 +6444,7 @@ TTS_JS = r'''function TTS(root, ar, tr) {
       var x = P[cur.i], u = new SpeechSynthesisUtterance(x.t); if (v) u.voice = v; u.lang = v ? v.lang : (k === "ar" ? "ar-SA" : "tr-TR");
       u.rate = k === "ar" ? 0.62 * hiz / 0.92 : hiz; u.pitch = ton;
       if (P.length > 3 && k === "tr") msg.textContent = (cur.i + 1) + " / " + P.length;
-      u.onend = function () { if (my !== gen) return; cur.i++; setTimeout(sonraki, k === "ar" ? 450 : (x.son ? 520 : 140)); };
+      u.onend = function () { if (my !== gen) return; cur.i++; setTimeout(sonraki, k === "ar" ? 450 : (stil === "a" ? (x.son ? 900 : 320) : (x.son ? 460 : 70))); };
       u.onerror = function (e) { if (my === gen && e && e.error !== "interrupted" && e.error !== "canceled") b.classList.remove("on"); };
       S.speak(u);
     }
@@ -6443,7 +6458,8 @@ TTS_JS = r'''function TTS(root, ar, tr) {
       return;
     }
     var d = root.querySelector('[data-k="du"]'); if (d) { d.dataset.d = ""; d.textContent = "⏸ Duraklat"; }
-    bas(k, b, k === "ar" ? parcala(ar) : bol(temizle(tr), true), 0);
+    var L0 = ses(k === "ar" ? "ar" : "tr"), se0 = root.querySelector(k === "ar" ? "#tsa" : "#tst"), v0 = L0.filter(function (x) { return se0 && x.voiceURI === se0.value; })[0] || L0[0];
+    bas(k, b, k === "ar" ? parcala(ar) : bol(temizle(tr), v0 && /google/i.test(v0.name) ? 190 : 380), 0);
   }
   root.addEventListener("click", function (ev) { var b = ev.target.closest("button"); if (b) oku(b.dataset.k, b); });
 }
@@ -8840,6 +8856,62 @@ def _dua_ayet(meal: str):
     return no, ilk, int(m.group(3) or ilk)
 
 
+def _ses_temizle(m: str) -> str:
+    """Okunacak metni temizler: kısaltmaları açar, kaynak parantezlerini atar."""
+    for k, v in (("(r.anhâ)", " radıyallahu anhâ"), ("(r.a.)", " radıyallahu anh"), ("(r.anhüm)", " radıyallahu anhüm"),
+                 ("(s.a.v.)", " sallallahu aleyhi ve sellem"), ("(a.s.)", " aleyhisselam"), ("r.anhâ", "radıyallahu anhâ"),
+                 ("r.a.", "radıyallahu anh"), ("s.a.v.", "sallallahu aleyhi ve sellem")):
+        m = m.replace(k, v)
+    m = re.sub(r"\bHz\. ", "Hazreti ", m)
+    m = m.replace(" b. ", " bin ").replace(" ö. ", " vefat ")
+    kaynak = re.compile(r"Buhârî|Müslim|Tirmizî|Nesâî|Ebû Dâvûd|İbn |Ahmed|Taberî|Hâkim|Muvatta|Beyhakî|Dârimî|rivayet|[0-9]|âyet|sûre|vb\.|bk\.")
+    m = re.sub(r"\s*\(([^()]*)\)", lambda x: "" if kaynak.search(x.group(1)) else x.group(0), m)
+    m = re.sub(r"[“”‘’\"«»]", "", m).replace("…", ".")
+    return re.sub(r"[ \t]+", " ", m).strip()
+
+
+@st.cache_data(show_spinner=False, max_entries=80, ttl=7 * 86400)
+def _edge_ses(metin: str, ses: str = "tr-TR-AhmetNeural", hiz: str = "-4%") -> bytes:
+    """Microsoft'un doğal (neural) Türkçe erkek sesi 'Ahmet' ile mp3 üretir (internet gerekir)."""
+    import asyncio
+    import edge_tts
+
+    async def _ic():
+        out = bytearray()
+        async for p in edge_tts.Communicate(metin, ses, rate=hiz).stream():
+            if p["type"] == "audio":
+                out += p["data"]
+        return bytes(out)
+
+    loop = asyncio.new_event_loop()
+    try:
+        veri = loop.run_until_complete(asyncio.wait_for(_ic(), 180))
+    finally:
+        loop.close()
+    if not veri:
+        raise RuntimeError("boş ses")
+    return veri
+
+
+def _dogal_ses(metin: str):
+    """Doğal erkek sesle dinleme düğmesi; paket yoksa ya da ağ yoksa sessizce cihaz sesine bırakır."""
+    import hashlib
+    import importlib.util
+    if importlib.util.find_spec("edge_tts") is None:
+        return
+    anahtar = hashlib.md5(metin.encode("utf-8")).hexdigest()[:10]
+    ss = st.session_state
+    if st.button("🎙️ Doğal erkek sesle dinle (Ahmet)", key="dg_" + anahtar, use_container_width=True):
+        ss["dg_ac"] = anahtar
+    if ss.get("dg_ac") == anahtar:
+        try:
+            with st.spinner("Ses hazırlanıyor, birkaç saniye sürebilir…"):
+                ses = _edge_ses(_ses_temizle(metin))
+            st.audio(ses, format="audio/mp3", autoplay=True)
+        except Exception:
+            st.caption("Doğal ses şu an alınamadı; aşağıdaki cihaz sesini kullanabilirsin.")
+
+
 def _dua_ses(ar: str, tr: str):
     import json as _json
     import streamlit.components.v1 as components
@@ -9920,6 +9992,7 @@ def _sy_seslendir(p):
                  ("(s.a.v.)", "sallallahu aleyhi ve sellem"), ("(a.s.)", "aleyhisselam"), ("r.anhâ", "radıyallahu anhâ"), ("r.a.", "radıyallahu anh")):
         metin = metin.replace(k, v)
     metin = metin.replace("Hz. ", "Hazreti ").replace(" b. ", " bin ").replace(" ö. ", " vefat ")
+    _dogal_ses(metin)
     _dua_ses("", metin)
 
 
@@ -10156,6 +10229,7 @@ def render_kissalar():
 
 def _kissa_dinle(k):
     parca = [k["ad"]] + list(k["ozet"]) + ["Bu kıssadan çıkan dersler: " + " ".join(k["dersler"])]
+    _dogal_ses("\n".join(parca))
     _dua_ses("", "\n".join(parca))
 
 

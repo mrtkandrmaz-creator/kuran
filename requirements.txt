@@ -1,3 +1,4 @@
 streamlit>=1.40
 requests
 pandas
+edge-tts>=6.1
