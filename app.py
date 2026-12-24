@@ -8952,7 +8952,7 @@ def _edge_uret(cum: tuple, ses: str = "tr-TR-AhmetNeural"):
     import edge_tts
     gruplar, cur, n = [], [], 0
     for i, c in cum:
-        if cur and n + len(c) + 1 > 260:
+        if cur and n + len(c) + 1 > 380:
             gruplar.append(cur)
             cur, n = [], 0
         cur.append((i, c))
@@ -8982,7 +8982,7 @@ def _edge_uret(cum: tuple, ses: str = "tr-TR-AhmetNeural"):
             raise RuntimeError("boş ses")
 
     async def _hepsi():
-        sem = asyncio.Semaphore(8)
+        sem = asyncio.Semaphore(14)
         return await asyncio.gather(*[_tek(g, sem) for g in gruplar])
 
     loop = asyncio.new_event_loop()
@@ -9040,7 +9040,7 @@ def _edge_ses(cum: tuple):
         sonuc = _edge_uret(cum)
         with dep["kilit"]:
             dep["d"][anahtar] = sonuc
-            while len(dep["d"]) > 40:
+            while len(dep["d"]) > 12:
                 dep["d"].popitem(last=False)
         return sonuc
     finally:
@@ -10224,6 +10224,15 @@ def _sy_git(m, kitap, fark, n):
 _TUM_N = 5
 
 
+def _tum_par(kt, sf):
+    """'Kesintisiz dinle' ses dosyasının paragrafları (her sayfanın başlığı + metni + dersi)."""
+    par = []
+    for pg in kt["sayfalar"][sf:sf + _TUM_N]:
+        par.append(pg["baslik"])
+        par += _kitap_par(pg)
+    return par
+
+
 def _sy_tum(m, acik):
     st.session_state[m + "_tum"] = acik
     st.session_state["ah_calis"], st.session_state["ah_acik"] = False, None
@@ -10304,6 +10313,7 @@ def _kitap_oku(m):
         st.markdown(html + "</div>", unsafe_allow_html=True)
         st.caption("🎙️ Dinle'ye basınca Ahmet sayfayı okur; okunan cümle ➤ ile işaretlenir.")
         _sy_seslendir(p, oto=True)
+        _edge_onyukle(_ses_cumleleri(_tum_par(kt, sf)))  # düğmeye basılınca beklememek için arka planda hazırla
         st.button(f"🎧 Bu sayfadan sonraki {_TUM_N} sayfayı kesintisiz dinle (ekran kapanınca da sürer)", key=f"{m}_tum_ac", on_click=_sy_tum, args=(m, True), use_container_width=True)
         c1, c2 = st.columns(2)
         if m == "sahabe":
@@ -10616,6 +10626,7 @@ def render_savaslar():
         c1, c2 = st.columns(2)
         c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_sv_git, args=(-1, n), disabled=sf == 0, use_container_width=True)
         c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_sv_git, args=(1, n), disabled=sf == n - 1, use_container_width=True)
+        _edge_onyukle(_ses_cumleleri([x for pg in sayfalar for x in pg] + list(sec["dersler"]), (sec["ad"],)))
         st.button("🎧 Tüm hikâyeyi kesintisiz dinle (ekran kapanınca da sürer)", key="sv_tum_ac", on_click=_sv_tum, args=(True,), use_container_width=True)
         st.caption("📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer.")
         components.html(_SV_KAYDIR_JS, height=0)
