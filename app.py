@@ -9130,6 +9130,8 @@ def _ses_isleri():
             isler.append((k["ad"], _ses_cumleleri([x for pg in sy for x in pg] + ["Bu hikâyeden dersler."] + list(k["dersler"]), (k["ad"],))))
         else:
             isler.append((k["ad"], _ses_cumleleri(list(k["ozet"]) + ["Bu kıssadan çıkan dersler."] + list(k["dersler"]), (k["ad"],))))
+    for du in DUALAR:
+        isler.append((du[0], _ses_cumleleri(["Okunuşu: " + du[2], "Anlamı: " + du[3]], (du[0],))))
     for m in ("sahabe", "siyer"):
         for kt in _kitaplar(m).values():
             for pg in kt["sayfalar"]:
@@ -9291,7 +9293,8 @@ def render_dualar():
         _t = _dua_tema(DUALAR[ac][0])
         st.caption(f"{_t[1]} {_t[0]} · {ac + 1}/{len(DUALAR)}")
         dua_block(*DUALAR[ac])
-        _dua_ses(DUALAR[ac][1], DUALAR[ac][3])
+        st.caption("🎙️ Dinle'ye basınca Ahmet duanın okunuşunu ve anlamını okur. Arapçasını kâri sesiyle dinlemek için aşağıya bak (ayet olan dualarda).")
+        _ahmet_dinle(["Okunuşu: " + DUALAR[ac][2], "Anlamı: " + DUALAR[ac][3]], (DUALAR[ac][0],), kayit="dua:" + str(ac), baslik=DUALAR[ac][0])
         _ref = _dua_ayet(DUALAR[ac][3])
         if _ref:
             st.caption("Bu dua Kur'an ayetidir. Gerçek kâri sesiyle dinleyebilirsin (internet gerekir; ayetin tamamı okunur).")
