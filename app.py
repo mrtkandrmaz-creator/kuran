@@ -5611,6 +5611,14 @@ SAHABE = [
               "Hayatı hakkında az bilgi bulunması, onun hikâyesinin önemini azaltmaz: Bu kısa anekdot, yüzyıllardır hutbelerde ve siyer kitaplarında Müslümanlara Cennet arzusunun nasıl olması gerektiğini anlatan bir ders olarak tekrarlanmıştır."
           ],
           "ders": "Cennet arzusu gerçek olduğunda, dünyanın küçük şeyleri (bir avuç hurma) ağır gelmez; kul, Rabbine kavuşmak için sabırsızlanır."},
+         {"baslik": "Hz. Hubâb b. Münzir", "tarih": "Vefat: Hz. Ömer dönemi (rivayet); Ensâr’dan (Selimeoğulları); “görüş sahibi” (Zü’r-re’y)",
+          "metin": [
+              "Hz. Hubâb b. Münzir (r.a.), Medineli Hazrec kabilesinin Selimeoğulları koluna mensuptu. Bedir, Uhud, Hendek ve diğer savaşlara katıldı. Askerî görüşlerinin isabetli çıkmasıyla tanındı; bu yüzden “Zü’r-re’y” (görüş sahibi) lakabıyla anılır. Bedir’deki önerisi, İslâm tarihinde istişarenin ve en iyi fikre kulak vermenin en güzel örneklerinden biri olarak bilinir.",
+              "Bedir’de Müslümanlar, Kureyş ordusundan önce suya yakın bir yerde konakladı. Hubâb, Peygamberimize (s.a.v.) giderek, “Yâ Resûlallah! Bu konakladığımız yer Allah’ın size bildirdiği, ilerisine geçemeyeceğimiz bir yer mi, yoksa bir savaş taktiği, bir plan mı?” diye sordu. Peygamberimiz, “Hayır; bu bir görüş ve savaş planıdır” buyurdu. Hubâb, “O hâlde burası uygun bir yer değil. İnsanları, düşmana en yakın su kuyusuna götürelim. Orada konaklar, arkasındaki kuyuları kapatırız, kendi tarafımızda bir havuz kurup suyu depolarız. Sonra savaşırız; biz içeriz, onlar içemez” dedi. Peygamberimiz, “Doğru bir görüş söyledin” buyurdu ve hemen kalkıp ordusunu oraya götürdü (İbn İshâk). Bu olay, peygamberin bile ashabından isabetli bir öneri geldiğinde onu kabul ettiğini, görüş sahibi birine kulak vermenin ne kadar önemli olduğunu gösterir.",
+              "Peygamberimizin vefatından sonra Sakîfe-i Benî Sâide’de halifelik görüşmeleri yapılırken Hubâb, Ensâr adına öne çıktı. Rivayetlere göre, “Bizden bir emîr, sizden bir emîr olsun” teklifini yapanlardan biridir. Hz. Ebû Bekir ve Hz. Ömer, Peygamberimizin “İmamlar Kureyş’tendir” sözünü hatırlatıp halifeliğin Kureyş’te kalması gerektiğini söyledi. Hubâb, “Ben bu işin tecrübelisiyim” (veya benzeri sözlerle) Ensâr’ın hakkını savundu; görüşmeler gerginleşti. Sonunda Hz. Ömer, Ebû Bekir’e biat edince Ensâr da biat etti (Buhârî; İbn İshâk, Taberî’de ayrıntılar).",
+              "Hubâb’ın bu tutumu bir isyan değil, hakkını savunma ve kendi görüşünü açıkça söyleme cesaretiydi. Ensâr’dan birçok kişi gibi, ümmetin birliği için sonunda görüşünü bırakıp hakkı kabul etti. Hz. Ömer döneminde vefat ettiği rivayet edilir. Hayatı hakkında az bilgi bulunsa da, Bedir’deki önerisi onu ebedî kılmıştır."
+          ],
+          "ders": "Doğru görüş, kim söylerse söylesin değerlidir; istişare eden lider ve görüşünü açıkça söyleyen cesur bir ashap, birlikte güçlü bir toplum oluşturur."},
 
 
 
