@@ -10516,6 +10516,11 @@ def _sv_devam(kid, sf):
     ss["ah_calis"], ss["ah_acik"] = False, None
 
 
+def _sv_tum(acik):
+    st.session_state["sv_tum"] = acik
+    st.session_state["ah_calis"], st.session_state["ah_acik"] = False, None
+
+
 def _sv_git(fark, n):
     ss = st.session_state
     ss["sv_sf"] = min(max(int(ss.get("sv_sf", 0)) + fark, 0), n - 1)
@@ -10540,7 +10545,7 @@ def render_savaslar():
     sec = next((k for k in liste if k["id"] == kid), None)
     if sec:
         if ss.get("sv_id") != sec["id"]:
-            ss["sv_id"], ss["sv_sf"] = sec["id"], 0
+            ss["sv_id"], ss["sv_sf"], ss["sv_tum"] = sec["id"], 0, False
             ss["ah_calis"], ss["ah_acik"] = False, None
         sayfalar = _savas_sayfalari(sec)
         n = len(sayfalar) + 1
@@ -10549,6 +10554,19 @@ def render_savaslar():
         if get_prog("savas_son", {}) != {"id": sec["id"], "sf": sf}:
             set_prog("savas_son", {"id": sec["id"], "sf": sf})
         st.button("◀ Tüm savaşlar", key="savas_geri", on_click=_kissa_ac, args=(None,))
+        if ss.get("sv_tum"):
+            st.button("📖 Sayfa sayfa oku", key="sv_tum_kapat", on_click=_sv_tum, args=(False,), use_container_width=True)
+            _tp = [x for pg in sayfalar for x in pg] + list(sec["dersler"])
+            _h2 = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(sec["kaynak"])}</div><div class="sy-bas">{sec["emoji"]} {_h.escape(sec["ad"])}</div>'
+            _no = 0
+            for i, mt in enumerate(_tp):
+                _x, _no = _sp(mt, _no)
+                _h2 += f'<div class="sy-p{" ilk" if i == 0 else ""}">{_x}</div>'
+            st.markdown(_h2 + "</div>", unsafe_allow_html=True)
+            st.caption("🎙️ Tüm hikâye tek ses dosyası olarak hazırlanır (ilk seferde yarım dakika kadar sürebilir). Ekran kapansa da okuma sürer; "
+                       "kilit ekranından duraklatabilirsin. Tekrar girip Dinle'ye basınca kaldığın yerden devam eder.")
+            _ahmet_dinle(_tp, (sec["ad"],), kayit=f"svt:{sec['id']}", baslik=sec["ad"])
+            return
         st.progress((sf + 1) / n, text=f"{sec['ad']} · Sayfa {sf + 1} / {n}")
         html = f'<div class="sy-sf sv-an" lang="tr"><div class="sy-no">{_h.escape(sec["kaynak"])}</div>'
         if sf == 0:
@@ -10569,6 +10587,7 @@ def render_savaslar():
         c1, c2 = st.columns(2)
         c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_sv_git, args=(-1, n), disabled=sf == 0, use_container_width=True)
         c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_sv_git, args=(1, n), disabled=sf == n - 1, use_container_width=True)
+        st.button("🎧 Tüm hikâyeyi kesintisiz dinle (ekran kapanınca da sürer)", key="sv_tum_ac", on_click=_sv_tum, args=(True,), use_container_width=True)
         st.caption("📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer.")
         components.html(_SV_KAYDIR_JS, height=0)
         if sf == n - 1:
