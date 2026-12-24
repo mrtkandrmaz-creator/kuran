@@ -474,5 +474,9 @@
       "tbc_vsabah2": false,
       "tbc_vsabah1": false
     }
+  },
+  "savas_son": {
+    "id": "bedir",
+    "sf": 0
   }
 }
