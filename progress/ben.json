@@ -449,6 +449,12 @@
   "zk_tema": "☝️ Tevhid ve iman · 10",
   "tb_kayit": {
     "t": "2026-12-24|sabah",
-    "d": {}
+    "d": {
+      "tbc_vsabah4": false,
+      "tbc_vsabah3": false,
+      "tbc_vsabah0": false,
+      "tbc_vsabah2": false,
+      "tbc_vsabah1": false
+    }
   }
 }
