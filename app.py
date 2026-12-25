@@ -11329,6 +11329,37 @@ def _gun_karti():
         unsafe_allow_html=True)
 
 
+def _gun_zikir_git(i):
+    ss = st.session_state
+    ss["zk_sec"] = i
+    _git("zikir")
+
+
+def _gun_dua_git(i):
+    st.session_state["dua_ac"] = i
+    _git("dualar")
+
+
+def _gun_zikir_dua():
+    """Ana ekranda günün zikri ve duası (her gün değişir, gizlenen tekrar kayıtlar hariç)."""
+    g = bugun_tr().toordinal() - date(1970, 1, 1).toordinal()
+    uygun = [i for i, z in enumerate(ZIKIRLER) if z[0] not in ZIKIR_ESDEGER]
+    zi = uygun[(g * 7) % len(uygun)]
+    di = (g * 3) % len(DUALAR)
+    zad, _, zok, zan, zhedef = ZIKIRLER[zi]
+    dad, _, dok, dan = DUALAR[di][:4]
+    with st.container(border=True):
+        st.markdown(
+            f"<div style='font-weight:800'>🌙 Günün zikri</div><div><b>{html.escape(zad)}</b> · hedef {zhedef}</div>"
+            f"<div style='opacity:.85;font-size:.85rem'><i>{html.escape(zok)}</i> — {html.escape(zan)}</div>"
+            f"<div style='font-weight:800;margin-top:.5rem'>🤲 Günün duası</div><div><b>{html.escape(dad)}</b></div>"
+            f"<div style='opacity:.85;font-size:.85rem'><i>{html.escape(dok)}</i> — {html.escape(dan)}</div>",
+            unsafe_allow_html=True)
+        c1, c2 = st.columns(2)
+        c1.button("📿 Zikre başla", key="gun_zk_git", on_click=_gun_zikir_git, args=(zi,), use_container_width=True)
+        c2.button("🤲 Duayı aç", key="gun_dua_git", on_click=_gun_dua_git, args=(di,), use_container_width=True)
+
+
 def _serit_devam():
     ss = st.session_state
     no = int(get_prog("cuz_son", 1) or 1)
@@ -11404,6 +11435,7 @@ def ana_sayfa():
         unsafe_allow_html=True,
     )
     _gun_karti()
+    _gun_zikir_dua()
     _profil_seridi()
     _ana_serit()
     _ozet()
