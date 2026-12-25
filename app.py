@@ -802,6 +802,11 @@ ZIKIR_TEMALARI = [
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
 ZIKIR_YENI = [
+    ("Salâtı Tefriciye", "اللَّهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَى سَيِّدِنَا مُحَمَّدٍ الَّذِي تَنْحَلُّ بِهِ الْعُقَدُ وَتَنْفَرِجُ بِهِ الْكُرَبُ وَتُقْضَى بِهِ الْحَوَائِجُ وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِمِ وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيمِ وَعَلَى آلِهِ وَصَحْبِهِ فِي كُلِّ لَمْحَةٍ وَنَفَسٍ بِعَدَدِ كُلِّ مَعْلُومٍ لَكَ",
+     "Allâhümme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedinillezî tenhallü bihil ukad, ve tenfericü bihil kürab, ve tukdâ bihil havâic, ve tunâlü bihir regâib ve hüsnül havâtîm, ve yüstaskal gamâmü bi vechihil kerîm, ve alâ âlihî ve sahbihî fî külli lemhatin ve nefesin bi adedi külli ma'lûmin leke.",
+     "Allah'ım! Efendimiz Muhammed'e tam bir salât ve tam bir selâm ile rahmet eyle. Onun hürmetine düğümler çözülür, sıkıntılar açılır, ihtiyaçlar karşılanır, istekler ve güzel sonlar elde edilir, mübarek yüzü hürmetine yağmur istenir. Âline ve ashâbına da her an ve her nefeste, senin bildiğin her şeyin sayısınca (salât ve selâm eyle).", 4444,
+     ("Salât-ı Tefriciyye (Nâriyye), sıkıntıların açılması ve ihtiyaçların giderilmesi niyetiyle yaygın okunan bir salavattır. Hadis metni değil, âlimlerin ve tasavvuf büyüklerinin derlediği bir salavat duasıdır; usulü ve sayısı (4444) gelenektendir.",
+      "Sıkıntı ve ihtiyaç anlarında; 4444 adet bir defada ya da günlere bölünerek.", "Peygamberimize salavat getirmenin kendisinin bir ibadet olduğunu düşün."), ["Salavat", "Sıkıntıdan kurtuluş", "Hacet"]),
     ("Hz. Yâkub sözü: tasamı Allah'a arz ederim (111)", "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ", "İnnemâ eşkû bessî ve huznî ilallâh.",
      "Ben tasamı ve hüznümü ancak Allah'a arz ederim. (Yûsuf, 86)", 111,
      ("Hz. Yâkub'un, oğlu Yûsuf'un kaybı ve acısı karşısında söylediği sözdür (Yûsuf sûresi 86. ayet). Burada 111 adetlik hedefle çekilir.",
