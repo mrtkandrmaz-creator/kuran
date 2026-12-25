@@ -797,6 +797,10 @@ ZIKIR_TEMALARI = [
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
 ZIKIR_YENI = [
+    ("Hz. Mûsâ duası: kardeş ve rahmet (111)", "رَبِّ اغْفِرْ لِي وَلِأَخِي وَأَدْخِلْنَا فِي رَحْمَتِكَ ۖ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ", "Rabbiğfir lî ve li ehî ve edhılnâ fî rahmetik, ve ente erhamür-râhimîn.",
+     "Rabbim! Beni ve kardeşimi bağışla, bizi rahmetine kat; sen merhametlilerin en merhametlisisin. (A'râf, 151)", 111,
+     ("Hz. Mûsâ'nın, kardeşi Hz. Hârûn ile birlikte bağışlanma dilediği duadır (A'râf sûresi 151. ayet). Burada 111 adetlik hedefle çekilir.",
+      "Bağışlanma ve rahmet dilerken, kardeş ve yakınlar için dua ederken.", "Kardeşin ve yakınların için de dua etmeyi düşün."), ["Mağfiret", "Aile ve evlat"]),
     ("Hz. Mûsâ duası: zalimlerden kurtuluş (111)", "رَبِّ نَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ", "Rabbi neccinî mine'l-kavmiz-zâlimîn.",
      "Rabbim! Beni zalimler topluluğundan kurtar. (Kasas, 21)", 111,
      ("Hz. Mûsâ'nın, istemeden bir Kıptî'nin ölümüne sebep olduktan sonra Mısır'dan ayrılırken yaptığı duadır (Kasas sûresi 21. ayet). Burada 111 adetlik hedefle çekilir.",
