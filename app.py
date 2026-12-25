@@ -8549,8 +8549,8 @@ def _gorev_etiket(x: str) -> str:
     return f"🌙 {KISA_SURELER[int(x[5:])]} Sûresi" if x.startswith("sure:") else x
 
 
-def _gorev_digerlerine(adlar: list) -> None:
-    """Eklenen görev(ler)i diğer tüm profillerin görev listesine de ekler (arka planda; zaten varsa atlanır)."""
+def _gorev_digerlerine(adlar: list, cikar: bool = False) -> None:
+    """Eklenen (cikar=True ise çıkarılan) görev(ler)i diğer tüm profillerin görev listesine de uygular (arka planda)."""
     adlar = [a for a in adlar if a]
     if not adlar:
         return
@@ -8562,24 +8562,29 @@ def _gorev_digerlerine(adlar: list) -> None:
     if not diger:
         return
 
+    def _degis(liste):
+        if cikar:
+            return [x for x in liste if x not in adlar]
+        return liste + [a for a in adlar if a not in liste]
+
     def _is():
         for pr in diger:
             try:
                 if c:
                     uzak, sha = _gh_oku(c, pr)
                     liste = list(uzak.get("gorev_liste", []))
-                    yeni = [a for a in adlar if a not in liste]
-                    if yeni:
-                        _gh_yaz_fark(c, pr, {("gorev_liste",): ("set", liste + yeni)}, uzak)
-                        uzak["gorev_liste"] = liste + yeni
+                    yeni = _degis(liste)
+                    if yeni != liste:
+                        _gh_yaz_fark(c, pr, {("gorev_liste",): ("set", yeni)}, uzak)
+                        uzak["gorev_liste"] = yeni
                         _yerel_yaz(pr, uzak)
                 else:
                     dosya = _yerel(pr)
                     veri = json.loads(dosya.read_text(encoding="utf-8")) if dosya.exists() else {}
                     liste = list(veri.get("gorev_liste", []))
-                    yeni = [a for a in adlar if a not in liste]
-                    if yeni:
-                        veri["gorev_liste"] = liste + yeni
+                    yeni = _degis(liste)
+                    if yeni != liste:
+                        veri["gorev_liste"] = yeni
                         _yerel_yaz(pr, veri)
             except Exception:
                 pass
@@ -8591,6 +8596,7 @@ def _gorev_kaydet():
     yeni = list(st.session_state.get("gv_secim", []))
     set_prog("gorev_liste", yeni)
     _gorev_digerlerine([x for x in yeni if x not in eski])
+    _gorev_digerlerine([x for x in eski if x not in yeni], cikar=True)
 
 
 def _gorev_ac(ad):
@@ -8605,6 +8611,7 @@ def _gorev_degistir(ad):
     liste = _gorev_adlari()
     if ad in liste:
         liste.remove(ad)
+        _gorev_digerlerine([ad], cikar=True)
     else:
         liste.append(ad)
         _gorev_digerlerine([ad])
@@ -8614,6 +8621,7 @@ def _gorev_degistir(ad):
 
 def _gorev_cikar(ad):
     liste = [x for x in _gorev_adlari() if x != ad]
+    _gorev_digerlerine([ad], cikar=True)
     set_prog("gorev_liste", liste)
     st.session_state["gv_secim"] = liste
     st.session_state.pop("gv_ac", None)
