@@ -8693,24 +8693,18 @@ def _tef_sifirla():
     st.session_state["tef_sor"] = False
 
 
-def render_tefriciye():
-    st.title("🌹 Salâtı Tefriciye")
+@st.fragment
+def _tef_sayac():
+    """Normal zikirmatik: daireye dokununca sayar. Sayaç günlük sıfırlanmaz."""
     say, tam = _tef_veri()
-    aktivite_kaydet("tefriciye", say)
-    st.markdown(
-        f"<div style='text-align:center;border:1px solid rgba(128,128,128,.3);border-radius:18px;padding:14px 10px;margin:4px 0 10px'>"
-        f"<div style='font-size:2.6rem;font-weight:800;line-height:1.1'>{say}</div>"
-        f"<div style='opacity:.7'>/ {TEFRICIYE_HEDEF} · kalan {TEFRICIYE_HEDEF - say}</div>"
-        f"<div style='opacity:.7;font-size:.85rem;margin-top:2px'>Tamamlanan tur: <b>{tam}</b></div></div>",
-        unsafe_allow_html=True)
-    st.progress(say / TEFRICIYE_HEDEF)
-    st.button("＋1", key="tef_1", on_click=_tef_ekle, args=(1,), type="primary", use_container_width=True)
-    c1, c2, c3, c4 = st.columns(4)
-    c1.button("＋10", key="tef_10", on_click=_tef_ekle, args=(10,), use_container_width=True)
-    c2.button("＋33", key="tef_33", on_click=_tef_ekle, args=(33,), use_container_width=True)
-    c3.button("＋100", key="tef_100", on_click=_tef_ekle, args=(100,), use_container_width=True)
-    c4.button("−1", key="tef_e1", on_click=_tef_ekle, args=(-1,), use_container_width=True)
-    st.caption("Sayaç günlük sıfırlanmaz; kaldığın yerden devam edersin. Yalnızca aşağıdan sen sıfırlayınca sıfırlanır.")
+    st.markdown(f"<div style='text-align:center;opacity:.8;margin:2px 0 6px'>Hedef {TEFRICIYE_HEDEF} · kalan <b>{TEFRICIYE_HEDEF - say}</b> · tamamlanan tur <b>{tam}</b></div>",
+                unsafe_allow_html=True)
+    with st.container(key="zk_halka"):
+        st.markdown(_zikir_halka(say, TEFRICIYE_HEDEF, "#c2410c"), unsafe_allow_html=True)
+        st.button("Say", key="zk_art_tef", on_click=_tef_ekle, args=(1,))
+    st.caption("Saymak için daireye dokunun. Sayaç günlük sıfırlanmaz; yalnızca sen sıfırlayınca sıfırlanır.")
+    st.button("↶ Geri al", key="tef_geri_al", on_click=_tef_ekle, args=(-1,), disabled=say == 0, use_container_width=True)
+    _elle_ekle("tef_el", _tef_ekle)
     if st.session_state.get("tef_sor"):
         st.warning(f"Sayaç ({say}) sıfırlansın mı? Tamamlanan tur sayısı ({tam}) korunur.")
         d1, d2 = st.columns(2)
@@ -8718,6 +8712,12 @@ def render_tefriciye():
         d2.button("Vazgeç", key="tef_vazgec", on_click=_tef_sifirla_iste, args=(False,), use_container_width=True)
     else:
         st.button("Sayacı sıfırla", key="tef_sifirla", on_click=_tef_sifirla_iste, args=(True,))
+
+
+def render_tefriciye():
+    st.title("🌹 Salâtı Tefriciye")
+    aktivite_kaydet("tefriciye", 0)
+    _tef_sayac()
     st.markdown(f"<div style='font-size:1.5rem;line-height:2.1;text-align:center;direction:rtl;margin-top:10px' lang='ar'>{html.escape(TEFRICIYE_AR)}</div>", unsafe_allow_html=True)
     st.markdown(f"*{TEFRICIYE_OK}*")
     st.write(TEFRICIYE_AN)
