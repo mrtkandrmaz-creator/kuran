@@ -411,7 +411,7 @@ _TC_TANVIN = set("\u064B\u064C\u064D")
 TECVID_RENKLER = (
     ("tc-med", "Med (uzatma)", "#e8590c"), ("tc-gun", "Gunne ve gunneli idgam", "#16a34a"),
     ("tc-kal", "Kalkale", "#2563eb"), ("tc-ikl", "İklâb", "#9333ea"),
-    ("tc-ihf", "İhfâ", "#0e9aa7"), ("tc-idg", "Gunnesiz idgam", "#8b8b8b"),
+    ("tc-ihf", "İhfâ", "#0e9aa7"), ("tc-sef", "Şefevî ihfâ", "#db2777"), ("tc-idg", "Gunnesiz idgam", "#8b8b8b"),
 )
 
 
@@ -430,6 +430,9 @@ def _tc_sinif(kumeler, j, sonraki_ilk):
         return "tc-gun"
     if h in "قطبجد" and "\u0652" in ek:
         return "tc-kal"
+    mim_bos = h == "م" and not any(x in ek for x in "\u064B\u064C\u064D\u064E\u064F\u0650\u0651")
+    if mim_bos and (son_mu or "\u0652" in ek) and sonraki in ("ب", "م"):
+        return "tc-sef" if sonraki == "ب" else "tc-gun"
     noon_sakin = h == "ن" and "\u0652" in ek
     tanvin = any(x in _TC_TANVIN for x in ek)
     bos_noon_son = son_mu and h == "ن" and not any(x in ek for x in "\u064E\u064F\u0650\u0651\u0652")
@@ -8607,6 +8610,7 @@ def _zikir_haftalik(veri):
 
 def render_zikir():
     st.title("📿 Günlük Zikir")
+    tecvid_secici("tc_zikir")
     gun = today()
     veri = _sayaclar()
     bugun = veri.get(gun, {})
@@ -8901,8 +8905,9 @@ def _tef_sayac():
 
 def render_tefriciye():
     st.title("🌹 Salâtı Tefriciye")
+    tecvid_secici("tc_tef")
     aktivite_kaydet("tefriciye", 0)
-    st.markdown(f"<div style='font-size:1.5rem;line-height:2.1;text-align:center;direction:rtl;margin-top:10px' lang='ar'>{html.escape(TEFRICIYE_AR)}</div>", unsafe_allow_html=True)
+    st.markdown(f"<div style='font-size:1.5rem;line-height:2.1;text-align:center;direction:rtl;margin-top:10px' lang='ar'>{lafza_kirmizi(html.escape(TEFRICIYE_AR))}</div>", unsafe_allow_html=True)
     st.markdown(f"*{TEFRICIYE_OK}*")
     st.write(TEFRICIYE_AN)
     st.caption("Salât-ı Tefriciyye (Nâriyye), sıkıntıların açılması ve ihtiyaçların giderilmesi niyetiyle yaygın okunan bir salavattır. "
@@ -9066,6 +9071,7 @@ def _kandil_ayet(sure, bas, ad):
 
 def render_kandiller():
     st.title("🕯️ Kandil Geceleri")
+    tecvid_secici("tc_kandil")
     aktivite_kaydet("kandiller", 0)
     st.caption("Kandil tarihleri her yıl değişir; aşağıdaki tarihler Diyanet takvimine göre 2026-2027 içindir. Bu sayfa genel bilgi içindir. "
                "Kandil geceleri hakkındaki rivayetlerin değeri âlimlerce tartışılmıştır; ibadet şekilleri için bir din görevlisine danışabilirsin.")
@@ -9893,6 +9899,7 @@ def _dua_tum_git(fark):
 
 def render_dualar():
     st.title("🤲 Günlük Dualar")
+    tecvid_secici("tc_dua")
     ss = st.session_state
     ac = ss.get("dua_ac")
     if ac is None:
@@ -10464,6 +10471,7 @@ CSS = """
 .tc-ikl{color:#9333ea!important}
 .tc-ihf{color:#0e9aa7!important}
 .tc-idg{color:#8b8b8b!important}
+.tc-sef{color:#db2777!important}
 .ar{font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;direction:rtl;line-height:2;}
 
 /* başlık bandı */
