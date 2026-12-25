@@ -8717,12 +8717,12 @@ def _tef_sayac():
 def render_tefriciye():
     st.title("🌹 Salâtı Tefriciye")
     aktivite_kaydet("tefriciye", 0)
-    _tef_sayac()
     st.markdown(f"<div style='font-size:1.5rem;line-height:2.1;text-align:center;direction:rtl;margin-top:10px' lang='ar'>{html.escape(TEFRICIYE_AR)}</div>", unsafe_allow_html=True)
     st.markdown(f"*{TEFRICIYE_OK}*")
     st.write(TEFRICIYE_AN)
     st.caption("Salât-ı Tefriciyye (Nâriyye), sıkıntıların açılması ve ihtiyaçların giderilmesi niyetiyle yaygın okunan bir salavattır. "
                "Hadis metni değil, gelenekten gelen bir salavat duasıdır; 4444 sayısı da gelenektir.")
+    _tef_sayac()
 
 
 def render_gorevler():
