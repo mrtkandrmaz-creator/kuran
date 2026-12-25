@@ -8388,6 +8388,30 @@ def _tema_kartlari(kats, onek, ss_anahtar, renkler, prog_anahtar):
     return secili
 
 
+def _zikir_haftalik(veri):
+    """Son 7 günün zikir toplamı (sütun grafiği), farklı zikir sayısı ve en çok çekilenler."""
+    gun_ad = ["Pzt", "Sal", "Çar", "Per", "Cum", "Cmt", "Paz"]
+    bugun = bugun_tr()
+    gunler = [bugun - timedelta(days=i) for i in range(6, -1, -1)]
+    toplamlar, hepsi = [], {}
+    for g_ in gunler:
+        gv = veri.get(g_.isoformat(), {})
+        toplamlar.append(sum(v for v in gv.values() if isinstance(v, (int, float))))
+        for ad_, v in gv.items():
+            if isinstance(v, (int, float)) and v > 0:
+                hepsi[ad_] = hepsi.get(ad_, 0) + int(v)
+    mx = max(toplamlar + [1])
+    cubuk = "".join(
+        f'<div class="pf-c{" son" if i == 6 else ""}"><em>{int(t)}</em><i style="height:{max(4, round(100 * t / mx))}%"></i><span>{gun_ad[g_.weekday()]}</span></div>'
+        for i, (g_, t) in enumerate(zip(gunler, toplamlar)))
+    st.markdown(f'<div class="pf-gr">{cubuk}</div>', unsafe_allow_html=True)
+    aktif = sum(1 for t in toplamlar if t > 0)
+    st.write(f"Son 7 günde **{int(sum(toplamlar))}** zikir, **{len(hepsi)}** farklı zikir; **{aktif}/7** gün zikir çektin.")
+    en = sorted(hepsi.items(), key=lambda x: -x[1])[:3]
+    if en:
+        st.write("En çok çekilenler: " + " · ".join(f"{html.escape(a)} ({n})" for a, n in en), unsafe_allow_html=True)
+
+
 def render_zikir():
     st.title("📿 Günlük Zikir")
     gun = today()
@@ -8402,6 +8426,8 @@ def render_zikir():
             f'<div class="eys"><b>{toplam}</b> zikir bugün · <b>{sum(1 for v in bugun.values() if v)}</b> farklı zikir</div>',
             unsafe_allow_html=True,
         )
+        with st.expander("📊 Haftalık özet"):
+            _zikir_haftalik(veri)
         hedefler_l = get_prog("zikir_hedef", {})
         kats = [f"Tümü · {len(ZIKIRLER)}"] + [f"{k[1]} {k[0]} · {len(k[3])}" for k in ZIKIR_TEMALARI]
         ss0 = st.session_state
