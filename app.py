@@ -401,10 +401,28 @@ def get_json(url: str, params: tuple = ()) -> dict:
 
 
 # ---------- Gösterim ----------
+_LC_ISARET = re.compile("[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]")
+_LC_KOK = re.compile("^[\u0648\u0641\u0628\u062A]?\u0627?\u0644\u0644\u0647$")
+
+
+def _lc_kelime(m):
+    w = m.group(0)
+    taban = _LC_ISARET.sub("", w).replace("\u0671", "\u0627")
+    return f'<span class="lc">{w}</span>' if _LC_KOK.match(taban) else w
+
+
+def lafza_kirmizi(text: str) -> str:
+    """Arapça metinde lafza-i celâli (Allah) kırmızı işaretler; HTML etiketlerine dokunmaz."""
+    if not text or "\u0644" not in text:
+        return text
+    parcalar = re.split(r"(<[^>]*>)", text)
+    return "".join(x if x.startswith("<") else re.sub(r"[^\s<>]+", _lc_kelime, x) for x in parcalar)
+
+
 def arabic(text: str, size: float = 2.0, center: bool = False) -> None:
     align = "center" if center else "right"
     st.markdown(
-        f'<div class="ar" style="font-size:{size}rem;text-align:{align}">{text}</div>',
+        f'<div class="ar" style="font-size:{size}rem;text-align:{align}">{lafza_kirmizi(text)}</div>',
         unsafe_allow_html=True,
     )
 
@@ -7219,9 +7237,9 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay",
             if an == 1:
                 ar_parca.append(f'<div class="cz-sure">{kq["ad"][sn - 1]} · <small>{kq["tr"][sn - 1]}</small></div>')
                 if sn not in (1, 9):
-                    ar_parca.append(f'<div class="cz-bes">{BESMELE}</div>')
+                    ar_parca.append(f'<div class="cz-bes">{lafza_kirmizi(BESMELE)}</div>')
                     ok_parca.append(f"<b>{kq['tr'][sn - 1]}</b> " + okunus(BESMELE))
-            ar_parca.append(f'<span class="ay-s" data-i="{_ai}">{strip_bismillah(a["text"], sn, an)} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
+            ar_parca.append(f'<span class="ay-s" data-i="{_ai}">{lafza_kirmizi(strip_bismillah(a["text"], sn, an))} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
             ok_parca.append(f"<span class=\"ay-s\" data-i=\"{_ai}\">{okunus_c(a['text'], sn, an)} <sup>({an})</sup></span>")
         st.markdown(f'<div class="ar cz-metin" style="font-size:{st.session_state.get("cuz_boy", 2.2)}rem">{"".join(ar_parca)}</div>', unsafe_allow_html=True)
         if sec["okunus"]:
@@ -8075,8 +8093,8 @@ def _cuz_oku(no, mushaf=False):
         if an == 1:
             parcalar.append(f'<div class="cz-sure">{k["ad"][sn - 1]} · <small>{k["tr"][sn - 1]}</small></div>')
             if sn not in (1, 9):
-                parcalar.append(f'<div class="cz-bes">{BESMELE}</div>')
-        goster = strip_bismillah(metin, sn, an)
+                parcalar.append(f'<div class="cz-bes">{lafza_kirmizi(BESMELE)}</div>')
+        goster = lafza_kirmizi(strip_bismillah(metin, sn, an))
         parcalar.append(f'{goster} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span> ')
         if okunus_ac:
             ok_parca.append(f"{okunus_c(metin, sn, an)} <sup>({an})</sup>")
@@ -10236,6 +10254,7 @@ def render_tecvid():
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+.lc{color:#d4162b!important}
 .ar{font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;direction:rtl;line-height:2;}
 
 /* başlık bandı */
