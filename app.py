@@ -797,6 +797,10 @@ ZIKIR_TEMALARI = [
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
 ZIKIR_YENI = [
+    ("Hz. Mûsâ duası (111)", "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ", "Rabbi innî limâ enzelte ileyye min hayrin fakîr.",
+     "Rabbim! Bana indireceğin her hayra muhtacım. (Kasas, 24)", 111,
+     ("Hz. Mûsâ'nın Medyen'de, susuzluktan sonra gölgeye çekilip yoksulluğunu Allah'a arz ettiği duadır (Kasas sûresi 24. ayet). Burada 111 adetlik hedefle çekilir.",
+      "Rızık ve ihtiyaç duyduğunda.", "Hz. Mûsâ'nın ihtiyacını Allah'a arz edişini düşün."), ["Bolluk ve rızık", "Hacet"]),
     ("Rabbenâğfir lenâ zünûbenâ (Âl-i İmrân 193)", "رَبَّنَا فَاغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّئَاتِنَا وَتَوَفَّنَا مَعَ الْأَبْرَارِ",
      "Rabbenâ fağfir lenâ zünûbenâ ve keffir annâ seyyiâtinâ ve teveffenâ me'al ebrâr.",
      "Rabbimiz! Günahlarımızı bağışla, kötülüklerimizi ört ve canımızı iyilerle beraber al.", 33,
