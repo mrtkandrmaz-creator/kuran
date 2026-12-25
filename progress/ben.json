@@ -211,12 +211,13 @@
     "av": "👦"
   },
   "siyer_ilerleme": {
-    "mekke": 9,
-    "mekke_maks": 10,
+    "mekke": 101,
+    "mekke_maks": 102,
     "son": "mekke",
     "okunan": [
       "mekke:8",
-      "mekke:9"
+      "mekke:9",
+      "mekke:101"
     ]
   },
   "aktivite": {
