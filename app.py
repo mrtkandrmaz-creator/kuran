@@ -801,6 +801,10 @@ ZIKIR_TEMALARI = [
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
 ZIKIR_YENI = [
+    ("Hz. Yâkub sözü: tasamı Allah'a arz ederim (111)", "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ", "İnnemâ eşkû bessî ve huznî ilallâh.",
+     "Ben tasamı ve hüznümü ancak Allah'a arz ederim. (Yûsuf, 86)", 111,
+     ("Hz. Yâkub'un, oğlu Yûsuf'un kaybı ve acısı karşısında söylediği sözdür (Yûsuf sûresi 86. ayet). Burada 111 adetlik hedefle çekilir.",
+      "Hüzün ve sıkıntıda.", "Derdini yalnızca Allah'a açmanın huzurunu düşün."), ["Peygamberlerin duaları", "Huzur ve sükûnet", "Sıkıntıdan kurtuluş"]),
     ("Hz. Şuayb duası: hak ile hüküm (111)", "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنتَ خَيْرُ الْفَاتِحِينَ", "Rabbenâftah beynenâ ve beyne kavminâ bil-hakkı ve ente hayrul fâtihîn.",
      "Rabbimiz! Bizimle kavmimiz arasında hak ile hüküm ver; sen hüküm verenlerin en hayırlısısın. (A'râf, 89)", 111,
      ("Hz. Şuayb'ın, kavmiyle anlaşmazlıkta Allah'a sığınıp yaptığı duadır (A'râf sûresi 89. ayet). Burada 111 adetlik hedefle çekilir.",
