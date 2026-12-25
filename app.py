@@ -11436,7 +11436,6 @@ def ana_sayfa():
         unsafe_allow_html=True,
     )
     _gun_karti()
-    _gun_zikir_dua()
     _profil_seridi()
     _ana_serit()
     _ozet()
