@@ -8984,6 +8984,86 @@ def render_yasin41():
     ayet_listesi(ar, tr, ses, sayfa_boyutu=10, key="yasin41", hepsi_acik=True)
 
 
+KANDILLER = [
+    {"ad": "Regaib Kandili", "emoji": "🌙", "renk": "#0f766e", "zaman": "Recep ayının ilk Cuma gecesi (Perşembeyi Cumaya bağlayan gece)",
+     "ozet": "Üç aylar olarak bilinen Recep, Şâban ve Ramazan döneminin başlangıcıdır. Regaib, “rağbet edilen, çok arzulanan” anlamına gelir.",
+     "bilgi": ["Bu gecenin fazileti hakkında nakledilen rivayetlerin senedi zayıftır. Bu yüzden gece, hadisle sabit özel bir ibadet şekli olarak değil, üç aylara girişte tövbe ve ibadete yönelme fırsatı olarak değerlendirilir.",
+               "Gelenekte bu gecede nafile namaz kılınır, Kur'an okunur, dua ve istiğfar edilir, ertesi gün oruç tutulur. Bunlar kişinin kendi isteğiyle yaptığı güzel ibadetlerdir, farz ya da vâcip değildir."],
+     "yap": ["Yatsıdan sonra iki rekât nafile namaz kıl.", "Tövbe ve istiğfar et, bir cüz ya da birkaç sûre oku.", "Salavat getir, yakınlarınla helâlleş."],
+     "ayet": None,
+     "dua": ("اللَّهُمَّ بَارِكْ لَنَا فِي رَجَبٍ وَشَعْبَانَ وَبَلِّغْنَا رَمَضَانَ", "Allâhümme bârik lenâ fî Recebe ve Şa'bâne ve belliğnâ Ramadân.",
+             "Allah'ım! Recep ve Şâban'ı bizim için bereketli kıl ve bizi Ramazan'a ulaştır.", "Ahmed b. Hanbel'in rivayetidir; senedi zayıf kabul edilse de dua olarak yaygın okunur.")},
+    {"ad": "Mirac Kandili", "emoji": "🌠", "renk": "#7c3aed", "zaman": "Recep ayının 27. gecesi",
+     "ozet": "Peygamberimizin Mescid-i Haram'dan Mescid-i Aksâ'ya (İsrâ), oradan da yükseklere (Mirâc) yükseltildiği gecedir.",
+     "bilgi": ["İsrâ olayı İsrâ sûresinin 1. ayetinde haber verilir. Mirâc ile ilgili bilgiler Necm sûresi ve sahih hadislerde yer alır.",
+               "Rivayetlere göre bu yolculukta beş vakit namaz farz kılındı ve Bakara sûresinin son iki ayeti verildi.",
+               "Olayın hangi gece olduğu konusunda farklı görüşler vardır; Recep'in 27. gecesi yaygın kabuldür."],
+     "yap": ["Beş vakit namazın farz kılındığı geceyi düşünerek namazlarını gözden geçir.", "Bakara sûresinin son iki ayetini oku.", "Salavat getir, dua et."],
+     "ayet": (17, 1, "İsrâ, 1"),
+     "dua": None},
+    {"ad": "Berat Kandili", "emoji": "🕯️", "renk": "#b45309", "zaman": "Şâban ayının 15. gecesi (14'ünü 15'ine bağlayan gece)",
+     "ozet": "Berat, “aklanma, kurtuluş” demektir. Gece günahlardan arınma, af dileme ve yeni bir başlangıç yapma gecesi olarak değerlendirilir.",
+     "bilgi": ["Şâban'ın yarısıyla ilgili rivayetlerin bir kısmı zayıf kabul edilir; yine de Müslümanlar yüzyıllardır bu geceyi ibadetle geçirir. Fazilet konusundaki zayıf rivayetle amel etmenin caiz olduğunu savunan âlimler de vardır, kabul etmeyenler de.",
+               "Bazı müfessirler Duhân sûresindeki “mübârek gece”yi Berat gecesi olarak yorumlamıştır; çoğunluk bunun Kadir gecesi olduğunu söyler."],
+     "yap": ["Kaza namazın varsa kaza etmeyi, kul hakkı varsa helâlleşmeyi düşün.", "Tövbe namazı ve nafile namaz kıl, istiğfar et.", "Ertesi gün nafile oruç tutmak isteyen tutabilir."],
+     "ayet": (44, 1, "Duhân, 1-4"),
+     "dua": None},
+    {"ad": "Kadir Gecesi", "emoji": "✨", "renk": "#1d4ed8", "zaman": "Ramazan ayının son on gününün tek gecelerinde aranır; çoğunlukla 27. gece",
+     "ozet": "Kur'an'ın indirilmeye başlandığı, “bin aydan hayırlı” olduğu bildirilen gecedir. Gecenin tam olarak hangisi olduğu belli değildir.",
+     "bilgi": ["Kadir sûresi, bu gecenin bin aydan hayırlı olduğunu ve meleklerin Rûh (Cebrâil) ile indiğini bildirir.",
+               "Peygamberimiz, Kadir gecesini Ramazan'ın son on gününün tek gecelerinde aramayı tavsiye etmiştir (Buhârî, Müslim).",
+               "Hz. Âişe'nin sorusu üzerine Peygamberimiz bu gecede “Allâhümme inneke afüvvün…” duasını öğretmiştir (Tirmizî)."],
+     "yap": ["Teravih ve nafile namazla geceyi değerlendir.", "Kadr sûresini ve Kur'an'dan bildiğin kadarını oku.", "Aşağıdaki duayı bol bol tekrar et."],
+     "ayet": (97, 1, "Kadr, 1-5"),
+     "dua": ("اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي", "Allâhümme inneke afüvvün tuhıbbül afve fa'fu annî.",
+             "Allah'ım! Sen affedicisin, affetmeyi seversin; beni de affet.", "Tirmizî, Daavât 85.")},
+    {"ad": "Mevlid Kandili", "emoji": "🌹", "renk": "#be185d", "zaman": "Rebîülevvel ayının 12. gecesi",
+     "ozet": "Peygamberimiz Hz. Muhammed'in (s.a.v.) doğumunu anma ve onu daha yakından tanıma gecesidir.",
+     "bilgi": ["Peygamberimizin Rebîülevvel ayında, Fil olayının yaşandığı yıl dünyaya geldiği yaygın görüştür; doğum gününün 12. gün olması en çok kabul gören rivayettir.",
+               "Mevlid kutlamaları sonradan ortaya çıkmış bir gelenektir. Mevlid okunması, siyer anlatılması ve salavat getirilmesi şeklinde sürdürülür."],
+     "yap": ["Peygamberimizin hayatından bir bölüm oku ya da dinle (uygulamada Siyer bölümü var).", "Çok salavat getir.", "Ona ve ahlâkına uymak için bir niyet belirle."],
+     "ayet": (33, 56, "Ahzâb, 56"),
+     "dua": ("اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ", "Allâhümme salli alâ seyyidinâ Muhammedin ve alâ âli seyyidinâ Muhammed.",
+             "Allah'ım! Efendimiz Muhammed'e ve âline salât eyle.", "Yaygın salavat dualarındandır.")},
+]
+
+
+def _kandil_ayet(sure, bas, ad):
+    k = _kuran_metni()
+    son = {(17, 1): 1, (44, 1): 4, (97, 1): 5, (33, 56): 56}.get((sure, bas), bas)
+    return " ".join(k["ay"][sure - 1][bas - 1:son]), ad
+
+
+def render_kandiller():
+    st.title("🕯️ Kandil Geceleri")
+    aktivite_kaydet("kandiller", 0)
+    st.caption("Kandil tarihleri her yıl değişir; güncel günler için Diyanet takvimine bakın. Bu sayfa genel bilgi içindir. "
+               "Kandil geceleri hakkındaki rivayetlerin değeri âlimlerce tartışılmıştır; ibadet şekilleri için bir din görevlisine danışabilirsin.")
+    sekmeler = st.tabs([f"{x['emoji']} {x['ad'].replace(' Kandili', '').replace(' Gecesi', '')}" for x in KANDILLER])
+    for tab, x in zip(sekmeler, KANDILLER):
+        with tab:
+            st.markdown(f"### {x['emoji']} {x['ad']}")
+            st.markdown(f"**Ne zaman:** {x['zaman']}")
+            st.write(x["ozet"])
+            for b in x["bilgi"]:
+                st.markdown(f"- {b}")
+            st.markdown("**Bu gece neler yapılabilir?**")
+            for y in x["yap"]:
+                st.markdown(f"- {y}")
+            if x["ayet"]:
+                metin, ad = _kandil_ayet(*x["ayet"])
+                with st.container(border=True):
+                    st.markdown(f"**📖 {ad}**")
+                    arabic(metin, 1.7, center=True)
+            if x["dua"]:
+                ar, ok, an, kaynak = x["dua"]
+                with st.container(border=True):
+                    st.markdown("**🤲 Dua**")
+                    arabic(ar, 1.8, center=True)
+                    st.markdown(f"<div style='text-align:center'><i>{ok}</i><br><span style='opacity:.75'>{an}</span></div>", unsafe_allow_html=True)
+                    st.caption(f"Kaynak notu: {kaynak}")
+
+
 def render_gorevler():
     st.title("✅ Günlük Görevler")
     ss = st.session_state
@@ -11596,6 +11676,7 @@ KARTLAR = {
     "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
     "tefriciye": ("🌹", "Salâtı Tefriciye", "4444 hedefli kalıcı sayaç", "render_tefriciye"),
     "yasin41": ("📖", "41 Yâsîn", "41 kez okuma sayacı ve sûre", "render_yasin41"),
+    "kandiller": ("🕯️", "Kandil Geceleri", "Regaib, Mirac, Berat, Kadir, Mevlid", "render_kandiller"),
     "gorevler": ("✅", "Günlük Görevler", "Seçtiğin zikirler, her biri 1000 hedefli", "render_gorevler"),
     "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
     "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
@@ -11610,7 +11691,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "tecvid", "sureler", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "tefriciye", "yasin41", "gorevler", "dualar", "paylasim", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "tefriciye", "yasin41", "kandiller", "gorevler", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
 
