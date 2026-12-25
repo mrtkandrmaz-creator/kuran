@@ -9077,10 +9077,17 @@ def render_kandiller():
     aktivite_kaydet("kandiller", 0)
     st.caption("Kandil tarihleri her yıl değişir; aşağıdaki tarihler Diyanet takvimine göre 2026-2027 içindir. Bu sayfa genel bilgi içindir. "
                "Kandil geceleri hakkındaki rivayetlerin değeri âlimlerce tartışılmıştır; ibadet şekilleri için bir din görevlisine danışabilirsin.")
-    sekmeler = st.tabs([f"{x['emoji']} {x['ad'].replace(' Kandili', '').replace(' Gecesi', '')}" for x in KANDILLER])
-    for tab, x in zip(sekmeler, KANDILLER):
-        with tab:
-            st.markdown(f"### {x['emoji']} {x['ad']}")
+    secenekler = []
+    for n_, x in enumerate(KANDILLER):
+        yak, _ = _kandil_tarih_yaz(x["ad"])
+        alt = yak[0].replace(" akşamı", "") if yak else "Tarihe bakın"
+        secenekler.append((str(n_), x["emoji"], x["ad"], alt, x["renk"]))
+    sec = _alt_kartlar("kandil_alt", secenekler)
+    if sec is None:
+        return
+    x = KANDILLER[int(sec)]
+    if True:
+        if True:
             st.markdown(f"**Ne zaman:** {x['zaman']}")
             yak, liste = _kandil_tarih_yaz(x["ad"])
             if yak:
