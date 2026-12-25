@@ -589,12 +589,25 @@ function zTumu() { return "Tümü · " + V.zikir.length; }
 var zkat = P.zk || "", zacik = false;
 function zHedef(x) { P.zh = P.zh || {}; return P.zh[x[0]] || x[4]; }
 function zHedefSec(v) { P.zh = P.zh || {}; P.zh[V.zikir[P.zi][0]] = v; kaydet(); zsayac(); }
+function zHafta() {
+  P.zc = P.zc || {}; var gn = ["Paz", "Pzt", "Sal", "Çar", "Per", "Cum", "Cmt"], t = [], et = [], hepsi = {}, aktif = 0, i;
+  for (i = 6; i >= 0; i--) {
+    var d = new Date(); d.setDate(d.getDate() - i);
+    var gv = P.zc[d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate()] || {}, tp = 0;
+    for (var k in gv) { if (gv[k] > 0) { tp += gv[k]; hepsi[k] = (hepsi[k] || 0) + gv[k]; } }
+    t.push(tp); et.push(gn[d.getDay()]); if (tp > 0) aktif++;
+  }
+  var mx = Math.max.apply(null, t.concat([1])), top = t.reduce(function (a, b) { return a + b; }, 0);
+  var c = t.map(function (v, j) { return '<div' + (j === 6 ? ' class="son"' : "") + "><em>" + v + '</em><i style="height:' + Math.max(4, Math.round(100 * v / mx)) + '%"></i><span>' + et[j] + "</span></div>"; }).join("");
+  var en = Object.keys(hepsi).sort(function (a, b) { return hepsi[b] - hepsi[a]; }).slice(0, 3).map(function (k) { return esc(k) + " (" + hepsi[k] + ")"; }).join(" · ");
+  return '<details style="margin:8px 0"><summary><b>📊 Haftalık özet</b></summary><div class="pfc" style="margin-top:8px">' + c + "</div><p>Son 7 günde <b>" + top + "</b> zikir, <b>" + Object.keys(hepsi).length + "</b> farklı zikir; <b>" + aktif + "/7</b> gün zikir çektin.</p>" + (en ? "<p>En çok çekilenler: " + en + "</p>" : "") + "</details>";
+}
 function zikir() {
   bas.textContent = "Zikirmatik";
   if (zkat !== zTumu() && !V.zikir_kat.some(function (t) { return zLab(t) === zkat; })) zkat = zTumu();
   if (P.zi != null) return zsayac();
   var b = zBugun(), top = 0, say = 0; for (var k in b) { top += b[k]; if (b[k]) say++; }
-  var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div>' + (zacik ? '<button class="btn alt" onclick="zTemaGeri()">← Temalar</button><h3 style="margin:8px 0">' + esc(zkat.replace(/ · \d+$/, "")) + "</h3>" : '<div class="mut">Önce bir tema seçin; zikirleri ayrı sayfada açılır.</div><div class="eg" id="ztm">' +
+  var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div>' + (zacik ? "" : zHafta()) + (zacik ? '<button class="btn alt" onclick="zTemaGeri()">← Temalar</button><h3 style="margin:8px 0">' + esc(zkat.replace(/ · \d+$/, "")) + "</h3>" : '<div class="mut">Önce bir tema seçin; zikirleri ayrı sayfada açılır.</div><div class="eg" id="ztm">' +
     [zTumu()].concat(V.zikir_kat.map(zLab)).map(function (c, i) { var t = i ? V.zikir_kat[i - 1] : null, sec = c === zkat; return '<button class="kart kz' + (sec ? " kz-sel" : "") + '" style="--c:' + (t ? t[2] : "#22d3ee") + '" onclick="zSecK(' + i + ')"><i>' + (t ? t[1] : "📿") + "</i><b>" + esc(t ? t[0] : "Tümü") + '</b><span class="kz-d">' + (t ? t[3].length : V.zikir.length) + " zikir" + (sec ? " ✓" : "") + "</span></button>"; }).join("") + "</div>") +
     (zacik ? '<input id="zq" type="search" placeholder="🔍 Zikir ara" oninput="zAra(this.value)" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px">' : "") + '<div class="eg" id="zg">';
   var zvar = {}; V.zikir.forEach(function (x) { if (zkat === zTumu() || V.zikir_kat.some(function (t) { return zLab(t) === zkat && t[3].indexOf(x[0]) >= 0; })) zvar[x[0]] = 1; });
