@@ -8,6 +8,7 @@ import html
 import json
 import random
 import re
+import functools
 import threading
 import time
 from datetime import date, datetime, timedelta
@@ -296,7 +297,7 @@ def set_prog(key: str, value) -> None:
     veri[key] = value
     _yerel_yaz(ss["_prog_profil"], veri)
     ss["_prog_kirli"] = bool(ss["_prog_fark"])
-    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite"):
+    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
         return
@@ -449,6 +450,7 @@ def _tc_sinif(kumeler, j, sonraki_ilk):
     return ""
 
 
+@functools.lru_cache(maxsize=30000)
 def _tc_kelimeler(metin, tecvid):
     """Boşlukla ayrılmış Arapça düz metni işaretler (lafza-i celâl kırmızı, isteğe bağlı tecvid)."""
     kelimeler = metin.split(" ")
