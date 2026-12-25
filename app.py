@@ -1598,6 +1598,11 @@ TESBIHAT_NOT = (
 
 # Kıssalar ve hikâyeler. "sure": Kur'an'da anlatılanlar. "dini": hadis ve siyer kaynaklı olaylar.
 # Metinler özet ve kendi ifademizdir; ayrıntı için ilgili sûre ve ayetlere bakınız.
+# Peygamberler Tarihi: mevcut kıssaların geleneksel (Âdem'den Îsâ'ya) sırası
+PEYGAMBER_SIRA = ["adem", "kabil", "idris", "nuh", "lutesi", "hud", "salih", "ibrahim", "nemrut", "dortkus", "ismail", "kabe", "lut", "ishak",
+                  "yusuf", "eyyub", "suayb", "musadogum", "medyen", "tur", "musa", "harun", "karun", "buzagi", "inek", "hizir", "zulkifl", "talut", "davud",
+                  "suleyman", "hudhud", "yunus", "zekeriyya", "meryemdogum", "meryem", "isabesik", "havariler", "maide"]
+
 KISSALAR = [
     {"id": "yusuf", "tur": "sure", "emoji": "🌟", "ad": "Hz. Yûsuf'un Hikâyesi", "kaynak": "Yûsuf sûresi, 4-101",
      "ozet": [
@@ -10632,12 +10637,18 @@ def render_kissalar():
         return
     st.caption("Kısa özetlerdir. Ayrıntılar için sûrenin kendisini ve güvenilir tefsir ve siyer kitaplarını okuyun.")
     sec = _alt_kartlar("kissa_alt", [("sure", "📜", "Sûrelerin kıssaları", "Kur'an'daki kıssalar", "#b8860b"),
-                                     ("dini", "🌙", "Dinî hikâyeler", "Peygamber ve sahâbe hikâyeleri", "#2b9a72")])
+                                     ("dini", "🌙", "Dinî hikâyeler", "Peygamber ve sahâbe hikâyeleri", "#2b9a72"),
+                                     ("pey", "🕊️", "Peygamberler Tarihi", "Âdem'den Îsâ'ya sırayla", "#7a4fb3")])
     if sec is None:
         return
-    for tab, tur in (("sure", "sure"), ("dini", "dini")):
+    for tab, tur in (("sure", "sure"), ("dini", "dini"), ("pey", "pey")):
         if tab == sec:
-            liste = [k for k in d.KISSALAR if k["tur"] == tur]
+            if tur == "pey":
+                _kd = {k["id"]: k for k in d.KISSALAR}
+                liste = [dict(_kd[i], ad=f"{n}. {_kd[i]['ad']}") for n, i in enumerate((x for x in d.PEYGAMBER_SIRA if x in _kd), 1)]
+                st.caption("Peygamberlerin hayatı geleneksel sıraya göre. Her kart ilgili kıssayı açar; Dinle ile Ahmet okur.")
+            else:
+                liste = [k for k in d.KISSALAR if k["tur"] == tur]
             for r in range(0, len(liste), 2):
                 with st.container(key=f"srrow_k{tur}{r}"):
                     for kol, k in zip(st.columns(2), liste[r:r + 2]):

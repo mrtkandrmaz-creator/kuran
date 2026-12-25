@@ -1423,12 +1423,12 @@ function kissalar() {
     return;
   }
   if (!kTab) {
-    el(geri() + '<div class="eg"><button class="kart kz" style="--c:#b8860b" onclick="kTab=\'sure\';kissalar()"><i>📜</i><b>Sûrelerin kıssaları</b><span class="kz-o">Kur\'an\'daki kıssalar</span></button><button class="kart kz" style="--c:#2b9a72" onclick="kTab=\'dini\';kissalar()"><i>🌙</i><b>Dinî hikâyeler</b><span class="kz-o">Peygamber ve sahâbe hikâyeleri</span></button></div>');
+    el(geri() + '<div class="eg"><button class="kart kz" style="--c:#b8860b" onclick="kTab=\'sure\';kissalar()"><i>📜</i><b>Sûrelerin kıssaları</b><span class="kz-o">Kur\'an\'daki kıssalar</span></button><button class="kart kz" style="--c:#2b9a72" onclick="kTab=\'dini\';kissalar()"><i>🌙</i><b>Dinî hikâyeler</b><span class="kz-o">Peygamber ve sahâbe hikâyeleri</span></button><button class="kart kz" style="--c:#7a4fb3" onclick="kTab=\'pey\';kissalar()"><i>🕊️</i><b>Peygamberler Tarihi</b><span class="kz-o">Âdem\'den Îsâ\'ya sırayla</span></button></div>');
     return;
   }
   var h = geri() + '<button class="btn alt" style="margin-bottom:8px" onclick="kTab=\'\';kissalar()">◀ Alt başlıklar</button>' +
     '<div class="mut">Kısa özetlerdir; ayrıntı için sûreyi ve güvenilir tefsir ve siyer kitaplarını okuyun.</div><div class="eg">';
-  V.kissalar.filter(function (k) { return k.tur === kTab; }).forEach(function (k) {
+  (kTab === "pey" ? V.peygamberSira.map(function (i) { return V.kissalar.filter(function (k) { return k.id === i; })[0]; }).filter(Boolean).map(function (k, n) { return Object.assign({}, k, { ad: (n + 1) + ". " + k.ad }); }) : V.kissalar.filter(function (k) { return k.tur === kTab; })).forEach(function (k) {
     h += '<button class="ec dk" onclick="kSec=\'' + k.id + '\';kissalar()"><div style="font-size:2rem">' + k.emoji + "</div><b>" + esc(k.ad) + '</b><div class="mut">' + esc(k.kaynak) + "</div></button>";
   });
   el(h + "</div>");
