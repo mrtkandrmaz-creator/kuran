@@ -9028,6 +9028,34 @@ KANDILLER = [
 ]
 
 
+# Diyanet dinî günler takvimine göre kandil akşamları (gece o akşam başlar).
+KANDIL_TARIH = {
+    "Regaib Kandili": ["2026-12-10", "2027-12-02"],
+    "Mirac Kandili": ["2026-01-15", "2027-01-04", "2027-12-24"],
+    "Berat Kandili": ["2026-02-02", "2027-01-22"],
+    "Kadir Gecesi": ["2026-03-16", "2027-03-05"],
+    "Mevlid Kandili": ["2026-08-24", "2027-08-13"],
+}
+_AYLAR_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+_GUNLER_TR = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+
+
+def _kandil_tarih_yaz(ad):
+    """Yaklaşan ve geçmiş kandil akşamlarını döndürür: (yaklasan_metin, tum_liste_metin)."""
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    bugun = _dt.datetime.now(ZoneInfo("Europe/Istanbul")).date()
+    satirlar, yak = [], None
+    for t in KANDIL_TARIH.get(ad, []):
+        d_ = _dt.date.fromisoformat(t)
+        metin = f"{d_.day} {_AYLAR_TR[d_.month - 1]} {d_.year}, {_GUNLER_TR[d_.weekday()]} akşamı"
+        fark = (d_ - bugun).days
+        if fark >= 0 and yak is None:
+            yak = (metin, fark)
+        satirlar.append(metin + (" (geçti)" if fark < 0 else ""))
+    return yak, satirlar
+
+
 def _kandil_ayet(sure, bas, ad):
     k = _kuran_metni()
     son = {(17, 1): 1, (44, 1): 4, (97, 1): 5, (33, 56): 56}.get((sure, bas), bas)
@@ -9039,13 +9067,23 @@ def _kandil_ayet(sure, bas, ad):
 def render_kandiller():
     st.title("🕯️ Kandil Geceleri")
     aktivite_kaydet("kandiller", 0)
-    st.caption("Kandil tarihleri her yıl değişir; güncel günler için Diyanet takvimine bakın. Bu sayfa genel bilgi içindir. "
+    st.caption("Kandil tarihleri her yıl değişir; aşağıdaki tarihler Diyanet takvimine göre 2026-2027 içindir. Bu sayfa genel bilgi içindir. "
                "Kandil geceleri hakkındaki rivayetlerin değeri âlimlerce tartışılmıştır; ibadet şekilleri için bir din görevlisine danışabilirsin.")
     sekmeler = st.tabs([f"{x['emoji']} {x['ad'].replace(' Kandili', '').replace(' Gecesi', '')}" for x in KANDILLER])
     for tab, x in zip(sekmeler, KANDILLER):
         with tab:
             st.markdown(f"### {x['emoji']} {x['ad']}")
             st.markdown(f"**Ne zaman:** {x['zaman']}")
+            yak, liste = _kandil_tarih_yaz(x["ad"])
+            if yak:
+                kalan = "bu akşam" if yak[1] == 0 else ("yarın akşam" if yak[1] == 1 else f"{yak[1]} gün sonra")
+                st.success(f"📅 Sıradaki: **{yak[0]}** ({kalan})")
+            elif liste:
+                st.info("Takvimdeki tarihler geçti; yeni yılın tarihleri için Diyanet takvimine bakın.")
+            with st.expander("Tarihler (Diyanet takvimi)"):
+                for t_ in liste:
+                    st.markdown(f"- {t_}")
+                st.caption("Gece, belirtilen akşam başlar. Takvim 2026 ve 2027 için girildi; Diyanet resmî takvimi esastır.")
             st.write(x["ozet"])
             for b in x["bilgi"]:
                 st.markdown(f"- {b}")
