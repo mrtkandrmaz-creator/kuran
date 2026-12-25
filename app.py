@@ -801,6 +801,10 @@ ZIKIR_TEMALARI = [
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
 ZIKIR_YENI = [
+    ("Hz. İbrâhîm duası: namaz ve soy (111)", "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ", "Rabbic'alnî mukîmes-salâti ve min zürriyyetî, Rabbenâ ve tekabbel duâ.",
+     "Rabbim! Beni namazı devamlı kılanlardan eyle, soyumdan da (böyle kimseler çıkar). Rabbimiz! Duamı kabul buyur. (İbrâhîm, 40)", 111,
+     ("Hz. İbrâhîm'in, Mekke'de ailesini bırakıp dua ettiği ifadeler arasındadır (İbrâhîm sûresi 40. ayet). Burada 111 adetlik hedefle çekilir.",
+      "Namaz ve çocuklar için dua ederken.", "Namazda devamlı olmayı ve nesillerin hayrını düşün."), ["Peygamberlerin duaları", "Aile ve evlat"]),
     ("Hz. Mûsâ duası: kardeş ve rahmet (111)", "رَبِّ اغْفِرْ لِي وَلِأَخِي وَأَدْخِلْنَا فِي رَحْمَتِكَ ۖ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ", "Rabbiğfir lî ve li ehî ve edhılnâ fî rahmetik, ve ente erhamür-râhimîn.",
      "Rabbim! Beni ve kardeşimi bağışla, bizi rahmetine kat; sen merhametlilerin en merhametlisisin. (A'râf, 151)", 111,
      ("Hz. Mûsâ'nın, kardeşi Hz. Hârûn ile birlikte bağışlanma dilediği duadır (A'râf sûresi 151. ayet). Burada 111 adetlik hedefle çekilir.",
