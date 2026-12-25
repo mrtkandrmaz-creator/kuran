@@ -8809,6 +8809,80 @@ def render_tefriciye():
     _tef_sayac()
 
 
+YASIN_HEDEF = 41
+
+
+def _ys_veri():
+    v = get_prog("yasin41", {})
+    return int(v.get("say", 0)), int(v.get("tam", 0))
+
+
+def _ys_ekle(n):
+    """41 Yâsîn sayacı: günlük sıfırlanmaz; 41'e ulaşınca bir tur tamamlanır."""
+    say, tam = _ys_veri()
+    say = max(0, say + n)
+    while say >= YASIN_HEDEF:
+        say -= YASIN_HEDEF
+        tam += 1
+    set_prog("yasin41", {"say": say, "tam": tam})
+
+
+def _ys_sifirla_iste(durum):
+    st.session_state["ys_sor"] = durum
+
+
+def _ys_sifirla():
+    _, tam = _ys_veri()
+    set_prog("yasin41", {"say": 0, "tam": tam})
+    st.session_state["ys_sor"] = False
+
+
+@st.fragment
+def _ys_sayac():
+    say, tam = _ys_veri()
+    st.markdown(f"<div style='text-align:center;opacity:.8;margin:2px 0 6px'>Hedef {YASIN_HEDEF} Yâsîn · kalan <b>{YASIN_HEDEF - say}</b> · tamamlanan tur <b>{tam}</b></div>",
+                unsafe_allow_html=True)
+    with st.container(key="zk_halka"):
+        st.markdown(_zikir_halka(say, YASIN_HEDEF, "#0f766e"), unsafe_allow_html=True)
+        st.button("Say", key="zk_art_ys", on_click=_ys_ekle, args=(1,))
+    st.caption("Bir Yâsîn'i bitirince daireye dokun. Sayaç günlük sıfırlanmaz; yalnızca sen sıfırlayınca sıfırlanır.")
+    st.button("↶ Geri al", key="ys_geri_al", on_click=_ys_ekle, args=(-1,), disabled=say == 0, use_container_width=True)
+    _elle_ekle("ys_el", _ys_ekle)
+    if st.session_state.get("ys_sor"):
+        st.warning(f"Sayaç ({say}) sıfırlansın mı? Tamamlanan tur sayısı ({tam}) korunur.")
+        d1, d2 = st.columns(2)
+        d1.button("Evet, sıfırla", key="ys_evet", on_click=_ys_sifirla, type="primary", use_container_width=True)
+        d2.button("Vazgeç", key="ys_vazgec", on_click=_ys_sifirla_iste, args=(False,), use_container_width=True)
+    else:
+        st.button("Sayacı sıfırla", key="ys_sifirla", on_click=_ys_sifirla_iste, args=(True,))
+
+
+def render_yasin41():
+    st.title("📖 41 Yâsîn")
+    aktivite_kaydet("yasin41", 0)
+    st.caption("Bir dilek ya da hasta, vefat etmiş yakını için Yâsîn-i şerifin 41 kez okunması gelenekte yaygındır. "
+               "41 sayısı hadis değil, örf ve gelenektir; niyetini kendin belirle.")
+    _ys_sayac()
+    st.divider()
+    st.subheader("Yâsîn Sûresi (36)")
+    no = 36
+    kari = kari_sec()
+    k = _kuran_metni()
+    g = sum(len(k["ay"][i]) for i in range(no - 1))
+    ar, ses = [], []
+    for an, metin in enumerate(k["ay"][no - 1], 1):
+        ar.append({"text": metin, "numberInSurah": an, "surah": {"number": no, "englishName": k["tr"][no - 1]}})
+        ses.append({"audio": f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g + an}.mp3"})
+    meal = {}
+    try:
+        for x in api_get(f"/surah/{no}/tr.diyanet")["data"]["ayahs"]:
+            meal[x["numberInSurah"]] = x["text"]
+    except Exception:
+        st.caption("Meal şu an alınamadı (meal için internet gerekir). Arapça, okunuş ve ses açık.")
+    tr = [{"text": meal.get(a["numberInSurah"], "")} for a in ar]
+    ayet_listesi(ar, tr, ses, sayfa_boyutu=10, key="yasin41", hepsi_acik=True)
+
+
 def render_gorevler():
     st.title("✅ Günlük Görevler")
     ss = st.session_state
@@ -11413,6 +11487,7 @@ KARTLAR = {
     "esma": ("✨", "Esmâ-ül Hüsnâ", "99 isim, kartlar ve test", "render_esma"),
     "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
     "tefriciye": ("🌹", "Salâtı Tefriciye", "4444 hedefli kalıcı sayaç", "render_tefriciye"),
+    "yasin41": ("📖", "41 Yâsîn", "41 kez okuma sayacı ve sûre", "render_yasin41"),
     "gorevler": ("✅", "Günlük Görevler", "Seçtiğin zikirler, her biri 1000 hedefli", "render_gorevler"),
     "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
     "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
@@ -11427,7 +11502,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "tecvid", "sureler", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "tefriciye", "gorevler", "dualar", "paylasim", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "tefriciye", "yasin41", "gorevler", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
 
