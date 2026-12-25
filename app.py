@@ -9922,7 +9922,8 @@ CSS = """
 
 /* ilerleme özeti */
 .oz{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:4px 0 4px}
-.oz-k{border:1px solid rgba(128,128,128,.28);border-radius:14px;padding:10px 14px;background:rgba(128,128,128,.06);display:flex;flex-direction:column;gap:1px}
+.oz-k{border:1px solid rgba(128,128,128,.28);border-radius:14px;padding:10px 14px;background:rgba(128,128,128,.06);display:flex;flex-direction:column;justify-content:center;gap:1px;height:6.3rem;box-sizing:border-box;overflow:hidden}
+.oz-k span,.oz-k b,.oz-k small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .oz-k span{font-size:.78rem;opacity:.7;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
 .oz-k b{font-size:1.55rem;line-height:1.2}
 .oz-k small{opacity:.6;font-size:.78rem}
