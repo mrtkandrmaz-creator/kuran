@@ -252,5 +252,9 @@
   "savas_son": {
     "id": "hudeybiye",
     "sf": 0
+  },
+  "tefriciye": {
+    "say": 1,
+    "tam": 0
   }
 }
