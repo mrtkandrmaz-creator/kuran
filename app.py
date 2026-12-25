@@ -7035,18 +7035,25 @@ button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 <audio id="a" preload="auto"></audio>
 <script>
 const D=__DATA__;let i=D.b,rp=0,hz=[0.75,1,1.25,1.5],hi=1,ol=false;
-const $=id=>document.getElementById(id),a=$('a');const PL='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+const $=id=>document.getElementById(id);let a=$('a');const PL='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
 const pre=[new Audio(),new Audio()];pre.forEach(p=>{p.preload='auto'});
 function hazirla(){for(let k=1;k<=2;k++){const u=D.u[i+k];if(u&&pre[k-1].dataset.u!==u){pre[k-1].dataset.u=u;pre[k-1].src=u;try{pre[k-1].load();}catch(e){}}}}
 function rate(){a.defaultPlaybackRate=hz[hi];a.playbackRate=hz[hi];}
 function sn(t){if(!isFinite(t))return'0:00';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
-function ui(){$('lbl').textContent=D.l[i];$('cnt').textContent=(i+1)+' / '+D.u.length;$('ov').style.width=(100*(i+1)/D.u.length)+'%';$('p').disabled=i<=0;$('n').disabled=i>=D.u.length-1;$('pp').innerHTML=a.paused?PL:PA;$('pp').setAttribute('aria-label',a.paused?'Oynat':'Duraklat');}
+let sonI=-1;
+function isaret(){try{if(sonI===i)return;sonI=i;const dc=window.parent.document;dc.querySelectorAll('.ay-on').forEach(e=>e.classList.remove('ay-on'));const hs=dc.querySelectorAll('.ay-s[data-i="'+i+'"]');hs.forEach(e=>e.classList.add('ay-on'));if(hs[0])hs[0].scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}}
+function ui(){isaret();$('lbl').textContent=D.l[i];$('cnt').textContent=(i+1)+' / '+D.u.length;$('ov').style.width=(100*(i+1)/D.u.length)+'%';$('p').disabled=i<=0;$('n').disabled=i>=D.u.length-1;$('pp').innerHTML=a.paused?PL:PA;$('pp').setAttribute('aria-label',a.paused?'Oynat':'Duraklat');}
 function show(auto){a.src=D.u[i];$('sk').value=0;$('sk').style.setProperty('--p','0%');$('t0').textContent='0:00';$('t1').textContent='0:00';rate();ui();if(auto){const p=a.play();if(p&&p.catch)p.catch(()=>{});}hazirla();}
-a.onended=()=>{if(ol){a.currentTime=0;a.play().catch(()=>{});return;}if(i<D.u.length-1){i++;show(true);}else ui();};
-a.onerror=()=>{if(a.src&&i<D.u.length-1){setTimeout(()=>{i++;show(true);},400);}};
-a.onplay=()=>{rate();ui();};a.onpause=ui;a.onplaying=hazirla;
-a.ontimeupdate=()=>{if(a.duration){const v=1000*a.currentTime/a.duration;$('sk').value=v;$('sk').style.setProperty('--p',(v/10)+'%');$('t0').textContent=sn(a.currentTime);}};
-a.onloadedmetadata=()=>{$('t1').textContent=sn(a.duration);rate();};
+function ileri(){if(i>=D.u.length-1){ui();return;}i++;const nx=pre[0];
+if(nx.dataset.u===D.u[i]&&nx.readyState>=2){const eski=a;a=nx;pre[0]=pre[1];pre[1]=eski;eski.dataset.u='';try{eski.pause();}catch(e){}
+a.currentTime=0;$('sk').value=0;$('sk').style.setProperty('--p','0%');$('t0').textContent='0:00';$('t1').textContent=sn(a.duration);rate();ui();const p=a.play();if(p&&p.catch)p.catch(()=>{});hazirla();}else show(true);}
+function bagla(el){
+el.onended=()=>{if(el!==a)return;if(ol){a.currentTime=0;a.play().catch(()=>{});return;}ileri();};
+el.onerror=()=>{if(el!==a)return;if(a.src&&i<D.u.length-1){setTimeout(()=>{i++;show(true);},400);}};
+el.onplay=()=>{if(el!==a)return;rate();ui();};el.onpause=()=>{if(el===a)ui();};el.onplaying=()=>{if(el===a)hazirla();};
+el.ontimeupdate=()=>{if(el!==a)return;if(a.duration){const v=1000*a.currentTime/a.duration;$('sk').value=v;$('sk').style.setProperty('--p',(v/10)+'%');$('t0').textContent=sn(a.currentTime);}};
+el.onloadedmetadata=()=>{if(el!==a)return;$('t1').textContent=sn(a.duration);rate();};}
+bagla(a);pre.forEach(bagla);
 $('sk').oninput=e=>{if(a.duration){a.currentTime=a.duration*e.target.value/1000;e.target.style.setProperty('--p',(e.target.value/10)+'%');}};
 $('pp').onclick=()=>{if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{});}else a.pause();};
 $('p').onclick=()=>{if(a.currentTime>3){a.currentTime=0;return;}if(i>0){i--;show(!a.paused||true);}};
@@ -7121,6 +7128,11 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay",
     if sec["okunus"]:
         st.caption(OKUNUS_NOT)
     bas = (sayfa - 1) * sayfa_boyutu
+    _pm, _p = {}, 0
+    for _j, _ts in enumerate(ayetler_ses):
+        if _ts.get("audio"):
+            _pm[_j] = _p
+            _p += 1
     if sec["ses"]:
         sesli = [(t_s.get("audio"), f"{a['surah']['englishName']} {a['numberInSurah']}") for a, t_s in zip(ayetler_ar, ayetler_ses) if t_s.get("audio")]
         if sesli:
@@ -7131,20 +7143,21 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay",
     if akis:
         ar_parca, ok_parca = [], []
         kq = _kuran_metni()
-        for a, t, s in dilim:
+        for _k, (a, t, s) in enumerate(dilim):
             sn, an = a["surah"]["number"], a["numberInSurah"]
+            _ai = _pm.get(bas + _k, -1) if sec["ses"] else -1
             if an == 1:
                 ar_parca.append(f'<div class="cz-sure">{kq["ad"][sn - 1]} · <small>{kq["tr"][sn - 1]}</small></div>')
                 if sn not in (1, 9):
                     ar_parca.append(f'<div class="cz-bes">{BESMELE}</div>')
                     ok_parca.append(f"<b>{kq['tr'][sn - 1]}</b> " + okunus(BESMELE))
-            ar_parca.append(f'{strip_bismillah(a["text"], sn, an)} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span> ')
-            ok_parca.append(f"{okunus_c(a['text'], sn, an)} <sup>({an})</sup>")
+            ar_parca.append(f'<span class="ay-s" data-i="{_ai}">{strip_bismillah(a["text"], sn, an)} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
+            ok_parca.append(f"<span class=\"ay-s\" data-i=\"{_ai}\">{okunus_c(a['text'], sn, an)} <sup>({an})</sup></span>")
         st.markdown(f'<div class="ar cz-metin" style="font-size:{st.session_state.get("cuz_boy", 2.2)}rem">{"".join(ar_parca)}</div>', unsafe_allow_html=True)
         if sec["okunus"]:
             st.markdown("<div style='line-height:1.9;font-size:1.05rem'><i>" + " ".join(ok_parca) + "</i></div>", unsafe_allow_html=True)
         if sec["meal"]:
-            meal_parca = [f"<b>{a['numberInSurah']}.</b> {t['text']}" for a, t, s_ in dilim if t.get("text")]
+            meal_parca = [f"<span class=\"ay-s\" data-i=\"{_pm.get(bas + _k, -1) if sec['ses'] else -1}\"><b>{a['numberInSurah']}.</b> {t['text']}</span>" for _k, (a, t, s_) in enumerate(dilim) if t.get("text")]
             if meal_parca:
                 st.markdown("<div style='line-height:1.8;font-size:1rem;margin-top:.6rem'>" + " ".join(meal_parca) + "</div>", unsafe_allow_html=True)
         _ay_alt(key, sayfa, sayfa_sayisi)
@@ -10249,6 +10262,7 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 .sy-tar{display:inline-block;padding:.1rem .65rem;border-radius:999px;background:rgba(27,127,90,.16);font-size:.8rem;font-weight:700;margin-bottom:.4rem}
 .sy-p{font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;line-height:1.75;margin:0;text-indent:1.5em;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;word-spacing:-.02em}
 .sy-p.ilk{text-indent:0}
+.ay-on{background:rgba(255,196,0,.28);border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.ay-on::before{content:"➤ ";color:#1b7f5a;font-weight:700;direction:ltr}
 .ah-on{background:rgba(255,196,0,.25);border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.ah-on::before{content:"➤ ";color:#1b7f5a;font-weight:700}
 .sv-an{animation:svSayfa .28s ease-out}@keyframes svSayfa{from{opacity:.25;transform:translateX(14px)}to{opacity:1;transform:none}}
 .sy-pn{text-align:center;font-family:Georgia,serif;font-size:.85rem;opacity:.65;margin-top:1rem;letter-spacing:.2em}
