@@ -11348,16 +11348,17 @@ def _gun_zikir_dua():
     di = (g * 3) % len(DUALAR)
     zad, _, zok, zan, zhedef = ZIKIRLER[zi]
     dad, _, dok, dan = DUALAR[di][:4]
-    with st.container(border=True):
-        st.markdown(
-            f"<div style='font-weight:800'>🌙 Günün zikri</div><div><b>{html.escape(zad)}</b> · hedef {zhedef}</div>"
-            f"<div style='opacity:.85;font-size:.85rem'><i>{html.escape(zok)}</i> — {html.escape(zan)}</div>"
-            f"<div style='font-weight:800;margin-top:.5rem'>🤲 Günün duası</div><div><b>{html.escape(dad)}</b></div>"
-            f"<div style='opacity:.85;font-size:.85rem'><i>{html.escape(dok)}</i> — {html.escape(dan)}</div>",
-            unsafe_allow_html=True)
-        c1, c2 = st.columns(2)
-        c1.button("📿 Zikre başla", key="gun_zk_git", on_click=_gun_zikir_git, args=(zi,), use_container_width=True)
-        c2.button("🤲 Duayı aç", key="gun_dua_git", on_click=_gun_dua_git, args=(di,), use_container_width=True)
+    st.markdown("<style>.st-key-gun_zd{padding:.15rem .5rem;border:1px solid rgba(125,211,252,.22);border-radius:12px}"
+                ".st-key-gun_zd button{min-height:1.9rem;padding:.1rem .5rem;font-size:.8rem}"
+                ".st-key-gun_zd [data-testid=stHorizontalBlock]{gap:.4rem;align-items:center}.gz-s{font-size:.82rem;line-height:1.25}</style>",
+                unsafe_allow_html=True)
+    with st.container(key="gun_zd"):
+        k1, k2 = st.columns([4, 1])
+        k1.markdown(f"<div class='gz-s'>🌙 <b>{html.escape(zad)}</b> · {zhedef}<br><i>{html.escape(zok)}</i></div>", unsafe_allow_html=True)
+        k2.button("Aç", key="gun_zk_git", on_click=_gun_zikir_git, args=(zi,), use_container_width=True)
+        k3, k4 = st.columns([4, 1])
+        k3.markdown(f"<div class='gz-s'>🤲 <b>{html.escape(dad)}</b></div>", unsafe_allow_html=True)
+        k4.button("Aç", key="gun_dua_git", on_click=_gun_dua_git, args=(di,), use_container_width=True)
 
 
 def _serit_devam():
