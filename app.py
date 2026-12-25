@@ -9080,7 +9080,11 @@ def render_kandiller():
     secenekler = []
     for n_, x in enumerate(KANDILLER):
         yak, _ = _kandil_tarih_yaz(x["ad"])
-        alt = yak[0].replace(" akşamı", "") if yak else "Tarihe bakın"
+        if yak:
+            kalan = "⏳ Bu akşam" if yak[1] == 0 else ("⏳ Yarın akşam" if yak[1] == 1 else f"⏳ {yak[1]} gün kaldı")
+            alt = f"<b>{kalan}</b><br>{yak[0].replace(' akşamı', '')}"
+        else:
+            alt = "Tarihe bakın"
         secenekler.append((str(n_), x["emoji"], x["ad"], alt, x["renk"]))
     sec = _alt_kartlar("kandil_alt", secenekler)
     if sec is None:
