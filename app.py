@@ -9423,10 +9423,54 @@ def _dua_ses(ar: str, tr: str):
                     + "," + _json.dumps(tr, ensure_ascii=False).replace("</", "<\\/") + ");</script></body></html>", height=215)
 
 
+_DUA_TUM_N = 10
+
+
+def _dua_tum_par(ac):
+    par = []
+    for dd in DUALAR[ac:ac + _DUA_TUM_N]:
+        par += [dd[0], "Okunuşu: " + dd[2], "Anlamı: " + dd[3]]
+    return par
+
+
+def _dua_tum(acik):
+    st.session_state["dua_tum"] = acik
+    st.session_state["ah_calis"], st.session_state["ah_acik"] = False, None
+
+
+def _dua_tum_git(fark):
+    ss = st.session_state
+    ss["dua_ac"] = max(0, min(len(DUALAR) - 1, ss.get("dua_ac", 0) + fark))
+    ss["ah_calis"], ss["ah_acik"] = False, None
+
+
 def render_dualar():
     st.title("🤲 Günlük Dualar")
     ss = st.session_state
     ac = ss.get("dua_ac")
+    if ac is None:
+        ss["dua_tum"] = False
+    if ac is not None and 0 <= ac < len(DUALAR) and ss.get("dua_tum"):
+        st.button("◀ Tüm dualar", key="dua_geri_t", on_click=_dua_ac, args=(None,))
+        st.button("🤲 Tek tek oku", key="dua_tum_kapat", on_click=_dua_tum, args=(False,), use_container_width=True)
+        grup = DUALAR[ac:ac + _DUA_TUM_N]
+        _no, _x = 0, ""
+        for dd in grup:
+            _y, _no = _sp(dd[0], _no)
+            _x += f'<div class="sy-bas" style="margin-top:1.1rem;font-size:1.1rem">{_y}</div>'
+            _y, _no = _sp("Okunuşu: " + dd[2], _no)
+            _x += f'<div class="sy-p"><i>{_y}</i></div>'
+            _y, _no = _sp("Anlamı: " + dd[3], _no)
+            _x += f'<div class="sy-p">{_y}</div>'
+        st.markdown(f'<div class="sy-sf" lang="tr"><div class="sy-no">Dualar {ac + 1}–{ac + len(grup)} / {len(DUALAR)}</div>{_x}</div>', unsafe_allow_html=True)
+        st.caption("🎙️ Dinle'ye basınca Ahmet bu duaları tek ses dosyası olarak okur. Ekran kapansa da okuma sürer, kilit ekranından duraklatabilirsin. "
+                   "Okunan satır ➤ ile işaretlenir; tekrar girince kaldığın yerden devam eder.")
+        _ahmet_dinle(_dua_tum_par(ac), (), kayit=f"dt:{ac}", baslik=f"Dualar {ac + 1}–{ac + len(grup)}")
+        if ac + _DUA_TUM_N < len(DUALAR):
+            st.button(f"Sonraki {_DUA_TUM_N} dua ▶", key="dua_tum_snr", on_click=_dua_tum_git, args=(_DUA_TUM_N,), use_container_width=True)
+        if ac > 0:
+            st.button(f"◀ Önceki {_DUA_TUM_N} dua", key="dua_tum_onc", on_click=_dua_tum_git, args=(-_DUA_TUM_N,), use_container_width=True)
+        return
     if ac is not None and 0 <= ac < len(DUALAR):
         st.button("◀ Tüm dualar", key="dua_geri", on_click=_dua_ac, args=(None,))
         aktivite_kaydet("dua", ac)
@@ -9441,6 +9485,9 @@ def render_dualar():
             _kari = kari_sec()
             if st.checkbox("🎙️ Kâri sesiyle dinle", key=f"dua_kari_{ac}"):
                 _tb_ses(_ref[0], _ref[1], _ref[2], _kari)
+        _edge_onyukle(_ses_cumleleri(_dua_tum_par(ac)))  # kesintisiz dinle düğmesine basılınca beklememek için
+        st.button(f"🎧 Bu duadan sonraki {_DUA_TUM_N} duayı kesintisiz dinle (ekran kapanınca da sürer)", key="dua_tum_ac",
+                  on_click=_dua_tum, args=(True,), use_container_width=True)
         c1, c2 = st.columns(2)
         c1.button("◀ Önceki", key="duan_onc", on_click=_dua_ac, args=((ac - 1) % len(DUALAR),), use_container_width=True)
         c2.button("Sonraki ▶", key="duan_snr", on_click=_dua_ac, args=((ac + 1) % len(DUALAR),), use_container_width=True)
