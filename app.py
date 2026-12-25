@@ -7035,14 +7035,20 @@ button:focus-visible{outline:2px solid var(--a);outline-offset:2px}
 <audio id="a" preload="auto"></audio>
 <script>
 const D=__DATA__;let i=D.b,rp=0,hz=[0.75,1,1.25,1.5],hi=1,ol=false;
-const $=id=>document.getElementById(id);let a=$('a');const PL='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
-const pre=[new Audio(),new Audio()];pre.forEach(p=>{p.preload='auto'});
+let PW=null;try{PW=window.parent;void PW.document;}catch(e){PW=null}
+const mk=()=>{try{return PW?new PW.Audio():new Audio();}catch(e){return new Audio();}};
+const $=id=>document.getElementById(id);let a=mk();let kul=false;const PL='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+const pre=[mk(),mk()];pre.forEach(p=>{p.preload='auto'});
+function ms(){try{const W=PW||window,m=W.navigator.mediaSession;if(!m)return;m.metadata=new W.MediaMetadata({title:D.l[i],artist:'Kur\'an',album:'Ayet dinle'});m.playbackState=a.paused?'paused':'playing';
+m.setActionHandler('play',()=>{kul=false;const p=a.play();if(p&&p.catch)p.catch(()=>{});});m.setActionHandler('pause',()=>{kul=true;a.pause();});
+m.setActionHandler('previoustrack',()=>$('p').click());m.setActionHandler('nexttrack',()=>$('n').click());}catch(e){}}
+addEventListener('pagehide',()=>{[a].concat(pre).forEach(x=>{try{x.pause();x.removeAttribute('src');x.load();}catch(e){}});try{const m=(PW||window).navigator.mediaSession;if(m){m.metadata=null;m.playbackState='none';}}catch(e){}});
 function hazirla(){for(let k=1;k<=2;k++){const u=D.u[i+k];if(u&&pre[k-1].dataset.u!==u){pre[k-1].dataset.u=u;pre[k-1].src=u;try{pre[k-1].load();}catch(e){}}}}
 function rate(){a.defaultPlaybackRate=hz[hi];a.playbackRate=hz[hi];}
 function sn(t){if(!isFinite(t))return'0:00';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
 let sonI=-1;
 function isaret(){try{if(sonI===i)return;sonI=i;const dc=window.parent.document;dc.querySelectorAll('.ay-on').forEach(e=>e.classList.remove('ay-on'));const hs=dc.querySelectorAll('.ay-s[data-i="'+i+'"]');hs.forEach(e=>e.classList.add('ay-on'));if(hs[0])hs[0].scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}}
-function ui(){isaret();$('lbl').textContent=D.l[i];$('cnt').textContent=(i+1)+' / '+D.u.length;$('ov').style.width=(100*(i+1)/D.u.length)+'%';$('p').disabled=i<=0;$('n').disabled=i>=D.u.length-1;$('pp').innerHTML=a.paused?PL:PA;$('pp').setAttribute('aria-label',a.paused?'Oynat':'Duraklat');}
+function ui(){isaret();ms();$('lbl').textContent=D.l[i];$('cnt').textContent=(i+1)+' / '+D.u.length;$('ov').style.width=(100*(i+1)/D.u.length)+'%';$('p').disabled=i<=0;$('n').disabled=i>=D.u.length-1;$('pp').innerHTML=a.paused?PL:PA;$('pp').setAttribute('aria-label',a.paused?'Oynat':'Duraklat');}
 function show(auto){a.src=D.u[i];$('sk').value=0;$('sk').style.setProperty('--p','0%');$('t0').textContent='0:00';$('t1').textContent='0:00';rate();ui();if(auto){const p=a.play();if(p&&p.catch)p.catch(()=>{});}hazirla();}
 function ileri(){if(i>=D.u.length-1){ui();return;}i++;const nx=pre[0];
 if(nx.dataset.u===D.u[i]&&nx.readyState>=2){const eski=a;a=nx;pre[0]=pre[1];pre[1]=eski;eski.dataset.u='';try{eski.pause();}catch(e){}
@@ -7050,12 +7056,12 @@ a.currentTime=0;$('sk').value=0;$('sk').style.setProperty('--p','0%');$('t0').te
 function bagla(el){
 el.onended=()=>{if(el!==a)return;if(ol){a.currentTime=0;a.play().catch(()=>{});return;}ileri();};
 el.onerror=()=>{if(el!==a)return;if(a.src&&i<D.u.length-1){setTimeout(()=>{i++;show(true);},400);}};
-el.onplay=()=>{if(el!==a)return;rate();ui();};el.onpause=()=>{if(el===a)ui();};el.onplaying=()=>{if(el===a)hazirla();};
+el.onplay=()=>{if(el!==a)return;rate();ui();};el.onpause=()=>{if(el!==a)return;ui();let h=false;try{h=(PW||window).document.hidden;}catch(e){}if(!kul&&h&&!a.ended&&a.duration&&a.currentTime<a.duration-0.3)setTimeout(()=>{if(!kul){const p=a.play();if(p&&p.catch)p.catch(()=>{});}},250);};el.onplaying=()=>{if(el===a)hazirla();};
 el.ontimeupdate=()=>{if(el!==a)return;if(a.duration){const v=1000*a.currentTime/a.duration;$('sk').value=v;$('sk').style.setProperty('--p',(v/10)+'%');$('t0').textContent=sn(a.currentTime);}};
 el.onloadedmetadata=()=>{if(el!==a)return;$('t1').textContent=sn(a.duration);rate();};}
 bagla(a);pre.forEach(bagla);
 $('sk').oninput=e=>{if(a.duration){a.currentTime=a.duration*e.target.value/1000;e.target.style.setProperty('--p',(e.target.value/10)+'%');}};
-$('pp').onclick=()=>{if(a.paused){const p=a.play();if(p&&p.catch)p.catch(()=>{});}else a.pause();};
+$('pp').onclick=()=>{if(a.paused){kul=false;const p=a.play();if(p&&p.catch)p.catch(()=>{});}else{kul=true;a.pause();}};
 $('p').onclick=()=>{if(a.currentTime>3){a.currentTime=0;return;}if(i>0){i--;show(!a.paused||true);}};
 $('n').onclick=()=>{if(i<D.u.length-1){i++;show(true);}};
 $('sp').onclick=()=>{hi=(hi+1)%hz.length;$('sp').textContent=hz[hi]+'x';rate();};
@@ -9428,7 +9434,10 @@ if(Date.now()-kay>2000){kay=Date.now();try{w.localStorage.setItem('ah_'+w.__ahK,
 a.addEventListener('ended',function(){var o=d.querySelector('.ah-on');if(o)o.classList.remove('ah-on');
 try{w.localStorage.removeItem('ah_'+w.__ahK);}catch(e){}
 if(w.__ahI){var b=d.querySelector('.st-key-sv_snr button');if(b&&!b.disabled)setTimeout(function(){b.click();},250);}});
-try{if(w.navigator.mediaSession){w.navigator.mediaSession.metadata=new w.MediaMetadata({title:w.__ahB||'Dinle',artist:'Ahmet'});
+try{if(w.navigator.mediaSession){var kul=false;w.navigator.mediaSession.metadata=new w.MediaMetadata({title:w.__ahB||'Dinle',artist:'Ahmet'});
+w.navigator.mediaSession.setActionHandler('play',function(){kul=false;a.play();});w.navigator.mediaSession.setActionHandler('pause',function(){kul=true;a.pause();});
+a.addEventListener('pause',function(){if(!kul&&d.hidden&&!a.ended&&a.currentTime<a.duration-0.3)setTimeout(function(){if(!kul)a.play().catch(function(){});},250);});
+a.addEventListener('play',function(){try{w.navigator.mediaSession.playbackState='playing';}catch(e){}});
 w.navigator.mediaSession.setActionHandler('seekbackward',function(){a.currentTime=Math.max(0,a.currentTime-10);});
 w.navigator.mediaSession.setActionHandler('seekforward',function(){a.currentTime=a.currentTime+10;});}}catch(e){}}
 bagla();new MutationObserver(bagla).observe(d.body,{childList:true,subtree:true});}catch(e){}})();</script>"""
