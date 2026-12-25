@@ -801,6 +801,10 @@ ZIKIR_TEMALARI = [
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
 ZIKIR_YENI = [
+    ("Hz. İbrâhîm duası: hikmet ve salihler (111)", "رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ", "Rabbi heb lî hükmen ve elhıknî bis-sâlihîn.",
+     "Rabbim! Bana hikmet (hüküm) ver ve beni salihler arasına kat. (Şuarâ, 83)", 111,
+     ("Hz. İbrâhîm'in dualarındandır (Şuarâ sûresi 83. ayet). Burada 111 adetlik hedefle çekilir.",
+      "Doğru karar ve salihlerle beraberlik dilerken.", "Salihlerin arasında olmayı iste."), ["Peygamberlerin duaları", "İlim ve hidayet"]),
     ("Hz. İbrâhîm duası: namaz ve soy (111)", "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي ۚ رَبَّنَا وَتَقَبَّلْ دُعَاءِ", "Rabbic'alnî mukîmes-salâti ve min zürriyyetî, Rabbenâ ve tekabbel duâ.",
      "Rabbim! Beni namazı devamlı kılanlardan eyle, soyumdan da (böyle kimseler çıkar). Rabbimiz! Duamı kabul buyur. (İbrâhîm, 40)", 111,
      ("Hz. İbrâhîm'in, Mekke'de ailesini bırakıp dua ettiği ifadeler arasındadır (İbrâhîm sûresi 40. ayet). Burada 111 adetlik hedefle çekilir.",
