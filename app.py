@@ -7117,6 +7117,61 @@ def _ay_alt(key, sayfa, sayfa_sayisi):
     c3.button("Sonraki sayfa ▶", key=f"cz_aysnr_{key}", on_click=_ay_git, args=(k, 1, sayfa_sayisi), disabled=sayfa >= sayfa_sayisi, use_container_width=True)
 
 
+_KS_JS = """<script>(function(){try{var w=window.parent,d=w.document,T=__TL__,BAS=__BAS__,kul=false;
+var m=d.getElementById('ks-isaret');if(!m)return;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
+for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');
+if(!a||a.__ks)return;a.__ks=1;var son=-1;
+function isr(){var t=a.currentTime,j=0;while(j<T.length-1&&t>=T[j])j++;var i=BAS+j;if(i===son)return;son=i;
+d.querySelectorAll('.ay-on').forEach(function(e){e.classList.remove('ay-on')});
+var hs=d.querySelectorAll('.ay-s[data-i="'+i+'"]');hs.forEach(function(e){e.classList.add('ay-on')});if(hs[0])hs[0].scrollIntoView({block:'center',behavior:'smooth'});}
+a.addEventListener('timeupdate',isr);
+a.addEventListener('pause',function(){if(!kul&&d.hidden&&!a.ended)setTimeout(function(){if(!kul)a.play().catch(function(){});},250);});
+a.addEventListener('play',function(){kul=false;try{w.navigator.mediaSession.playbackState='playing';}catch(e){}});
+try{var ms=w.navigator.mediaSession;ms.metadata=new w.MediaMetadata({title:__BASLIK__,artist:'Kuran'});
+ms.setActionHandler('play',function(){kul=false;a.play();});ms.setActionHandler('pause',function(){kul=true;a.pause();});
+ms.setActionHandler('seekbackward',function(){a.currentTime=Math.max(0,a.currentTime-10);});ms.setActionHandler('seekforward',function(){a.currentTime+=10;});}catch(e){}
+}catch(e){}})();</script>"""
+
+
+@st.cache_data(show_spinner=False, max_entries=6)
+def _ks_birlestir(urls: tuple, kbps: int):
+    """Ayet seslerini tek mp3'te birleştirir (CBR olduğundan süre bayttan hesaplanır)."""
+    import requests
+    from concurrent.futures import ThreadPoolExecutor
+
+    def al(u):
+        r = requests.get(u, timeout=25)
+        r.raise_for_status()
+        return r.content
+    with ThreadPoolExecutor(8) as ex:
+        parcalar = list(ex.map(al, urls))
+    tl, t = [], 0.0
+    for b in parcalar:
+        t += len(b) * 8 / (kbps * 1000)
+        tl.append(round(t, 2))
+    return b"".join(parcalar), tl
+
+
+def _kesintisiz_ayet(urls, etiketler, bas, kbps):
+    """Ayetleri tek ses dosyası olarak çalar: ekran kapanınca bile kesilmez, okunan ayet işaretlenir."""
+    import streamlit.components.v1 as components
+    if not st.toggle("🔒 Kesintisiz dinle (ekran kapanınca da devam eder)", key="ks_ac_" + str(abs(hash(tuple(urls[:3]))) % 10**6)):
+        return
+    sec = urls[bas:bas + 40]
+    if not sec:
+        return
+    try:
+        with st.spinner("Ses hazırlanıyor…"):
+            veri, tl = _ks_birlestir(tuple(sec), int(kbps))
+    except Exception:
+        st.caption("Kesintisiz ses şu an hazırlanamadı (internet). Yukarıdaki oynatıcıyı kullanabilirsin.")
+        return
+    st.markdown("<span id='ks-isaret'></span>", unsafe_allow_html=True)
+    st.audio(veri, format="audio/mp3", autoplay=True)
+    components.html(_KS_JS.replace("__TL__", json.dumps(tl)).replace("__BAS__", str(bas))
+                    .replace("__BASLIK__", json.dumps(etiketler[bas] if bas < len(etiketler) else "Kuran")), height=0)
+
+
 def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay", hepsi_acik=False):
     """Ayetleri sayfalayarak gösterir. Okunuş, meal ve ses açılıp kapatılabilir."""
     toplam = len(ayetler_ar)
@@ -7147,6 +7202,12 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay",
         if sesli:
             st.markdown("**Sırayla dinle** (bu sayfadan başlar, sonraki ayetlere kendiliğinden geçer)")
             oynatici([x[0] for x in sesli], [x[1] for x in sesli], min(bas, len(sesli) - 1))
+            try:
+                _kk = next((k_ for k_ in _KARI_BITRATE if f"/{k_}/" in sesli[0][0]), None)
+                _kb = _KARI_BITRATE.get(_kk, 128)
+            except Exception:
+                _kb = 128
+            _kesintisiz_ayet([x[0] for x in sesli], [x[1] for x in sesli], min(bas, len(sesli) - 1), _kb)
     dilim = list(zip(ayetler_ar[bas:bas + sayfa_boyutu], ayetler_tr[bas:bas + sayfa_boyutu], ayetler_ses[bas:bas + sayfa_boyutu]))
 
     if akis:
