@@ -801,6 +801,10 @@ ZIKIR_TEMALARI = [
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
 ZIKIR_YENI = [
+    ("Hz. Şuayb duası: hak ile hüküm (111)", "رَبَّنَا افْتَحْ بَيْنَنَا وَبَيْنَ قَوْمِنَا بِالْحَقِّ وَأَنتَ خَيْرُ الْفَاتِحِينَ", "Rabbenâftah beynenâ ve beyne kavminâ bil-hakkı ve ente hayrul fâtihîn.",
+     "Rabbimiz! Bizimle kavmimiz arasında hak ile hüküm ver; sen hüküm verenlerin en hayırlısısın. (A'râf, 89)", 111,
+     ("Hz. Şuayb'ın, kavmiyle anlaşmazlıkta Allah'a sığınıp yaptığı duadır (A'râf sûresi 89. ayet). Burada 111 adetlik hedefle çekilir.",
+      "Haksızlığa uğradığında ve hak aradığında.", "Hakkı yerine getirecek olanın Allah olduğunu düşün."), ["Peygamberlerin duaları", "Hacet"]),
     ("Hz. Lût duası: aile ve kurtuluş (111)", "رَبِّ نَجِّنِي وَأَهْلِي مِمَّا يَعْمَلُونَ", "Rabbi neccinî ve ehlî mimmâ ya'melûn.",
      "Rabbim! Beni ve ailemi bunların yaptıklarından kurtar. (Şuarâ, 169)", 111,
      ("Hz. Lût'un, kavminin kötülüklerinden kurtulmak için yaptığı duadır (Şuarâ sûresi 169. ayet). Burada 111 adetlik hedefle çekilir.",
