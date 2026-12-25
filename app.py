@@ -801,6 +801,10 @@ ZIKIR_TEMALARI = [
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
 ZIKIR_YENI = [
+    ("Hz. Nûh duası: bilmediğim şeyi istemekten sığınırım (111)", "رَبِّ إِنِّي أَعُوذُ بِكَ أَنْ أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ ۖ وَإِلَّا تَغْفِرْ لِي وَتَرْحَمْنِي أَكُن مِّنَ الْخَاسِرِينَ", "Rabbi innî eûzü bike en es'eleke mâ leyse lî bihî ılm, ve illâ tağfir lî ve terhamnî ekün minel hâsirîn.",
+     "Rabbim! Hakkında bilgim olmayan şeyi senden istemekten sana sığınırım. Beni bağışlamaz ve bana merhamet etmezsen ziyana uğrayanlardan olurum. (Hûd, 47)", 111,
+     ("Hz. Nûh'un, oğlu hakkındaki isteğinden sonra yaptığı duadır (Hûd sûresi 47. ayet). Burada 111 adetlik hedefle çekilir.",
+      "Bir şeyi isterken sonucunu Allah'a bırakmak ve bağışlanma dilemek için.", "Her isteğin hayırlı olup olmadığını Allah'ın bildiğini düşün."), ["Peygamberlerin duaları", "Mağfiret"]),
     ("Hz. İbrâhîm duası: hikmet ve salihler (111)", "رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ", "Rabbi heb lî hükmen ve elhıknî bis-sâlihîn.",
      "Rabbim! Bana hikmet (hüküm) ver ve beni salihler arasına kat. (Şuarâ, 83)", 111,
      ("Hz. İbrâhîm'in dualarındandır (Şuarâ sûresi 83. ayet). Burada 111 adetlik hedefle çekilir.",
