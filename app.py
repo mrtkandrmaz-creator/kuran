@@ -797,6 +797,10 @@ ZIKIR_TEMALARI = [
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
 ZIKIR_YENI = [
+    ("Hz. Mûsâ duası: zalimlerden kurtuluş (111)", "رَبِّ نَجِّنِي مِنَ الْقَوْمِ الظَّالِمِينَ", "Rabbi neccinî mine'l-kavmiz-zâlimîn.",
+     "Rabbim! Beni zalimler topluluğundan kurtar. (Kasas, 21)", 111,
+     ("Hz. Mûsâ'nın, istemeden bir Kıptî'nin ölümüne sebep olduktan sonra Mısır'dan ayrılırken yaptığı duadır (Kasas sûresi 21. ayet). Burada 111 adetlik hedefle çekilir.",
+      "Zor ve baskı altında kaldığında.", "Hz. Mûsâ'nın Allah'a sığınışını düşün."), ["Sıkıntıdan kurtuluş", "Koruma"]),
     ("Hz. Mûsâ duası (111)", "رَبِّ إِنِّي لِمَا أَنْزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ", "Rabbi innî limâ enzelte ileyye min hayrin fakîr.",
      "Rabbim! Bana indireceğin her hayra muhtacım. (Kasas, 24)", 111,
      ("Hz. Mûsâ'nın Medyen'de, susuzluktan sonra gölgeye çekilip yoksulluğunu Allah'a arz ettiği duadır (Kasas sûresi 24. ayet). Burada 111 adetlik hedefle çekilir.",
