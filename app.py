@@ -8549,8 +8549,48 @@ def _gorev_etiket(x: str) -> str:
     return f"🌙 {KISA_SURELER[int(x[5:])]} Sûresi" if x.startswith("sure:") else x
 
 
+def _gorev_digerlerine(adlar: list) -> None:
+    """Eklenen görev(ler)i diğer tüm profillerin görev listesine de ekler (arka planda; zaten varsa atlanır)."""
+    adlar = [a for a in adlar if a]
+    if not adlar:
+        return
+    try:
+        c = _gh()
+        diger = [x for x in _kayitli_profiller() if x != _profil()]
+    except Exception:
+        return
+    if not diger:
+        return
+
+    def _is():
+        for pr in diger:
+            try:
+                if c:
+                    uzak, sha = _gh_oku(c, pr)
+                    liste = list(uzak.get("gorev_liste", []))
+                    yeni = [a for a in adlar if a not in liste]
+                    if yeni:
+                        _gh_yaz_fark(c, pr, {("gorev_liste",): ("set", liste + yeni)}, uzak)
+                        uzak["gorev_liste"] = liste + yeni
+                        _yerel_yaz(pr, uzak)
+                else:
+                    dosya = _yerel(pr)
+                    veri = json.loads(dosya.read_text(encoding="utf-8")) if dosya.exists() else {}
+                    liste = list(veri.get("gorev_liste", []))
+                    yeni = [a for a in adlar if a not in liste]
+                    if yeni:
+                        veri["gorev_liste"] = liste + yeni
+                        _yerel_yaz(pr, veri)
+            except Exception:
+                pass
+    threading.Thread(target=_is, daemon=True).start()
+
+
 def _gorev_kaydet():
-    set_prog("gorev_liste", list(st.session_state.get("gv_secim", [])))
+    eski = set(_gorev_adlari())
+    yeni = list(st.session_state.get("gv_secim", []))
+    set_prog("gorev_liste", yeni)
+    _gorev_digerlerine([x for x in yeni if x not in eski])
 
 
 def _gorev_ac(ad):
@@ -8567,6 +8607,7 @@ def _gorev_degistir(ad):
         liste.remove(ad)
     else:
         liste.append(ad)
+        _gorev_digerlerine([ad])
     set_prog("gorev_liste", liste)
     st.session_state["gv_secim"] = liste
 
