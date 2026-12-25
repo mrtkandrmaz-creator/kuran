@@ -7039,7 +7039,7 @@ let PW=null;try{PW=window.parent;void PW.document;}catch(e){PW=null}
 const mk=()=>{try{return PW?new PW.Audio():new Audio();}catch(e){return new Audio();}};
 const $=id=>document.getElementById(id);let a=mk();let kul=false;const PL='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
 const pre=[mk(),mk()];pre.forEach(p=>{p.preload='auto'});
-function ms(){try{const W=PW||window,m=W.navigator.mediaSession;if(!m)return;m.metadata=new W.MediaMetadata({title:D.l[i],artist:'Kur\'an',album:'Ayet dinle'});m.playbackState=a.paused?'paused':'playing';
+function ms(){try{const W=PW||window,m=W.navigator.mediaSession;if(!m)return;m.metadata=new W.MediaMetadata({title:D.l[i],artist:"Kuran",album:'Ayet dinle'});m.playbackState=a.paused?'paused':'playing';
 m.setActionHandler('play',()=>{kul=false;oyna();});m.setActionHandler('pause',()=>{kul=true;a.pause();});
 m.setActionHandler('previoustrack',()=>$('p').click());m.setActionHandler('nexttrack',()=>$('n').click());}catch(e){}}
 addEventListener('pagehide',()=>{[a].concat(pre).forEach(x=>{try{x.pause();x.removeAttribute('src');x.load();}catch(e){}});try{const m=(PW||window).navigator.mediaSession;if(m){m.metadata=null;m.playbackState='none';}}catch(e){}});
