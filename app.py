@@ -990,6 +990,18 @@ ZIKIR_EK_TEMA = {
 }
 
 
+# Aynı duanın ikinci kaydı: ilki aynı listede varsa gizlenir (ilerleme ve görevler kayıtlı kalır)
+ZIKIR_ESDEGER = {
+    "Bakara 127 (Rabbenâ tekabbel minnâ)": "Rabbenâ tekabbel minnâ (Bakara 127)",
+    "Neml 19 (Rabbi evzi'nî)": "Şükür ve salih amel duası (Neml 19)",
+    "Yûnus 85-86 (Rabbenâ lâ tec'alnâ fitne)": "Rabbenâ lâ tec'alnâ fitneten (Yûnus 85)",
+    "Âl-i İmrân 16 (Rabbenâ innenâ âmennâ)": "Rabbenâ innenâ âmennâ (Âl-i İmrân 16)",
+    "Mü'minûn 29 (Rabbi enzilnî)": "Hayırlı konak duası (Mü'minûn 29)",
+    "Rabbi heb lî mines-sâlihîn": "Salih evlat duası (Sâffât 100)",
+    "Afv ve âfiyet duası": "Afiyet duası (Allâhümme innî es'elüke'l-afve vel âfiye)",
+    "Eûzü bi izzetillâhi ve kudretihî": "Ağrı için dua",
+}
+
 for _y in ZIKIR_YENI:
     ZIKIRLER.append(_y[:5])
     ZIKIR_BILGI[_y[0]] = _y[5]
@@ -8390,6 +8402,8 @@ def render_zikir():
                 if q and q not in (ad + " " + ok + " " + an).lower():
                     continue
                 idx.append(i)
+            _adlar = {ZIKIRLER[i][0] for i in idx}
+            idx = [i for i in idx if ZIKIR_ESDEGER.get(ZIKIRLER[i][0]) not in _adlar]
             if not idx:
                 st.info("Eşleşen zikir yok.")
             toplam_k = len(idx)

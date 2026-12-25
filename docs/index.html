@@ -597,8 +597,10 @@ function zikir() {
   var h = geri() + '<div class="mut"><b>' + top + "</b> zikir bugün · <b>" + say + '</b> farklı zikir</div>' + (zacik ? '<button class="btn alt" onclick="zTemaGeri()">← Temalar</button><h3 style="margin:8px 0">' + esc(zkat.replace(/ · \d+$/, "")) + "</h3>" : '<div class="mut">Önce bir tema seçin; zikirleri ayrı sayfada açılır.</div><div class="eg" id="ztm">' +
     [zTumu()].concat(V.zikir_kat.map(zLab)).map(function (c, i) { var t = i ? V.zikir_kat[i - 1] : null, sec = c === zkat; return '<button class="kart kz' + (sec ? " kz-sel" : "") + '" style="--c:' + (t ? t[2] : "#22d3ee") + '" onclick="zSecK(' + i + ')"><i>' + (t ? t[1] : "📿") + "</i><b>" + esc(t ? t[0] : "Tümü") + '</b><span class="kz-d">' + (t ? t[3].length : V.zikir.length) + " zikir" + (sec ? " ✓" : "") + "</span></button>"; }).join("") + "</div>") +
     (zacik ? '<input id="zq" type="search" placeholder="🔍 Zikir ara" oninput="zAra(this.value)" style="width:100%;padding:9px 12px;border-radius:12px;border:1px solid var(--line);font:inherit;margin-bottom:8px">' : "") + '<div class="eg" id="zg">';
+  var zvar = {}; V.zikir.forEach(function (x) { if (zkat === zTumu() || V.zikir_kat.some(function (t) { return zLab(t) === zkat && t[3].indexOf(x[0]) >= 0; })) zvar[x[0]] = 1; });
   if (zacik) V.zikir.forEach(function (x, i) {
     var c = zKat(x[0]); if (zkat !== zTumu() && !V.zikir_kat.some(function (t) { return zLab(t) === zkat && t[3].indexOf(x[0]) >= 0; })) return;
+    if (V.zikirEsdeger[x[0]] && zvar[V.zikirEsdeger[x[0]]]) return;
     var hh = zHedef(x), n = b[x[0]] || 0, d = n >= hh ? "✓ " + n + "/" + hh : (n ? n + "/" + hh : "hedef " + hh);
     h += '<button class="kart kz' + (n >= hh ? " kz-ok" : "") + '" data-q="' + esc((x[0] + " " + x[2] + " " + x[3]).toLowerCase()) + '" style="--c:' + c[2] + '" onclick="zAc(' + i + ')"><i>' + c[1] + "</i><b>" + esc(x[0]) + '</b><span class="kz-o">' + esc(x[2]) + '</span><div class="kz-bar"><u style="width:' + Math.min(100, Math.round(100 * n / hh)) + '%"></u></div><em>' + d + "</em></button>";
   });
