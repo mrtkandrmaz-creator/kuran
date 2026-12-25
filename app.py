@@ -790,6 +790,7 @@ ZIKIR_TEMALARI = [
         "Rabbenâ tekabbel minnâ (Bakara 127)", "Yûsuf 101 (Teveffenî müslimen)", "Eyyûb duası", "Yûnus duası (Lâ ilâhe illâ ente)",
         "Yalnız bırakma duası (Enbiyâ 89)", "Şükür ve salih amel duası (Neml 19)", "Mâide duası (Rabbenâ enzil aleynâ)", "Rabbişrah lî sadrî",
         "Kasas 16 (Rabbi innî zalemtü nefsî)", "Hz. Mûsâ duası (111)", "Hz. Mûsâ duası: zalimlerden kurtuluş (111)", "Hz. Mûsâ duası: kardeş ve rahmet (111)"]),
+    ("Cuma günü", "☀️", "#0f766e", ["Salât-ı Ibrâhîmiyye", "Salavat", "Salât-ı Ümmiyye", "Allâhümme salli (kısa salavat)", "Es-salâtü ves-selâmü aleyke yâ Resûlallâh", "Salavat (Muhammed ve âli)", "Estağfirullah", "Estağfirullâhel azîm", "Seyyidül istiğfar", "İhlâs Sûresi", "Felak Sûresi", "Nâs Sûresi", "Rabbenâ âtinâ", "Afv ve âfiyet duası"]),
     ("Sabah ve akşam", "🌄", "#ea580c", ["Bismillâhillezî lâ yedurru", "Hasbiyallâhü lâ ilâhe illâ hû", "Sübhânallahi ve bihamdihî"]),
     ("Namaz sonrası tesbih", "🕋", "#0d9488", ["Sübhânallah", "Elhamdülillah", "Allahu Ekber"]),
     ("Yolculuk", "🧳", "#0284c7", ["Binek duası (Zuhruf 13-14)", "Mü'minûn 29 (Rabbi enzilnî)", "Bismillâhi tevekkeltü alallâh", "Yolculukta hayır ve takvâ duası", "Yolculuktan dönüş duası"]),
