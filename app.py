@@ -403,20 +403,101 @@ def get_json(url: str, params: tuple = ()) -> dict:
 # ---------- Gösterim ----------
 _LC_ISARET = re.compile("[\u064B-\u065F\u0670\u0640\u06D6-\u06ED]")
 _LC_KOK = re.compile("^[\u0648\u0641\u0628\u062A]?\u0627?\u0644\u0644\u0647$")
+_TC_HARF = re.compile("([\u0621-\u064A\u0671][\u064B-\u065F\u0670\u06D6-\u06ED]*)")
+_TC_IHFA = set("تثجدذزسشصضطظفقك")
+_TC_GUNNELI = set("ينمو")
+_TC_GUNNESIZ = set("لر")
+_TC_TANVIN = set("\u064B\u064C\u064D")
+TECVID_RENKLER = (
+    ("tc-med", "Med (uzatma)", "#e8590c"), ("tc-gun", "Gunne ve gunneli idgam", "#16a34a"),
+    ("tc-kal", "Kalkale", "#2563eb"), ("tc-ikl", "İklâb", "#9333ea"),
+    ("tc-ihf", "İhfâ", "#0e9aa7"), ("tc-idg", "Gunnesiz idgam", "#8b8b8b"),
+)
 
 
-def _lc_kelime(m):
-    w = m.group(0)
-    taban = _LC_ISARET.sub("", w).replace("\u0671", "\u0627")
-    return f'<span class="lc">{w}</span>' if _LC_KOK.match(taban) else w
+def _tc_sinif(kumeler, j, sonraki_ilk):
+    """Bir harf kümesinin tecvid sınıfı. kumeler: kelimenin harf kümeleri; sonraki_ilk: sonraki kelimenin ilk harfi."""
+    c = kumeler[j]
+    h = c[0]
+    ek = c[1:]
+    son_mu = j == len(kumeler) - 1
+    sonraki = kumeler[j + 1][0] if not son_mu else sonraki_ilk
+    if "\u0653" in ek:
+        return "tc-med"
+    if "\u06E2" in ek or "\u06ED" in ek:
+        return "tc-ikl"
+    if h in "نم" and "\u0651" in ek:
+        return "tc-gun"
+    if h in "قطبجد" and "\u0652" in ek:
+        return "tc-kal"
+    noon_sakin = h == "ن" and "\u0652" in ek
+    tanvin = any(x in _TC_TANVIN for x in ek)
+    bos_noon_son = son_mu and h == "ن" and not any(x in ek for x in "\u064E\u064F\u0650\u0651\u0652")
+    if noon_sakin or tanvin or bos_noon_son:
+        if not sonraki:
+            return ""
+        if sonraki in _TC_IHFA:
+            return "tc-ihf"
+        if son_mu or tanvin:
+            if sonraki in _TC_GUNNELI:
+                return "tc-gun"
+            if sonraki in _TC_GUNNESIZ:
+                return "tc-idg"
+    return ""
 
 
-def lafza_kirmizi(text: str) -> str:
-    """Arapça metinde lafza-i celâli (Allah) kırmızı işaretler; HTML etiketlerine dokunmaz."""
-    if not text or "\u0644" not in text:
+def _tc_kelimeler(metin, tecvid):
+    """Boşlukla ayrılmış Arapça düz metni işaretler (lafza-i celâl kırmızı, isteğe bağlı tecvid)."""
+    kelimeler = metin.split(" ")
+    kumeler = [_TC_HARF.findall(w) for w in kelimeler]
+    cikti = []
+    for n, w in enumerate(kelimeler):
+        taban = _LC_ISARET.sub("", w).replace("\u0671", "\u0627")
+        if _LC_KOK.match(taban):
+            cikti.append(f'<span class="lc">{w}</span>')
+            continue
+        if not tecvid or not kumeler[n]:
+            cikti.append(w)
+            continue
+        sonraki = ""
+        for m in range(n + 1, len(kelimeler)):
+            if kumeler[m]:
+                sonraki = kumeler[m][0][0]
+                if sonraki == "\u0671" and len(kumeler[m]) > 1:
+                    sonraki = ""  # sonraki ٱل: lam ile başlar, vasl nedeniyle işaretleme yapma
+                break
+        parca = []
+        for j, c in enumerate(kumeler[n]):
+            sn = _tc_sinif(kumeler[n], j, sonraki)
+            parca.append(f'<span class="{sn}">{c}</span>' if sn else c)
+        cikti.append("".join(parca))
+    return " ".join(cikti)
+
+
+def lafza_kirmizi(text: str, tecvid=None) -> str:
+    """Arapça metinde lafza-i celâli kırmızı işaretler; tecvid açıksa tecvid renklerini de uygular. HTML etiketlerine dokunmaz."""
+    if not text:
         return text
-    parcalar = re.split(r"(<[^>]*>)", text)
-    return "".join(x if x.startswith("<") else re.sub(r"[^\s<>]+", _lc_kelime, x) for x in parcalar)
+    if tecvid is None:
+        tecvid = bool(st.session_state.get("tecvid_renk", False))
+    if not tecvid and "\u0644" not in text:
+        return text
+    if "<" in text:
+        return "".join(x if x.startswith("<") else _tc_kelimeler(x, False) for x in re.split(r"(<[^>]*>)", text))
+    return _tc_kelimeler(text, tecvid)
+
+
+def tecvid_secici(anahtar="tc_w"):
+    """Tecvid renklerini açıp kapatan kutu ve renk anahtarı."""
+    ss = st.session_state
+    ac = st.checkbox("🎨 Tecvid renkleri", value=bool(ss.get("tecvid_renk", False)), key=anahtar,
+                     help="Med, gunne, kalkale, iklâb, ihfâ ve idgam kurallarını renklendirir")
+    ss["tecvid_renk"] = ac
+    if ac:
+        st.markdown("<div style='font-size:.85rem;line-height:1.9'>" + " · ".join(
+            f'<span class="{k}">●</span> {a}' for k, a, _ in TECVID_RENKLER) + "</div>", unsafe_allow_html=True)
+        st.caption("Renklendirme yazıdaki harekelere bakan otomatik bir işarettir; izhar, vasl ve vakıf hâlleri gibi inceliklerde yanılabilir. "
+                   "Tecvid için hoca eşliğinde mushaf ile kontrol edin.")
 
 
 def arabic(text: str, size: float = 2.0, center: bool = False) -> None:
@@ -7204,6 +7285,7 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay",
             "ses": c3.checkbox("Ses", value=True, key=f"{key}_s"),
         }
         akis = c4.checkbox("Akış modu", value=False, key=f"{key}_a", help="Ayetleri kartsız, kesintisiz okuma düzeninde gösterir")
+    tecvid_secici("tc_"+key)
     sayfa_sayisi = max(1, (toplam + sayfa_boyutu - 1) // sayfa_boyutu)
     sayfa = st.number_input("Sayfa", 1, sayfa_sayisi, 1, key=f"{key}_sayfa") if sayfa_sayisi > 1 else 1
     st.caption(f"{toplam} ayet · sayfa {sayfa}/{sayfa_sayisi}")
@@ -8139,6 +8221,7 @@ def render_cuzler():
         with st.expander("Yazı ayarları"):
             st.select_slider("Yazı boyutu", options=[1.6, 1.9, 2.2, 2.6, 3.0], value=2.2, key="cuz_boy")
             st.checkbox("Okunuşu altta göster", key="cuz_ok")
+            tecvid_secici("tc_cuz")
             st.caption("Kur'an metni uygulamanın içindedir, internet gerekmez. Ses, okunuş ve meal için internet gerekir. Metin: Tanzil Projesi (tanzil.net), CC BY 3.0.")
         _cuz_oku(no, mushaf=mod.startswith("📜"))
     else:
@@ -10255,6 +10338,12 @@ CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
 .lc{color:#d4162b!important}
+.tc-med{color:#e8590c!important}
+.tc-gun{color:#16a34a!important}
+.tc-kal{color:#2563eb!important}
+.tc-ikl{color:#9333ea!important}
+.tc-ihf{color:#0e9aa7!important}
+.tc-idg{color:#8b8b8b!important}
 .ar{font-family:'Amiri','Scheherazade New','Traditional Arabic',serif;direction:rtl;line-height:2;}
 
 /* başlık bandı */
