@@ -9031,7 +9031,9 @@ KANDILLER = [
 def _kandil_ayet(sure, bas, ad):
     k = _kuran_metni()
     son = {(17, 1): 1, (44, 1): 4, (97, 1): 5, (33, 56): 56}.get((sure, bas), bas)
-    return " ".join(k["ay"][sure - 1][bas - 1:son]), ad
+    ay = list(k["ay"][sure - 1][bas - 1:son])
+    ay[0] = strip_bismillah(ay[0], sure, bas)
+    return " ".join(ay), ad
 
 
 def render_kandiller():
