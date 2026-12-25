@@ -809,11 +809,6 @@ ZIKIR_YENI = [
      "Susuzluk gitti, damarlar ıslandı, inşallah ecir sabit oldu.", 3,
      ("Peygamberimizin orucunu açtığında okuduğu rivayet edilen duadır (Ebû Dâvûd). Burada 3 adetlik hedefle çekilir.",
       "İftarda orucu açtıktan sonra.", "Orucun bereketine ve Allah'ın verdiği ecre şükret."), ["Ramazan"]),
-    ("Salâtı Tefriciye", "اللَّهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَى سَيِّدِنَا مُحَمَّدٍ الَّذِي تَنْحَلُّ بِهِ الْعُقَدُ وَتَنْفَرِجُ بِهِ الْكُرَبُ وَتُقْضَى بِهِ الْحَوَائِجُ وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِمِ وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيمِ وَعَلَى آلِهِ وَصَحْبِهِ فِي كُلِّ لَمْحَةٍ وَنَفَسٍ بِعَدَدِ كُلِّ مَعْلُومٍ لَكَ",
-     "Allâhümme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedinillezî tenhallü bihil ukad, ve tenfericü bihil kürab, ve tukdâ bihil havâic, ve tunâlü bihir regâib ve hüsnül havâtîm, ve yüstaskal gamâmü bi vechihil kerîm, ve alâ âlihî ve sahbihî fî külli lemhatin ve nefesin bi adedi külli ma'lûmin leke.",
-     "Allah'ım! Efendimiz Muhammed'e tam bir salât ve tam bir selâm ile rahmet eyle. Onun hürmetine düğümler çözülür, sıkıntılar açılır, ihtiyaçlar karşılanır, istekler ve güzel sonlar elde edilir, mübarek yüzü hürmetine yağmur istenir. Âline ve ashâbına da her an ve her nefeste, senin bildiğin her şeyin sayısınca (salât ve selâm eyle).", 4444,
-     ("Salât-ı Tefriciyye (Nâriyye), sıkıntıların açılması ve ihtiyaçların giderilmesi niyetiyle yaygın okunan bir salavattır. Hadis metni değil, âlimlerin ve tasavvuf büyüklerinin derlediği bir salavat duasıdır; usulü ve sayısı (4444) gelenektendir.",
-      "Sıkıntı ve ihtiyaç anlarında; 4444 adet bir defada ya da günlere bölünerek.", "Peygamberimize salavat getirmenin kendisinin bir ibadet olduğunu düşün."), ["Salavat", "Sıkıntıdan kurtuluş", "Hacet"]),
     ("Hz. Yâkub sözü: tasamı Allah'a arz ederim (111)", "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ", "İnnemâ eşkû bessî ve huznî ilallâh.",
      "Ben tasamı ve hüznümü ancak Allah'a arz ederim. (Yûsuf, 86)", 111,
      ("Hz. Yâkub'un, oğlu Yûsuf'un kaybı ve acısı karşısında söylediği sözdür (Yûsuf sûresi 86. ayet). Burada 111 adetlik hedefle çekilir.",
@@ -8667,6 +8662,69 @@ def _gorev_sayac(ad: str, renk: str):
     _elle_ekle("gv_el", degis)
 
 
+TEFRICIYE_AR = 'اللَّهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَى سَيِّدِنَا مُحَمَّدٍ الَّذِي تَنْحَلُّ بِهِ الْعُقَدُ وَتَنْفَرِجُ بِهِ الْكُرَبُ وَتُقْضَى بِهِ الْحَوَائِجُ وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِمِ وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيمِ وَعَلَى آلِهِ وَصَحْبِهِ فِي كُلِّ لَمْحَةٍ وَنَفَسٍ بِعَدَدِ كُلِّ مَعْلُومٍ لَكَ'
+TEFRICIYE_OK = "Allâhümme salli salâten kâmileten ve sellim selâmen tâmmen alâ seyyidinâ Muhammedinillezî tenhallü bihil ukad, ve tenfericü bihil kürab, ve tukdâ bihil havâic, ve tunâlü bihir regâib ve hüsnül havâtîm, ve yüstaskal gamâmü bi vechihil kerîm, ve alâ âlihî ve sahbihî fî külli lemhatin ve nefesin bi adedi külli ma'lûmin leke."
+TEFRICIYE_AN = "Allah'ım! Efendimiz Muhammed'e tam bir salât ve tam bir selâm ile rahmet eyle. Onun hürmetine düğümler çözülür, sıkıntılar açılır, ihtiyaçlar karşılanır, istekler ve güzel sonlar elde edilir, mübarek yüzü hürmetine yağmur istenir. Âline ve ashâbına da her an ve her nefeste, senin bildiğin her şeyin sayısınca (salât ve selâm eyle)."
+TEFRICIYE_HEDEF = 4444
+
+
+def _tef_veri():
+    v = get_prog("tefriciye", {})
+    return int(v.get("say", 0)), int(v.get("tam", 0))
+
+
+def _tef_ekle(n):
+    """Sayaç günlük sıfırlanmaz; yalnızca kullanıcı sıfırlayınca sıfırlanır. 4444'e ulaşınca bir tur tamamlanır."""
+    say, tam = _tef_veri()
+    say = max(0, say + n)
+    while say >= TEFRICIYE_HEDEF:
+        say -= TEFRICIYE_HEDEF
+        tam += 1
+    set_prog("tefriciye", {"say": say, "tam": tam})
+
+
+def _tef_sifirla_iste(durum):
+    st.session_state["tef_sor"] = durum
+
+
+def _tef_sifirla():
+    _, tam = _tef_veri()
+    set_prog("tefriciye", {"say": 0, "tam": tam})
+    st.session_state["tef_sor"] = False
+
+
+def render_tefriciye():
+    st.title("🌹 Salâtı Tefriciye")
+    say, tam = _tef_veri()
+    aktivite_kaydet("tefriciye", say)
+    st.markdown(
+        f"<div style='text-align:center;border:1px solid rgba(128,128,128,.3);border-radius:18px;padding:14px 10px;margin:4px 0 10px'>"
+        f"<div style='font-size:2.6rem;font-weight:800;line-height:1.1'>{say}</div>"
+        f"<div style='opacity:.7'>/ {TEFRICIYE_HEDEF} · kalan {TEFRICIYE_HEDEF - say}</div>"
+        f"<div style='opacity:.7;font-size:.85rem;margin-top:2px'>Tamamlanan tur: <b>{tam}</b></div></div>",
+        unsafe_allow_html=True)
+    st.progress(say / TEFRICIYE_HEDEF)
+    st.button("＋1", key="tef_1", on_click=_tef_ekle, args=(1,), type="primary", use_container_width=True)
+    c1, c2, c3, c4 = st.columns(4)
+    c1.button("＋10", key="tef_10", on_click=_tef_ekle, args=(10,), use_container_width=True)
+    c2.button("＋33", key="tef_33", on_click=_tef_ekle, args=(33,), use_container_width=True)
+    c3.button("＋100", key="tef_100", on_click=_tef_ekle, args=(100,), use_container_width=True)
+    c4.button("−1", key="tef_e1", on_click=_tef_ekle, args=(-1,), use_container_width=True)
+    st.caption("Sayaç günlük sıfırlanmaz; kaldığın yerden devam edersin. Yalnızca aşağıdan sen sıfırlayınca sıfırlanır.")
+    if st.session_state.get("tef_sor"):
+        st.warning(f"Sayaç ({say}) sıfırlansın mı? Tamamlanan tur sayısı ({tam}) korunur.")
+        d1, d2 = st.columns(2)
+        d1.button("Evet, sıfırla", key="tef_evet", on_click=_tef_sifirla, type="primary", use_container_width=True)
+        d2.button("Vazgeç", key="tef_vazgec", on_click=_tef_sifirla_iste, args=(False,), use_container_width=True)
+    else:
+        st.button("Sayacı sıfırla", key="tef_sifirla", on_click=_tef_sifirla_iste, args=(True,))
+    st.markdown(f"<div style='font-size:1.5rem;line-height:2.1;text-align:center;direction:rtl;margin-top:10px' lang='ar'>{html.escape(TEFRICIYE_AR)}</div>", unsafe_allow_html=True)
+    st.markdown(f"*{TEFRICIYE_OK}*")
+    st.write(TEFRICIYE_AN)
+    st.caption("Salât-ı Tefriciyye (Nâriyye), sıkıntıların açılması ve ihtiyaçların giderilmesi niyetiyle yaygın okunan bir salavattır. "
+               "Hadis metni değil, gelenekten gelen bir salavat duasıdır; 4444 sayısı da gelenektir.")
+
+
 def render_gorevler():
     st.title("✅ Günlük Görevler")
     ss = st.session_state
@@ -11266,6 +11324,7 @@ KARTLAR = {
     "tesbihat": ("🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "render_tesbihat"),
     "esma": ("✨", "Esmâ-ül Hüsnâ", "99 isim, kartlar ve test", "render_esma"),
     "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
+    "tefriciye": ("🌹", "Salâtı Tefriciye", "4444 hedefli kalıcı sayaç", "render_tefriciye"),
     "gorevler": ("✅", "Günlük Görevler", "Seçtiğin zikirler, her biri 1000 hedefli", "render_gorevler"),
     "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
     "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
@@ -11280,7 +11339,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "tecvid", "sureler", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "gorevler", "dualar", "paylasim", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "tefriciye", "gorevler", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
 
