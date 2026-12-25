@@ -801,6 +801,10 @@ ZIKIR_TEMALARI = [
 
 # (ad, arapça, okunuş, anlam, hedef, (hakkında, ne zaman, düşün), eklenecek temalar)
 ZIKIR_YENI = [
+    ("Hz. Lût duası: aile ve kurtuluş (111)", "رَبِّ نَجِّنِي وَأَهْلِي مِمَّا يَعْمَلُونَ", "Rabbi neccinî ve ehlî mimmâ ya'melûn.",
+     "Rabbim! Beni ve ailemi bunların yaptıklarından kurtar. (Şuarâ, 169)", 111,
+     ("Hz. Lût'un, kavminin kötülüklerinden kurtulmak için yaptığı duadır (Şuarâ sûresi 169. ayet). Burada 111 adetlik hedefle çekilir.",
+      "Kötü ortamlardan ve kötülüklerden korunmak için.", "Kendini ve ailenin korunmasını düşün."), ["Peygamberlerin duaları", "Koruma", "Aile ve evlat"]),
     ("Hz. Nûh duası: bilmediğim şeyi istemekten sığınırım (111)", "رَبِّ إِنِّي أَعُوذُ بِكَ أَنْ أَسْأَلَكَ مَا لَيْسَ لِي بِهِ عِلْمٌ ۖ وَإِلَّا تَغْفِرْ لِي وَتَرْحَمْنِي أَكُن مِّنَ الْخَاسِرِينَ", "Rabbi innî eûzü bike en es'eleke mâ leyse lî bihî ılm, ve illâ tağfir lî ve terhamnî ekün minel hâsirîn.",
      "Rabbim! Hakkında bilgim olmayan şeyi senden istemekten sana sığınırım. Beni bağışlamaz ve bana merhamet etmezsen ziyana uğrayanlardan olurum. (Hûd, 47)", 111,
      ("Hz. Nûh'un, oğlu hakkındaki isteğinden sonra yaptığı duadır (Hûd sûresi 47. ayet). Burada 111 adetlik hedefle çekilir.",
