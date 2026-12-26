@@ -9375,6 +9375,7 @@ def _ezber_sure_goster(no):
 
 HIFZ_ADIMLAR = [("dinle", "👂 Dinle ve takip et", 5, "Sesi dinle, metne bakarak aynı anda mırıldan."),
                 ("oku", "👀 Bakarak oku", 10, "Mushafa bakarak yüksek sesle oku. Ayeti 10 kez tekrarla."),
+                ("ipucu", "🧩 İlk kelimeden devam et", 5, "Yalnız ilk kelimeyi görürsün; ayetin devamını kendin oku, sonra “Kontrol et” ile bak."),
                 ("kapali", "🙈 Bakmadan oku", 5, "Metni gizle, ezberden oku. Takılırsan bak, sonra yine baştan."),
                 ("bir", "🔗 Öncekilerle birleştir", 3, "Sûrenin başından bugünkü ayete kadar peş peşe oku.")]
 
@@ -9625,6 +9626,8 @@ def _hifz_sayfa(no):
                 st.caption(ipucu)
                 if a_id == "kapali":
                     _hifz_gizli_goster(no, bas, son, k)
+                elif a_id == "ipucu":
+                    _hifz_ayet_goster(no, bas, son, "İlk kelime", k)
                 elif a_id == "bir":
                     st.markdown(f"Baştan bugünkü son ayete kadar: **{no}:1–{son}**")
                     if son <= 15:
