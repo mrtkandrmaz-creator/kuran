@@ -12682,12 +12682,12 @@ try {
 
 _HAT_OKU_JS = """<script>try{const p=window.parent;const l=p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);let c=false;
 ['p','r','g'].forEach(function(k){if(u.searchParams.has(k)){u.searchParams.delete(k);c=true;}});
-const sn=p.sessionStorage.getItem('kuran_profil_sekme');const ts=parseInt(p.sessionStorage.getItem('kuran_profil_ts')||'0');
-if(sn&&ts&&(Date.now()-ts)<1800000){u.searchParams.set('r',sn);c=true;}
+const sn=p.localStorage.getItem('kuran_aktif');const ts=parseInt(p.localStorage.getItem('kuran_aktif_ts')||'0');
+if(sn&&ts&&(Date.now()-ts)<2700000){u.searchParams.set('r',sn);c=true;}
 else if(l){u.searchParams.set('l',l);c=true;}
 if(c)p.location.replace(u.toString());}catch(e){}</script>"""
-_HAT_YAZ_JS = """<script>try{window.parent.sessionStorage.setItem('kuran_profil_sekme',__AD__);window.parent.sessionStorage.setItem('kuran_profil_ts',String(Date.now()));__LS__}catch(e){}</script>"""
-_HAT_SIL_JS = """<script>try{window.parent.sessionStorage.removeItem('kuran_profil_sekme');window.parent.sessionStorage.removeItem('kuran_profil_ts');window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
+_HAT_YAZ_JS = """<script>try{window.parent.sessionStorage.setItem('kuran_profil_sekme',__AD__);window.parent.localStorage.setItem('kuran_aktif',__AD__);window.parent.localStorage.setItem('kuran_aktif_ts',String(Date.now()));setInterval(function(){try{window.parent.localStorage.setItem('kuran_aktif',__AD__);window.parent.localStorage.setItem('kuran_aktif_ts',String(Date.now()));}catch(e){}},60000);__LS__}catch(e){}</script>"""
+_HAT_SIL_JS = """<script>try{window.parent.sessionStorage.removeItem('kuran_profil_sekme');window.parent.localStorage.removeItem('kuran_aktif');window.parent.localStorage.removeItem('kuran_aktif_ts');window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
 
 
 def _js_calistir(kod: str):
