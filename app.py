@@ -12695,14 +12695,14 @@ try {
 
 
 _HAT_OKU_JS = """<script>try{const p=window.parent;const l=p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);let c=false;
-['p','r','g'].forEach(function(k){if(u.searchParams.has(k)){u.searchParams.delete(k);c=true;}});
+['p','r','g','t'].forEach(function(k){if(u.searchParams.has(k)){u.searchParams.delete(k);c=true;}});
 const sn=p.localStorage.getItem('kuran_aktif');const ts=parseInt(p.localStorage.getItem('kuran_aktif_ts')||'0');
 if(sn&&ts&&(Date.now()-ts)<2700000){u.searchParams.set('r',sn);c=true;}
 else if(l){u.searchParams.set('l',l);c=true;}
 if(c)p.location.replace(u.toString());}catch(e){}</script>"""
 _HAT_YAZ_JS = """<script>try{window.parent.sessionStorage.setItem('kuran_profil_sekme',__AD__);window.parent.localStorage.setItem('kuran_aktif',__AD__);window.parent.localStorage.setItem('kuran_aktif_ts',String(Date.now()));setInterval(function(){try{window.parent.localStorage.setItem('kuran_aktif',__AD__);window.parent.localStorage.setItem('kuran_aktif_ts',String(Date.now()));}catch(e){}},60000);__LS__}catch(e){}</script>"""
 _HAT_HIZLI_JS = """<script>try{const p=window.parent;const sn=p.localStorage.getItem('kuran_aktif');const ts=parseInt(p.localStorage.getItem('kuran_aktif_ts')||'0');
-if(sn&&ts&&(Date.now()-ts)<2700000){const u=new URL(p.location.href);if(u.searchParams.get('r')!==sn){['p','g','l'].forEach(function(k){u.searchParams.delete(k);});u.searchParams.set('r',sn);p.location.replace(u.toString());}}}catch(e){}</script>"""
+if(sn&&ts&&(Date.now()-ts)<2700000){const u=new URL(p.location.href);if(u.searchParams.get('r')!==sn){['p','g','l','t'].forEach(function(k){u.searchParams.delete(k);});u.searchParams.set('r',sn);p.location.replace(u.toString());}}}catch(e){}</script>"""
 _HAT_SIL_JS = """<script>try{window.parent.sessionStorage.removeItem('kuran_profil_sekme');window.parent.localStorage.removeItem('kuran_aktif');window.parent.localStorage.removeItem('kuran_aktif_ts');window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
 
 
@@ -12720,7 +12720,7 @@ def _url_profil(deger=None, sil=False, anahtar="p"):
     try:
         qp = st.query_params
         if sil:
-            for k in ("p", "r"):
+            for k in ("p", "r", "t"):
                 if k in qp:
                     del qp[k]
             return None
@@ -12743,9 +12743,15 @@ def _profil_hatirla():
         return
     if ss.get("_hat_yazildi") == p:
         _js_calistir(_HAT_YAZ_JS.replace("__LS__", "").replace("__AD__", json.dumps(p)))  # yenileme penceresi için zaman damgası
+    try:  # yenilemede profil korunsun: adreste profil ve son etkinlik zamanı tutulur (45 dk geçerli)
+        qp = st.query_params
+        if qp.get("r") != p:
+            qp["r"] = p
+        qp["t"] = str(int(time.time()))
+    except Exception:
+        pass
     if ss.get("_hat_yazildi") != p:
         ss["_hat_yazildi"] = p
-        _url_profil(sil=True)  # adreste profil tutulmaz; her açılış kart ekranıyla başlar
         ls = ""
         if ss.get("_giris_yapildi"):  # cihazın "son giriş" kaydı yalnızca bilinçli girişte yazılır
             ss["_giris_yapildi"] = False
@@ -12770,9 +12776,14 @@ def main(islevler: dict):
         # Uygulama her açılışta profil kartlarıyla başlar; adresteki eski ?p= / ?r= ve sekme kaydı otomatik giriş yaptırmaz.
         _hizli = None
         try:
-            if st.query_params.get("r"):
-                _hizli = _ad_norm(st.query_params["r"])  # anlık yenileme: aynı sekmede kısa süre önce açık olan profil
-                del st.query_params["r"]
+            _qr, _qt = st.query_params.get("r"), st.query_params.get("t")
+            if _qr:
+                # adreste son etkinlik zamanı (t) varsa 45 dk içinde olmalı; t yoksa tarayıcı kaydı zaten doğrulamıştır
+                if not _qt or (str(_qt).isdigit() and 0 <= time.time() - int(_qt) <= 2700):
+                    _hizli = _ad_norm(_qr)
+                for _k in ("r", "t"):
+                    if _k in st.query_params:
+                        del st.query_params[_k]
         except Exception:
             _hizli = None
         if _hizli:
