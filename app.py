@@ -12628,10 +12628,12 @@ try {
 
 _HAT_OKU_JS = """<script>try{const p=window.parent;const l=p.localStorage.getItem('kuran_profil');const u=new URL(p.location.href);let c=false;
 ['p','r','g'].forEach(function(k){if(u.searchParams.has(k)){u.searchParams.delete(k);c=true;}});
-if(l){u.searchParams.set('l',l);c=true;}
+const sn=p.sessionStorage.getItem('kuran_profil_sekme');const ts=parseInt(p.sessionStorage.getItem('kuran_profil_ts')||'0');
+if(sn&&ts&&(Date.now()-ts)<1800000){u.searchParams.set('r',sn);c=true;}
+else if(l){u.searchParams.set('l',l);c=true;}
 if(c)p.location.replace(u.toString());}catch(e){}</script>"""
-_HAT_YAZ_JS = """<script>try{window.parent.sessionStorage.setItem('kuran_profil_sekme',__AD__);__LS__}catch(e){}</script>"""
-_HAT_SIL_JS = """<script>try{window.parent.sessionStorage.removeItem('kuran_profil_sekme');window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
+_HAT_YAZ_JS = """<script>try{window.parent.sessionStorage.setItem('kuran_profil_sekme',__AD__);window.parent.sessionStorage.setItem('kuran_profil_ts',String(Date.now()));__LS__}catch(e){}</script>"""
+_HAT_SIL_JS = """<script>try{window.parent.sessionStorage.removeItem('kuran_profil_sekme');window.parent.sessionStorage.removeItem('kuran_profil_ts');window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
 
 
 def _js_calistir(kod: str):
@@ -12669,6 +12671,8 @@ def _profil_hatirla():
         # oturumun ilk çalışması: kayıtlı profil varsa adrese ekleyip yeniden yükler, henüz yazmaz
         ss["_hat_ok"] = True
         return
+    if ss.get("_hat_yazildi") == p:
+        _js_calistir(_HAT_YAZ_JS.replace("__LS__", "").replace("__AD__", json.dumps(p)))  # yenileme penceresi için zaman damgası
     if ss.get("_hat_yazildi") != p:
         ss["_hat_yazildi"] = p
         _url_profil(sil=True)  # adreste profil tutulmaz; her açılış kart ekranıyla başlar
@@ -12694,10 +12698,24 @@ def main(islevler: dict):
     st.session_state.setdefault("sayfa", "ana")
     if "profil" not in st.session_state and not st.session_state.get("giris_gerek"):
         # Uygulama her açılışta profil kartlarıyla başlar; adresteki eski ?p= / ?r= ve sekme kaydı otomatik giriş yaptırmaz.
-        st.session_state["giris_gerek"] = True
+        _hizli = None
+        try:
+            if st.query_params.get("r"):
+                _hizli = _ad_norm(st.query_params["r"])  # anlık yenileme: aynı sekmede kısa süre önce açık olan profil
+                del st.query_params["r"]
+        except Exception:
+            _hizli = None
+        if _hizli:
+            st.session_state["profil"] = _hizli
+            st.session_state["_hat_ok"] = True
+            st.session_state["_hat_yazildi"] = _hizli
+        else:
+            st.session_state["giris_gerek"] = True
         try:
             qp = st.query_params
-            if qp.get("l"):
+            if _hizli:
+                pass
+            elif qp.get("l"):
                 st.session_state["son_profil"] = _ad_norm(qp["l"])  # bu cihazda son girilen profil kartta işaretlenir
                 del qp["l"]
             else:
