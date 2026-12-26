@@ -297,7 +297,7 @@ def set_prog(key: str, value) -> None:
     veri[key] = value
     _yerel_yaz(ss["_prog_profil"], veri)
     ss["_prog_kirli"] = bool(ss["_prog_fark"])
-    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son", "hifz", "hifz_gun"):
+    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
         return
@@ -9269,7 +9269,7 @@ def _ezber_tekrar(no):
     t = dict(get_prog("ezber_tekrar", {}))
     bugun = set(t.get(gun, []))
     bugun.symmetric_difference_update({no})
-    t = {gun: sorted(bugun)}  # yalnız bugünü sakla
+    t[gun] = sorted(bugun)  # önceki günlerin kayıtları silinmez
     set_prog("ezber_tekrar", t)
 
 
@@ -9354,7 +9354,8 @@ def _hifz_gun_yaz(no, anahtar, deger):
     sd = dict(bugun.get(str(no), {}))
     sd[anahtar] = deger
     bugun[str(no)] = sd
-    set_prog("hifz_gun", {today(): bugun})
+    g[today()] = bugun  # önceki günlerin kayıtları silinmez
+    set_prog("hifz_gun", g)
 
 
 def _hifz_artir(no, anahtar, hedef):
