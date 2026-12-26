@@ -229,6 +229,9 @@
     "2026-12-26": {
       "ezber": [
         "0"
+      ],
+      "peygamberler": [
+        "0"
       ]
     }
   },
@@ -285,5 +288,5 @@
   "ezber_liste": [
     94
   ],
-  "son_sayfa": "ezber"
+  "son_sayfa": "peygamberler"
 }
