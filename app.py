@@ -9451,14 +9451,17 @@ def _hifz_ayet_goster(no, bas, son, mod, k):
 
 
 def _hifz_tek_parca(no, bas, son, k):
-    """Ayetleri aralarında ayet sonu işaretiyle tek metin bloğu olarak gösterir (Arapça + okunuş)."""
+    """Ayetleri tek metin bloğu olarak gösterir; çalan ayet ➤ ile işaretlenir (ses oynarken takip)."""
     rakam = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+    ses_bas = max(bas, son - 119)
     ar, ok = [], []
     for a in range(bas, son + 1):
         ham = k["ay"][no - 1][a - 1]
-        ar.append(strip_bismillah(ham, no, a) + " ﴿" + str(a).translate(rakam) + "﴾")
-        ok.append(okunus_renkli(ham, no, a).replace("<div style='font-size:1.05rem;line-height:1.7'>", "").replace("</div>", "") + f" <small>({a})</small>")
-    arabic(" ".join(ar), 2.0)
+        i = a - ses_bas
+        ar.append(f'<span class="ay-s" data-i="{i}">{lafza_kirmizi(strip_bismillah(ham, no, a))} ﴿{str(a).translate(rakam)}﴾</span>')
+        ot = okunus_renkli(ham, no, a).replace("<div style='font-size:1.05rem;line-height:1.7'>", "").replace("</div>", "")
+        ok.append(f'<span class="ay-s" data-i="{i}">{ot} <small>({a})</small></span>')
+    st.markdown(f'<div class="ar" style="font-size:2rem;text-align:right">{" ".join(ar)}</div>', unsafe_allow_html=True)
     st.markdown("<div style='font-size:1.05rem;line-height:1.8'>" + " ".join(ok) + "</div>", unsafe_allow_html=True)
 
 
@@ -9479,7 +9482,7 @@ def _hifz_sesler(no, bas, son, k, anahtar="x"):
     except Exception:
         st.caption("Ses şu an hazırlanamadı (internet gerekir).")
         return
-    _ks_cal(veri, tl, 0, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}")
+    _ks_cal(veri, tl, 0 if anahtar == "bir" else 100000, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}")
 
 
 def _hifz_gizli_goster(no, bas, son, k):
