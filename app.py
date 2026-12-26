@@ -9399,7 +9399,7 @@ def _hifz_planla(no, n):
     bugun_ilk = next((b[0] for b in log if b[2] == today()), None)
     sabak = None
     if bugun_ilk is None and ogr < n:
-        sabak = (ogr + 1, min(ogr + d.get("gun", 3), n))
+        sabak = (ogr + 1, min(ogr + 3, n))  # günde 3 yeni ayet
     elif bugun_ilk is not None:
         sabak = (bugun_ilk, ogr)
     sabaki, eski_son = None, ogr
@@ -9522,8 +9522,6 @@ def _hifz_sayfa(no):
             "- **Aynı mushaf, aynı kâri, aynı saat:** Gözün sayfa düzenine, kulağın tek sese alışması ezberi hızlandırır. Sabah (özellikle sabah namazından sonra) ve yatmadan önce çalışmak faydalıdır.\n"
             "- **Sesli ve hocayla:** Mümkünse ezberini bir hocaya dinlet; tecvid hatası ezberle birlikte yerleşmesin."
         )
-    c1, c2 = st.columns([2, 1])
-    c1.number_input("Günlük yeni ayet sayısı", 1, 10, value=int(d.get("gun", 3)), key=f"hf_gun{no}", on_change=_hifz_gunluk, args=(no,))
     sabak, sabaki, manzil = _hifz_planla(no, n)
     if sabak is None and ogr >= n:
         st.success("Bu sûrenin tüm ayetlerini çalıştın. Tekrarlarla pekiştir; hazırsan listede “Ezberledim ✓” işaretle.")
