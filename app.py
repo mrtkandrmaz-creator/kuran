@@ -7270,7 +7270,7 @@ def _ay_alt(key, sayfa, sayfa_sayisi):
 
 
 _KS_JS = """<script>(function(){try{var w=window.parent,d=w.document,T=__TL__,BAS=__BAS__,kul=false;
-var m=d.getElementById('ks-isaret');if(!m)return;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
+var m=d.getElementById(__ID__);if(!m)return;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
 for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');
 if(!a||a.__ks)return;a.__ks=1;var son=-1;
 function isr(){var t=a.currentTime,j=0;while(j<T.length-1&&t>=T[j])j++;var i=BAS+j;if(i===son)return;son=i;
@@ -7318,10 +7318,16 @@ def _kesintisiz_ayet(urls, etiketler, bas, kbps):
     except Exception:
         st.caption("Kesintisiz ses şu an hazırlanamadı (internet). Yukarıdaki oynatıcıyı kullanabilirsin.")
         return
-    st.markdown("<span id='ks-isaret'></span>", unsafe_allow_html=True)
+    _ks_cal(veri, tl, bas, etiketler[bas] if bas < len(etiketler) else "Kuran", "ks-isaret")
+
+
+def _ks_cal(veri, tl, bas, baslik, kimlik):
+    """Birleşik sesi çalar; Media Session ile ekran kapanınca da sürer."""
+    import streamlit.components.v1 as components
+    st.markdown(f"<span id='{kimlik}'></span>", unsafe_allow_html=True)
     st.audio(veri, format="audio/mp3", autoplay=True)
     components.html(_KS_JS.replace("__TL__", json.dumps(tl)).replace("__BAS__", str(bas))
-                    .replace("__BASLIK__", json.dumps(etiketler[bas] if bas < len(etiketler) else "Kuran")), height=0)
+                    .replace("__ID__", json.dumps(kimlik)).replace("__BASLIK__", json.dumps(baslik)), height=0)
 
 
 def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay", hepsi_acik=False):
@@ -9430,11 +9436,32 @@ def _hifz_ayet_goster(no, bas, son, mod, k):
             st.caption(f"{no}:{a}")
 
 
-def _hifz_sesler(no, bas, son, k):
+def _hifz_sesler(no, bas, son, k, anahtar="x"):
+    """Ayetleri tek mp3 olarak çalar (ekran kapanınca da devam eder)."""
+    if not st.toggle("🔊 Sesli dinle (ekran kapanınca da devam eder)", key=f"hf_ses_{anahtar}{no}_{bas}_{son}"):
+        return
     kari = kari_sec()
+    kb = _KARI_BITRATE.get(kari, 128)
     g = sum(len(k["ay"][i]) for i in range(no - 1))
-    urls = [f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g + a}.mp3" for a in range(bas, son + 1)]
-    oynatici(urls, [f"{_sure_adi(no)} {no}:{a}" for a in range(bas, son + 1)])
+    bas2 = max(bas, son - 39)  # tek dosyada en fazla 40 ayet
+    urls = tuple(f"https://cdn.islamic.network/quran/audio/{kb}/{kari}/{g + a}.mp3" for a in range(bas2, son + 1))
+    if bas2 > bas:
+        st.caption(f"Ses, uzun olduğu için {no}:{bas2}–{son} arasını çalar.")
+    try:
+        with st.spinner("Ses hazırlanıyor…"):
+            veri, tl = _ks_birlestir(urls, int(kb))
+    except Exception:
+        st.caption("Ses şu an hazırlanamadı (internet gerekir).")
+        return
+    _ks_cal(veri, tl, 0, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}")
+
+
+def _hifz_gizli_goster(no, bas, son, k):
+    """Ayetler gizli; her biri dokununca açılır."""
+    for a in range(bas, son + 1):
+        metin = strip_bismillah(k["ay"][no - 1][a - 1], no, a)
+        with st.expander(f"👁 {no}:{a} ayetini göster"):
+            arabic(metin, 2.0)
 
 
 def _hifz_tekrar_blok(no, anahtar, baslik, aralik, k):
@@ -9444,7 +9471,7 @@ def _hifz_tekrar_blok(no, anahtar, baslik, aralik, k):
         st.markdown(f"**{baslik}** · {no}:{bas}–{son}" + ("  ✅" if yapildi else ""))
         with st.expander("Metni göster / dinle"):
             _hifz_ayet_goster(no, bas, son, "Açık", k)
-            _hifz_sesler(no, bas, son, k)
+            _hifz_sesler(no, bas, son, k, anahtar)
         st.checkbox("Okudum (3 kez)", value=bool(yapildi), key=f"hf_{anahtar}{no}_{today()}",
                     on_change=lambda: _hifz_gun_yaz(no, anahtar, not _hifz_gun(no).get(anahtar, False)))
 
@@ -9476,9 +9503,6 @@ def _hifz_sayfa(no):
         bas, son = sabak
         bitti = ogr >= son and any(b[2] == today() for b in d.get("log", []))
         st.subheader(f"1) Sabak · {no}:{bas}–{son}" + ("  ✅" if bitti else ""))
-        mod = st.radio("Metin", ["Açık", "İlk kelime", "Gizli"], horizontal=True, key=f"hf_mod{no}")
-        _hifz_ayet_goster(no, bas, son, mod, k)
-        _hifz_sesler(no, bas, son, k)
         gd = _hifz_gun(no)
         tamam = True
         for a_id, baslik, hedef, ipucu in HIFZ_ADIMLAR:
@@ -9487,6 +9511,20 @@ def _hifz_sayfa(no):
             with st.container(border=True):
                 st.markdown(f"**{baslik}** — {v}/{hedef}" + ("  ✅" if v >= hedef else ""))
                 st.caption(ipucu)
+                if a_id == "kapali":
+                    _hifz_gizli_goster(no, bas, son, k)
+                elif a_id == "bir":
+                    st.markdown(f"Baştan bugünkü son ayete kadar: **{no}:1–{son}**")
+                    if son <= 10:
+                        _hifz_ayet_goster(no, 1, son, "Açık", k)
+                    else:
+                        with st.expander("Metni göster"):
+                            _hifz_ayet_goster(no, 1, son, "Açık", k)
+                    _hifz_sesler(no, 1, son, k, a_id)
+                else:
+                    _hifz_ayet_goster(no, bas, son, "Açık", k)
+                    if a_id == "dinle":
+                        _hifz_sesler(no, bas, son, k, a_id)
                 st.progress(min(v / hedef, 1.0))
                 st.button("+1 yaptım", key=f"hf_b{a_id}{no}", on_click=_hifz_artir, args=(no, a_id, hedef), use_container_width=True, disabled=v >= hedef)
         if not bitti:
