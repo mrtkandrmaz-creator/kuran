@@ -9123,6 +9123,12 @@ def render_kandiller():
                     st.caption(f"Kaynak notu: {kaynak}")
 
 
+def render_peygamberler_tarihi():
+    st.title("🌿 Peygamberler Tarihi")
+    aktivite_kaydet("peygamberler", 0)
+    st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
+
+
 def render_gorevler():
     st.title("✅ Günlük Görevler")
     ss = st.session_state
@@ -11737,6 +11743,7 @@ KARTLAR = {
     "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
     "tefriciye": ("🌹", "Salâtı Tefriciye", "4444 hedefli kalıcı sayaç", "render_tefriciye"),
     "yasin41": ("📖", "41 Yâsîn", "41 kez okuma sayacı ve sûre", "render_yasin41"),
+    "peygamberler": ("🌿", "Peygamberler Tarihi", "Yakında", "render_peygamberler_tarihi"),
     "kandiller": ("🕯️", "Kandil Geceleri", "Regaib, Mirac, Berat, Kadir, Mevlid", "render_kandiller"),
     "gorevler": ("✅", "Günlük Görevler", "Seçtiğin zikirler, her biri 1000 hedefli", "render_gorevler"),
     "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
@@ -11751,7 +11758,7 @@ KARTLAR = {
 
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
-    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "tecvid", "sureler", "hatim"]),
+    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "hatim"]),
     ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "tefriciye", "yasin41", "kandiller", "gorevler", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
