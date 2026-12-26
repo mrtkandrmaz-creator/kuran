@@ -9457,6 +9457,7 @@ def _hifz_sayfa(no):
     ogr = d.get("ogr", 0)
     st.title(f"🎓 Hıfz · {_sure_adi(no)}")
     st.progress(ogr / n, text=f"Ezberlenen ayet: {ogr}/{n}")
+    tecvid_secici("tc_hifz")
     with st.expander("📖 Hafızların yöntemi (kısaca)"):
         st.markdown(
             "- **Sabak (yeni ders):** Her gün az, ama kesintisiz. Küçük bir parça (1–5 ayet) seçilir, önce dinlenir, sonra bakarak çok defa okunur, sonra bakmadan okunur.\n"
