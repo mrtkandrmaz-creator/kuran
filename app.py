@@ -12527,7 +12527,6 @@ def ana_sayfa():
         "<p>Elifbadan hatme, namaz vakitlerinden umre rehberine tek yerde.</p></div>",
         unsafe_allow_html=True,
     )
-    _gun_karti()
     _profil_seridi()
     _ana_serit()
     _ozet()
@@ -12545,6 +12544,7 @@ def ana_sayfa():
                         unsafe_allow_html=True,
                     )
                     st.button(baslik, key=f"git_{k}", on_click=_git, args=(k,))
+    _gun_karti()
 
 
 def _cikis():
