@@ -7273,19 +7273,20 @@ def _ay_alt(key, sayfa, sayfa_sayisi):
     c3.button("Sonraki sayfa ▶", key=f"cz_aysnr_{key}", on_click=_ay_git, args=(k, 1, sayfa_sayisi), disabled=sayfa >= sayfa_sayisi, use_container_width=True)
 
 
-_KS_JS = """<script>(function(){try{var w=window.parent,d=w.document,T=__TL__,BAS=__BAS__,kul=false;
-var m=d.getElementById(__ID__);if(!m)return;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
-for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');
-if(!a||a.__ks)return;a.__ks=1;a.loop=__LOOP__;var son=-1;
+_KS_JS = """<script>(function(){try{var w=window.parent,d=w.document,T=__TL__,BAS=__BAS__;
+function bul(){var m=d.getElementById(__ID__);if(!m)return null;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
+for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');return a;}
+function baglan(a){if(!a||a.__ks)return;a.__ks=1;var son=-1,kul=false;a.loop=__LOOP__;
 function isr(){var t=a.currentTime,j=0;while(j<T.length-1&&t>=T[j])j++;var i=BAS+j;if(i===son)return;son=i;
 d.querySelectorAll('.ay-on').forEach(function(e){e.classList.remove('ay-on')});
 var hs=d.querySelectorAll('.ay-s[data-i="'+i+'"]');hs.forEach(function(e){e.classList.add('ay-on')});if(hs[0])hs[0].scrollIntoView({block:'center',behavior:'smooth'});}
 a.addEventListener('timeupdate',isr);
 a.addEventListener('pause',function(){if(!kul&&d.hidden&&!a.ended)setTimeout(function(){if(!kul)a.play().catch(function(){});},250);});
-a.addEventListener('play',function(){kul=false;try{w.navigator.mediaSession.playbackState='playing';}catch(e){}});
+a.addEventListener('play',function(){kul=false;son=-1;try{w.navigator.mediaSession.playbackState='playing';}catch(e){}});
 try{var ms=w.navigator.mediaSession;ms.metadata=new w.MediaMetadata({title:__BASLIK__,artist:'Kuran'});
 ms.setActionHandler('play',function(){kul=false;a.play();});ms.setActionHandler('pause',function(){kul=true;a.pause();});
-ms.setActionHandler('seekbackward',function(){a.currentTime=Math.max(0,a.currentTime-10);});ms.setActionHandler('seekforward',function(){a.currentTime+=10;});}catch(e){}
+ms.setActionHandler('seekbackward',function(){a.currentTime=Math.max(0,a.currentTime-10);});ms.setActionHandler('seekforward',function(){a.currentTime+=10;});}catch(e){}}
+baglan(bul());setInterval(function(){baglan(bul());},700);
 }catch(e){}})();</script>"""
 
 
@@ -7327,11 +7328,12 @@ def _kesintisiz_ayet(urls, etiketler, bas, kbps):
 
 _KS_BTN = """<style>body{margin:0}button{font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:1px solid #2b70c9;background:#0f1b43;color:#e6efff;cursor:pointer}button.on{background:#16a34a;border-color:#16a34a;color:#fff}</style>
 <button id="lb">🔁 Tekrar: kapalı</button>
-<script>(function(){try{var d=window.parent.document,m=d.getElementById(__ID__),b=document.getElementById('lb');if(!m)return;
-var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
-for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');
-if(!a)return;function g(){b.classList.toggle('on',a.loop);b.textContent=a.loop?'🔁 Tekrar: açık':'🔁 Tekrar: kapalı';}
-b.onclick=function(){a.loop=!a.loop;g();};g();}catch(e){}})();</script>"""
+<script>(function(){try{var d=window.parent.document,b=document.getElementById('lb'),L=false;
+function bul(){var m=d.getElementById(__ID__);if(!m)return null;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
+for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');return a;}
+function g(){b.classList.toggle('on',L);b.textContent=L?'🔁 Tekrar: açık':'🔁 Tekrar: kapalı';}
+b.onclick=function(){L=!L;g();var a=bul();if(a)a.loop=L;};g();
+setInterval(function(){var a=bul();if(a&&a.loop!==L)a.loop=L;},500);}catch(e){}})();</script>"""
 
 
 def _ks_cal(veri, tl, bas, baslik, kimlik, dongu=False, oto=True, buton=False):
