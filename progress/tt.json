@@ -105,7 +105,8 @@
       "Kamer 10 (Rabbi innî mağlûbün)": 11,
       "Kasas 16 (Rabbi innî zalemtü nefsî)": 33,
       "Hz. Yâkub sözü: tasamı Allah'a arz ederim (111)": 111,
-      "Hz. Şuayb duası: hak ile hüküm (111)": 111
+      "Hz. Şuayb duası: hak ile hüküm (111)": 111,
+      "Hz. Lût duası: aile ve kurtuluş (111)": 1
     }
   },
   "esma_ezber": [
@@ -252,7 +253,7 @@
     "1": 2,
     "28": 1
   },
-  "zikir_son": 92,
+  "zikir_son": 93,
   "zikir_hedef": {
     "Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)": 33,
     "Lâ ilâhe illallâh (500)": 100,
