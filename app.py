@@ -9485,8 +9485,15 @@ def _hifz_tek_parca(no, bas, son, k):
 
 
 def _hifz_sesler(no, bas, son, k, anahtar="x"):
-    """Ayetleri tek mp3 olarak hazırlar: play'e basınca çalar, ekran kapanınca da sürer; altında Tekrar düğmesi var."""
-    kari = st.session_state.get("_hf_kari", VARSAYILAN_KARI)
+    """Tek dokunuşla ses hazırlanır ve çalar (ekran kapanınca da sürer); oynatıcının altında Tekrar düğmesi var."""
+    ss = st.session_state
+    sk = f"hf_ses_{anahtar}{no}_{bas}_{son}"
+    if not ss.get(sk):
+        st.button("▶ Dinle (tek dokunuş)", key=f"{sk}_b", on_click=lambda: ss.__setitem__(sk, "ac"), use_container_width=True)
+        return
+    oto = ss[sk] == "ac"
+    ss[sk] = "hazir"
+    kari = ss.get("_hf_kari", VARSAYILAN_KARI)
     kb = _KARI_BITRATE.get(kari, 128)
     g = sum(len(k["ay"][i]) for i in range(no - 1))
     bas2 = max(bas, son - (119 if anahtar == "bir" else 39))  # tek dosyada en fazla 40 ayet (birleştirmede 120)
@@ -9499,7 +9506,7 @@ def _hifz_sesler(no, bas, son, k, anahtar="x"):
     except Exception:
         st.caption("Ses şu an hazırlanamadı (internet gerekir).")
         return
-    _ks_cal(veri, tl, 0 if anahtar == "bir" else 100000, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}", oto=False, buton=True)
+    _ks_cal(veri, tl, 0 if anahtar == "bir" else 100000, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}", oto=oto, buton=True)
 
 
 def _hifz_gizli_goster(no, bas, son, k):
