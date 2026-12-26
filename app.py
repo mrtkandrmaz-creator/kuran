@@ -7277,10 +7277,10 @@ _KS_JS = """<script>(function(){try{var w=window.parent,d=w.document,T=__TL__,BA
 function bul(){var m=d.getElementById(__ID__);if(!m)return null;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
 for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');return a;}
 function baglan(a){if(!a||a.__ks)return;a.__ks=1;var son=-1,kul=false;a.loop=__LOOP__;
-function isr(){var t=a.currentTime,j=0;while(j<T.length-1&&t>=T[j])j++;var i=BAS+j;if(i===son)return;son=i;
+function isr(){var t=a.currentTime+0.12,j=0;while(j<T.length-1&&t>=T[j])j++;var i=BAS+j;if(i===son)return;son=i;
 d.querySelectorAll('.ay-on').forEach(function(e){e.classList.remove('ay-on')});
 var hs=d.querySelectorAll('.ay-s[data-i="'+i+'"]');hs.forEach(function(e){e.classList.add('ay-on')});if(hs[0])hs[0].scrollIntoView({block:'center',behavior:'smooth'});}
-a.addEventListener('timeupdate',isr);
+a.addEventListener('timeupdate',isr);setInterval(function(){if(!a.paused)isr();},60);
 a.addEventListener('pause',function(){if(!kul&&d.hidden&&!a.ended)setTimeout(function(){if(!kul)a.play().catch(function(){});},250);});
 a.addEventListener('play',function(){kul=false;son=-1;try{w.navigator.mediaSession.playbackState='playing';}catch(e){}});
 try{var ms=w.navigator.mediaSession;ms.metadata=new w.MediaMetadata({title:__BASLIK__,artist:'Kuran'});
@@ -7288,6 +7288,34 @@ ms.setActionHandler('play',function(){kul=false;a.play();});ms.setActionHandler(
 ms.setActionHandler('seekbackward',function(){a.currentTime=Math.max(0,a.currentTime-10);});ms.setActionHandler('seekforward',function(){a.currentTime+=10;});}catch(e){}}
 baglan(bul());setInterval(function(){baglan(bul());},700);
 }catch(e){}})();</script>"""
+
+
+def _mp3_sure(b: bytes, kbps: int) -> float:
+    """MP3 süresini kare başlıklarından hesaplar (ID3 etiketlerini sayma); çözülemezse bayttan tahmin eder."""
+    n = len(b)
+    pos = 0
+    if b[:3] == b"ID3" and n >= 10:
+        pos = 10 + ((b[6] & 0x7F) << 21 | (b[7] & 0x7F) << 14 | (b[8] & 0x7F) << 7 | (b[9] & 0x7F))
+    br1 = (0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320, 0)
+    br2 = (0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160, 0)
+    sr = {3: (44100, 48000, 32000), 2: (22050, 24000, 16000), 0: (11025, 12000, 8000)}
+    toplam, kare = 0.0, 0
+    while pos + 4 <= n:
+        if b[pos] == 0xFF and (b[pos + 1] & 0xE0) == 0xE0:
+            ver, lay = (b[pos + 1] >> 3) & 3, (b[pos + 1] >> 1) & 3
+            bi, si, pad = b[pos + 2] >> 4, (b[pos + 2] >> 2) & 3, (b[pos + 2] >> 1) & 1
+            if ver != 1 and lay == 1 and bi not in (0, 15) and si != 3:
+                hz = sr[ver][si]
+                if ver == 3:
+                    ln, ornek = 144 * br1[bi] * 1000 // hz + pad, 1152
+                else:
+                    ln, ornek = 72 * br2[bi] * 1000 // hz + pad, 576
+                toplam += ornek / hz
+                kare += 1
+                pos += ln
+                continue
+        pos += 1
+    return toplam if kare > 3 else n * 8 / (kbps * 1000)
 
 
 @st.cache_data(show_spinner=False, max_entries=16)
@@ -7304,8 +7332,8 @@ def _ks_birlestir(urls: tuple, kbps: int):
         parcalar = list(ex.map(al, urls))
     tl, t = [], 0.0
     for b in parcalar:
-        t += len(b) * 8 / (kbps * 1000)
-        tl.append(round(t, 2))
+        t += _mp3_sure(b, kbps)
+        tl.append(round(t, 3))
     return b"".join(parcalar), tl
 
 
