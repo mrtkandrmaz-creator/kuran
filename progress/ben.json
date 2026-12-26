@@ -190,7 +190,8 @@
       "Hz. İbrâhîm duası: hikmet ve salihler (111)": 11,
       "Hz. İbrâhîm duası: namaz ve soy (111)": 11,
       "Hz. Mûsâ duası: kardeş ve rahmet (111)": 11,
-      "Hz. Mûsâ duası: zalimlerden kurtuluş (111)": 11
+      "Hz. Mûsâ duası: zalimlerden kurtuluş (111)": 11,
+      "Hz. Mûsâ duası (111)": 1
     }
   },
   "zikir_hedef": {
@@ -514,7 +515,7 @@
   },
   "umre_tavaf_savt": 7,
   "umre_say_savt": 1,
-  "zikir_son": 98,
+  "zikir_son": 99,
   "zk_tema": "🕊️ Peygamberlerin duaları · 21",
   "tb_kayit": {
     "t": "2026-12-24|sabah",
