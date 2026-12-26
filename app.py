@@ -9249,6 +9249,62 @@ def render_peygamberler_tarihi():
                "Metni bir din görevlisinin okuması iyi olur.")
 
 
+def _ezber_degistir(no):
+    liste = list(get_prog("ezber_liste", []))
+    if no in liste:
+        liste.remove(no)
+    else:
+        liste.append(no)
+    set_prog("ezber_liste", liste)
+
+
+def _ezber_tekrar(no):
+    gun = today()
+    t = dict(get_prog("ezber_tekrar", {}))
+    bugun = set(t.get(gun, []))
+    bugun.symmetric_difference_update({no})
+    t = {gun: sorted(bugun)}  # yalnız bugünü sakla
+    set_prog("ezber_tekrar", t)
+
+
+def _ezber_bitti(no):
+    ez = set(get_prog("ezber", []))
+    ez.symmetric_difference_update({no})
+    set_prog("ezber", sorted(ez))
+
+
+def _ezber_sureyi_ac(no):
+    st.session_state["sure_ac"] = no
+    _git("sureler")
+
+
+def render_ezber():
+    st.title("🧠 Ezber")
+    aktivite_kaydet("ezber", 0)
+    liste = [n for n in get_prog("ezber_liste", []) if n in KISA_SURELER]
+    if not liste:
+        st.info("Ezber listen şimdilik boş. Ezberlemek istediğin sûreyi Kısa Sûreler bölümünde açıp "
+                "“📌 Ezber listeme ekle” düğmesine dokun; sûre buraya düşer.")
+        st.button("🌙 Kısa Sûreler'e git", key="ez_git", on_click=_git, args=("sureler",), use_container_width=True)
+        return
+    gun = today()
+    bugun = set(get_prog("ezber_tekrar", {}).get(gun, []))
+    ezber = set(get_prog("ezber", []))
+    k = _kuran_metni()
+    yapilan = len([n for n in liste if n in bugun])
+    st.progress(yapilan / len(liste), text=f"Bugün tekrar edilen: {yapilan}/{len(liste)}")
+    for n in liste:
+        with st.container(border=True):
+            ok = " ✅ ezberlendi" if n in ezber else ""
+            st.markdown(f"**{KISA_SURELER[n]} Sûresi ({n})**{ok} · {len(k['ay'][n - 1])} ayet")
+            c1, c2 = st.columns(2)
+            c1.button("▶ Aç ve çalış", key=f"ez_ac{n}", on_click=_ezber_sureyi_ac, args=(n,), use_container_width=True)
+            c2.checkbox("Bugün tekrar ettim", value=n in bugun, key=f"ez_t{n}_{gun}", on_change=_ezber_tekrar, args=(n,))
+            d1, d2 = st.columns(2)
+            d1.button("Ezberledim ✓" if n not in ezber else "Ezberi geri al", key=f"ez_b{n}", on_click=_ezber_bitti, args=(n,), use_container_width=True)
+            d2.button("Listeden çıkar", key=f"ez_c{n}", on_click=_ezber_degistir, args=(n,), use_container_width=True)
+
+
 def render_gorevler():
     st.title("✅ Günlük Görevler")
     ss = st.session_state
@@ -10165,6 +10221,8 @@ def render_sureler():
     st.progress(len(ezber) / len(KISA_SURELER), text=f"Ezberlenen sûre: {len(ezber)}/{len(KISA_SURELER)}")
     st.button(("✅ Günlük görevlerde (çıkarmak için dokun)" if f"sure:{no}" in _gorev_adlari() else "➕ Günlük göreve ekle"),
               key="sr_gorev", on_click=_gorev_degistir, args=(f"sure:{no}",), use_container_width=True)
+    st.button(("📌 Ezber listende (çıkarmak için dokun)" if no in get_prog("ezber_liste", []) else "📌 Ezber listeme ekle"),
+              key="sr_ezber_liste", on_click=_ezber_degistir, args=(no,), use_container_width=True)
 
     kari = kari_sec()
     k = _kuran_metni()
@@ -11865,6 +11923,7 @@ KARTLAR = {
     "yasin41": ("📖", "41 Yâsîn", "41 kez okuma sayacı ve sûre", "render_yasin41"),
     "peygamberler": ("🌿", "Peygamberler Tarihi", "Yakında", "render_peygamberler_tarihi"),
     "kandiller": ("🕯️", "Kandil Geceleri", "Regaib, Mirac, Berat, Kadir, Mevlid", "render_kandiller"),
+    "ezber": ("🧠", "Ezber", "Seçtiğin sûreler burada toplanır", "render_ezber"),
     "gorevler": ("✅", "Günlük Görevler", "Seçtiğin zikirler, her biri 1000 hedefli", "render_gorevler"),
     "dualar": ("🤲", "Günlük Dualar", "Arapça, okunuş ve anlam", "render_dualar"),
     "kible": ("🧭", "Kıble Yönü", "Şehrinize göre kıble açısı", "render_kible"),
@@ -11879,7 +11938,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "tefriciye", "yasin41", "kandiller", "gorevler", "dualar", "paylasim", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
 
