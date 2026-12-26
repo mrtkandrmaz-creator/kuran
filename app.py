@@ -297,7 +297,7 @@ def set_prog(key: str, value) -> None:
     veri[key] = value
     _yerel_yaz(ss["_prog_profil"], veri)
     ss["_prog_kirli"] = bool(ss["_prog_fark"])
-    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son"):
+    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son", "hifz", "hifz_gun"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
         return
@@ -9322,12 +9322,198 @@ def _ezber_sure_goster(no):
     ayet_listesi(ar, tr, ses, sayfa_boyutu=10, key=f"ezber{no}", hepsi_acik=True)
 
 
+HIFZ_ADIMLAR = [("dinle", "👂 Dinle ve takip et", 5, "Sesi dinle, metne bakarak aynı anda mırıldan."),
+                ("oku", "👀 Bakarak oku", 10, "Mushafa bakarak yüksek sesle oku. Ayeti 10 kez tekrarla."),
+                ("kapali", "🙈 Bakmadan oku", 5, "Metni gizle, ezberden oku. Takılırsan bak, sonra yine baştan."),
+                ("bir", "🔗 Öncekilerle birleştir", 3, "Sûrenin başından bugünkü ayete kadar peş peşe oku.")]
+
+
+def _hifz_durum(no):
+    return get_prog("hifz", {}).get(str(no), {"ogr": 0, "gun": 3, "log": []})
+
+
+def _hifz_kaydet(no, d):
+    h = dict(get_prog("hifz", {}))
+    h[str(no)] = d
+    set_prog("hifz", h)
+
+
+def _hifz_gun(no):
+    return get_prog("hifz_gun", {}).get(today(), {}).get(str(no), {})
+
+
+def _hifz_gun_yaz(no, anahtar, deger):
+    g = dict(get_prog("hifz_gun", {}))
+    bugun = dict(g.get(today(), {}))
+    sd = dict(bugun.get(str(no), {}))
+    sd[anahtar] = deger
+    bugun[str(no)] = sd
+    set_prog("hifz_gun", {today(): bugun})
+
+
+def _hifz_artir(no, anahtar, hedef):
+    _hifz_gun_yaz(no, anahtar, min(_hifz_gun(no).get(anahtar, 0) + 1, hedef))
+
+
+def _hifz_gunluk(no):
+    d = dict(_hifz_durum(no))
+    d["gun"] = int(st.session_state.get(f"hf_gun{no}", d.get("gun", 3)))
+    _hifz_kaydet(no, d)
+
+
+def _hifz_tamam(no, son):
+    d = dict(_hifz_durum(no))
+    bas = d.get("ogr", 0) + 1
+    d["log"] = list(d.get("log", [])) + [[bas, son, today()]]
+    d["ogr"] = son
+    _hifz_kaydet(no, d)
+
+
+def _hifz_geri(no):
+    d = dict(_hifz_durum(no))
+    log = list(d.get("log", []))
+    if log:
+        b = log.pop()
+        d["ogr"] = b[0] - 1
+        d["log"] = log
+        _hifz_kaydet(no, d)
+
+
+def _hifz_planla(no, n):
+    """Sabak (yeni ders), sabakî (son 7 günün dersleri) ve menzil (eskiler) aralıklarını döndürür."""
+    d = _hifz_durum(no)
+    ogr = d.get("ogr", 0)
+    log = d.get("log", [])
+    bugun = date.fromisoformat(today())
+    bugun_ilk = next((b[0] for b in log if b[2] == today()), None)
+    sabak = None
+    if bugun_ilk is None and ogr < n:
+        sabak = (ogr + 1, min(ogr + d.get("gun", 3), n))
+    elif bugun_ilk is not None:
+        sabak = (bugun_ilk, ogr)
+    sabaki, eski_son = None, ogr
+    yakin = [b for b in log if b[2] != today() and (bugun - date.fromisoformat(b[2])).days <= 7]
+    if yakin:
+        sabaki = (min(b[0] for b in yakin), max(b[1] for b in yakin))
+        eski_son = sabaki[0] - 1
+    elif bugun_ilk is not None:
+        eski_son = bugun_ilk - 1
+    manzil = None
+    if eski_son >= 1:
+        parca = max(1, -(-eski_son // 7)) if eski_son > 14 else eski_son
+        if parca == eski_son:
+            manzil = (1, eski_son)
+        else:
+            i = bugun.toordinal() % 7
+            b0 = i * parca + 1
+            if b0 <= eski_son:
+                manzil = (b0, min(b0 + parca - 1, eski_son))
+            else:
+                manzil = (1, min(parca, eski_son))
+    return sabak, sabaki, manzil
+
+
+def _hifz_ayet_goster(no, bas, son, mod, k):
+    for a in range(bas, son + 1):
+        metin = strip_bismillah(k["ay"][no - 1][a - 1], no, a)
+        with st.container(border=True):
+            if mod == "Açık":
+                arabic(metin, 2.0)
+            else:
+                kelime = metin.split()
+                if mod == "İlk kelime":
+                    arabic(" ".join(kelime[:1]) + " …", 2.0)
+                else:
+                    st.markdown(f"**{no}:{a}** — ayeti ezberden oku")
+                with st.expander("Kontrol et"):
+                    arabic(metin, 2.0)
+            st.caption(f"{no}:{a}")
+
+
+def _hifz_sesler(no, bas, son, k):
+    kari = kari_sec()
+    g = sum(len(k["ay"][i]) for i in range(no - 1))
+    urls = [f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g + a}.mp3" for a in range(bas, son + 1)]
+    oynatici(urls, [f"{_sure_adi(no)} {no}:{a}" for a in range(bas, son + 1)])
+
+
+def _hifz_tekrar_blok(no, anahtar, baslik, aralik, k):
+    bas, son = aralik
+    yapildi = _hifz_gun(no).get(anahtar, False)
+    with st.container(border=True):
+        st.markdown(f"**{baslik}** · {no}:{bas}–{son}" + ("  ✅" if yapildi else ""))
+        with st.expander("Metni göster / dinle"):
+            _hifz_ayet_goster(no, bas, son, "Açık", k)
+            _hifz_sesler(no, bas, son, k)
+        st.checkbox("Okudum (3 kez)", value=bool(yapildi), key=f"hf_{anahtar}{no}_{today()}",
+                    on_change=lambda: _hifz_gun_yaz(no, anahtar, not _hifz_gun(no).get(anahtar, False)))
+
+
+def _hifz_sayfa(no):
+    st.button("◀ Ezber listem", key="hf_geri", on_click=lambda: st.session_state.update(ez_hifz=None), use_container_width=False)
+    n = len(_kuran_metni()["ay"][no - 1])
+    k = _kuran_metni()
+    d = _hifz_durum(no)
+    ogr = d.get("ogr", 0)
+    st.title(f"🎓 Hıfz · {_sure_adi(no)}")
+    st.progress(ogr / n, text=f"Ezberlenen ayet: {ogr}/{n}")
+    with st.expander("📖 Hafızların yöntemi (kısaca)"):
+        st.markdown(
+            "- **Sabak (yeni ders):** Her gün az, ama kesintisiz. Küçük bir parça (1–5 ayet) seçilir, önce dinlenir, sonra bakarak çok defa okunur, sonra bakmadan okunur.\n"
+            "- **Sabakî (sabak-ı sabak):** Son 7 günde ezberlenenler her gün 3'er kez yeniden okunur; yeni ders ancak eskisi oturunca eklenir.\n"
+            "- **Menzil:** Daha eski ezberler bölünür, haftanın her günü bir parçası tekrar edilir, böylece hepsi haftada bir okunmuş olur.\n"
+            "- **Birleştirme:** Yeni ayet, sûrenin başından itibaren peş peşe okunarak eskilere bağlanır.\n"
+            "- **Aynı mushaf, aynı kâri, aynı saat:** Gözün sayfa düzenine, kulağın tek sese alışması ezberi hızlandırır. Sabah (özellikle sabah namazından sonra) ve yatmadan önce çalışmak faydalıdır.\n"
+            "- **Sesli ve hocayla:** Mümkünse ezberini bir hocaya dinlet; tecvid hatası ezberle birlikte yerleşmesin."
+        )
+    c1, c2 = st.columns([2, 1])
+    c1.number_input("Günlük yeni ayet sayısı", 1, 10, value=int(d.get("gun", 3)), key=f"hf_gun{no}", on_change=_hifz_gunluk, args=(no,))
+    sabak, sabaki, manzil = _hifz_planla(no, n)
+    if sabak is None and ogr >= n:
+        st.success("Bu sûrenin tüm ayetlerini çalıştın. Tekrarlarla pekiştir; hazırsan listede “Ezberledim ✓” işaretle.")
+    if sabak:
+        bas, son = sabak
+        bitti = ogr >= son and any(b[2] == today() for b in d.get("log", []))
+        st.subheader(f"1) Sabak · {no}:{bas}–{son}" + ("  ✅" if bitti else ""))
+        mod = st.radio("Metin", ["Açık", "İlk kelime", "Gizli"], horizontal=True, key=f"hf_mod{no}")
+        _hifz_ayet_goster(no, bas, son, mod, k)
+        _hifz_sesler(no, bas, son, k)
+        gd = _hifz_gun(no)
+        tamam = True
+        for a_id, baslik, hedef, ipucu in HIFZ_ADIMLAR:
+            v = gd.get(a_id, 0)
+            tamam = tamam and v >= hedef
+            with st.container(border=True):
+                st.markdown(f"**{baslik}** — {v}/{hedef}" + ("  ✅" if v >= hedef else ""))
+                st.caption(ipucu)
+                st.progress(min(v / hedef, 1.0))
+                st.button("+1 yaptım", key=f"hf_b{a_id}{no}", on_click=_hifz_artir, args=(no, a_id, hedef), use_container_width=True, disabled=v >= hedef)
+        if not bitti:
+            st.button("✅ Sabak tamam, ezberlendi olarak işaretle", key=f"hf_ok{no}", on_click=_hifz_tamam, args=(no, son), disabled=not tamam, use_container_width=True)
+            if not tamam:
+                st.caption("Dört adım da tamamlanınca düğme açılır.")
+        else:
+            st.success("Bugünkü sabak tamam. Yarın yeni ayetler gelecek.")
+    if sabaki:
+        st.subheader("2) Sabakî · son günlerin dersi")
+        _hifz_tekrar_blok(no, "sabaki", "Son 7 günün ezberi", sabaki, k)
+    if manzil:
+        st.subheader("3) Menzil · eski ezber")
+        _hifz_tekrar_blok(no, "manzil", "Bugünün menzil parçası", manzil, k)
+    if d.get("log"):
+        st.button("↩ Son sabağı geri al", key=f"hf_undo{no}", on_click=_hifz_geri, args=(no,))
+
+
 def render_ezber():
     st.title("🧠 Ezber")
     aktivite_kaydet("ezber", 0)
     ss = st.session_state
     liste = [n for n in get_prog("ezber_liste", []) if 1 <= n <= 114]
     acik = ss.get("ez_acik")
+    hz = ss.get("ez_hifz")
+    if hz and 1 <= hz <= 114:
+        _hifz_sayfa(hz)
+        return
     if acik and 1 <= acik <= 114:
         _ezber_sure_goster(acik)
         return
@@ -9349,6 +9535,7 @@ def render_ezber():
         with st.container(border=True):
             ok = " ✅ ezberlendi" if n in ezber else ""
             st.markdown(f"**{_sure_adi(n)} Sûresi ({n})**{ok} · {len(k['ay'][n - 1])} ayet")
+            st.button("🎓 Hıfz çalış (sabak · sabakî · menzil)", key=f"ez_hf{n}", on_click=lambda n=n: st.session_state.update(ez_hifz=n), use_container_width=True)
             c1, c2 = st.columns(2)
             c1.button("▶ Aç ve çalış", key=f"ez_ac{n}", on_click=_ezber_sureyi_ac, args=(n,), use_container_width=True)
             c2.checkbox("Bugün tekrar ettim", value=n in bugun, key=f"ez_t{n}_{gun}", on_change=_ezber_tekrar, args=(n,))
