@@ -7276,7 +7276,7 @@ def _ay_alt(key, sayfa, sayfa_sayisi):
 _KS_JS = """<script>(function(){try{var w=window.parent,d=w.document,T=__TL__,BAS=__BAS__,kul=false;
 var m=d.getElementById(__ID__);if(!m)return;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
 for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');
-if(!a||a.__ks)return;a.__ks=1;var son=-1;
+if(!a||a.__ks)return;a.__ks=1;a.loop=__LOOP__;var son=-1;
 function isr(){var t=a.currentTime,j=0;while(j<T.length-1&&t>=T[j])j++;var i=BAS+j;if(i===son)return;son=i;
 d.querySelectorAll('.ay-on').forEach(function(e){e.classList.remove('ay-on')});
 var hs=d.querySelectorAll('.ay-s[data-i="'+i+'"]');hs.forEach(function(e){e.classList.add('ay-on')});if(hs[0])hs[0].scrollIntoView({block:'center',behavior:'smooth'});}
@@ -7325,13 +7325,13 @@ def _kesintisiz_ayet(urls, etiketler, bas, kbps):
     _ks_cal(veri, tl, bas, etiketler[bas] if bas < len(etiketler) else "Kuran", "ks-isaret")
 
 
-def _ks_cal(veri, tl, bas, baslik, kimlik):
+def _ks_cal(veri, tl, bas, baslik, kimlik, dongu=False):
     """Birleşik sesi çalar; Media Session ile ekran kapanınca da sürer."""
     import streamlit.components.v1 as components
     st.markdown(f"<span id='{kimlik}'></span>", unsafe_allow_html=True)
     st.audio(veri, format="audio/mp3", autoplay=True)
     components.html(_KS_JS.replace("__TL__", json.dumps(tl)).replace("__BAS__", str(bas))
-                    .replace("__ID__", json.dumps(kimlik)).replace("__BASLIK__", json.dumps(baslik)), height=0)
+                    .replace("__ID__", json.dumps(kimlik)).replace("__LOOP__", "true" if dongu else "false").replace("__BASLIK__", json.dumps(baslik)), height=0)
 
 
 def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay", hepsi_acik=False):
@@ -9469,6 +9469,7 @@ def _hifz_sesler(no, bas, son, k, anahtar="x"):
     """Ayetleri tek mp3 olarak çalar (ekran kapanınca da devam eder)."""
     if not st.toggle("🔊 Sesli dinle (ekran kapanınca da devam eder)", key=f"hf_ses_{anahtar}{no}_{bas}_{son}"):
         return
+    dongu = st.toggle("🔁 Tekrar tekrar çal", key=f"hf_dg_{anahtar}{no}_{bas}_{son}")
     kari = kari_sec()
     kb = _KARI_BITRATE.get(kari, 128)
     g = sum(len(k["ay"][i]) for i in range(no - 1))
@@ -9482,7 +9483,7 @@ def _hifz_sesler(no, bas, son, k, anahtar="x"):
     except Exception:
         st.caption("Ses şu an hazırlanamadı (internet gerekir).")
         return
-    _ks_cal(veri, tl, 0 if anahtar == "bir" else 100000, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}")
+    _ks_cal(veri, tl, 0 if anahtar == "bir" else 100000, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}", dongu)
 
 
 def _hifz_gizli_goster(no, bas, son, k):
