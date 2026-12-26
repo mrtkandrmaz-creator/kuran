@@ -297,7 +297,7 @@ def set_prog(key: str, value) -> None:
     veri[key] = value
     _yerel_yaz(ss["_prog_profil"], veri)
     ss["_prog_kirli"] = bool(ss["_prog_fark"])
-    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son"):
+    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son", "son_sayfa"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
         return
@@ -12257,6 +12257,8 @@ def _git(sayfa):
     if ss.get("sayfa", "ana") != sayfa:
         ss["onceki"] = ss.get("sayfa", "ana")
     ss.sayfa = sayfa
+    if sayfa != "ana" and sayfa in KARTLAR and get_prog("son_sayfa", None) != sayfa:
+        set_prog("son_sayfa", sayfa)  # ana ekrandaki "En son kullandığım" kutusu için
 
 
 def _gezinti(anahtar):
@@ -12293,6 +12295,15 @@ def _ozet_git(hedef: str):
         ss.pop("gv_ac", None)
         _git("gorevler")
         return
+    if hedef == "ezber":
+        ss.pop("ez_acik", None)
+        ss.pop("ez_hifz", None)
+        _git("ezber")
+        return
+    if hedef == "son":
+        son = get_prog("son_sayfa", None)
+        _git(son if son in KARTLAR else "ana")
+        return
     ezber = set(get_prog("ezber", []))
     son = get_prog("sure_son", None)
     if son not in KISA_SURELER:
@@ -12309,14 +12320,19 @@ def _ozet():
     gl = _gorev_adlari()
     gsay = get_prog("gorev_say", {}).get(today(), {})
     gtamam = sum(1 for x in gl if gsay.get(x, 0) >= GOREV_HEDEF)
+    ez_l = [n for n in get_prog("ezber_liste", []) if 1 <= n <= 114]
+    ez_t = len([n for n in ez_l if n in set(get_prog("ezber_tekrar", {}).get(today(), []))])
+    son_s = get_prog("son_sayfa", None)
     kutular = [
         ("h", "zikir", "Günlük zikir", f"{zcesit}/{len(ZIKIRLER)}", "zikir çekildi", "#0f6b4c"),
         ("e", "esma", "Ezber esma", f"{esma}/99", "isim", "#2b70c9"),
         ("z", "zikir", "Bugünkü zikir", str(zikir), "adet", "#d4a017"),
         ("s", "gorev", "Günlük görev", f"{gtamam}/{len(gl)}" if gl else "Ekle", "görev tamam" if gl else "henüz görev yok", "#16a34a"),
+        ("g", "ezber", "Günlük ezber", f"{ez_t}/{len(ez_l)}" if ez_l else "Ekle", "sûre tekrar edildi" if ez_l else "sûre seç", "#9333ea"),
+        ("l", "son", "En son kullandığım", f"{KARTLAR[son_s][0]} {KARTLAR[son_s][1]}" if son_s in KARTLAR else "—", "kaldığın sayfa" if son_s in KARTLAR else "henüz yok", "#0891b2"),
     ]
     st.markdown("<style>" + "".join(f".st-key-kart_zko{k[0]}{{--c:{k[5]}}}" for k in kutular) + "</style>", unsafe_allow_html=True)
-    for r in range(0, 4, 2):
+    for r in range(0, len(kutular), 2):
         cols = st.columns(2)
         for col, (k, hedef, a_, b_, c_, _) in zip(cols, kutular[r:r + 2]):
             with col, st.container(key=f"kart_zko{k}"):
