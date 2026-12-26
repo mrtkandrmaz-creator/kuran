@@ -9123,9 +9123,25 @@ def render_kandiller():
                     st.caption(f"Kaynak notu: {kaynak}")
 
 
+PEYGAMBERLER_LISTE = [
+    ("adem", "Hz. Âdem"), ("idris", "Hz. İdrîs"), ("nuh", "Hz. Nûh"), ("hud", "Hz. Hûd"), ("salih", "Hz. Sâlih"),
+    ("ibrahim", "Hz. İbrâhîm"), ("lut", "Hz. Lût"), ("ismail", "Hz. İsmâîl"), ("ishak", "Hz. İshâk"), ("yakub", "Hz. Yâkûb"),
+    ("yusuf", "Hz. Yûsuf"), ("eyyub", "Hz. Eyyûb"), ("suayb", "Hz. Şuayb"), ("musa", "Hz. Mûsâ"), ("harun", "Hz. Hârûn"),
+    ("zulkifl", "Hz. Zülkifl"), ("davud", "Hz. Dâvûd"), ("suleyman", "Hz. Süleymân"), ("ilyas", "Hz. İlyâs"),
+    ("elyesa", "Hz. Elyesa'"), ("yunus", "Hz. Yûnus"), ("zekeriyya", "Hz. Zekeriyyâ"), ("yahya", "Hz. Yahyâ"),
+    ("isa", "Hz. Îsâ"), ("muhammed", "Hz. Muhammed (s.a.v.)"),
+]
+_PEYG_RENK = ["#1b7f5a", "#2b70c9", "#7a4fb3", "#d97706", "#be185d", "#0f766e"]
+
+
 def render_peygamberler_tarihi():
     st.title("🌿 Peygamberler Tarihi")
     aktivite_kaydet("peygamberler", 0)
+    secenekler = [(k, "🌿", ad, "Yakında", _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad) in enumerate(PEYGAMBERLER_LISTE)]
+    sec = _alt_kartlar("peyg_alt", secenekler)
+    if sec is None:
+        st.caption("Kur'an'da adı geçen peygamberler, kronolojik sırayla. İçerikler tek tek eklenecek.")
+        return
     st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
 
 
