@@ -9445,6 +9445,19 @@ def _hifz_planla(no, n):
     return sabak, sabaki, manzil
 
 
+BESMELE_OKUNUS = "Bismillâhi'r-rahmâni'r-rahîm"
+
+
+def _besmele_var(no, bas):
+    """Besmele, Fâtiha ve Tevbe dışındaki sûrelerin başında okunur; ilk ayetten önce ayrıca gösterilir."""
+    return bas == 1 and no not in (1, 9)
+
+
+def _besmele_goster():
+    arabic(BESMELE, 1.8, center=True)
+    st.markdown("<div style='text-align:center'><i>" + re.sub(r"([âîûÂÎÛ])", r'<span style="color:#e67e22;font-weight:700">\1</span>', BESMELE_OKUNUS) + "</i></div>", unsafe_allow_html=True)
+
+
 def okunus_renkli(metin, no, a):
     """Okunuşu gösterir; uzayan (med) harfleri â, î, û farklı renkte ve kalın yazılır."""
     import html as _h
@@ -9454,6 +9467,9 @@ def okunus_renkli(metin, no, a):
 
 
 def _hifz_ayet_goster(no, bas, son, mod, k):
+    if _besmele_var(no, bas):
+        with st.container(border=True):
+            _besmele_goster()
     for a in range(bas, son + 1):
         metin = strip_bismillah(k["ay"][no - 1][a - 1], no, a)
         with st.container(border=True):
@@ -9476,9 +9492,15 @@ def _hifz_tek_parca(no, bas, son, k):
     rakam = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
     ses_bas = max(bas, son - 119)
     ar, ok = [], []
+    bes = _besmele_var(no, bas)
+    ofs = 1 if bes and ses_bas == 1 else 0  # besmele sese de eklenir, ayet sıraları bir kayar
+    if bes:
+        _bi = 0 if ofs else -1
+        ar.append(f'<span class="ay-s" data-i="{_bi}">{lafza_kirmizi(BESMELE)}</span>')
+        ok.append(f'<span class="ay-s" data-i="{_bi}">' + re.sub(r"([âîûÂÎÛ])", r'<span style="color:#e67e22;font-weight:700">\1</span>', BESMELE_OKUNUS) + "</span>")
     for a in range(bas, son + 1):
         ham = k["ay"][no - 1][a - 1]
-        i = a - ses_bas
+        i = a - ses_bas + ofs
         ar.append(f'<span class="ay-s" data-i="{i}">{lafza_kirmizi(strip_bismillah(ham, no, a))} ﴿{str(a).translate(rakam)}﴾</span>')
         ot = okunus_renkli(ham, no, a).replace("<div style='font-size:1.05rem;line-height:1.7'>", "").replace("</div>", "")
         ok.append(f'<span class="ay-s" data-i="{i}">{ot} <small>({a})</small></span>')
@@ -9500,6 +9522,8 @@ def _hifz_sesler(no, bas, son, k, anahtar="x"):
     g = sum(len(k["ay"][i]) for i in range(no - 1))
     bas2 = max(bas, son - (119 if anahtar == "bir" else 39))  # tek dosyada en fazla 40 ayet (birleştirmede 120)
     urls = tuple(f"https://cdn.islamic.network/quran/audio/{kb}/{kari}/{g + a}.mp3" for a in range(bas2, son + 1))
+    if _besmele_var(no, bas2):  # besmele sesi (Fâtiha 1. ayet) başa eklenir
+        urls = (f"https://cdn.islamic.network/quran/audio/{kb}/{kari}/1.mp3",) + urls
     if bas2 > bas:
         st.caption(f"Ses, uzun olduğu için {no}:{bas2}–{son} arasını çalar.")
     try:
@@ -9516,6 +9540,8 @@ def _hifz_gizli_goster(no, bas, son, k):
     for a in range(bas, son + 1):
         metin = strip_bismillah(k["ay"][no - 1][a - 1], no, a)
         with st.expander(f"👁 {no}:{a} ayetini göster"):
+            if a == 1 and _besmele_var(no, 1):
+                _besmele_goster()
             arabic(metin, 2.0)
             st.markdown(okunus_renkli(k["ay"][no - 1][a - 1], no, a), unsafe_allow_html=True)
 
