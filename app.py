@@ -7289,7 +7289,7 @@ ms.setActionHandler('seekbackward',function(){a.currentTime=Math.max(0,a.current
 }catch(e){}})();</script>"""
 
 
-@st.cache_data(show_spinner=False, max_entries=6)
+@st.cache_data(show_spinner=False, max_entries=16)
 def _ks_birlestir(urls: tuple, kbps: int):
     """Ayet seslerini tek mp3'te birleştirir (CBR olduğundan süre bayttan hesaplanır)."""
     import requests
@@ -7325,13 +7325,24 @@ def _kesintisiz_ayet(urls, etiketler, bas, kbps):
     _ks_cal(veri, tl, bas, etiketler[bas] if bas < len(etiketler) else "Kuran", "ks-isaret")
 
 
-def _ks_cal(veri, tl, bas, baslik, kimlik, dongu=False):
-    """Birleşik sesi çalar; Media Session ile ekran kapanınca da sürer."""
+_KS_BTN = """<style>body{margin:0}button{font:600 14px system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:1px solid #2b70c9;background:#0f1b43;color:#e6efff;cursor:pointer}button.on{background:#16a34a;border-color:#16a34a;color:#fff}</style>
+<button id="lb">🔁 Tekrar: kapalı</button>
+<script>(function(){try{var d=window.parent.document,m=d.getElementById(__ID__),b=document.getElementById('lb');if(!m)return;
+var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
+for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');
+if(!a)return;function g(){b.classList.toggle('on',a.loop);b.textContent=a.loop?'🔁 Tekrar: açık':'🔁 Tekrar: kapalı';}
+b.onclick=function(){a.loop=!a.loop;g();};g();}catch(e){}})();</script>"""
+
+
+def _ks_cal(veri, tl, bas, baslik, kimlik, dongu=False, oto=True, buton=False):
+    """Birleşik sesi çalar; Media Session ile ekran kapanınca da sürer. buton: oynatıcının altına Tekrar düğmesi koyar."""
     import streamlit.components.v1 as components
     st.markdown(f"<span id='{kimlik}'></span>", unsafe_allow_html=True)
-    st.audio(veri, format="audio/mp3", autoplay=True)
+    st.audio(veri, format="audio/mp3", autoplay=oto)
     components.html(_KS_JS.replace("__TL__", json.dumps(tl)).replace("__BAS__", str(bas))
                     .replace("__ID__", json.dumps(kimlik)).replace("__LOOP__", "true" if dongu else "false").replace("__BASLIK__", json.dumps(baslik)), height=0)
+    if buton:
+        components.html(_KS_BTN.replace("__ID__", json.dumps(kimlik)), height=46)
 
 
 def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay", hepsi_acik=False):
@@ -9474,11 +9485,8 @@ def _hifz_tek_parca(no, bas, son, k):
 
 
 def _hifz_sesler(no, bas, son, k, anahtar="x"):
-    """Ayetleri tek mp3 olarak çalar (ekran kapanınca da devam eder)."""
-    if not st.toggle("🔊 Sesli dinle (ekran kapanınca da devam eder)", key=f"hf_ses_{anahtar}{no}_{bas}_{son}"):
-        return
-    dongu = st.toggle("🔁 Tekrar tekrar çal", key=f"hf_dg_{anahtar}{no}_{bas}_{son}")
-    kari = kari_sec()
+    """Ayetleri tek mp3 olarak hazırlar: play'e basınca çalar, ekran kapanınca da sürer; altında Tekrar düğmesi var."""
+    kari = st.session_state.get("_hf_kari", VARSAYILAN_KARI)
     kb = _KARI_BITRATE.get(kari, 128)
     g = sum(len(k["ay"][i]) for i in range(no - 1))
     bas2 = max(bas, son - (119 if anahtar == "bir" else 39))  # tek dosyada en fazla 40 ayet (birleştirmede 120)
@@ -9491,7 +9499,7 @@ def _hifz_sesler(no, bas, son, k, anahtar="x"):
     except Exception:
         st.caption("Ses şu an hazırlanamadı (internet gerekir).")
         return
-    _ks_cal(veri, tl, 0 if anahtar == "bir" else 100000, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}", dongu)
+    _ks_cal(veri, tl, 0 if anahtar == "bir" else 100000, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}", oto=False, buton=True)
 
 
 def _hifz_gizli_goster(no, bas, son, k):
@@ -9524,6 +9532,7 @@ def _hifz_sayfa(no):
     st.title(f"🎓 Hıfz · {_sure_adi(no)}")
     st.progress(ogr / n, text=f"Ezberlenen ayet: {ogr}/{n}")
     tecvid_secici("tc_hifz")
+    st.session_state["_hf_kari"] = kari_sec()
     st.markdown("<small>Okunuşta uzayan (med) harfler <span style='color:#e67e22;font-weight:700'>turuncu</span> gösterilir: â, î, û.</small>", unsafe_allow_html=True)
     with st.expander("📖 Hafızların yöntemi (kısaca)"):
         st.markdown(
