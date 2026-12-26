@@ -9420,12 +9420,21 @@ def _hifz_planla(no, n):
     return sabak, sabaki, manzil
 
 
+def okunus_renkli(metin, no, a):
+    """Okunuşu gösterir; uzayan (med) harfleri â, î, û farklı renkte ve kalın yazılır."""
+    import html as _h
+    t = _h.escape(okunus_c(metin, no, a))
+    t = re.sub(r"([âîûÂÎÛ])", r'<span style="color:#e67e22;font-weight:700">\1</span>', t)
+    return f"<div style='font-size:1.05rem;line-height:1.7'><i>{t}</i></div>"
+
+
 def _hifz_ayet_goster(no, bas, son, mod, k):
     for a in range(bas, son + 1):
         metin = strip_bismillah(k["ay"][no - 1][a - 1], no, a)
         with st.container(border=True):
             if mod == "Açık":
                 arabic(metin, 2.0)
+                st.markdown(okunus_renkli(k["ay"][no - 1][a - 1], no, a), unsafe_allow_html=True)
             else:
                 kelime = metin.split()
                 if mod == "İlk kelime":
@@ -9463,6 +9472,7 @@ def _hifz_gizli_goster(no, bas, son, k):
         metin = strip_bismillah(k["ay"][no - 1][a - 1], no, a)
         with st.expander(f"👁 {no}:{a} ayetini göster"):
             arabic(metin, 2.0)
+            st.markdown(okunus_renkli(k["ay"][no - 1][a - 1], no, a), unsafe_allow_html=True)
 
 
 def _hifz_tekrar_blok(no, anahtar, baslik, aralik, k):
@@ -9486,6 +9496,7 @@ def _hifz_sayfa(no):
     st.title(f"🎓 Hıfz · {_sure_adi(no)}")
     st.progress(ogr / n, text=f"Ezberlenen ayet: {ogr}/{n}")
     tecvid_secici("tc_hifz")
+    st.markdown("<small>Okunuşta uzayan (med) harfler <span style='color:#e67e22;font-weight:700'>turuncu</span> gösterilir: â, î, û.</small>", unsafe_allow_html=True)
     with st.expander("📖 Hafızların yöntemi (kısaca)"):
         st.markdown(
             "- **Sabak (yeni ders):** Her gün az, ama kesintisiz. Küçük bir parça (1–5 ayet) seçilir, önce dinlenir, sonra bakarak çok defa okunur, sonra bakmadan okunur.\n"
