@@ -9131,18 +9131,33 @@ PEYGAMBERLER_LISTE = [
     ("elyesa", "Hz. Elyesa'"), ("yunus", "Hz. Yûnus"), ("zekeriyya", "Hz. Zekeriyyâ"), ("yahya", "Hz. Yahyâ"),
     ("isa", "Hz. Îsâ"), ("muhammed", "Hz. Muhammed (s.a.v.)"),
 ]
+PEYGAMBER_ICERIK = {}
+PEYGAMBER_ICERIK["adem"] = {"ozet": "Hz. Âdem, Kur'an'a göre Allah'ın topraktan yarattığı ilk insandır. İslâm âlimlerinin çoğunluğu onu aynı zamanda ilk peygamber kabul eder. Hayatı; yaratılışı, meleklerin secdesi, cennet ve hatâ, tövbe ve yeryüzüne iniş olarak anlatılır.", "bolumler": [["Yaratılış ve isimlerin öğretilmesi", ["Allah meleklere, yeryüzünde bir halife yaratacağını bildirdi. Melekler, orada bozgunculuk yapıp kan dökecek birini mi yaratacağını sordular. Allah, onların bilmediğini bildiğini söyledi (Bakara sûresi). Kur'an, insanın çamurdan yaratıldığını ve Allah'ın ona kendi ruhundan üflediğini haber verir.", "Allah, Âdem'e bütün isimleri öğretti, sonra bunları meleklere sordu. Melekler, “Seni tenzih ederiz, bize öğrettiğinden başka bir bilgimiz yok” dediler. Âdem isimleri bildirince, insana verilen bilginin değeri ortaya çıktı."]], ["Secde ve İblîs", ["Allah meleklere Âdem'e secde etmelerini emretti. Melekler secde etti, İblîs etmedi. İblîs, kendisini ateşten, Âdem'i çamurdan yarattığı için ondan üstün olduğunu söyledi. Kur'an bu tavrı kibir olarak anlatır (A'râf, Sâd sûreleri).", "İblîs rahmetten uzaklaştırıldı. O, kıyamete kadar mühlet istedi ve insanları doğru yoldan saptırmaya çalışacağını söyledi. Allah da ona uyanların cehennemde olacağını bildirdi."]], ["Cennet, ağaç ve hatâ", ["Allah Âdem ile eşine cennette yaşamalarını, istedikleri yerden yiyip içmelerini, yalnız belirli bir ağaca yaklaşmamalarını söyledi. Şeytan, ikisine fısıldadı; onlar da ağaçtan yedi ve hatâ ettiler. Kur'an eşinin adını vermez; “eşi” der. Hatâdan sonra ikisi de yaptıklarından utandı.", "Cennetin yerinin gökte mi yeryüzünde mi olduğu konusunda âlimler farklı görüşler belirtmiştir. Kur'an'ın verdiği asıl mesaj, şeytanın düşmanlığı ve insanın hatâ edebileceği, ama tövbe kapısının açık olduğudur."]], ["Tövbe ve yeryüzüne iniş", ["Âdem, Rabbinden aldığı sözlerle tövbe etti. A'râf sûresinde geçen dua, anlam olarak şöyledir: “Rabbimiz, biz kendimize zulmettik. Eğer bizi bağışlamaz ve bize merhamet etmezsen kaybedenlerden oluruz.” Allah tövbesini kabul etti.", "Bundan sonra Âdem ile eşi yeryüzüne indirildi. Allah, kendisinden gelecek hidayete uyanların korku ve üzüntü duymayacağını bildirdi. Hz. Âdem'den sonra insanlık yeryüzünde çoğaldı; Kur'an'da Hâbil ile Kâbil kıssası onun oğulları arasında anlatılır."]]], "sureler": ["Bakara", "Âl-i İmrân", "Mâide", "A'râf", "Hicr", "İsrâ", "Kehf", "Meryem", "Tâhâ", "Sâd"], "ders": "İnsan hatâ edebilir, ama tövbe edip Allah'a dönen kişinin kapısı hiçbir zaman kapanmaz."}
 _PEYG_RENK = ["#1b7f5a", "#2b70c9", "#7a4fb3", "#d97706", "#be185d", "#0f766e"]
 
 
 def render_peygamberler_tarihi():
     st.title("🌿 Peygamberler Tarihi")
     aktivite_kaydet("peygamberler", 0)
-    secenekler = [(k, "🌿", ad, "Yakında", _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad) in enumerate(PEYGAMBERLER_LISTE)]
+    secenekler = [(k, "🌿", ad, ("Hazır" if k in PEYGAMBER_ICERIK else "Yakında"), _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad) in enumerate(PEYGAMBERLER_LISTE)]
     sec = _alt_kartlar("peyg_alt", secenekler)
     if sec is None:
         st.caption("Kur'an'da adı geçen peygamberler, kronolojik sırayla. İçerikler tek tek eklenecek.")
         return
-    st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
+    x = PEYGAMBER_ICERIK.get(sec)
+    if not x:
+        st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
+        return
+    st.write(x["ozet"])
+    for baslik, paragraflar in x["bolumler"]:
+        st.markdown(f"#### {baslik}")
+        for par in paragraflar:
+            st.write(par)
+    if x.get("sureler"):
+        st.markdown("**Kur'an'da adı geçtiği sûreler:** " + ", ".join(x["sureler"]))
+    st.success("💡 " + x["ders"])
+    st.caption("Bu yazı Kur'an'daki anlatımlara ve yaygın kıssa kaynaklarına dayanır; Kur'an'da bulunmayan ayrıntılar “rivayet” olarak belirtilmiştir. "
+               "Metni bir din görevlisinin okuması iyi olur.")
 
 
 def render_gorevler():
