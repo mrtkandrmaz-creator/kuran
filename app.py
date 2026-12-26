@@ -9450,6 +9450,18 @@ def _hifz_ayet_goster(no, bas, son, mod, k):
             st.caption(f"{no}:{a}")
 
 
+def _hifz_tek_parca(no, bas, son, k):
+    """Ayetleri aralarında ayet sonu işaretiyle tek metin bloğu olarak gösterir (Arapça + okunuş)."""
+    rakam = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+    ar, ok = [], []
+    for a in range(bas, son + 1):
+        ham = k["ay"][no - 1][a - 1]
+        ar.append(strip_bismillah(ham, no, a) + " ﴿" + str(a).translate(rakam) + "﴾")
+        ok.append(okunus_renkli(ham, no, a).replace("<div style='font-size:1.05rem;line-height:1.7'>", "").replace("</div>", "") + f" <small>({a})</small>")
+    arabic(" ".join(ar), 2.0)
+    st.markdown("<div style='font-size:1.05rem;line-height:1.8'>" + " ".join(ok) + "</div>", unsafe_allow_html=True)
+
+
 def _hifz_sesler(no, bas, son, k, anahtar="x"):
     """Ayetleri tek mp3 olarak çalar (ekran kapanınca da devam eder)."""
     if not st.toggle("🔊 Sesli dinle (ekran kapanınca da devam eder)", key=f"hf_ses_{anahtar}{no}_{bas}_{son}"):
@@ -9457,7 +9469,7 @@ def _hifz_sesler(no, bas, son, k, anahtar="x"):
     kari = kari_sec()
     kb = _KARI_BITRATE.get(kari, 128)
     g = sum(len(k["ay"][i]) for i in range(no - 1))
-    bas2 = max(bas, son - 39)  # tek dosyada en fazla 40 ayet
+    bas2 = max(bas, son - (119 if anahtar == "bir" else 39))  # tek dosyada en fazla 40 ayet (birleştirmede 120)
     urls = tuple(f"https://cdn.islamic.network/quran/audio/{kb}/{kari}/{g + a}.mp3" for a in range(bas2, son + 1))
     if bas2 > bas:
         st.caption(f"Ses, uzun olduğu için {no}:{bas2}–{son} arasını çalar.")
@@ -9531,11 +9543,11 @@ def _hifz_sayfa(no):
                     _hifz_gizli_goster(no, bas, son, k)
                 elif a_id == "bir":
                     st.markdown(f"Baştan bugünkü son ayete kadar: **{no}:1–{son}**")
-                    if son <= 10:
-                        _hifz_ayet_goster(no, 1, son, "Açık", k)
+                    if son <= 15:
+                        _hifz_tek_parca(no, 1, son, k)
                     else:
-                        with st.expander("Metni göster"):
-                            _hifz_ayet_goster(no, 1, son, "Açık", k)
+                        with st.expander("Metni göster (tek parça)"):
+                            _hifz_tek_parca(no, 1, son, k)
                     _hifz_sesler(no, 1, son, k, a_id)
                 else:
                     _hifz_ayet_goster(no, bas, son, "Açık", k)
