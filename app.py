@@ -9494,7 +9494,7 @@ def okunus_renkli(metin, no, a):
     return f"<div style='font-size:1.05rem;line-height:1.7'><i>{t}</i></div>"
 
 
-def _hifz_ayet_goster(no, bas, son, mod, k):
+def _hifz_ayet_goster(no, bas, son, mod, k, ses=False):
     if _besmele_var(no, bas):
         with st.container(border=True):
             _besmele_goster()
@@ -9513,6 +9513,8 @@ def _hifz_ayet_goster(no, bas, son, mod, k):
                 with st.expander("Kontrol et"):
                     arabic(metin, 2.0)
             st.caption(f"{no}:{a}")
+            if ses:  # her ayetin altında tek ayetlik oynatıcı (tek dokunuş + Tekrar)
+                _hifz_sesler(no, a, a, k, f"dinle-{a}-")
 
 
 def _hifz_tek_parca(no, bas, son, k):
@@ -9632,8 +9634,9 @@ def _hifz_sayfa(no):
                             _hifz_tek_parca(no, 1, son, k)
                     _hifz_sesler(no, 1, son, k, a_id)
                 else:
-                    _hifz_ayet_goster(no, bas, son, "Açık", k)
+                    _hifz_ayet_goster(no, bas, son, "Açık", k, ses=(a_id == "dinle"))
                     if a_id == "dinle":
+                        st.markdown("**Hepsini arka arkaya dinle**")
                         _hifz_sesler(no, bas, son, k, a_id)
                 st.progress(min(v / hedef, 1.0))
                 st.button("+1 yaptım", key=f"hf_b{a_id}{no}", on_click=_hifz_artir, args=(no, a_id, hedef), use_container_width=True, disabled=v >= hedef)
