@@ -9338,6 +9338,14 @@ HIFZ_ADIMLAR = [("dinle", "👂 Dinle ve takip et", 5, "Sesi dinle, metne bakara
                 ("bir", "🔗 Öncekilerle birleştir", 3, "Sûrenin başından bugünkü ayete kadar peş peşe oku.")]
 
 
+def _ezber_ayet_say(no):
+    """(ezberlenen ayet, toplam ayet): 'Ezberledim' işaretli sûre tam sayılır, değilse hıfz ilerlemesi."""
+    n = len(_kuran_metni()["ay"][no - 1])
+    if no in set(get_prog("ezber", [])):
+        return n, n
+    return min(int(_hifz_durum(no).get("ogr", 0)), n), n
+
+
 def _hifz_durum(no):
     return get_prog("hifz", {}).get(str(no), {"ogr": 0, "gun": 3, "log": []})
 
@@ -9603,7 +9611,8 @@ def render_ezber():
     for n in liste:
         with st.container(border=True):
             ok = " ✅ ezberlendi" if n in ezber else ""
-            st.markdown(f"**{_sure_adi(n)} Sûresi ({n})**{ok} · {len(k['ay'][n - 1])} ayet")
+            _eo, _en = _ezber_ayet_say(n)
+            st.markdown(f"**{_sure_adi(n)} Sûresi ({n})**{ok} · ezberlenen ayet: **{_eo}/{_en}**")
             st.button("🎓 Hıfz çalış (sabak · sabakî · menzil)", key=f"ez_hf{n}", on_click=lambda n=n: st.session_state.update(ez_hifz=n), use_container_width=True)
             c1, c2 = st.columns(2)
             c1.button("▶ Aç ve çalış", key=f"ez_ac{n}", on_click=_ezber_sureyi_ac, args=(n,), use_container_width=True)
@@ -12321,14 +12330,16 @@ def _ozet():
     gsay = get_prog("gorev_say", {}).get(today(), {})
     gtamam = sum(1 for x in gl if gsay.get(x, 0) >= GOREV_HEDEF)
     ez_l = [n for n in get_prog("ezber_liste", []) if 1 <= n <= 114]
-    ez_t = len([n for n in ez_l if n in set(get_prog("ezber_tekrar", {}).get(today(), []))])
+    _say = [_ezber_ayet_say(n) for n in ez_l]
+    ez_o, ez_n = sum(x[0] for x in _say), sum(x[1] for x in _say)
+    _ad = next((_sure_adi(n) for n, x in zip(ez_l, _say) if x[0] < x[1]), _sure_adi(ez_l[0]) if ez_l else "")
     son_s = get_prog("son_sayfa", None)
     kutular = [
         ("h", "zikir", "Günlük zikir", f"{zcesit}/{len(ZIKIRLER)}", "zikir çekildi", "#0f6b4c"),
         ("e", "esma", "Ezber esma", f"{esma}/99", "isim", "#2b70c9"),
         ("z", "zikir", "Bugünkü zikir", str(zikir), "adet", "#d4a017"),
         ("s", "gorev", "Günlük görev", f"{gtamam}/{len(gl)}" if gl else "Ekle", "görev tamam" if gl else "henüz görev yok", "#16a34a"),
-        ("g", "ezber", "Günlük ezber", f"{ez_t}/{len(ez_l)}" if ez_l else "Ekle", "sûre tekrar edildi" if ez_l else "sûre seç", "#9333ea"),
+        ("g", "ezber", "Günlük ezber", f"{ez_o}/{ez_n}" if ez_l else "Ekle", f"ayet ezberlendi · {_ad}" if ez_l else "sûre seç", "#9333ea"),
         ("l", "son", "En son kullandığım", f"{KARTLAR[son_s][0]} {KARTLAR[son_s][1]}" if son_s in KARTLAR else "—", "kaldığın sayfa" if son_s in KARTLAR else "henüz yok", "#0891b2"),
     ]
     st.markdown("<style>" + "".join(f".st-key-kart_zko{k[0]}{{--c:{k[5]}}}" for k in kutular) + "</style>", unsafe_allow_html=True)
