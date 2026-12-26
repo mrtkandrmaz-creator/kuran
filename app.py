@@ -9273,19 +9273,71 @@ def _ezber_bitti(no):
     set_prog("ezber", sorted(ez))
 
 
+SURE_ADLARI = ["Fâtiha", "Bakara", "Âl-i İmrân", "Nisâ", "Mâide", "En'âm", "A'râf", "Enfâl", "Tevbe", "Yûnus", "Hûd", "Yûsuf",
+               "Ra'd", "İbrâhîm", "Hicr", "Nahl", "İsrâ", "Kehf", "Meryem", "Tâhâ", "Enbiyâ", "Hac", "Mü'minûn", "Nûr", "Furkân",
+               "Şuarâ", "Neml", "Kasas", "Ankebût", "Rûm", "Lokmân", "Secde", "Ahzâb", "Sebe'", "Fâtır", "Yâsîn", "Sâffât", "Sâd",
+               "Zümer", "Mü'min", "Fussilet", "Şûrâ", "Zuhruf", "Duhân", "Câsiye", "Ahkâf", "Muhammed", "Fetih", "Hucurât", "Kâf",
+               "Zâriyât", "Tûr", "Necm", "Kamer", "Rahmân", "Vâkıa", "Hadîd", "Mücâdele", "Haşr", "Mümtehine", "Saff", "Cuma",
+               "Münâfikûn", "Tegâbün", "Talâk", "Tahrîm", "Mülk", "Kalem", "Hâkka", "Meâric", "Nûh", "Cin", "Müzzemmil", "Müddessir",
+               "Kıyâme", "İnsan", "Mürselât", "Nebe'", "Nâziât", "Abese", "Tekvîr", "İnfitâr", "Mutaffifîn", "İnşikak", "Bürûc",
+               "Târık", "A'lâ", "Gâşiye", "Fecr", "Beled", "Şems", "Leyl", "Duhâ", "İnşirâh", "Tîn", "Alak", "Kadr", "Beyyine",
+               "Zilzâl", "Âdiyât", "Kâria", "Tekâsür", "Asr", "Hümeze", "Fîl", "Kureyş", "Mâûn", "Kevser", "Kâfirûn", "Nasr",
+               "Tebbet", "İhlâs", "Felak", "Nâs"]
+
+
+def _sure_adi(n):
+    return KISA_SURELER.get(n) or SURE_ADLARI[n - 1]
+
+
 def _ezber_sureyi_ac(no):
-    st.session_state["sure_ac"] = no
-    _git("sureler")
+    st.session_state["ez_acik"] = no
+
+
+def _ezber_ekle_sec():
+    sn = st.session_state.get("ez_ekle_sec")
+    if sn:
+        liste = list(get_prog("ezber_liste", []))
+        if sn not in liste:
+            liste.append(sn)
+            set_prog("ezber_liste", liste)
+
+
+def _ezber_sure_goster(no):
+    st.button("◀ Ezber listem", key="ez_geri", on_click=_ezber_sureyi_ac, args=(None,))
+    st.subheader(f"{_sure_adi(no)} Sûresi ({no})")
+    kari = kari_sec()
+    k = _kuran_metni()
+    g = sum(len(k["ay"][i]) for i in range(no - 1))
+    ar, ses = [], []
+    for an, metin in enumerate(k["ay"][no - 1], 1):
+        ar.append({"text": metin, "numberInSurah": an, "surah": {"number": no, "englishName": k["tr"][no - 1]}})
+        ses.append({"audio": f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g + an}.mp3"})
+    meal = {}
+    try:
+        for x in api_get(f"/surah/{no}/tr.diyanet")["data"]["ayahs"]:
+            meal[x["numberInSurah"]] = x["text"]
+    except Exception:
+        st.caption("Meal şu an alınamadı (meal için internet gerekir). Arapça, okunuş ve ses açık.")
+    tr = [{"text": meal.get(a["numberInSurah"], "")} for a in ar]
+    ayet_listesi(ar, tr, ses, sayfa_boyutu=10, key=f"ezber{no}", hepsi_acik=True)
 
 
 def render_ezber():
     st.title("🧠 Ezber")
     aktivite_kaydet("ezber", 0)
-    liste = [n for n in get_prog("ezber_liste", []) if n in KISA_SURELER]
+    ss = st.session_state
+    liste = [n for n in get_prog("ezber_liste", []) if 1 <= n <= 114]
+    acik = ss.get("ez_acik")
+    if acik and 1 <= acik <= 114:
+        _ezber_sure_goster(acik)
+        return
+    with st.expander("➕ Sûre ekle", expanded=not liste):
+        secenek = [n for n in range(1, 115) if n not in liste]
+        st.selectbox("Ezberlemek istediğin sûre", secenek, format_func=lambda n: f"{n}. {_sure_adi(n)}", key="ez_ekle_sec", index=None,
+                     placeholder="Sûre seç")
+        st.button("Listeme ekle", key="ez_ekle_btn", on_click=_ezber_ekle_sec, use_container_width=True)
     if not liste:
-        st.info("Ezber listen şimdilik boş. Ezberlemek istediğin sûreyi Kısa Sûreler bölümünde açıp "
-                "“📌 Ezber listeme ekle” düğmesine dokun; sûre buraya düşer.")
-        st.button("🌙 Kısa Sûreler'e git", key="ez_git", on_click=_git, args=("sureler",), use_container_width=True)
+        st.info("Ezber listen şimdilik boş. Yukarıdan bir sûre seç ya da Kısa Sûreler'de sûreyi açıp “📌 Ezber listeme ekle”ye dokun; sûre buraya düşer.")
         return
     gun = today()
     bugun = set(get_prog("ezber_tekrar", {}).get(gun, []))
@@ -9296,7 +9348,7 @@ def render_ezber():
     for n in liste:
         with st.container(border=True):
             ok = " ✅ ezberlendi" if n in ezber else ""
-            st.markdown(f"**{KISA_SURELER[n]} Sûresi ({n})**{ok} · {len(k['ay'][n - 1])} ayet")
+            st.markdown(f"**{_sure_adi(n)} Sûresi ({n})**{ok} · {len(k['ay'][n - 1])} ayet")
             c1, c2 = st.columns(2)
             c1.button("▶ Aç ve çalış", key=f"ez_ac{n}", on_click=_ezber_sureyi_ac, args=(n,), use_container_width=True)
             c2.checkbox("Bugün tekrar ettim", value=n in bugun, key=f"ez_t{n}_{gun}", on_change=_ezber_tekrar, args=(n,))
@@ -10187,7 +10239,7 @@ def render_sureler():
     st.title("🌙 Kısa Sûreler")
     ss = st.session_state
     no = ss.get("sure_ac")
-    ezber = set(get_prog("ezber", []))
+    ezber = set(get_prog("ezber", [])) & set(KISA_SURELER)
     if no not in KISA_SURELER:
         st.write("Namazda okunan ve ezberlenen sûreleri meal ve sesle öğrenin. Bir karta dokunarak sûreyi açın.")
         st.progress(len(ezber) / len(KISA_SURELER), text=f"Ezberlenen sûre: {len(ezber)}/{len(KISA_SURELER)}")
