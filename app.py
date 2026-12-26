@@ -495,8 +495,12 @@ def lafza_kirmizi(text: str, tecvid=None) -> str:
 def tecvid_secici(anahtar="tc_w"):
     """Tecvid renklerini açıp kapatan kutu ve renk anahtarı."""
     ss = st.session_state
-    ac = st.checkbox("🎨 Tecvid renkleri", value=bool(ss.get("tecvid_renk", False)), key=anahtar,
+    if "tecvid_renk" not in ss:
+        ss["tecvid_renk"] = bool(get_prog("tecvid_renk", True))
+    ac = st.checkbox("🎨 Tecvid renkleri", value=bool(ss["tecvid_renk"]), key=anahtar,
                      help="Med, gunne, kalkale, iklâb, ihfâ ve idgam kurallarını renklendirir")
+    if ac != bool(get_prog("tecvid_renk", True)):
+        set_prog("tecvid_renk", ac)  # tercih profilde saklanır; varsayılan açık
     ss["tecvid_renk"] = ac
     if ac:
         st.markdown("<div style='font-size:.85rem;line-height:1.9'>" + " · ".join(
@@ -12780,6 +12784,8 @@ def main(islevler: dict):
         giris_ekrani()
         return
 
+    if "tecvid_renk" not in st.session_state:
+        st.session_state["tecvid_renk"] = bool(get_prog("tecvid_renk", True))  # tecvid renkleri varsayılan olarak açık gelir
     with st.sidebar:
         st.markdown(f"### 📖 {UYGULAMA_ADI}")
         st.button("🏠 Ana Sayfa", on_click=_git, args=("ana",), use_container_width=True)
