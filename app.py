@@ -12700,6 +12700,8 @@ if(sn&&ts&&(Date.now()-ts)<2700000){u.searchParams.set('r',sn);c=true;}
 else if(l){u.searchParams.set('l',l);c=true;}
 if(c)p.location.replace(u.toString());}catch(e){}</script>"""
 _HAT_YAZ_JS = """<script>try{window.parent.sessionStorage.setItem('kuran_profil_sekme',__AD__);window.parent.localStorage.setItem('kuran_aktif',__AD__);window.parent.localStorage.setItem('kuran_aktif_ts',String(Date.now()));setInterval(function(){try{window.parent.localStorage.setItem('kuran_aktif',__AD__);window.parent.localStorage.setItem('kuran_aktif_ts',String(Date.now()));}catch(e){}},60000);__LS__}catch(e){}</script>"""
+_HAT_HIZLI_JS = """<script>try{const p=window.parent;const sn=p.localStorage.getItem('kuran_aktif');const ts=parseInt(p.localStorage.getItem('kuran_aktif_ts')||'0');
+if(sn&&ts&&(Date.now()-ts)<2700000){const u=new URL(p.location.href);if(u.searchParams.get('r')!==sn){['p','g','l'].forEach(function(k){u.searchParams.delete(k);});u.searchParams.set('r',sn);p.location.replace(u.toString());}}}catch(e){}</script>"""
 _HAT_SIL_JS = """<script>try{window.parent.sessionStorage.removeItem('kuran_profil_sekme');window.parent.localStorage.removeItem('kuran_aktif');window.parent.localStorage.removeItem('kuran_aktif_ts');window.parent.localStorage.removeItem('kuran_profil');}catch(e){}</script>"""
 
 
@@ -12790,10 +12792,13 @@ def main(islevler: dict):
         except Exception:
             pass
     if st.session_state.get("giris_gerek"):
-        if st.session_state.pop("_hat_sil", False):
+        _cikti = st.session_state.pop("_hat_sil", False)
+        if _cikti:
             _js_calistir(_HAT_SIL_JS)
         if st.session_state.pop("_son_oku", False):
             _js_calistir(_HAT_OKU_JS)
+        if not _cikti:
+            _js_calistir(_HAT_HIZLI_JS)  # her çalışmada denenir: ilk iframe yenilemeyle düşerse de yakalanır
         giris_ekrani()
         return
 
