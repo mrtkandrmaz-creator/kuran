@@ -192,7 +192,8 @@
       "Hz. Mûsâ duası: kardeş ve rahmet (111)": 11,
       "Hz. Mûsâ duası: zalimlerden kurtuluş (111)": 11,
       "Hz. Mûsâ duası (111)": 12,
-      "Mâide duası (Rabbenâ enzil aleynâ)": 11
+      "Mâide duası (Rabbenâ enzil aleynâ)": 11,
+      "Rabbenâ tekabbel minnâ (Bakara 127)": 1
     }
   },
   "zikir_hedef": {
@@ -516,7 +517,7 @@
   },
   "umre_tavaf_savt": 7,
   "umre_say_savt": 1,
-  "zikir_son": 102,
+  "zikir_son": 104,
   "zk_tema": "💰 Bolluk ve rızık · 12",
   "tb_kayit": {
     "t": "2026-12-24|sabah",
