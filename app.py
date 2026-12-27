@@ -11444,24 +11444,23 @@ def _tb_ayar(i, deger):
 
 
 _TB_CIFT_CSS = """<style>
-.tb-cf{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:7px;direction:ltr;margin:.4rem 0}
-.tb-cc{display:flex;flex-direction:row-reverse;justify-content:center;align-items:flex-start;gap:.5rem;border:1px solid rgba(184,150,62,.45);border-radius:12px;padding:.4rem .25rem;background:rgba(184,150,62,.06)}
-.tb-cw{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
-.tb-cw .ar{font-size:1.25rem;line-height:1.9;direction:rtl}
-.tb-cw .tb-cok{font-size:.72rem;line-height:1.2;white-space:nowrap}\n.tb-cc.tb-cl{grid-column:1/-1}\n.tb-cw.tb-cu{flex-shrink:1;white-space:normal}
+.tb-cf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;direction:ltr;margin:.4rem 0}
+.tb-cc{display:flex;flex-direction:column;align-items:center;border:1px solid rgba(184,150,62,.45);border-radius:12px;padding:.4rem .2rem;background:rgba(184,150,62,.06);min-width:0}
+.tb-cc.tb-cl{grid-column:1/-1}
+.tb-cc .ar{font-size:1.25rem;line-height:1.9;direction:rtl;white-space:nowrap}
+.tb-cc .tb-cok{font-size:.8rem;line-height:1.25;white-space:nowrap}
 </style>"""
 
 
 def _tb_cift_html(liste):
-    """Her zikir tek hücre: Arapça kelimeler sağdan sola dizilir, her kelimenin okunuşu hemen altındadır; Allah (Arapça ve okunuş) kırmızıdır."""
-    def kol(ar_, ok_, kirmizi=False):
-        ar_h = lafza_kirmizi(ar_) if kirmizi else ar_
-        ok_h = f'<span class="lc">{ok_}</span>' if kirmizi else ok_
-        return f'<div class="tb-cw"><span class="ar">{ar_h}</span><span class="tb-cok">{ok_h}</span></div>'
+    """Her zikir bir hücre: üstte Arapça (sağdan sola) “يَا جَمِيلُ يَا اللَّهُ”, altında okunuş (soldan sağa) “Yâ Cemîlü yâ Allah”.
+    Hücreler satıra ikişer ikişer dizilir; Allah hem Arapçada hem okunuşta kırmızıdır."""
     hucre = []
     for ar_x, ok_y in liste:
-        uzun = len(ok_y) > 11  # uzun isimler (Zü'l-Celâli ve'l-İkrâm gibi) tam genişlikte, hücre sıkışmasın
-        hucre.append(f'<div class="tb-cc{" tb-cl" if uzun else ""}">' + kol("يَا", "Yâ") + kol(ar_x, ok_y) + kol("يَا", "yâ") + kol("اللَّهُ", "Allah", True) + "</div>")
+        uzun = len(ok_y) > 11  # uzun isimler tam satır genişliğinde
+        hucre.append(
+            f'<div class="tb-cc{" tb-cl" if uzun else ""}"><span class="ar">يَا {ar_x} يَا {lafza_kirmizi("اللَّهُ")}</span>'
+            f'<span class="tb-cok">Yâ {ok_y} yâ <span class="lc">Allah</span></span></div>')
     return _TB_CIFT_CSS + '<div class="tb-cf">' + "".join(hucre) + "</div>"
 
 
