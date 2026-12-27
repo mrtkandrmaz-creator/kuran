@@ -110,6 +110,9 @@
       "Hz. Nûh duası: bilmediğim şeyi istemekten sığınırım (111)": 111,
       "Hz. İbrâhîm duası: hikmet ve salihler (111)": 111,
       "Hz. İbrâhîm duası: namaz ve soy (111)": 12
+    },
+    "2026-12-27": {
+      "Rabbenâ âtinâ": 1
     }
   },
   "esma_ezber": [
@@ -277,7 +280,7 @@
     "1": 2,
     "28": 1
   },
-  "zikir_son": 96,
+  "zikir_son": 17,
   "zikir_hedef": {
     "Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)": 33,
     "Lâ ilâhe illallâh (500)": 100,
