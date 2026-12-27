@@ -297,7 +297,7 @@ def set_prog(key: str, value) -> None:
     veri[key] = value
     _yerel_yaz(ss["_prog_profil"], veri)
     ss["_prog_kirli"] = bool(ss["_prog_fark"])
-    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son", "son_sayfa"):
+    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son", "son_sayfa", "tb_kayit"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
         return
@@ -11505,6 +11505,18 @@ def _simdiki_vakit() -> str:
     return "yatsi" if h < 5.5 else "sabah" if h < 12 else "ogle" if h < 15.5 else "ikindi" if h < 18 else "aksam" if h < 19.5 else "yatsi"
 
 
+def _simdiki_vakit_onbellekli() -> str:
+    """Her dokunuşta ağ isteği yapmamak için sonucu oturumda 1 dakika saklar (hata olursa da tekrar denemeden saate göre tahmin kullanılır)."""
+    ss = st.session_state
+    t, v, sure = ss.get("_sv_onb", (0, None, 60))
+    if v is None or time.time() - t > sure:
+        bas = time.time()
+        v = _simdiki_vakit()
+        sure = 60 if time.time() - bas < 3 else 600  # servis yavaşsa 10 dk tekrar denenmez
+        ss["_sv_onb"] = (time.time(), v, sure)
+    return v
+
+
 def _tb_ses(sno: int, bas_: int, son_, kari: str):
     """Seçilen ayetleri imam sesiyle sırayla çalar (çevrimiçi)."""
     try:
@@ -11525,7 +11537,7 @@ def _tb_vakit_bolumu():
     st.caption("Namazın ardından okunması tavsiye edilen veya yaygın olan sûre ve dualar. “Hadis” etiketliler hadis kitaplarında geçer, “Örf” etiketliler yaygın uygulamadır ve farz değildir. Şüphen olursa bir din görevlisine danış.")
     vakitler = {v["id"]: v for v in NAMAZ_SONRASI}
     if "tb_vakit" not in ss:
-        ss["tb_simdi"] = _simdiki_vakit()
+        ss["tb_simdi"] = _simdiki_vakit_onbellekli()
         ss["tb_vakit"] = ss["tb_simdi"]
     simdi = ss.get("tb_simdi")
     sec = st.radio("Vakit", list(vakitler), format_func=lambda x: f"{vakitler[x]['emoji']} {vakitler[x]['ad']}" + (" ●" if x == simdi else ""), key="tb_vakit",
@@ -11557,7 +11569,7 @@ def render_tesbihat():
     st.caption("Farz namazlardan sonra yaygın olarak okunan sıra. Okunuşlar yaklaşık yazılmıştır.")
     ss = st.session_state
     # İşaretler profile kaydedilir; giriş/çıkış veya yenilemede silinmez, yalnızca vakit değişince (veya yeni gün) sıfırlanır.
-    jeton = f"{today()}|{_simdiki_vakit()}"
+    jeton = f"{today()}|{_simdiki_vakit_onbellekli()}"
     kayit = get_prog("tb_kayit", {})
     kayit = kayit if isinstance(kayit, dict) and kayit.get("t") == jeton else {"t": jeton, "d": {}}
     if ss.get("tb_jeton") != jeton:
@@ -12630,7 +12642,7 @@ def _ana_serit():
     gun = bugun_tr().toordinal() - date(1970, 1, 1).toordinal()
     esma = ESMA[(gun * 5) % len(ESMA)]
     try:
-        vid = _simdiki_vakit()
+        vid = _simdiki_vakit_onbellekli()
         vk = next(v for v in NAMAZ_SONRASI if v["id"] == vid)
     except Exception:
         vk = None
