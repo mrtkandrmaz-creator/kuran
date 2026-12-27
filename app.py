@@ -9259,45 +9259,97 @@ PEYGAMBER_ICERIK["muhammed"] = {"ozet": "Hz. Muhammed (s.a.v.), Allah'ın son pe
 _PEYG_RENK = ["#1b7f5a", "#2b70c9", "#7a4fb3", "#d97706", "#be185d", "#0f766e"]
 
 
+_PG_CSS = """<style>
+.pg-kap{text-align:center;padding:1.6rem 1rem 1.2rem;border-radius:22px;border:1px solid rgba(184,150,62,.6);
+background:radial-gradient(circle at 50% 0%,rgba(184,150,62,.28),rgba(27,127,90,.10) 60%,rgba(128,128,128,.04));box-shadow:0 4px 18px rgba(0,0,0,.09);margin:.4rem 0 .8rem}
+.pg-kap .pg-em{font-size:3.2rem;line-height:1}
+.pg-kap .pg-ad{font-family:Georgia,serif;font-size:1.9rem;font-weight:800;margin:.35rem 0 .1rem}
+.pg-kap .pg-sira{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#b8963e;font-weight:800}
+.pg-kap .pg-oz{font-family:Georgia,serif;font-size:1.05rem;line-height:1.7;text-align:justify;margin-top:.9rem}
+.pg-sus{text-align:center;color:#b8963e;letter-spacing:.5em;margin:.3rem 0 .6rem}
+.pg-ayet-b{font-weight:700;text-align:center;font-size:.95rem;margin-bottom:.4rem}
+</style>"""
+
+
+def _pg_git(fark, n, anahtar):
+    ss = st.session_state
+    ss[anahtar] = min(max(int(ss.get(anahtar, 0)) + fark, 0), n - 1)
+
+
+def _pg_sayfalar(x):
+    """Peygamber içeriğini kitap sayfalarına böler: kapak, bölümler, ayetler, dersler."""
+    sf = [("kapak",)]
+    for baslik, paragraflar in x["bolumler"]:
+        sf.append(("bolum", baslik, paragraflar))
+    for sn, a1, a2, bas in x.get("ayetler", []):
+        sf.append(("ayet", sn, a1, a2, bas))
+    sf.append(("son",))
+    return sf
+
+
 def render_peygamberler_tarihi():
+    import html as _h
+    import streamlit.components.v1 as components
     st.title("🌿 Peygamberler Tarihi")
     aktivite_kaydet("peygamberler", 0)
     secenekler = [(k, "🌿", ad, ("Hazır" if k in PEYGAMBER_ICERIK else "Yakında"), _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad) in enumerate(PEYGAMBERLER_LISTE)]
     sec = _alt_kartlar("peyg_alt", secenekler)
     if sec is None:
-        st.caption("Kur'an'da adı geçen peygamberler, kronolojik sırayla. İçerikler tek tek eklenecek.")
+        st.caption("Kur'an'da adı geçen peygamberler, kronolojik sırayla. Bir peygambere dokun; sayfaları kitap gibi sağa-sola kaydırarak çevir.")
         return
     x = PEYGAMBER_ICERIK.get(sec)
     if not x:
         st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
         return
-    st.write(x["ozet"])
-    for baslik, paragraflar in x["bolumler"]:
-        st.markdown(f"#### {baslik}")
-        for par in paragraflar:
-            st.write(par)
-    if x.get("ayetler"):
-        st.markdown("#### Kur'an'dan ayetler")
+    ad = next((a_ for k_, a_ in PEYGAMBERLER_LISTE if k_ == sec), sec)
+    sira = next((i + 1 for i, (k_, _a) in enumerate(PEYGAMBERLER_LISTE) if k_ == sec), 0)
+    sayfalar = _pg_sayfalar(x)
+    n = len(sayfalar)
+    anahtar = f"pg_sf_{sec}"
+    sf = min(max(int(st.session_state.get(anahtar, 0)), 0), n - 1)
+    st.markdown(_PG_CSS, unsafe_allow_html=True)
+    st.progress((sf + 1) / n, text=f"{ad} · Sayfa {sf + 1} / {n}")
+    tur = sayfalar[sf]
+    if tur[0] == "kapak":
+        st.markdown(
+            f'<div class="pg-kap sv-an"><div class="pg-sira">{sira}. peygamber</div><div class="pg-em">🌿</div>'
+            f'<div class="pg-ad">{_h.escape(ad)}</div><div class="pg-sus">✦ ✦ ✦</div>'
+            f'<div class="pg-oz">{_h.escape(x["ozet"])}</div></div>', unsafe_allow_html=True)
+        if x.get("sureler"):
+            st.caption("Kur'an'da adı geçtiği sûreler: " + ", ".join(x["sureler"]))
+    elif tur[0] == "bolum":
+        html = f'<div class="sy-sf sv-an" lang="tr"><div class="sy-no">{_h.escape(ad)}</div><div class="sy-bas">{_h.escape(tur[1])}</div>'
+        for i, par in enumerate(tur[2]):
+            html += f'<div class="sy-p{" ilk" if i == 0 else ""}">{_h.escape(par)}</div>'
+        html += f'<div class="sy-pn">— {sf} —</div></div>'
+        st.markdown(html, unsafe_allow_html=True)
+    elif tur[0] == "ayet":
+        _, sn, a1, a2, bas = tur
         k_ = _kuran_metni()
-        for sn, a1, a2, bas in x["ayetler"]:
-            parca = []
-            for an in range(a1, a2 + 1):
-                t_ = k_["ay"][sn - 1][an - 1]
-                if an == 1:
-                    t_ = strip_bismillah(t_, sn, an)
-                parca.append(f"{t_} ﴿{an}﴾")
-            with st.container(border=True):
-                st.markdown(f"**{bas}**")
-                arabic(" ".join(parca), 1.6, center=True)
-    if x.get("dersler"):
-        st.markdown("#### Kıssadan dersler")
-        for d_ in x["dersler"]:
-            st.markdown(f"- {d_}")
-    if x.get("sureler"):
-        st.markdown("**Kur'an'da adı geçtiği sûreler:** " + ", ".join(x["sureler"]))
-    st.success("💡 " + x["ders"])
-    st.caption("Bu yazı Kur'an'daki anlatımlara ve yaygın kıssa kaynaklarına dayanır; Kur'an'da bulunmayan ayrıntılar “rivayet” olarak belirtilmiştir. "
-               "Metni bir din görevlisinin okuması iyi olur.")
+        parca = []
+        for an in range(a1, a2 + 1):
+            t_ = k_["ay"][sn - 1][an - 1]
+            if an == 1:
+                t_ = strip_bismillah(t_, sn, an)
+            parca.append(f"{t_} ﴿{an}﴾")
+        st.markdown(f'<div class="sy-sf sv-an"><div class="sy-no">{_h.escape(ad)} · Kur\'an\'dan ayetler</div><div class="sy-bas">{_h.escape(bas)}</div></div>',
+                    unsafe_allow_html=True)
+        with st.container(border=True):
+            arabic(" ".join(parca), 1.7, center=True)
+    else:
+        html = f'<div class="sy-sf sv-an" lang="tr"><div class="sy-no">{_h.escape(ad)}</div><div class="sy-bas">Kıssadan dersler</div>'
+        for d_ in x.get("dersler", []):
+            html += f'<div class="sy-ders">{_h.escape(d_)}</div>'
+        html += f'<div class="sy-ders" style="background:rgba(184,150,62,.14);border-left-color:#b8963e">💡 {_h.escape(x["ders"])}</div></div>'
+        st.markdown(html, unsafe_allow_html=True)
+        st.caption("Bu yazı Kur'an'daki anlatımlara ve yaygın kıssa kaynaklarına dayanır; Kur'an'da bulunmayan ayrıntılar “rivayet” olarak belirtilmiştir. "
+                   "Metni bir din görevlisinin okuması iyi olur.")
+        st.success(f"{ad} kıssasını bitirdiniz. Allah razı olsun.")
+    c1, c2 = st.columns(2)
+    c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_pg_git, args=(-1, n, anahtar), disabled=sf == 0, use_container_width=True)
+    c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_pg_git, args=(1, n, anahtar), disabled=sf == n - 1, use_container_width=True)
+    st.caption("📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer.")
+    components.html(_SV_KAYDIR_JS, height=0)
 
 
 def _ezber_degistir(no):
