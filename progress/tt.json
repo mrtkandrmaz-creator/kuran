@@ -117,7 +117,8 @@
       "Hüsn-i hâtime duası": 33,
       "Kelime-i şehâdet": 33,
       "Rabbenâğfir lenâ zünûbenâ (Âl-i İmrân 193)": 33,
-      "Rabbenâ lâ tüâhiznâ (Bakara 286)": 31
+      "Rabbenâ lâ tüâhiznâ (Bakara 286)": 33,
+      "Rabbenâ âtinâ mâ ve'adtenâ (Âl-i İmrân 194)": 1
     }
   },
   "esma_ezber": [
@@ -285,7 +286,7 @@
     "1": 2,
     "28": 1
   },
-  "zikir_son": 101,
+  "zikir_son": 109,
   "zikir_hedef": {
     "Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)": 33,
     "Lâ ilâhe illallâh (500)": 100,
