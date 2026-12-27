@@ -308,5 +308,12 @@
   "ezber_liste": [
     36
   ],
-  "son_sayfa": "ezber"
+  "son_sayfa": "ezber",
+  "hifz_gun": {
+    "2026-12-27": {
+      "36": {
+        "dinle": 1
+      }
+    }
+  }
 }
