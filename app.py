@@ -9441,6 +9441,9 @@ def _ezber_ayet_say(no):
     return min(int(_hifz_durum(no).get("ogr", 0)), n), n
 
 
+HIFZ_UC_AYET_TARIHI = "2026-12-28"  # bu tarihten itibaren günlük yeni ayet sayısı 3 (öncesinde 4)
+
+
 def _hifz_durum(no):
     return get_prog("hifz", {}).get(str(no), {"ogr": 0, "gun": 3, "log": []})
 
@@ -9512,7 +9515,7 @@ def _hifz_planla(no, n):
     bugun_ilk = next((b[0] for b in log if b[2] == today()), None)
     sabak = None
     if bugun_ilk is None and ogr < n:
-        sabak = (ogr + 1, min(ogr + 4, n))  # günde 4 yeni ayet
+        sabak = (ogr + 1, min(ogr + (4 if today() < HIFZ_UC_AYET_TARIHI else 3), n))  # 28 Aralık 2026'dan itibaren günde 3 yeni ayet
     elif bugun_ilk is not None:
         sabak = (bugun_ilk, ogr)
     sabaki, eski_son = None, ogr
@@ -9676,7 +9679,7 @@ def _hifz_sayfa(no):
     with st.expander("✏️ Başlangıç noktasını ayarla"):
         st.number_input("Dün akşama kadar ezberlediğim ayet sayısı", 0, n, value=int(ogr if not bugun_var else 0), key=f"hf_bs{no}", disabled=bugun_var)
         st.button("Uygula", key=f"hf_bsb{no}", on_click=_hifz_baslangic, args=(no,), disabled=bugun_var)
-        st.caption("Örneğin 4 yazarsan 1–4. ayetler dün ezberlenmiş sayılır, bugünkü sabak 5–8 olur." if not bugun_var else "Bugünkü sabağı başlattığın için ayar kapalı; “Son sabağı geri al” ile açabilirsin.")
+        st.caption("Örneğin 4 yazarsan 1–4. ayetler dün ezberlenmiş sayılır, bugünkü sabak 5–7 olur." if not bugun_var else "Bugünkü sabağı başlattığın için ayar kapalı; “Son sabağı geri al” ile açabilirsin.")
     sabak, sabaki, manzil = _hifz_planla(no, n)
     if sabak is None and ogr >= n:
         st.success("Bu sûrenin tüm ayetlerini çalıştın. Tekrarlarla pekiştir; hazırsan listede “Ezberledim ✓” işaretle.")
