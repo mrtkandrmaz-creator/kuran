@@ -11464,6 +11464,87 @@ def _tb_cift_html(liste):
     return _TB_CIFT_CSS + '<div class="tb-cf">' + "".join(hucre) + "</div>"
 
 
+YA_ALLAH_SESLER = [
+    ("ar-SA-HamedNeural", "Hâmid (erkek, Suudi Arabistan)"),
+    ("ar-SA-ZariyahNeural", "Zâriye (kadın, Suudi Arabistan)"),
+    ("ar-EG-ShakirNeural", "Şâkir (erkek, Mısır)"),
+    ("ar-AE-HamdanNeural", "Hamdân (erkek, BAE)"),
+]
+
+
+@st.cache_data(show_spinner=False, max_entries=4)
+def _ya_allah_ses(ses: str) -> bytes:
+    """“Yâ … yâ Allah” serisini seçilen Arapça sesle üretir (mp3). Önce hazır depodan okunur; yoksa üretilir ve depoya yüklenir."""
+    import asyncio
+    import edge_tts
+    anahtar = "yaallah_" + ses
+    hazir = _ses_depo_oku(anahtar)
+    if hazir:
+        return hazir[0]
+    satirlar = [f"يَا {x} يَا اللَّهُ" for x, _ in _YA_ALLAH_LISTE]
+    gruplar = [" . ".join(satirlar[i:i + 4]) for i in range(0, len(satirlar), 4)]
+
+    async def tek(g, sem):
+        async with sem:
+            for deneme in range(3):
+                try:
+                    out = bytearray()
+                    async for p in edge_tts.Communicate(g, ses, rate="-12%").stream():
+                        if p["type"] == "audio":
+                            out += p["data"]
+                    if out:
+                        return bytes(out)
+                except Exception:
+                    if deneme == 2:
+                        raise
+            raise RuntimeError("boş ses")
+
+    async def hepsi():
+        sem = asyncio.Semaphore(10)
+        return await asyncio.gather(*[tek(g, sem) for g in gruplar])
+
+    loop = asyncio.new_event_loop()
+    try:
+        parcalar = loop.run_until_complete(asyncio.wait_for(hepsi(), 240))
+    finally:
+        loop.close()
+    veri = b"".join(parcalar)
+    if not veri:
+        raise RuntimeError("boş ses")
+    threading.Thread(target=_ses_depo_yaz, args=(anahtar, veri, []), daemon=True).start()
+    return veri
+
+
+def _tb_ya_ses_ac():
+    st.session_state["tb_ya_ac"] = True
+    st.session_state["tb_ya_oto"] = True  # dokunuşta hemen çalsın
+
+
+def _tb_ya_ses():
+    """Yâ … yâ Allah zikrinin altında: ses seçimi, tek dokunuşla dinleme, Tekrar düğmesi (ekran kapanınca da sürer)."""
+    import importlib.util
+    ss = st.session_state
+    if importlib.util.find_spec("edge_tts") is None:
+        return
+    with st.expander("🎧 Sesli dinle (sadece ses)"):
+        ses = st.selectbox("Ses", [s_[0] for s_ in YA_ALLAH_SESLER], format_func=lambda x: dict(YA_ALLAH_SESLER)[x], key="tb_ya_ses")
+        if not ss.get("tb_ya_ac"):
+            st.button("▶ Dinle (tek dokunuş)", key="tb_ya_btn", on_click=_tb_ya_ses_ac, use_container_width=True)
+            st.caption("İlk kez dinlerken ses hazırlanır, biraz sürebilir; sonra hızlı açılır. Yapay Arapça sestir, hâfız okuyuşu değildir; doğru telaffuz için bir hocadan dinle.")
+            return
+        oto = bool(ss.get("tb_ya_oto", False))
+        ss["tb_ya_oto"] = False
+        try:
+            with st.spinner("Ses hazırlanıyor…"):
+                veri = _ya_allah_ses(ses)
+        except Exception:
+            st.caption("Ses şu an hazırlanamadı (internet gerekir).")
+            ss["tb_ya_ac"] = False
+            return
+        _ks_cal(veri, [], 100000, "Yâ Cemîlü yâ Allah", "tb-ya-is", oto=oto, buton=True)
+        st.button("Kapat", key="tb_ya_kapat", on_click=lambda: ss.__setitem__("tb_ya_ac", False))
+
+
 def _tb_govde(a):
     """Adımın Arapça, okunuş ve anlam bölümü (çiftli zikirlerde yan yana hücreler)."""
     if a.get("cift"):
@@ -11500,6 +11581,8 @@ def _tb_odak(adimlar, yapildi):
     html += f'<div class="tb-say">{c}<small> / {adet}</small></div><div class="tb-bar"><i style="width:{round(100 * c / adet)}%"></i></div>'
     with st.container(key="tbdone-odak" if bitti else "tbopen-odak"):
         st.markdown(html, unsafe_allow_html=True)
+        if a.get("cift"):
+            _tb_ya_ses()
         if adet > 1:
             st.button("✓ Tamamlandı" if bitti else "＋1", key="tbo_say", on_click=_tb_odak_say, args=(od, adet), disabled=bitti,
                       type="secondary" if bitti else "primary", use_container_width=True)
@@ -11640,6 +11723,8 @@ def render_tesbihat():
             if adet > 1:
                 html += f'<div class="tb-bar"><i style="width:{round(100 * c / adet)}%"></i></div>'
             st.markdown(html, unsafe_allow_html=True)
+            if a.get("cift"):
+                _tb_ya_ses()
             if adet > 1:
                 b1, b2 = st.columns([4, 1])
                 b1.button("✓ Tamamlandı" if bitti else f"＋1   ·   {c} / {adet}", key=f"tbs_{i}", on_click=_tb_say, args=(i, adet),
