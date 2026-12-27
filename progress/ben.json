@@ -625,7 +625,7 @@
       }
     }
   },
-  "tecvid_renk": false,
+  "tecvid_renk": true,
   "son_sayfa": "ezber",
   "ezber_tekrar": {
     "2026-12-27": [
