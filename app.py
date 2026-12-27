@@ -11465,6 +11465,7 @@ def _tb_cift_html(liste):
 
 
 YA_ALLAH_SESLER = [
+    ("yt:xooUsGsQ5XA", "YouTube kaydı 1 (senin eklediğin; video oynatıcıyla açılır)"),
     ("ar-SA-HamedNeural", "Hâmid (erkek, Suudi Arabistan)"),
     ("ar-SA-ZariyahNeural", "Zâriye (kadın, Suudi Arabistan)"),
     ("ar-EG-ShakirNeural", "Şâkir (erkek, Mısır)"),
@@ -11528,6 +11529,10 @@ def _tb_ya_ses():
         return
     with st.expander("🎧 Sesli dinle (sadece ses)"):
         ses = st.selectbox("Ses", [s_[0] for s_ in YA_ALLAH_SESLER], format_func=lambda x: dict(YA_ALLAH_SESLER)[x], key="tb_ya_ses")
+        if ses.startswith("yt:"):
+            st.video("https://www.youtube.com/watch?v=" + ses[3:])
+            st.caption("YouTube yalnızca video oynatıcıyla açılır; ekran kapanınca durabilir. Ekran kapalıyken dinlemek için yapay seslerden birini seç.")
+            return
         if not ss.get("tb_ya_ac"):
             st.button("▶ Dinle (tek dokunuş)", key="tb_ya_btn", on_click=_tb_ya_ses_ac, use_container_width=True)
             st.caption("İlk kez dinlerken ses hazırlanır, biraz sürebilir; sonra hızlı açılır. Yapay Arapça sestir, hâfız okuyuşu değildir; doğru telaffuz için bir hocadan dinle.")
