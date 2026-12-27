@@ -305,6 +305,8 @@
     "say": 3,
     "tam": 0
   },
-  "ezber_liste": [],
+  "ezber_liste": [
+    36
+  ],
   "son_sayfa": "ezber"
 }
