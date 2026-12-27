@@ -554,7 +554,14 @@
   "zk_tema": "🌅 Âhiret ve hüsn-i hâtime · 11",
   "tb_kayit": {
     "t": "2026-12-27|sabah",
-    "d": {}
+    "d": {
+      "tbc_0": 1,
+      "tbc_vsabah4": false,
+      "tbc_vsabah2": false,
+      "tbc_vsabah3": false,
+      "tbc_vsabah1": false,
+      "tbc_vsabah0": false
+    }
   },
   "savas_son": {
     "id": "tebuk",
