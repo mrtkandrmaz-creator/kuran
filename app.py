@@ -9482,6 +9482,16 @@ def _hifz_tamam(no, son):
     _hifz_kaydet(no, d)
 
 
+def _hifz_baslangic(no):
+    """Şimdiye kadar ezberlenen ayet sayısını elle ayarlar (kayıt dünün tarihiyle yazılır; bugün yeni sabak çıkar)."""
+    v = int(st.session_state.get(f"hf_bs{no}", 0))
+    d = dict(_hifz_durum(no))
+    dun = (date.fromisoformat(today()) - timedelta(days=1)).isoformat()
+    d["ogr"] = v
+    d["log"] = [[1, v, dun]] if v > 0 else []
+    _hifz_kaydet(no, d)
+
+
 def _hifz_geri(no):
     d = dict(_hifz_durum(no))
     log = list(d.get("log", []))
@@ -9661,6 +9671,11 @@ def _hifz_sayfa(no):
             "- **Aynı mushaf, aynı kâri, aynı saat:** Gözün sayfa düzenine, kulağın tek sese alışması ezberi hızlandırır. Sabah (özellikle sabah namazından sonra) ve yatmadan önce çalışmak faydalıdır.\n"
             "- **Sesli ve hocayla:** Mümkünse ezberini bir hocaya dinlet; tecvid hatası ezberle birlikte yerleşmesin."
         )
+    bugun_var = any(b[2] == today() for b in d.get("log", []))
+    with st.expander("✏️ Başlangıç noktasını ayarla"):
+        st.number_input("Dün akşama kadar ezberlediğim ayet sayısı", 0, n, value=int(ogr if not bugun_var else 0), key=f"hf_bs{no}", disabled=bugun_var)
+        st.button("Uygula", key=f"hf_bsb{no}", on_click=_hifz_baslangic, args=(no,), disabled=bugun_var)
+        st.caption("Örneğin 4 yazarsan 1–4. ayetler dün ezberlenmiş sayılır, bugünkü sabak 5–8 olur." if not bugun_var else "Bugünkü sabağı başlattığın için ayar kapalı; “Son sabağı geri al” ile açabilirsin.")
     sabak, sabaki, manzil = _hifz_planla(no, n)
     if sabak is None and ogr >= n:
         st.success("Bu sûrenin tüm ayetlerini çalıştın. Tekrarlarla pekiştir; hazırsan listede “Ezberledim ✓” işaretle.")
