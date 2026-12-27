@@ -11467,90 +11467,34 @@ def _tb_cift_html(liste):
     return _TB_CIFT_CSS + '<div class="tb-cf">' + "".join(hucre) + "</div>"
 
 
-YA_ALLAH_SESLER = [
-    ("yt:xooUsGsQ5XA", "YouTube kaydı 1 (senin eklediğin; video oynatıcıyla açılır)"),
-    ("ar-SA-HamedNeural", "Hâmid (erkek, Suudi Arabistan)"),
-    ("ar-SA-ZariyahNeural", "Zâriye (kadın, Suudi Arabistan)"),
-    ("ar-EG-ShakirNeural", "Şâkir (erkek, Mısır)"),
-    ("ar-AE-HamdanNeural", "Hamdân (erkek, BAE)"),
-]
+YA_ALLAH_VIDEOLAR = [("xooUsGsQ5XA", "YouTube kaydı 1")]  # (video kimliği, ad); yeni kayıt eklemek için bu listeye satır eklenir
 
-
-@st.cache_data(show_spinner=False, max_entries=4)
-def _ya_allah_ses(ses: str) -> bytes:
-    """“Yâ … yâ Allah” serisini seçilen Arapça sesle üretir (mp3). Önce hazır depodan okunur; yoksa üretilir ve depoya yüklenir."""
-    import asyncio
-    import edge_tts
-    anahtar = "yaallah_" + ses
-    hazir = _ses_depo_oku(anahtar)
-    if hazir:
-        return hazir[0]
-    satirlar = [f"يَا {x} يَا اللَّهُ" for x, _ in _YA_ALLAH_LISTE]
-    gruplar = [" . ".join(satirlar[i:i + 4]) for i in range(0, len(satirlar), 4)]
-
-    async def tek(g, sem):
-        async with sem:
-            for deneme in range(3):
-                try:
-                    out = bytearray()
-                    async for p in edge_tts.Communicate(g, ses, rate="-12%").stream():
-                        if p["type"] == "audio":
-                            out += p["data"]
-                    if out:
-                        return bytes(out)
-                except Exception:
-                    if deneme == 2:
-                        raise
-            raise RuntimeError("boş ses")
-
-    async def hepsi():
-        sem = asyncio.Semaphore(10)
-        return await asyncio.gather(*[tek(g, sem) for g in gruplar])
-
-    loop = asyncio.new_event_loop()
-    try:
-        parcalar = loop.run_until_complete(asyncio.wait_for(hepsi(), 240))
-    finally:
-        loop.close()
-    veri = b"".join(parcalar)
-    if not veri:
-        raise RuntimeError("boş ses")
-    threading.Thread(target=_ses_depo_yaz, args=(anahtar, veri, []), daemon=True).start()
-    return veri
-
-
-def _tb_ya_ses_ac():
-    st.session_state["tb_ya_ac"] = True
-    st.session_state["tb_ya_oto"] = True  # dokunuşta hemen çalsın
+_YT_JS = """<style>body{margin:0}#pl{width:100%}</style><div id="pl"></div>
+<script>(function(){var vid=__VID__,bas=__BASLIK__,kul=false,pl=null,P=window.parent;
+var t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);
+window.onYouTubeIframeAPIReady=function(){pl=new YT.Player('pl',{videoId:vid,width:'100%',height:'210',
+playerVars:{playsinline:1,rel:0,modestbranding:1,loop:0},
+events:{onStateChange:function(e){
+ if(e.data===1){kul=false;try{P.navigator.mediaSession.playbackState='playing';}catch(x){}}
+ if(e.data===2&&!kul&&P.document.hidden){setTimeout(function(){if(!kul){try{pl.playVideo();}catch(x){}}},250);}
+ if(e.data===0){try{pl.seekTo(0);pl.playVideo();}catch(x){}}}}});
+try{var ms=P.navigator.mediaSession;ms.metadata=new P.MediaMetadata({title:bas,artist:'Kuran'});
+ms.setActionHandler('play',function(){kul=false;pl&&pl.playVideo();});
+ms.setActionHandler('pause',function(){kul=true;pl&&pl.pauseVideo();});}catch(x){}};
+P.document.addEventListener('visibilitychange',function(){if(P.document.hidden&&pl&&!kul){try{if(pl.getPlayerState()===2)pl.playVideo();}catch(x){}}});
+})();</script>"""
 
 
 def _tb_ya_ses():
-    """Yâ … yâ Allah zikrinin altında: ses seçimi, tek dokunuşla dinleme, Tekrar düğmesi (ekran kapanınca da sürer)."""
-    import importlib.util
-    ss = st.session_state
-    if importlib.util.find_spec("edge_tts") is None:
-        return
-    with st.expander("🎧 Sesli dinle (sadece ses)"):
-        ses = st.selectbox("Ses", [s_[0] for s_ in YA_ALLAH_SESLER], format_func=lambda x: dict(YA_ALLAH_SESLER)[x], key="tb_ya_ses")
-        if ses.startswith("yt:"):
-            st.video("https://www.youtube.com/watch?v=" + ses[3:])
-            st.caption("YouTube yalnızca video oynatıcıyla açılır; ekran kapanınca durabilir. Ekran kapalıyken dinlemek için yapay seslerden birini seç.")
-            return
-        if not ss.get("tb_ya_ac"):
-            st.button("▶ Dinle (tek dokunuş)", key="tb_ya_btn", on_click=_tb_ya_ses_ac, use_container_width=True)
-            st.caption("İlk kez dinlerken ses hazırlanır, biraz sürebilir; sonra hızlı açılır. Yapay Arapça sestir, hâfız okuyuşu değildir; doğru telaffuz için bir hocadan dinle.")
-            return
-        oto = bool(ss.get("tb_ya_oto", False))
-        ss["tb_ya_oto"] = False
-        try:
-            with st.spinner("Ses hazırlanıyor…"):
-                veri = _ya_allah_ses(ses)
-        except Exception:
-            st.caption("Ses şu an hazırlanamadı (internet gerekir).")
-            ss["tb_ya_ac"] = False
-            return
-        _ks_cal(veri, [], 100000, "Yâ Cemîlü yâ Allah", "tb-ya-is", oto=oto, buton=True)
-        st.button("Kapat", key="tb_ya_kapat", on_click=lambda: ss.__setitem__("tb_ya_ac", False))
+    """Yâ … yâ Allah zikrinin altında YouTube kaydı. Ekran kapanınca durursa kendiliğinden yeniden başlatmayı dener (tarayıcı izin vermezse duraklar)."""
+    import streamlit.components.v1 as components
+    with st.expander("🎧 Dinle (YouTube)", expanded=True):
+        vid = YA_ALLAH_VIDEOLAR[0][0]
+        if len(YA_ALLAH_VIDEOLAR) > 1:
+            vid = st.selectbox("Kayıt", [v_[0] for v_ in YA_ALLAH_VIDEOLAR], format_func=lambda x: dict(YA_ALLAH_VIDEOLAR)[x], key="tb_ya_ses")
+        components.html(_YT_JS.replace("__VID__", json.dumps(vid)).replace("__BASLIK__", json.dumps("Yâ Cemîlü yâ Allah")), height=220)
+        st.caption("Ekran kapanınca durursa tekrar başlatmayı deniyorum; YouTube bunu bazı telefonlarda engeller. "
+                   "Ekran kapalıyken kesintisiz dinlemek için tarayıcıdan “masaüstü sitesi”ni açmak ya da YouTube Premium gerekebilir.")
 
 
 def _tb_govde(a):
