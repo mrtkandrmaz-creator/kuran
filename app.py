@@ -9449,7 +9449,7 @@ def _hifz_planla(no, n):
     bugun_ilk = next((b[0] for b in log if b[2] == today()), None)
     sabak = None
     if bugun_ilk is None and ogr < n:
-        sabak = (ogr + 1, min(ogr + 3, n))  # günde 3 yeni ayet
+        sabak = (ogr + 1, min(ogr + 4, n))  # günde 4 yeni ayet
     elif bugun_ilk is not None:
         sabak = (bugun_ilk, ogr)
     sabaki, eski_son = None, ogr
