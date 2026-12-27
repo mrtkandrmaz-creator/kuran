@@ -1729,10 +1729,11 @@ def _ya_allah_serisi():
     rest = [(ar(e[0]), tr(e[1])) for e in ESMA[1:] if e[1] != "El-Mucîb"]
     liste = basa + rest
     return (" ۝ ".join(f"يَا {x} يَا اللَّهُ" for x, _ in liste),
-            " · ".join(f"Yâ {y} yâ Allah" for _, y in liste))
+            " · ".join(f"Yâ {y} yâ Allah" for _, y in liste),
+            liste)
 
 
-_YA_ALLAH_AR, _YA_ALLAH_OK = _ya_allah_serisi()
+_YA_ALLAH_AR, _YA_ALLAH_OK, _YA_ALLAH_LISTE = _ya_allah_serisi()
 
 TESBIHAT = [
     {"ad": "Istiğfar", "ar": "أَسْتَغْفِرُ اللَّهَ", "ok": "Estağfirullâh.", "an": "Allah'tan bağışlanma dilerim.", "adet": 3, "not": "Selam verdikten sonra üç defa."},
@@ -1752,7 +1753,7 @@ TESBIHAT = [
      "an": "Allah'tan başka ilah yoktur; tektir, ortağı yoktur. Mülk O'nundur, hamd O'nadır, O her şeye kadirdir.", "adet": 1, "not": "Üç tesbihle 99 olur; bu söz yüzü tamamlar."},
     {"ad": "İhlâs, Felak ve Nâs", "ar": "", "ok": "", "an": "", "adet": 1,
      "not": "İhlâs, Felak ve Nâs sûrelerini birer kez oku (sabah ve akşam namazlarından sonra üçer kez okunması tavsiye edilir). Metinleri Kısa Sûreler bölümünde var."},
-    {"ad": "Yâ Cemîlü yâ Allah (esmâ ile zikir)", "ar": _YA_ALLAH_AR, "ok": _YA_ALLAH_OK,
+    {"ad": "Yâ Cemîlü yâ Allah (esmâ ile zikir)", "ar": _YA_ALLAH_AR, "ok": _YA_ALLAH_OK, "cift": _YA_ALLAH_LISTE,
      "an": "Ey güzel olan Allah'ım! Ey yakın olan! Ey duaları kabul eden! … (Allah'ın güzel isimleriyle O'na yönelip “Yâ … yâ Allah” diye seslenme.) Cemîl ismi hakkında hadis: Müslim, Îmân 147.", "adet": 1,
      "not": "İsteğe bağlı zikirdir. Cemîl, Karîb, Mücîb ile başlar, ardından Esmâ-i hüsnâ sırasıyla devam eder. Dilediğin kadarını, dilediğin sayıda okuyabilirsin."},
     {"ad": "Dua", "ar": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
@@ -11442,6 +11443,35 @@ def _tb_ayar(i, deger):
     st.session_state[f"tbc_{i}"] = deger
 
 
+_TB_CIFT_CSS = """<style>
+.tb-cf{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:7px;direction:ltr;margin:.4rem 0}
+.tb-cc{display:flex;flex-direction:row-reverse;justify-content:center;align-items:flex-start;gap:.5rem;border:1px solid rgba(184,150,62,.45);border-radius:12px;padding:.4rem .25rem;background:rgba(184,150,62,.06)}
+.tb-cw{display:flex;flex-direction:column;align-items:center;min-width:0;text-align:center}
+.tb-cw .ar{font-size:1.25rem;line-height:1.9;direction:rtl}
+.tb-cw .tb-cok{font-size:.72rem;line-height:1.2;white-space:nowrap}\n.tb-cc.tb-cl{grid-column:1/-1}\n.tb-cw.tb-cu{flex-shrink:1;white-space:normal}
+</style>"""
+
+
+def _tb_cift_html(liste):
+    """Her zikir tek hücre: Arapça kelimeler sağdan sola dizilir, her kelimenin okunuşu hemen altındadır; Allah (Arapça ve okunuş) kırmızıdır."""
+    def kol(ar_, ok_, kirmizi=False):
+        ar_h = lafza_kirmizi(ar_) if kirmizi else ar_
+        ok_h = f'<span class="lc">{ok_}</span>' if kirmizi else ok_
+        return f'<div class="tb-cw"><span class="ar">{ar_h}</span><span class="tb-cok">{ok_h}</span></div>'
+    hucre = []
+    for ar_x, ok_y in liste:
+        uzun = len(ok_y) > 11  # uzun isimler (Zü'l-Celâli ve'l-İkrâm gibi) tam genişlikte, hücre sıkışmasın
+        hucre.append(f'<div class="tb-cc{" tb-cl" if uzun else ""}">' + kol("يَا", "Yâ") + kol(ar_x, ok_y) + kol("يَا", "yâ") + kol("اللَّهُ", "Allah", True) + "</div>")
+    return _TB_CIFT_CSS + '<div class="tb-cf">' + "".join(hucre) + "</div>"
+
+
+def _tb_govde(a):
+    """Adımın Arapça, okunuş ve anlam bölümü (çiftli zikirlerde yan yana hücreler)."""
+    if a.get("cift"):
+        return _tb_cift_html(a["cift"]) + f'<div class="tb-an">{a["an"]}</div>'
+    return f'<div class="ar tb-ar">{a["ar"]}</div><div class="tb-ok">{a["ok"]}</div><div class="tb-an">{a["an"]}</div>'
+
+
 def _tb_odak_say(i, adet):
     ss = st.session_state
     ss[f"tbc_{i}"] = min(ss.get(f"tbc_{i}", 0) + 1, adet)
@@ -11465,7 +11495,7 @@ def _tb_odak(adimlar, yapildi):
     noktalar = "".join(f'<i class="{"on" if j == od else ("ok" if yapildi[j] else "")}"></i>' for j in range(n))
     html = f'<div class="tb-dots">{noktalar}</div><div class="tb-h"><span class="tb-n">{"✓" if bitti else od + 1}</span><div class="tb-t">{a["ad"]}</div></div>'
     if a["ar"]:
-        html += f'<div class="ar tb-ar">{a["ar"]}</div><div class="tb-ok">{a["ok"]}</div><div class="tb-an">{a["an"]}</div>'
+        html += _tb_govde(a)
     if a["not"]:
         html += f'<div class="tb-not">{a["not"]}</div>'
     html += f'<div class="tb-say">{c}<small> / {adet}</small></div><div class="tb-bar"><i style="width:{round(100 * c / adet)}%"></i></div>'
@@ -11605,8 +11635,7 @@ def render_tesbihat():
             tik = "✓" if bitti else str(i + 1)
             html = f'<div class="tb-h"><span class="tb-n">{tik}</span><div class="tb-t">{a["ad"]}</div>{pill}</div>'
             if a["ar"]:
-                html += (f'<div class="ar tb-ar">{a["ar"]}</div><div class="tb-ok">{a["ok"]}</div>'
-                         f'<div class="tb-an">{a["an"]}</div>')
+                html += _tb_govde(a)
             if a["not"]:
                 html += f'<div class="tb-not">{a["not"]}</div>'
             if adet > 1:
