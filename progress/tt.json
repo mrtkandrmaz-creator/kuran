@@ -321,7 +321,13 @@
     }
   },
   "tb_kayit": {
-    "d": {},
+    "d": {
+      "tbc_vsabah4": false,
+      "tbc_vsabah2": false,
+      "tbc_vsabah3": false,
+      "tbc_vsabah1": false,
+      "tbc_vsabah0": false
+    },
     "t": "2026-12-27|sabah"
   }
 }
