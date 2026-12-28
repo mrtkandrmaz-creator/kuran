@@ -12602,7 +12602,6 @@ def render_meal():
     import streamlit.components.v1 as components
     ss = st.session_state
     aktivite_kaydet("meal", 0)
-    _gezinti("meal")
     st.title("📜 Meal")
     st.markdown(_ML_CSS, unsafe_allow_html=True)
     ac = ss.get("ml_ac")
@@ -13439,7 +13438,8 @@ def main(islevler: dict):
                 type="primary" if st.session_state.sayfa == k else "secondary",
             )
         st.divider()
-        kayit_paneli()
+        if st.session_state.sayfa == "ana":  # profil bilgisi ve profil değiştirme yalnızca ana ekranda
+            kayit_paneli()
         st.button("🚪 Oturumu kapat", key="cikis_yan", on_click=_cikis, use_container_width=True)
         _uygulama_adi()
     _profil_hatirla()
@@ -13452,7 +13452,6 @@ def main(islevler: dict):
         ana_sayfa()
     else:
         _gezinti("ust")
-        st.caption(f"👤 Profil: {_profil()}")
         islevler[KARTLAR[sayfa][3]]()
         st.divider()
         _gezinti("alt")
