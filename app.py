@@ -12586,29 +12586,62 @@ def _recep_veri():
     return int(v.get("say", 0)), g
 
 
-# Başka (test) profillerde Recep'te çekilmiş estağfirullah; istenen profile bir kez eklenir (tt profili: 100+100+50).
-RECEP_AKTARIM = {"ben": 250}
+# Başka profillerde Recep'te çekilen estağfirullah, bu profilin sayacına canlı eklenir (profil -> kaynak profiller).
+RECEP_AKTARIM = {"ben": ["tt"]}
 
 
-def _recep_aktarim():
-    return int(RECEP_AKTARIM.get(str(st.session_state.get("profil", "")).strip().lower(), 0))
-
-
-def _recep_zikirden():
-    """Recep boyunca Günlük Zikir ve Günlük Görevler sayfalarında çekilen 'Estağfirullah' (toplam, bugün); Estağfirullâhel azîm vb. dahil."""
+def _recep_topla(zikir, gorev, bugun=None):
+    """Zikir ve görev kayıtlarında Recep günlerindeki tüm estağfirullah biçimleri: (toplam, bugün)."""
     top = bug = 0
-    t = today()
-    for kaynak in (get_prog("zikir", {}), get_prog("gorev_say", {})):
+    for kaynak in (zikir or {}, gorev or {}):
         for gun, v in kaynak.items():
             if not isinstance(v, dict) or not (RECEP_BAS <= gun <= RECEP_SON):
                 continue
             for ad, n in v.items():
-                if ad.startswith("Estağfirullah") or ad.startswith("Estağfirullâh"):  # tüm estağfirullah biçimleri
-                    if isinstance(n, (int, float)):
-                        top += int(n)
-                        if gun == t:
-                            bug += int(n)
+                if (ad.startswith("Estağfirullah") or ad.startswith("Estağfirullâh")) and isinstance(n, (int, float)):
+                    top += int(n)
+                    if gun == bugun:
+                        bug += int(n)
     return top, bug
+
+
+@st.cache_data(ttl=120, show_spinner=False)
+def _recep_baska_profil(profil: str):
+    """Başka profilin Recep'teki estağfirullah toplamı (GitHub'dan, 2 dk önbellek); okunamazsa yerel dosya."""
+    veri = None
+    c = _gh()
+    if c:
+        try:
+            veri = _gh_oku(c, profil)[0]
+        except Exception:
+            veri = None
+    if veri is None:
+        try:
+            veri = json.loads(_yerel(profil).read_text(encoding="utf-8"))
+        except Exception:
+            veri = {}
+    top, bug = _recep_topla(veri.get("zikir"), veri.get("gorev_say"), today())
+    rc = veri.get("recep", {})
+    elle = int(rc.get("say", 0)) if isinstance(rc, dict) else 0
+    return top + elle, bug
+
+
+def _recep_aktarim():
+    """(toplam, bugün, ayrıntı metni) — başka profillerden aktarılan."""
+    kaynaklar = RECEP_AKTARIM.get(_profil(), [])
+    top = bug = 0
+    ay = []
+    for p in kaynaklar:
+        t, b = _recep_baska_profil(p)
+        top += t
+        bug += b
+        ay.append(f"{p}: {t}")
+    return top, bug, ", ".join(ay)
+
+
+def _recep_zikirden():
+    """Recep boyunca Günlük Zikir ve Günlük Görevler sayfalarında çekilen tüm estağfirullah biçimleri (toplam, bugün)."""
+    return _recep_topla(get_prog("zikir", {}), get_prog("gorev_say", {}), today())
 
 
 def _recep_ekle(n, eski=False):
@@ -12637,11 +12670,11 @@ def _recep_kalan_gun():
 def _recep_sayac():
     elle, gun = _recep_veri()
     zk, zk_bugun = _recep_zikirden()
-    akt = _recep_aktarim()
+    akt, akt_bugun, akt_ay = _recep_aktarim()
     say = elle + zk + akt
     kalan = max(0, RECEP_HEDEF - say)
     gk = _recep_kalan_gun()
-    bugun = int(gun.get(today(), 0)) + zk_bugun
+    bugun = int(gun.get(today(), 0)) + zk_bugun + akt_bugun
     if kalan == 0:
         durum = "🎉 Hedef tamamlandı, Allah kabul etsin."
     elif gk <= 0:
@@ -12649,7 +12682,7 @@ def _recep_sayac():
     else:
         gerek = -(-kalan // gk)
         durum = f"Recep'in sonuna <b>{gk}</b> gün · günde yaklaşık <b>{gerek}</b> gerekiyor"
-    st.markdown(f"<div style='text-align:center;opacity:.85;margin:2px 0 6px'>Hedef {RECEP_HEDEF:,} · yapılan <b>{say:,}</b> · kalan <b>{kalan:,}</b><br>{durum}<br>Bugün: <b>{bugun}</b><br><span style='font-size:.8rem;opacity:.75'>Zikir ve görev sayfalarından: {zk} · bu sayaçtan: {elle}{(' · test profilinden: ' + str(akt)) if akt else ''}</span></div>".replace(",", "."),
+    st.markdown(f"<div style='text-align:center;opacity:.85;margin:2px 0 6px'>Hedef {RECEP_HEDEF:,} · yapılan <b>{say:,}</b> · kalan <b>{kalan:,}</b><br>{durum}<br>Bugün: <b>{bugun}</b><br><span style='font-size:.8rem;opacity:.75'>Zikir ve görev sayfalarından: {zk} · bu sayaçtan: {elle}{(' · diğer profil (' + akt_ay + ')') if akt else ''}</span></div>".replace(",", "."),
                 unsafe_allow_html=True)
     with st.container(key="zk_halka"):
         st.markdown(_zikir_halka(min(say, RECEP_HEDEF), RECEP_HEDEF, "#0f766e"), unsafe_allow_html=True)
