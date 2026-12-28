@@ -128,7 +128,8 @@
       "Rabbenâğfir lî ve li-vâlideyye": 33,
       "Furkân 74 (aile duası)": 33,
       "Hayırlı evlat duası": 33,
-      "Anne baba için dua": 30
+      "Anne baba için dua": 33,
+      "İbrâhîm 40 (Rabbic'alnî mükîmes-salât)": 1
     }
   },
   "esma_ezber": [
@@ -311,7 +312,7 @@
     "1": 2,
     "28": 1
   },
-  "zikir_son": 61,
+  "zikir_son": 73,
   "zikir_hedef": {
     "Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)": 33,
     "Lâ ilâhe illallâh (500)": 100,
