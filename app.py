@@ -12587,7 +12587,7 @@ def _recep_veri():
 
 
 # Başka profillerde Recep'te çekilen estağfirullah, bu profilin sayacına canlı eklenir (profil -> kaynak profiller).
-RECEP_AKTARIM = {"ben": ["tt"]}
+RECEP_AKTARIM = {}  # örn. {"ben": ["tt"]} yazılırsa tt profili ben sayacına eklenir; şimdilik her profil ayrı sayılır
 
 
 def _recep_topla(zikir, gorev, bugun=None):
