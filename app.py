@@ -12586,6 +12586,14 @@ def _recep_veri():
     return int(v.get("say", 0)), g
 
 
+# Başka (test) profillerde Recep'te çekilmiş estağfirullah; istenen profile bir kez eklenir (tt profili: 100+100+50).
+RECEP_AKTARIM = {"ben": 250}
+
+
+def _recep_aktarim():
+    return int(RECEP_AKTARIM.get(str(st.session_state.get("profil", "")).strip().lower(), 0))
+
+
 def _recep_zikirden():
     """Recep boyunca Günlük Zikir ve Günlük Görevler sayfalarında çekilen 'Estağfirullah' (toplam, bugün); Estağfirullâhel azîm vb. dahil."""
     top = bug = 0
@@ -12629,7 +12637,8 @@ def _recep_kalan_gun():
 def _recep_sayac():
     elle, gun = _recep_veri()
     zk, zk_bugun = _recep_zikirden()
-    say = elle + zk
+    akt = _recep_aktarim()
+    say = elle + zk + akt
     kalan = max(0, RECEP_HEDEF - say)
     gk = _recep_kalan_gun()
     bugun = int(gun.get(today(), 0)) + zk_bugun
@@ -12640,7 +12649,7 @@ def _recep_sayac():
     else:
         gerek = -(-kalan // gk)
         durum = f"Recep'in sonuna <b>{gk}</b> gün · günde yaklaşık <b>{gerek}</b> gerekiyor"
-    st.markdown(f"<div style='text-align:center;opacity:.85;margin:2px 0 6px'>Hedef {RECEP_HEDEF:,} · yapılan <b>{say:,}</b> · kalan <b>{kalan:,}</b><br>{durum}<br>Bugün: <b>{bugun}</b><br><span style='font-size:.8rem;opacity:.75'>Zikir ve görev sayfalarından: {zk} · bu sayaçtan: {elle}</span></div>".replace(",", "."),
+    st.markdown(f"<div style='text-align:center;opacity:.85;margin:2px 0 6px'>Hedef {RECEP_HEDEF:,} · yapılan <b>{say:,}</b> · kalan <b>{kalan:,}</b><br>{durum}<br>Bugün: <b>{bugun}</b><br><span style='font-size:.8rem;opacity:.75'>Zikir ve görev sayfalarından: {zk} · bu sayaçtan: {elle}{(' · test profilinden: ' + str(akt)) if akt else ''}</span></div>".replace(",", "."),
                 unsafe_allow_html=True)
     with st.container(key="zk_halka"):
         st.markdown(_zikir_halka(min(say, RECEP_HEDEF), RECEP_HEDEF, "#0f766e"), unsafe_allow_html=True)
