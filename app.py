@@ -12535,6 +12535,22 @@ NAMAZ_SERISI = [
     (2, 255, 255, "Allah'ın büyüklüğünü anıyoruz", "Ne okuyoruz?"),
     (2, 285, 286, "İman edip Rabbimize dua ediyoruz", "Ne okuyoruz?"),
 ]
+# Âyet olmayan, namazda okunan metinler (Hanefî uygulaması). Satır: (Arapça, okunuş, meal)
+NAMAZ_DUALARI = {
+    "sub": {"tema": "Namaza başlarken Allah'ı anıyoruz", "baslik": "Ne diyoruz?", "ad": "Sübhâneke", "satirlar": [
+        ("سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ", "Sübhânekellâhümme ve bihamdik", "Allah'ım! Seni her türlü eksiklikten uzak tutarım, sana hamd ederim."),
+        ("وَتَبَارَكَ اسْمُكَ", "Ve tebârekesmük", "Senin adın mübârektir."),
+        ("وَتَعَالَى جَدُّكَ", "Ve teâlâ ceddük", "Şanın yücedir."),
+        ("وَلَا إِلَٰهَ غَيْرُكَ", "Ve lâ ilâhe gayruk", "Senden başka ilâh yoktur."),
+    ]},
+    "tah": {"tema": "Oturuşta selâm ve şehâdet", "baslik": "Ne diyoruz?", "ad": "Ettehıyyâtü", "satirlar": [
+        ("اَلتَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ", "Ettehıyyâtü lillâhi ves-salevâtü vet-tayyibât", "Dil ile, beden ve mal ile yapılan bütün ibadetler Allah'a mahsustur."),
+        ("اَلسَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ", "Esselâmü aleyke eyyühen-nebiyyü ve rahmetullâhi ve berekâtüh", "Ey Peygamber! Selâm, Allah'ın rahmeti ve bereketi senin üzerine olsun."),
+        ("اَلسَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ", "Esselâmü aleynâ ve alâ ibâdillâhis-sâlihîn", "Selâm bizim üzerimize ve Allah'ın salih kulları üzerine olsun."),
+        ("أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّهُ", "Eşhedü en lâ ilâhe illallâh", "Şahitlik ederim ki Allah'tan başka ilâh yoktur."),
+        ("وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ", "Ve eşhedü enne Muhammeden abdühû ve resûlüh", "Yine şahitlik ederim ki Muhammed O'nun kulu ve elçisidir."),
+    ]},
+}
 _ML_RENK = ["#1b7f5a", "#2b70c9", "#9a3412", "#7c3aed"]
 
 
@@ -12597,33 +12613,41 @@ def render_meal():
     seri = ac == "seri"
     if seri:
         st.subheader("Namazda ne okuyoruz?")
-        sayfalar = [(x[0], list(range(x[1], x[2] + 1)), x[3], x[4]) for x in NAMAZ_SERISI]
+        sayfalar = ([(0, [], NAMAZ_DUALARI["sub"]["tema"], NAMAZ_DUALARI["sub"]["baslik"], NAMAZ_DUALARI["sub"])]
+                    + [(x[0], list(range(x[1], x[2] + 1)), x[3], x[4], None) for x in NAMAZ_SERISI]
+                    + [(0, [], NAMAZ_DUALARI["tah"]["tema"], NAMAZ_DUALARI["tah"]["baslik"], NAMAZ_DUALARI["tah"])])
         sf_anahtar = "ml_sf2"
     else:
         no0 = int(ac)
         st.subheader(f"{_sure_adi(no0)} Sûresi ({no0})")
-        sayfalar = [(no0, g, None, "Âyetler ne diyor?") for g in _meal_sayfalar(no0)]
+        sayfalar = [(no0, g, None, "Âyetler ne diyor?", None) for g in _meal_sayfalar(no0)]
         sf_anahtar = "ml_sf"
     ss["_hf_kari"] = kari_sec()
     k = _kuran_metni()
     n = len(sayfalar)
     sf = min(max(int(ss.get(sf_anahtar, 0)), 0), n - 1)
     ss[sf_anahtar] = sf
-    no, grup, tema, baslik = sayfalar[sf]
-    try:
-        meal = _meal_sure(no)
-    except Exception:
-        meal = {}
-        st.caption("Meal şu an alınamadı (meal için internet gerekir). Arapça ve okunuş açık.")
-    a1, a2 = grup[0], grup[-1]
+    no, grup, tema, baslik, dua = sayfalar[sf]
+    meal = {}
+    if not dua:
+        try:
+            meal = _meal_sure(no)
+        except Exception:
+            st.caption("Meal şu an alınamadı (meal için internet gerekir). Arapça ve okunuş açık.")
+    a1, a2 = (grup[0], grup[-1]) if grup else (0, 0)
     aralik = f"{a1}. ÂYET" if a1 == a2 else f"{a1}–{a2}. ÂYETLER"
-    ust = f"{aralik} · {tema}" if seri else f"{aralik} · {_sure_adi(no)} SÛRESİ"
+    ust = dua["ad"] + " · " + tema if dua else (f"{aralik} · {tema}" if seri else f"{aralik} · {_sure_adi(no)} SÛRESİ")
     h = (f'<div class="ml-sf" lang="tr"><div class="ml-ust">KUR\'AN · MEAL<i></i><b>{sf + 1:02d} / {n:02d}</b></div>'
          f'<div class="ml-no">{sf + 1:02d}</div>'
          f'<div class="ml-alt">{_h.escape(ust)}</div><div class="ml-bas">{_h.escape(baslik)}</div>')
     if not seri and sf == 0 and no not in (1, 9):  # besmele, Fâtiha ve Tevbe dışında her sûrenin başında ayrı satır
         h += (f'<div class="ml-sat"><div class="ml-n">✦</div><div class="ml-g"><div class="ml-m">Rahmân ve Rahîm olan Allah’ın adıyla.</div>'
               f'<div class="ml-o">{_h.escape(BESMELE_OKUNUS)}</div><div class="ml-a ar">{lafza_kirmizi(BESMELE)}</div></div></div>')
+    if dua:
+        for i, (ar_, ok_, ml_) in enumerate(dua["satirlar"], 1):
+            h += (f'<div class="ml-sat"><div class="ml-n">{i}</div><div class="ml-g">'
+                  f'<div class="ml-m">{_h.escape(ml_)}</div><div class="ml-o">{_h.escape(ok_)}</div>'
+                  f'<div class="ml-a ar">{lafza_kirmizi(ar_)}</div></div></div>')
     for an in grup:
         ham = k["ay"][no - 1][an - 1]
         ar = ham if no == 1 else strip_bismillah(ham, no, an)
@@ -12633,13 +12657,15 @@ def render_meal():
               f'<div class="ml-o">{_h.escape(ok)}</div>'
               f'<div class="ml-a ar">{lafza_kirmizi(ar)}</div></div></div>')
     alt = "Namazda ne okuyoruz?" if seri else _sure_adi(no)
-    h += f'<div class="ml-alt2">{_h.escape(alt)} · {no}:{a1}–{a2}</div></div>'
+    h += f'<div class="ml-alt2">{_h.escape(alt)} · ' + (_h.escape(dua["ad"]) if dua else f"{no}:{a1}–{a2}") + '</div></div>'
     st.markdown(h, unsafe_allow_html=True)
-    _hifz_sesler(no, a1, a2, k, "ml")
+    if not dua:
+        _hifz_sesler(no, a1, a2, k, "ml")
     c1, c2 = st.columns(2)
     c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_pg_git, args=(-1, n, sf_anahtar), disabled=sf == 0, use_container_width=True)
     c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_pg_git, args=(1, n, sf_anahtar), disabled=sf == n - 1, use_container_width=True)
-    st.button("📤 Bu sayfayı resim olarak paylaş", key="ml_paylas", on_click=_meal_paylas, args=(no, a1, a2, tema or "", baslik), use_container_width=True)
+    if not dua:
+        st.button("📤 Bu sayfayı resim olarak paylaş", key="ml_paylas", on_click=_meal_paylas, args=(no, a1, a2, tema or "", baslik), use_container_width=True)
     st.caption("📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer. Meal: Diyanet İşleri. "
                "Sayfa başlıkları (ör. “Allah'ı övüyoruz”) kısa özet niteliğindedir; bir din görevlisinin gözden geçirmesi iyi olur.")
     components.html(_SV_KAYDIR_JS, height=0)
