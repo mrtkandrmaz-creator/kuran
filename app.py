@@ -12519,9 +12519,66 @@ def _meal_sayfalar(no: int):
     return sf
 
 
-def _meal_sure_degisti():
-    st.session_state["ml_sf"] = 0
-    set_prog("meal_son", st.session_state.get("ml_sure"))
+# "Namazda ne okuyoruz?" serisi: (sûre, ilk âyet, son âyet, sayfa teması, başlık)
+NAMAZ_SERISI = [
+    (1, 1, 4, "Allah'ı övüyoruz", "Ne diyoruz?"),
+    (1, 5, 7, "Ondan yardım ve doğru yol istiyoruz", "Ne istiyoruz?"),
+    (105, 1, 5, "Allah'ın kudretini hatırlıyoruz", "Ne diyoruz?"),
+    (106, 1, 4, "Kâbe'nin Rabbine kulluk ediyoruz", "Ne diyoruz?"),
+    (108, 1, 3, "Verilen nimeti hatırlıyoruz", "Ne diyoruz?"),
+    (109, 1, 6, "Kulluğu yalnız Allah'a yapıyoruz", "Ne diyoruz?"),
+    (110, 1, 3, "Hamd ve istiğfar ediyoruz", "Ne diyoruz?"),
+    (112, 1, 4, "Allah'ın birliğini söylüyoruz", "Ne diyoruz?"),
+    (113, 1, 5, "Allah'a sığınıyoruz", "Ne diyoruz?"),
+    (114, 1, 6, "İnsanların Rabbine sığınıyoruz", "Ne diyoruz?"),
+    (103, 1, 3, "Hakkı ve sabrı tavsiye ediyoruz", "Ne diyoruz?"),
+    (2, 255, 255, "Allah'ın büyüklüğünü anıyoruz", "Ne okuyoruz?"),
+    (2, 285, 286, "İman edip Rabbimize dua ediyoruz", "Ne okuyoruz?"),
+]
+_ML_RENK = ["#1b7f5a", "#2b70c9", "#9a3412", "#7c3aed"]
+
+
+def _meal_ac(x):
+    ss = st.session_state
+    ss["ml_ac"] = x
+    ss["ml_sf"] = 0
+    ss["ml_sf2"] = 0
+    if isinstance(x, int):
+        set_prog("meal_son", x)
+
+
+def _meal_liste():
+    """Sûre seçimi: yan yana iki kart; üstte arama ve 'Namazda ne okuyoruz?' kartı."""
+    st.caption("Bir sûreye dokun; meali, okunuşu ve Arapçasıyla kitap sayfası gibi aç. Sayfaları kaydırarak çevir.")
+    ara = (st.text_input("Ara", key="ml_ara", placeholder="🔍 Sûre ara (ad ya da numara)", label_visibility="collapsed") or "").strip().lower()
+    css = ".st-key-kart_zkmseri{--c:#b8963e}" + "".join(f".st-key-kart_zkm{n}{{--c:{_ML_RENK[(n - 1) % 4]}}}" for n in range(1, 115))
+    st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    if not ara:
+        with st.container(key="kart_zkmseri"):
+            st.markdown('<div class="kz"><div class="kz-ic">🕌</div><div class="kz-t">Namazda ne okuyoruz?</div>'
+                        '<div class="kz-o">Fâtiha ve namazda okunan sûreler, sayfa sayfa</div></div>', unsafe_allow_html=True)
+            st.button("Namazda ne okuyoruz?", key="ml_git_seri", on_click=_meal_ac, args=("seri",))
+        son = get_prog("meal_son", None)
+        if isinstance(son, int) and 1 <= son <= 114:
+            st.button(f"↩ Kaldığım yer: {_sure_adi(son)}", key="ml_son", on_click=_meal_ac, args=(son,), use_container_width=True)
+    k = _kuran_metni()
+    liste = [n for n in range(1, 115) if not ara or ara in f"{n} {_sure_adi(n)}".lower()]
+    if not liste:
+        st.info("Sonuç bulunamadı.")
+    for j in range(0, len(liste), 2):
+        for col, n in zip(st.columns(2), liste[j:j + 2]):
+            with col, st.container(key=f"kart_zkm{n}"):
+                st.markdown(f'<div class="kz"><div class="kz-ic" style="font-weight:800">{n}</div><div class="kz-t">{_sure_adi(n)}</div>'
+                            f'<div class="kz-d">{len(k["ay"][n - 1])} âyet</div></div>', unsafe_allow_html=True)
+                st.button(_sure_adi(n), key=f"ml_git{n}", on_click=_meal_ac, args=(n,))
+
+
+def _meal_paylas(no, a1, a2, tema, baslik):
+    ss = st.session_state
+    ss["gp_mod"] = "Sûre ve âyet seç"
+    ss["gp_sure"], ss["gp_a1"], ss["gp_a2"] = f"{no}. {_sure_adi(no)}", a1, a2
+    ss["gp_tema_yazi"], ss["gp_baslik"] = tema, baslik
+    _git("gpaylas")
 
 
 def render_meal():
@@ -12532,29 +12589,39 @@ def render_meal():
     _gezinti("meal")
     st.title("📜 Meal")
     st.markdown(_ML_CSS, unsafe_allow_html=True)
-    adlar = [f"{n}. {_sure_adi(n)}" for n in range(1, 115)]
-    if ss.get("ml_sure") not in adlar:
-        ss["ml_sure"] = get_prog("meal_son", adlar[0]) if get_prog("meal_son", adlar[0]) in adlar else adlar[0]
-    st.selectbox("Sûre", adlar, key="ml_sure", on_change=_meal_sure_degisti)
-    no = adlar.index(ss["ml_sure"]) + 1
+    ac = ss.get("ml_ac")
+    if ac is None:
+        _meal_liste()
+        return
+    st.button("◀ Tüm sûreler", key="ml_geri", on_click=_meal_ac, args=(None,))
+    seri = ac == "seri"
+    if seri:
+        st.subheader("Namazda ne okuyoruz?")
+        sayfalar = [(x[0], list(range(x[1], x[2] + 1)), x[3], x[4]) for x in NAMAZ_SERISI]
+        sf_anahtar = "ml_sf2"
+    else:
+        no0 = int(ac)
+        st.subheader(f"{_sure_adi(no0)} Sûresi ({no0})")
+        sayfalar = [(no0, g, None, "Âyetler ne diyor?") for g in _meal_sayfalar(no0)]
+        sf_anahtar = "ml_sf"
     ss["_hf_kari"] = kari_sec()
     k = _kuran_metni()
-    sayfalar = _meal_sayfalar(no)
     n = len(sayfalar)
-    sf = min(max(int(ss.get("ml_sf", 0)), 0), n - 1)
-    ss["ml_sf"] = sf
+    sf = min(max(int(ss.get(sf_anahtar, 0)), 0), n - 1)
+    ss[sf_anahtar] = sf
+    no, grup, tema, baslik = sayfalar[sf]
     try:
         meal = _meal_sure(no)
     except Exception:
         meal = {}
         st.caption("Meal şu an alınamadı (meal için internet gerekir). Arapça ve okunuş açık.")
-    grup = sayfalar[sf]
     a1, a2 = grup[0], grup[-1]
     aralik = f"{a1}. ÂYET" if a1 == a2 else f"{a1}–{a2}. ÂYETLER"
+    ust = f"{aralik} · {tema}" if seri else f"{aralik} · {_sure_adi(no)} SÛRESİ"
     h = (f'<div class="ml-sf" lang="tr"><div class="ml-ust">KUR\'AN · MEAL<i></i><b>{sf + 1:02d} / {n:02d}</b></div>'
          f'<div class="ml-no">{sf + 1:02d}</div>'
-         f'<div class="ml-alt">{aralik} · {_h.escape(_sure_adi(no))} SÛRESİ</div><div class="ml-bas">Âyetler ne diyor?</div>')
-    if sf == 0 and no not in (1, 9):  # besmele, Fâtiha ve Tevbe dışında her sûrenin başında ayrı satır
+         f'<div class="ml-alt">{_h.escape(ust)}</div><div class="ml-bas">{_h.escape(baslik)}</div>')
+    if not seri and sf == 0 and no not in (1, 9):  # besmele, Fâtiha ve Tevbe dışında her sûrenin başında ayrı satır
         h += (f'<div class="ml-sat"><div class="ml-n">✦</div><div class="ml-g"><div class="ml-m">Rahmân ve Rahîm olan Allah’ın adıyla.</div>'
               f'<div class="ml-o">{_h.escape(BESMELE_OKUNUS)}</div><div class="ml-a ar">{lafza_kirmizi(BESMELE)}</div></div></div>')
     for an in grup:
@@ -12565,146 +12632,151 @@ def render_meal():
               f'<div class="ml-m">{_h.escape(meal.get(an, "…"))}</div>'
               f'<div class="ml-o">{_h.escape(ok)}</div>'
               f'<div class="ml-a ar">{lafza_kirmizi(ar)}</div></div></div>')
-    h += f'<div class="ml-alt2">{_h.escape(_sure_adi(no))} · {no}:{a1}–{a2}</div></div>'
+    alt = "Namazda ne okuyoruz?" if seri else _sure_adi(no)
+    h += f'<div class="ml-alt2">{_h.escape(alt)} · {no}:{a1}–{a2}</div></div>'
     st.markdown(h, unsafe_allow_html=True)
     _hifz_sesler(no, a1, a2, k, "ml")
     c1, c2 = st.columns(2)
-    c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_pg_git, args=(-1, n, "ml_sf"), disabled=sf == 0, use_container_width=True)
-    c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_pg_git, args=(1, n, "ml_sf"), disabled=sf == n - 1, use_container_width=True)
-    st.caption("📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer. Meal: Diyanet İşleri.")
+    c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_pg_git, args=(-1, n, sf_anahtar), disabled=sf == 0, use_container_width=True)
+    c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_pg_git, args=(1, n, sf_anahtar), disabled=sf == n - 1, use_container_width=True)
+    st.button("📤 Bu sayfayı resim olarak paylaş", key="ml_paylas", on_click=_meal_paylas, args=(no, a1, a2, tema or "", baslik), use_container_width=True)
+    st.caption("📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer. Meal: Diyanet İşleri. "
+               "Sayfa başlıkları (ör. “Allah'ı övüyoruz”) kısa özet niteliğindedir; bir din görevlisinin gözden geçirmesi iyi olur.")
     components.html(_SV_KAYDIR_JS, height=0)
 
 
-RECEP_HEDEF = 70000
-RECEP_BAS = "2026-12-11"   # 1448 Recep başı (yaklaşık; Diyanet takvimine göre değişebilir)
-RECEP_SON = "2027-01-09"   # Recep'in son günü (yaklaşık)
+_GP_JS = r'''(function(){
+var D = __DATA__;
+var root = document.getElementById("r");
+var css = "body{margin:0;background:transparent;font-family:system-ui,sans-serif}.b{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.b button,.b a{flex:1;min-width:140px;padding:13px 10px;border-radius:14px;border:1px solid #1b7f5a;background:#1b7f5a;color:#fff;font:700 15px system-ui,sans-serif;text-align:center;text-decoration:none;cursor:pointer}.b .g{background:transparent;color:#1b7f5a}#im{width:100%;border-radius:14px;box-shadow:0 3px 14px rgba(0,0,0,.2);display:block}#ms{font-size:13px;opacity:.8;margin:4px 0;min-height:1em}";
+root.innerHTML = "<style>" + css + "</style><img id=im alt='Paylaşım kartı'><div class=b><button id=pp>📤 Paylaş (WhatsApp, Instagram…)</button><button id=pk class=g>⬇️ Resmi kaydet</button></div><div class=b><a id=wa class=g target=_blank rel=noopener>💬 WhatsApp'a metin</a><button id=kp class=g>📋 Metni kopyala</button></div><div id=ms></div>";
+var T = {krem:{bg:"#f3ece1",ink:"#231d19",ac:"#6e2316",soft:"#6b6258",line:"#d8cdbd",ghost:"rgba(110,35,22,.09)",ar:"#5b1a12"},
+         koyu:{bg:"#101a2e",ink:"#f1ede4",ac:"#e0b85c",soft:"#a8b3c7",line:"#2a3857",ghost:"rgba(224,184,92,.09)",ar:"#f1d9a0"},
+         yesil:{bg:"#0f3d2e",ink:"#f2f4ec",ac:"#e9c46a",soft:"#b4cbbd",line:"#245a46",ghost:"rgba(233,196,106,.09)",ar:"#f6e6b4"}}[D.tema] || null;
+if (!T) T = {bg:"#f3ece1",ink:"#231d19",ac:"#6e2316",soft:"#6b6258",line:"#d8cdbd",ghost:"rgba(110,35,22,.09)",ar:"#5b1a12"};
+var W = 1080, PAD = 90, AR = "'Amiri','Noto Naskh Arabic','Scheherazade New','Geeza Pro','Traditional Arabic',serif", SANS = "'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif", HEAD = "'Oswald','Bebas Neue','Arial Narrow',Impact,'Roboto Condensed',sans-serif";
+function sar(c, t, font, mw, rtl) {
+  c.font = font; c.direction = rtl ? "rtl" : "ltr";
+  var w = t.split(/\s+/), L = [], cur = "";
+  for (var i = 0; i < w.length; i++) { var d = cur ? cur + " " + w[i] : w[i]; if (cur && c.measureText(d).width > mw) { L.push(cur); cur = w[i]; } else cur = d; }
+  if (cur) L.push(cur); return L;
+}
+function ciz(final) {
+  var cv = document.createElement("canvas"); cv.width = W; cv.height = 4000; var c = cv.getContext("2d");
+  var y, H;
+  function gec(draw) {
+    y = 150;
+    c.textBaseline = "alphabetic";
+    if (draw) { c.fillStyle = T.ink; }
+    // üst şerit
+    if (draw) { c.fillStyle = T.ink; c.font = "800 26px " + SANS; c.direction = "ltr"; c.textAlign = "left"; c.fillText("KUR'AN · MEAL", PAD, 110);
+      c.fillStyle = T.soft; c.textAlign = "right"; c.fillText(D.sayac, W - PAD, 110); c.fillStyle = T.line; c.fillRect(PAD + 230, 102, W - 2 * PAD - 230 - 130, 2); }
+    var kick = D.kicker.toUpperCase();
+    if (draw) { c.textAlign = "left"; c.fillStyle = T.soft; c.font = "700 26px " + SANS; c.fillText(kick.split("").join(String.fromCharCode(8202)), PAD, y + 40); }
+    y += 40;
+    var bas = sar(c, D.baslik.toLocaleUpperCase("tr-TR"), "700 128px " + HEAD, W - 2 * PAD, false);
+    for (var i = 0; i < bas.length; i++) { y += i ? 130 : 150; if (draw) { c.font = "700 128px " + HEAD; c.fillStyle = T.ac; c.textAlign = "left"; c.direction = "ltr"; c.fillText(bas[i], PAD, y); } }
+    y += 50;
+    for (var k = 0; k < D.satirlar.length; k++) {
+      var s = D.satirlar[k], top = y;
+      if (draw) { c.fillStyle = T.line; c.fillRect(PAD, y, W - 2 * PAD, 2); }
+      y += 62;
+      var ml = sar(c, s.meal, "700 42px " + SANS, W - 2 * PAD - 80, false);
+      if (draw) { c.fillStyle = T.ac; c.font = "800 38px " + SANS; c.direction = "ltr"; c.textAlign = "left"; c.fillText(String(s.no), PAD, y); }
+      for (var j = 0; j < ml.length; j++) { if (draw) { c.fillStyle = T.ink; c.font = "700 42px " + SANS; c.direction = "ltr"; c.textAlign = "left"; c.fillText(ml[j], PAD + 80, y); } y += 56; }
+      y -= 14;
+      var ol = sar(c, s.ok, "italic 400 32px " + SANS, W - 2 * PAD - 80, false);
+      for (j = 0; j < ol.length; j++) { y += 42; if (draw) { c.fillStyle = T.soft; c.font = "italic 400 32px " + SANS; c.direction = "ltr"; c.textAlign = "left"; c.fillText(ol[j], PAD + 80, y); } }
+      y += 18;
+      var al = sar(c, s.ar, "400 66px " + AR, W - 2 * PAD, true);
+      for (j = 0; j < al.length; j++) { y += 100; if (draw) { c.fillStyle = T.ar; c.font = "400 66px " + AR; c.direction = "rtl"; c.textAlign = "right"; c.fillText(al[j], W - PAD, y); } }
+      y += 34;
+    }
+    if (draw) { c.fillStyle = T.line; c.fillRect(PAD, y, W - 2 * PAD, 2); }
+    y += 90;
+    if (draw) { c.fillStyle = T.soft; c.font = "700 24px " + SANS; c.direction = "ltr"; c.textAlign = "left"; c.fillText(D.alt.split("").join(String.fromCharCode(8202)), PAD, y); }
+    y += 70;
+  }
+  gec(false); H = Math.max(1350, Math.ceil(y));
+  cv.height = H; c = cv.getContext("2d");
+  c.fillStyle = T.bg; c.fillRect(0, 0, W, H);
+  c.font = "700 420px " + HEAD; c.fillStyle = T.ghost; c.textAlign = "right"; c.direction = "ltr"; c.fillText(D.sayac.slice(0, 2), W - 50, 560);
+  gec(true);
+  return cv;
+}
+var cv = null, url = "";
+function yenile() { try { cv = ciz(); url = cv.toDataURL("image/png"); document.getElementById("im").src = url; } catch (e) { document.getElementById("ms").textContent = "Kart oluşturulamadı: " + e; } }
+function blob(cb) { cv.toBlob(cb, "image/png"); }
+function metin() { var t = D.kicker + "\n" + D.baslik + "\n\n"; D.satirlar.forEach(function (s) { t += s.no + ". " + s.meal + "\n" + s.ok + "\n" + s.ar + "\n\n"; }); return t.trim() + "\n\n" + D.alt; }
+function mesaj(m) { document.getElementById("ms").textContent = m; }
+document.getElementById("wa").href = "https://wa.me/?text=" + encodeURIComponent(metin());
+document.getElementById("pp").onclick = function () { blob(function (bl) {
+  var f = new File([bl], "kuran-kart.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: D.kicker }).catch(function () {});
+  else if (navigator.share) navigator.share({ text: metin() }).catch(function () {});
+  else mesaj("Bu tarayıcı paylaşımı desteklemiyor. Resme uzun basıp kaydedebilir ya da WhatsApp düğmesini kullanabilirsin.");
+}); };
+document.getElementById("pk").onclick = function () { blob(function (bl) { var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "kuran-kart.png"; document.body.appendChild(a); a.click(); a.remove(); mesaj("Kaydedilmezse resme uzun basıp kaydet."); }); };
+document.getElementById("kp").onclick = function () { var t = metin(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { mesaj("Metin kopyalandı."); }).catch(function () { mesaj("Kopyalanamadı. Resme uzun basıp kaydedebilirsin."); }); };
+yenile();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(yenile);
+})();'''
 
 
-def _recep_veri():
-    v = get_prog("recep", {})
-    g = v.get("gun", {}) if isinstance(v.get("gun", {}), dict) else {}
-    return int(v.get("say", 0)), g
-
-
-# Başka profillerde Recep'te çekilen estağfirullah, bu profilin sayacına canlı eklenir (profil -> kaynak profiller).
-RECEP_AKTARIM = {}  # örn. {"ben": ["tt"]} yazılırsa tt profili ben sayacına eklenir; şimdilik her profil ayrı sayılır
-
-
-def _recep_topla(zikir, gorev, bugun=None):
-    """Zikir ve görev kayıtlarında Recep günlerindeki tüm estağfirullah biçimleri: (toplam, bugün)."""
-    top = bug = 0
-    for kaynak in (zikir or {}, gorev or {}):
-        for gun, v in kaynak.items():
-            if not isinstance(v, dict) or not (RECEP_BAS <= gun <= RECEP_SON):
-                continue
-            for ad, n in v.items():
-                if (ad.startswith("Estağfirullah") or ad.startswith("Estağfirullâh")) and isinstance(n, (int, float)):
-                    top += int(n)
-                    if gun == bugun:
-                        bug += int(n)
-    return top, bug
-
-
-@st.cache_data(ttl=120, show_spinner=False)
-def _recep_baska_profil(profil: str):
-    """Başka profilin Recep'teki estağfirullah toplamı (GitHub'dan, 2 dk önbellek); okunamazsa yerel dosya."""
-    veri = None
-    c = _gh()
-    if c:
-        try:
-            veri = _gh_oku(c, profil)[0]
-        except Exception:
-            veri = None
-    if veri is None:
-        try:
-            veri = json.loads(_yerel(profil).read_text(encoding="utf-8"))
-        except Exception:
-            veri = {}
-    top, bug = _recep_topla(veri.get("zikir"), veri.get("gorev_say"), today())
-    rc = veri.get("recep", {})
-    elle = int(rc.get("say", 0)) if isinstance(rc, dict) else 0
-    return top + elle, bug
-
-
-def _recep_aktarim():
-    """(toplam, bugün, ayrıntı metni) — başka profillerden aktarılan."""
-    kaynaklar = RECEP_AKTARIM.get(_profil(), [])
-    top = bug = 0
-    ay = []
-    for p in kaynaklar:
-        t, b = _recep_baska_profil(p)
-        top += t
-        bug += b
-        ay.append(f"{p}: {t}")
-    return top, bug, ", ".join(ay)
-
-
-def _recep_zikirden():
-    """Recep boyunca Günlük Zikir ve Günlük Görevler sayfalarında çekilen tüm estağfirullah biçimleri (toplam, bugün)."""
-    return _recep_topla(get_prog("zikir", {}), get_prog("gorev_say", {}), today())
-
-
-def _recep_ekle(n, eski=False):
-    """70.000 estağfirullah sayacı. 'eski' = bugüne kadar yapılanlar (günlük bugüne yazılmaz)."""
-    say, gun = _recep_veri()
-    yeni = max(0, say + n)
-    n = yeni - say
-    if not eski and n:
-        t = today()
-        gun[t] = max(0, int(gun.get(t, 0)) + n)
-    set_prog("recep", {"say": yeni, "gun": gun})
-
-
-def _recep_eski_ekle(n):
-    _recep_ekle(n, eski=True)
-
-
-def _recep_kalan_gun():
+def _gp_gunun_ayeti():
     import datetime as _dt
-    bit = _dt.date.fromisoformat(RECEP_SON)
-    bug = _dt.date.fromisoformat(today())
-    return (bit - bug).days + 1  # bugün dahil
+    return NAMAZ_SERISI[_dt.date.fromisoformat(today()).toordinal() % len(NAMAZ_SERISI)]
 
 
-@st.fragment
-def _recep_sayac():
-    elle, gun = _recep_veri()
-    zk, zk_bugun = _recep_zikirden()
-    akt, akt_bugun, akt_ay = _recep_aktarim()
-    say = elle + zk + akt
-    kalan = max(0, RECEP_HEDEF - say)
-    gk = _recep_kalan_gun()
-    bugun = int(gun.get(today(), 0)) + zk_bugun + akt_bugun
-    if kalan == 0:
-        durum = "🎉 Hedef tamamlandı, Allah kabul etsin."
-    elif gk <= 0:
-        durum = "Recep ayı sona erdi."
+def render_gpaylas():
+    import json as _json
+    import streamlit.components.v1 as components
+    ss = st.session_state
+    st.title("📤 Günlük Paylaşım")
+    aktivite_kaydet("gpaylas", 0)
+    st.caption("Bir sûreden âyet seç; meal, okunuş ve Arapçasıyla kart olsun. Resmi WhatsApp, Instagram ya da istediğin yere gönder.")
+    mod = st.radio("Kaynak", ["Günün âyeti", "Sûre ve âyet seç"], horizontal=True, key="gp_mod")
+    if mod == "Günün âyeti":
+        no, a1, a2, tema_yazi, bas_yazi = _gp_gunun_ayeti()
     else:
-        gerek = -(-kalan // gk)
-        durum = f"Recep'in sonuna <b>{gk}</b> gün · günde yaklaşık <b>{gerek}</b> gerekiyor"
-    st.markdown(f"<div style='text-align:center;opacity:.85;margin:2px 0 6px'>Hedef {RECEP_HEDEF:,} · yapılan <b>{say:,}</b> · kalan <b>{kalan:,}</b><br>{durum}<br>Bugün: <b>{bugun}</b><br><span style='font-size:.8rem;opacity:.75'>Zikir ve görev sayfalarından: {zk} · bu sayaçtan: {elle}{(' · diğer profil (' + akt_ay + ')') if akt else ''}</span></div>".replace(",", "."),
-                unsafe_allow_html=True)
-    with st.container(key="zk_halka"):
-        st.markdown(_zikir_halka(min(say, RECEP_HEDEF), RECEP_HEDEF, "#0f766e"), unsafe_allow_html=True)
-        st.button("Say", key="zk_art_recep", on_click=_recep_ekle, args=(1,))
-    st.caption("Saymak için daireye dokun. Günlük Zikir ve Günlük Görevler sayfalarında çektiğin tüm “Estağfirullah” biçimleri de (Recep başından beri) buraya otomatik eklenir.")
-    st.button("↶ Geri al", key="recep_geri_al", on_click=_recep_ekle, args=(-1,), disabled=elle == 0, use_container_width=True)
-    st.markdown("**Elle say** (tespih, başka yerde çektiklerin)")
-    _elle_ekle("recep_el", _recep_ekle)
-    st.markdown("**Bugüne kadar yaptıklarımı ekle**")
-    _elle_ekle("recep_eski", _recep_eski_ekle)
-    st.caption("Önceden çektiklerini buradan bir kez ekle; toplama eklenir ve 70.000'den düşer. Yanlış eklersen ↶ Geri al ile birer birer düşebilirsin.")
-
-
-def render_recep():
-    st.title("🌙 Recep Estağfirullah Sayacı")
-    aktivite_kaydet("recep", 0)
-    st.markdown("<div style='font-size:1.9rem;line-height:2;text-align:center;direction:rtl' lang='ar'>أَسْتَغْفِرُ ٱللَّٰهَ</div>", unsafe_allow_html=True)
-    st.markdown("<div style='text-align:center'><i>Estağfirullah</i></div>", unsafe_allow_html=True)
-    st.caption("Recep ayı boyunca 70.000 istiğfar hedefi. 70.000 sayısı gelenekte söylenen bir hedeftir, hadis hükmü değildir; "
-               "niyetini ve sayını kendin belirleyebilirsin. Recep'in başlangıç ve bitiş günleri yaklaşıktır.")
-    _recep_sayac()
-
+        adlar = [f"{n}. {_sure_adi(n)}" for n in range(1, 115)]
+        if ss.get("gp_sure") not in adlar:
+            ss["gp_sure"] = adlar[0]
+        st.selectbox("Sûre", adlar, key="gp_sure")
+        no = adlar.index(ss["gp_sure"]) + 1
+        say = len(_kuran_metni()["ay"][no - 1])
+        ss["gp_a1"] = min(max(int(ss.get("gp_a1", 1)), 1), say)
+        ss["gp_a2"] = min(max(int(ss.get("gp_a2", min(say, 4))), 1), say)
+        c1, c2 = st.columns(2)
+        c1.number_input("İlk âyet", 1, say, key="gp_a1")
+        c2.number_input("Son âyet", 1, say, key="gp_a2")
+        a1, a2 = ss["gp_a1"], max(ss["gp_a2"], ss["gp_a1"])
+        if a2 - a1 > 5:
+            a2 = a1 + 5
+            st.caption("Kart çok uzamasın diye en çok 6 âyet gösterilir.")
+        ss.setdefault("gp_tema_yazi", "")
+        ss.setdefault("gp_baslik", "Âyetler ne diyor?")
+        tema_yazi = st.text_input("Üst yazı (isteğe bağlı)", key="gp_tema_yazi", placeholder="Örn. Allah'ı övüyoruz", max_chars=60)
+        bas_yazi = st.text_input("Büyük başlık", key="gp_baslik", max_chars=40) or "Âyetler ne diyor?"
+    tema = st.radio("Renk", ["krem", "koyu", "yesil"], horizontal=True, key="gp_tema", format_func=lambda x: {"krem": "Krem", "koyu": "Koyu", "yesil": "Yeşil"}[x])
+    k = _kuran_metni()
+    try:
+        meal = _meal_sure(no)
+    except Exception:
+        meal = {}
+        st.caption("Meal şu an alınamadı (internet gerekir); kartta Arapça ve okunuş olur.")
+    satirlar = []
+    for an in range(a1, a2 + 1):
+        ham = k["ay"][no - 1][an - 1]
+        ar = ham if no == 1 else strip_bismillah(ham, no, an)
+        ok = BESMELE_OKUNUS if (no == 1 and an == 1) else okunus_c(ham, no, an)
+        satirlar.append({"no": an, "meal": meal.get(an, ""), "ok": ok, "ar": ar})
+    aralik = f"{a1}. âyet" if a1 == a2 else f"{a1}–{a2}. âyetler"
+    kicker = f"{aralik} · {tema_yazi}" if tema_yazi else f"{aralik} · {_sure_adi(no)} sûresi"
+    veri = {"tema": tema, "kicker": kicker, "baslik": bas_yazi, "sayac": "01", "alt": f"{_sure_adi(no)} · {no}:{a1}–{a2}", "satirlar": satirlar}
+    js = _json.dumps(veri, ensure_ascii=False).replace("</", "<\\/")
+    components.html("<!doctype html><html><head><meta charset=utf-8></head><body><div id=r></div><script>" + _GP_JS.replace("__DATA__", js) + "</script></body></html>", height=1500, scrolling=True)
+    st.caption("Paylaş düğmesi telefonda WhatsApp, Instagram gibi uygulamaları açar. Bilgisayarda ya da desteklemeyen tarayıcıda resmi kaydedip yükleyebilirsin. Meal: Diyanet İşleri.")
 
 KARTLAR = {
     "elifba": ("🔤", "Elifba", "Diyanet kitabının sırasıyla 25 sayfa", "render_elifba"),
@@ -12723,6 +12795,7 @@ KARTLAR = {
     "tesbihat": ("🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "render_tesbihat"),
     "esma": ("✨", "Esmâ-ül Hüsnâ", "99 isim, kartlar ve test", "render_esma"),
     "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
+    "gpaylas": ("📤", "Günlük Paylaşım", "Âyet kartı, resim olarak WhatsApp, Instagram'a", "render_gpaylas"),
     "recep": ("🌙", "Recep İstiğfarı", "70.000 estağfirullah, Recep sonuna kadar", "render_recep"),
     "tefriciye": ("🌹", "Salâtı Tefriciye", "4444 hedefli kalıcı sayaç", "render_tefriciye"),
     "yasin41": ("📖", "41 Yâsîn", "41 kez okuma sayacı ve sûre", "render_yasin41"),
@@ -12743,7 +12816,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "meal", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "recep", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "recep", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "gpaylas", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
 
