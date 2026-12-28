@@ -12587,18 +12587,19 @@ def _recep_veri():
 
 
 def _recep_zikirden():
-    """Recep boyunca Günlük Zikir ve Günlük Görevler sayfalarında çekilen 'Estağfirullah' (toplam, bugün)."""
+    """Recep boyunca Günlük Zikir ve Günlük Görevler sayfalarında çekilen 'Estağfirullah' (toplam, bugün); Estağfirullâhel azîm vb. dahil."""
     top = bug = 0
     t = today()
     for kaynak in (get_prog("zikir", {}), get_prog("gorev_say", {})):
         for gun, v in kaynak.items():
             if not isinstance(v, dict) or not (RECEP_BAS <= gun <= RECEP_SON):
                 continue
-            n = v.get("Estağfirullah", 0)
-            if isinstance(n, (int, float)):
-                top += int(n)
-                if gun == t:
-                    bug += int(n)
+            for ad, n in v.items():
+                if ad.startswith("Estağfirullah") or ad.startswith("Estağfirullâh"):  # tüm estağfirullah biçimleri
+                    if isinstance(n, (int, float)):
+                        top += int(n)
+                        if gun == t:
+                            bug += int(n)
     return top, bug
 
 
@@ -12644,7 +12645,7 @@ def _recep_sayac():
     with st.container(key="zk_halka"):
         st.markdown(_zikir_halka(min(say, RECEP_HEDEF), RECEP_HEDEF, "#0f766e"), unsafe_allow_html=True)
         st.button("Say", key="zk_art_recep", on_click=_recep_ekle, args=(1,))
-    st.caption("Saymak için daireye dokun. Günlük Zikir ve Günlük Görevler sayfalarında çektiğin “Estağfirullah” da (Recep başından beri) buraya otomatik eklenir.")
+    st.caption("Saymak için daireye dokun. Günlük Zikir ve Günlük Görevler sayfalarında çektiğin tüm “Estağfirullah” biçimleri de (Recep başından beri) buraya otomatik eklenir.")
     st.button("↶ Geri al", key="recep_geri_al", on_click=_recep_ekle, args=(-1,), disabled=elle == 0, use_container_width=True)
     st.markdown("**Elle say** (tespih, başka yerde çektiklerin)")
     _elle_ekle("recep_el", _recep_ekle)
