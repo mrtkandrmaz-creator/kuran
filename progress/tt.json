@@ -132,7 +132,8 @@
       "İbrâhîm 40 (Rabbic'alnî mükîmes-salât)": 11,
       "Hz. Lût duası: aile ve kurtuluş (111)": 111,
       "Hz. İbrâhîm duası: namaz ve soy (111)": 41,
-      "Hz. Mûsâ duası: kardeş ve rahmet (111)": 33
+      "Hz. Mûsâ duası: kardeş ve rahmet (111)": 33,
+      "Şükür ve salih amel duası (Neml 19)": 1
     }
   },
   "esma_ezber": [
@@ -315,7 +316,7 @@
     "1": 2,
     "28": 1
   },
-  "zikir_son": 97,
+  "zikir_son": 123,
   "zikir_hedef": {
     "Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)": 33,
     "Lâ ilâhe illallâh (500)": 100,
