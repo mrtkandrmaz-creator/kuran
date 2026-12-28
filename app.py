@@ -297,7 +297,7 @@ def set_prog(key: str, value) -> None:
     veri[key] = value
     _yerel_yaz(ss["_prog_profil"], veri)
     ss["_prog_kirli"] = bool(ss["_prog_fark"])
-    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son", "son_sayfa", "tb_kayit"):
+    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "recep", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son", "son_sayfa", "tb_kayit"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
         return
@@ -12575,6 +12575,76 @@ def render_meal():
     components.html(_SV_KAYDIR_JS, height=0)
 
 
+RECEP_HEDEF = 70000
+RECEP_BAS = "2026-12-11"   # 1448 Recep başı (yaklaşık; Diyanet takvimine göre değişebilir)
+RECEP_SON = "2027-01-09"   # Recep'in son günü (yaklaşık)
+
+
+def _recep_veri():
+    v = get_prog("recep", {})
+    g = v.get("gun", {}) if isinstance(v.get("gun", {}), dict) else {}
+    return int(v.get("say", 0)), g
+
+
+def _recep_ekle(n, eski=False):
+    """70.000 estağfirullah sayacı. 'eski' = bugüne kadar yapılanlar (günlük bugüne yazılmaz)."""
+    say, gun = _recep_veri()
+    yeni = max(0, say + n)
+    n = yeni - say
+    if not eski and n:
+        t = today()
+        gun[t] = max(0, int(gun.get(t, 0)) + n)
+    set_prog("recep", {"say": yeni, "gun": gun})
+
+
+def _recep_eski_ekle(n):
+    _recep_ekle(n, eski=True)
+
+
+def _recep_kalan_gun():
+    import datetime as _dt
+    bit = _dt.date.fromisoformat(RECEP_SON)
+    bug = _dt.date.fromisoformat(today())
+    return (bit - bug).days + 1  # bugün dahil
+
+
+@st.fragment
+def _recep_sayac():
+    say, gun = _recep_veri()
+    kalan = max(0, RECEP_HEDEF - say)
+    gk = _recep_kalan_gun()
+    bugun = int(gun.get(today(), 0))
+    if kalan == 0:
+        durum = "🎉 Hedef tamamlandı, Allah kabul etsin."
+    elif gk <= 0:
+        durum = "Recep ayı sona erdi."
+    else:
+        gerek = -(-kalan // gk)
+        durum = f"Recep'in sonuna <b>{gk}</b> gün · günde yaklaşık <b>{gerek}</b> gerekiyor"
+    st.markdown(f"<div style='text-align:center;opacity:.85;margin:2px 0 6px'>Hedef {RECEP_HEDEF:,} · yapılan <b>{say:,}</b> · kalan <b>{kalan:,}</b><br>{durum}<br>Bugün: <b>{bugun}</b></div>".replace(",", "."),
+                unsafe_allow_html=True)
+    with st.container(key="zk_halka"):
+        st.markdown(_zikir_halka(min(say, RECEP_HEDEF), RECEP_HEDEF, "#0f766e"), unsafe_allow_html=True)
+        st.button("Say", key="zk_art_recep", on_click=_recep_ekle, args=(1,))
+    st.caption("Saymak için daireye dokun. Sayaç günlük sıfırlanmaz; toplam sayıdan 70.000'e kalan düşer.")
+    st.button("↶ Geri al", key="recep_geri_al", on_click=_recep_ekle, args=(-1,), disabled=say == 0, use_container_width=True)
+    st.markdown("**Elle say** (tespih, başka yerde çektiklerin)")
+    _elle_ekle("recep_el", _recep_ekle)
+    st.markdown("**Bugüne kadar yaptıklarımı ekle**")
+    _elle_ekle("recep_eski", _recep_eski_ekle)
+    st.caption("Önceden çektiklerini buradan bir kez ekle; toplama eklenir ve 70.000'den düşer. Yanlış eklersen ↶ Geri al ile birer birer düşebilirsin.")
+
+
+def render_recep():
+    st.title("🌙 Recep Estağfirullah Sayacı")
+    aktivite_kaydet("recep", 0)
+    st.markdown("<div style='font-size:1.9rem;line-height:2;text-align:center;direction:rtl' lang='ar'>أَسْتَغْفِرُ ٱللَّٰهَ</div>", unsafe_allow_html=True)
+    st.markdown("<div style='text-align:center'><i>Estağfirullah</i></div>", unsafe_allow_html=True)
+    st.caption("Recep ayı boyunca 70.000 istiğfar hedefi. 70.000 sayısı gelenekte söylenen bir hedeftir, hadis hükmü değildir; "
+               "niyetini ve sayını kendin belirleyebilirsin. Recep'in başlangıç ve bitiş günleri yaklaşıktır.")
+    _recep_sayac()
+
+
 KARTLAR = {
     "elifba": ("🔤", "Elifba", "Diyanet kitabının sırasıyla 25 sayfa", "render_elifba"),
     "cuzler": ("📖", "Kur'an Cüzler", "30 cüz, okunuş, meal ve dinleme", "render_cuzler"),
@@ -12592,6 +12662,7 @@ KARTLAR = {
     "tesbihat": ("🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "render_tesbihat"),
     "esma": ("✨", "Esmâ-ül Hüsnâ", "99 isim, kartlar ve test", "render_esma"),
     "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
+    "recep": ("🌙", "Recep İstiğfarı", "70.000 estağfirullah, Recep sonuna kadar", "render_recep"),
     "tefriciye": ("🌹", "Salâtı Tefriciye", "4444 hedefli kalıcı sayaç", "render_tefriciye"),
     "yasin41": ("📖", "41 Yâsîn", "41 kez okuma sayacı ve sûre", "render_yasin41"),
     "peygamberler": ("🌿", "Peygamberler Tarihi", "Yakında", "render_peygamberler_tarihi"),
@@ -12611,7 +12682,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "meal", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "recep", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
 
