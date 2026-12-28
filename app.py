@@ -7117,13 +7117,35 @@ KARILER = {
     "Suud eş-Şureym (Mescid-i Haram imamı)": "ar.saoodshuraym",
     "Mahir el-Muaykılî (Mescid-i Haram imamı)": "ar.mahermuaiqly",
     "Mişarî Râşid el-Afâsî": "ar.alafasy",
+    "Yâsir ed-Dosârî (Yasser Al-Dosari)": "yasser.dosari",
 }
+YASSER_KARI = "yasser.dosari"  # everyayah.com (Yasser_Ad-Dussary_128kbps); diğerleri cdn.islamic.network
 VARSAYILAN_KARI = "ar.alafasy"
-_KARI_BITRATE = {"ar.abdurrahmaansudais": 192, "ar.saoodshuraym": 64, "ar.mahermuaiqly": 128, "ar.alafasy": 128}
+_KARI_BITRATE = {"ar.abdurrahmaansudais": 192, "ar.saoodshuraym": 64, "ar.mahermuaiqly": 128, "ar.alafasy": 128, "yasser.dosari": 128}
+
+
+@functools.lru_cache(maxsize=1)
+def _sure_kumulatif():
+    top, c = 0, []
+    for ay in _kuran_metni()["ay"]:
+        top += len(ay)
+        c.append(top)
+    return c
+
+
+def _ses_url(kari: str, g: int) -> str:
+    """Genel ayet numarasından (1–6236) seçilen imamın ayet ses dosyasının adresini üretir."""
+    if kari == YASSER_KARI:
+        import bisect
+        c = _sure_kumulatif()
+        i = bisect.bisect_left(c, g)
+        onceki = c[i - 1] if i else 0
+        return f"https://everyayah.com/data/Yasser_Ad-Dussary_128kbps/{i + 1:03d}{g - onceki:03d}.mp3"
+    return f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g}.mp3"
 
 
 def editions(kari: str) -> str:
-    return f"quran-uthmani,tr.diyanet,{kari}"
+    return f"quran-uthmani,tr.diyanet,{VARSAYILAN_KARI if kari == YASSER_KARI else kari}"
 
 
 def kari_sec() -> str:
@@ -7136,10 +7158,27 @@ def kari_sec() -> str:
     return KARILER[ad]
 
 
+def _yasser_sesi(veri, kari: str):
+    """Yâsir ed-Dosârî seçiliyse üçüncü sürümdeki (ses) her ayetin adresini onun dosyasına çevirir."""
+    if kari != YASSER_KARI:
+        return veri
+    import copy
+    veri = copy.deepcopy(veri)
+    try:
+        ayetler = veri["data"][2]["ayahs"] if isinstance(veri["data"], list) else []
+        for a in ayetler:
+            if a.get("audio") and a.get("number"):
+                a["audio"] = _ses_url(kari, int(a["number"]))
+                a.pop("audioSecondary", None)
+    except Exception:
+        pass
+    return veri
+
+
 def ayet_yukle(yol: str, kari: str):
     """Ayet, meal ve seçilen imamın sesini getirir. İmam sesi yoksa Afâsî'ye döner."""
     try:
-        return api_get(f"{yol}/editions/{editions(kari)}")
+        return _yasser_sesi(api_get(f"{yol}/editions/{editions(kari)}"), kari)
     except Exception:
         if kari == VARSAYILAN_KARI:
             raise
@@ -8195,7 +8234,7 @@ def _cuz_detay(no):
                 continue
             tam = metin
             ar.append({"text": tam, "numberInSurah": an, "surah": {"number": sn, "englishName": k["tr"][sn - 1]}})
-            ses.append({"audio": f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g}.mp3"})
+            ses.append({"audio": _ses_url(kari, g)})
     meal = {}
     try:
         for x in api_get(f"/juz/{no}/tr.diyanet")["data"]["ayahs"]:
@@ -9080,7 +9119,7 @@ def render_yasin41():
     ar, ses = [], []
     for an, metin in enumerate(k["ay"][no - 1], 1):
         ar.append({"text": metin, "numberInSurah": an, "surah": {"number": no, "englishName": k["tr"][no - 1]}})
-        ses.append({"audio": f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g + an}.mp3"})
+        ses.append({"audio": _ses_url(kari, g + an)})
     meal = {}
     try:
         for x in api_get(f"/surah/{no}/tr.diyanet")["data"]["ayahs"]:
@@ -9415,7 +9454,7 @@ def _ezber_sure_goster(no):
     ar, ses = [], []
     for an, metin in enumerate(k["ay"][no - 1], 1):
         ar.append({"text": metin, "numberInSurah": an, "surah": {"number": no, "englishName": k["tr"][no - 1]}})
-        ses.append({"audio": f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g + an}.mp3"})
+        ses.append({"audio": _ses_url(kari, g + an)})
     meal = {}
     try:
         for x in api_get(f"/surah/{no}/tr.diyanet")["data"]["ayahs"]:
@@ -9618,9 +9657,9 @@ def _hifz_sesler(no, bas, son, k, anahtar="x"):
     kb = _KARI_BITRATE.get(kari, 128)
     g = sum(len(k["ay"][i]) for i in range(no - 1))
     bas2 = max(bas, son - (119 if anahtar == "bir" else 39))  # tek dosyada en fazla 40 ayet (birleştirmede 120)
-    urls = tuple(f"https://cdn.islamic.network/quran/audio/{kb}/{kari}/{g + a}.mp3" for a in range(bas2, son + 1))
+    urls = tuple(_ses_url(kari, g + a) for a in range(bas2, son + 1))
     if _besmele_var(no, bas2):  # besmele sesi (Fâtiha 1. ayet) başa eklenir
-        urls = (f"https://cdn.islamic.network/quran/audio/{kb}/{kari}/1.mp3",) + urls
+        urls = (_ses_url(kari, 1),) + urls
     if bas2 > bas:
         st.caption(f"Ses, uzun olduğu için {no}:{bas2}–{son} arasını çalar.")
     try:
@@ -10697,7 +10736,7 @@ def render_sureler():
     for an, metin in enumerate(k["ay"][no - 1], 1):
         tam = metin
         ar.append({"text": tam, "numberInSurah": an, "surah": {"number": no, "englishName": k["tr"][no - 1]}})
-        ses.append({"audio": f"https://cdn.islamic.network/quran/audio/{_KARI_BITRATE.get(kari, 128)}/{kari}/{g + an}.mp3"})
+        ses.append({"audio": _ses_url(kari, g + an)})
     meal = {}
     try:
         for x in api_get(f"/surah/{no}/tr.diyanet")["data"]["ayahs"]:
@@ -11588,7 +11627,7 @@ def _tb_ses(sno: int, bas_: int, son_, kari: str):
         g = sum(len(k["ay"][i]) for i in range(sno - 1))
         son = son_ or len(k["ay"][sno - 1])
         br = _KARI_BITRATE.get(kari, 128)
-        urls = [f"https://cdn.islamic.network/quran/audio/{br}/{kari}/{g + an}.mp3" for an in range(bas_, son + 1)]
+        urls = [_ses_url(kari, g + an) for an in range(bas_, son + 1)]
         etik = [f"{k['tr'][sno - 1]} {an}" for an in range(bas_, son + 1)]
         oynatici(urls, etik, 0)
     except Exception:
