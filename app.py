@@ -12481,6 +12481,100 @@ def kitap_sayfalari():
 
 
 # anahtar: (simge, başlık, açıklama, işlev adı). Sıra, kenar çubuğu menüsünün de sırasıdır.
+_ML_CSS = """<style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap');
+.ml-sf{position:relative;background:#f3ece1;color:#2b2420;border-radius:16px;padding:1rem 1.1rem 1.1rem;margin:.3rem 0 .7rem;overflow:hidden;box-shadow:0 3px 14px rgba(0,0,0,.14)}
+.ml-ust{display:flex;align-items:center;gap:.6rem;font-size:.62rem;letter-spacing:.16em;font-weight:800;color:#2b2420}
+.ml-ust i{flex:1;height:1px;background:#cfc4b4}.ml-ust b{font-weight:700;color:#7a6f63}
+.ml-alt{font-size:.62rem;letter-spacing:.16em;font-weight:700;color:#6b6258;text-transform:uppercase;margin:1.1rem 0 .15rem;position:relative;z-index:1}
+.ml-bas{font-family:'Oswald','Bebas Neue',Impact,'Arial Narrow',sans-serif;font-weight:700;font-size:2.5rem;line-height:1.02;color:#6e2316;text-transform:uppercase;position:relative;z-index:1;margin-bottom:.7rem}
+.ml-no{position:absolute;right:.7rem;top:2.1rem;font-family:'Oswald',Impact,'Arial Narrow',sans-serif;font-weight:700;font-size:6.2rem;line-height:1;color:rgba(110,35,22,.09);z-index:0}
+.ml-sat{position:relative;z-index:1;display:flex;gap:.6rem;padding:.65rem 0 .5rem;border-top:1px solid #d8cdbd}
+.ml-n{font-weight:800;font-size:.95rem;color:#6e2316;min-width:1.3rem}
+.ml-g{flex:1;min-width:0}
+.ml-m{font-weight:700;font-size:1.02rem;line-height:1.35;color:#231d19}
+.ml-o{font-style:italic;font-size:.85rem;color:#6b6258;margin-top:.12rem}
+.ml-a{font-size:1.55rem;line-height:2.1;text-align:right;direction:rtl;color:#5b1a12;margin-top:.15rem}
+.ml-alt2{margin-top:.6rem;font-size:.6rem;letter-spacing:.16em;font-weight:700;color:#7a6f63;text-transform:uppercase}
+</style>"""
+
+
+@st.cache_data(show_spinner=False)
+def _meal_sure(no: int):
+    return {x["numberInSurah"]: x["text"] for x in api_get(f"/surah/{no}/tr.diyanet")["data"]["ayahs"]}
+
+
+def _meal_sayfalar(no: int):
+    """Sûrenin ayetlerini kitap sayfalarına böler: en çok 4 ayet ve yaklaşık 330 harf."""
+    ay = _kuran_metni()["ay"][no - 1]
+    sf, cur, uz = [], [], 0
+    for an, m in enumerate(ay, 1):
+        if cur and (len(cur) >= 4 or uz + len(m) > 330):
+            sf.append(cur)
+            cur, uz = [], 0
+        cur.append(an)
+        uz += len(m)
+    if cur:
+        sf.append(cur)
+    return sf
+
+
+def _meal_sure_degisti():
+    st.session_state["ml_sf"] = 0
+    set_prog("meal_son", st.session_state.get("ml_sure"))
+
+
+def render_meal():
+    import html as _h
+    import streamlit.components.v1 as components
+    ss = st.session_state
+    aktivite_kaydet("meal", 0)
+    _gezinti("meal")
+    st.title("📜 Meal")
+    st.markdown(_ML_CSS, unsafe_allow_html=True)
+    adlar = [f"{n}. {_sure_adi(n)}" for n in range(1, 115)]
+    if ss.get("ml_sure") not in adlar:
+        ss["ml_sure"] = get_prog("meal_son", adlar[0]) if get_prog("meal_son", adlar[0]) in adlar else adlar[0]
+    st.selectbox("Sûre", adlar, key="ml_sure", on_change=_meal_sure_degisti)
+    no = adlar.index(ss["ml_sure"]) + 1
+    ss["_hf_kari"] = kari_sec()
+    k = _kuran_metni()
+    sayfalar = _meal_sayfalar(no)
+    n = len(sayfalar)
+    sf = min(max(int(ss.get("ml_sf", 0)), 0), n - 1)
+    ss["ml_sf"] = sf
+    try:
+        meal = _meal_sure(no)
+    except Exception:
+        meal = {}
+        st.caption("Meal şu an alınamadı (meal için internet gerekir). Arapça ve okunuş açık.")
+    grup = sayfalar[sf]
+    a1, a2 = grup[0], grup[-1]
+    aralik = f"{a1}. ÂYET" if a1 == a2 else f"{a1}–{a2}. ÂYETLER"
+    h = (f'<div class="ml-sf" lang="tr"><div class="ml-ust">KUR\'AN · MEAL<i></i><b>{sf + 1:02d} / {n:02d}</b></div>'
+         f'<div class="ml-no">{sf + 1:02d}</div>'
+         f'<div class="ml-alt">{aralik} · {_h.escape(_sure_adi(no))} SÛRESİ</div><div class="ml-bas">Âyetler ne diyor?</div>')
+    if sf == 0 and no not in (1, 9):  # besmele, Fâtiha ve Tevbe dışında her sûrenin başında ayrı satır
+        h += (f'<div class="ml-sat"><div class="ml-n">✦</div><div class="ml-g"><div class="ml-m">Rahmân ve Rahîm olan Allah’ın adıyla.</div>'
+              f'<div class="ml-o">{_h.escape(BESMELE_OKUNUS)}</div><div class="ml-a ar">{lafza_kirmizi(BESMELE)}</div></div></div>')
+    for an in grup:
+        ham = k["ay"][no - 1][an - 1]
+        ar = ham if no == 1 else strip_bismillah(ham, no, an)
+        ok = BESMELE_OKUNUS if (no == 1 and an == 1) else okunus_c(ham, no, an)
+        h += (f'<div class="ml-sat"><div class="ml-n">{an}</div><div class="ml-g">'
+              f'<div class="ml-m">{_h.escape(meal.get(an, "…"))}</div>'
+              f'<div class="ml-o">{_h.escape(ok)}</div>'
+              f'<div class="ml-a ar">{lafza_kirmizi(ar)}</div></div></div>')
+    h += f'<div class="ml-alt2">{_h.escape(_sure_adi(no))} · {no}:{a1}–{a2}</div></div>'
+    st.markdown(h, unsafe_allow_html=True)
+    _hifz_sesler(no, a1, a2, k, "ml")
+    c1, c2 = st.columns(2)
+    c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_pg_git, args=(-1, n, "ml_sf"), disabled=sf == 0, use_container_width=True)
+    c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_pg_git, args=(1, n, "ml_sf"), disabled=sf == n - 1, use_container_width=True)
+    st.caption("📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer. Meal: Diyanet İşleri.")
+    components.html(_SV_KAYDIR_JS, height=0)
+
+
 KARTLAR = {
     "elifba": ("🔤", "Elifba", "Diyanet kitabının sırasıyla 25 sayfa", "render_elifba"),
     "cuzler": ("📖", "Kur'an Cüzler", "30 cüz, okunuş, meal ve dinleme", "render_cuzler"),
@@ -12491,6 +12585,7 @@ KARTLAR = {
     "siyer": ("🕌", "Peygamberimizin Hayatı", "Mekke ve Medine hayatı, iki kitap", "render_siyer"),
     "sahabe": ("🌟", "Hayâtü's-Sahâbe", "Sahâbenin hayatı, menüden seçerek", "render_sahabe"),
     "profil": ("👤", "Profilim", "Günlük, haftalık, aylık, yıllık", "render_profil"),
+    "meal": ("📜", "Meal", "Sûre sûre meal, okunuş ve Arapça; kitap sayfası gibi", "render_meal"),
     "sureler": ("🌙", "Kısa Sûreler", "Ezber için sûre, meal ve ses", "render_sureler"),
     "hatim": ("✅", "Hatim Takibi", "Okunan cüzleri işaretle", "render_hatim"),
     "namaz": ("🕌", "Namaz Vakitleri", "81 il için günlük vakitler", "render_namaz"),
@@ -12515,7 +12610,7 @@ KARTLAR = {
 
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
-    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "hatim"]),
+    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "meal", "hatim"]),
     ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
