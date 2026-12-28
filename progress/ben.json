@@ -215,7 +215,8 @@
     "2026-12-28": {
       "Rabbenâğfir lî ve li-vâlideyye": 33,
       "Furkân 74 (aile duası)": 33,
-      "Hayırlı evlat duası": 33
+      "Hayırlı evlat duası": 33,
+      "Anne baba için dua": 1
     }
   },
   "zikir_hedef": {
@@ -574,7 +575,7 @@
   },
   "umre_tavaf_savt": 7,
   "umre_say_savt": 1,
-  "zikir_son": 60,
+  "zikir_son": 61,
   "zk_tema": "👨‍👩‍👧 Aile ve evlat · 16",
   "tb_kayit": {
     "t": "2026-12-27|sabah",
