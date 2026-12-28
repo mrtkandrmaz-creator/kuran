@@ -12586,6 +12586,22 @@ def _recep_veri():
     return int(v.get("say", 0)), g
 
 
+def _recep_zikirden():
+    """Recep boyunca Günlük Zikir ve Günlük Görevler sayfalarında çekilen 'Estağfirullah' (toplam, bugün)."""
+    top = bug = 0
+    t = today()
+    for kaynak in (get_prog("zikir", {}), get_prog("gorev_say", {})):
+        for gun, v in kaynak.items():
+            if not isinstance(v, dict) or not (RECEP_BAS <= gun <= RECEP_SON):
+                continue
+            n = v.get("Estağfirullah", 0)
+            if isinstance(n, (int, float)):
+                top += int(n)
+                if gun == t:
+                    bug += int(n)
+    return top, bug
+
+
 def _recep_ekle(n, eski=False):
     """70.000 estağfirullah sayacı. 'eski' = bugüne kadar yapılanlar (günlük bugüne yazılmaz)."""
     say, gun = _recep_veri()
@@ -12610,10 +12626,12 @@ def _recep_kalan_gun():
 
 @st.fragment
 def _recep_sayac():
-    say, gun = _recep_veri()
+    elle, gun = _recep_veri()
+    zk, zk_bugun = _recep_zikirden()
+    say = elle + zk
     kalan = max(0, RECEP_HEDEF - say)
     gk = _recep_kalan_gun()
-    bugun = int(gun.get(today(), 0))
+    bugun = int(gun.get(today(), 0)) + zk_bugun
     if kalan == 0:
         durum = "🎉 Hedef tamamlandı, Allah kabul etsin."
     elif gk <= 0:
@@ -12621,13 +12639,13 @@ def _recep_sayac():
     else:
         gerek = -(-kalan // gk)
         durum = f"Recep'in sonuna <b>{gk}</b> gün · günde yaklaşık <b>{gerek}</b> gerekiyor"
-    st.markdown(f"<div style='text-align:center;opacity:.85;margin:2px 0 6px'>Hedef {RECEP_HEDEF:,} · yapılan <b>{say:,}</b> · kalan <b>{kalan:,}</b><br>{durum}<br>Bugün: <b>{bugun}</b></div>".replace(",", "."),
+    st.markdown(f"<div style='text-align:center;opacity:.85;margin:2px 0 6px'>Hedef {RECEP_HEDEF:,} · yapılan <b>{say:,}</b> · kalan <b>{kalan:,}</b><br>{durum}<br>Bugün: <b>{bugun}</b><br><span style='font-size:.8rem;opacity:.75'>Zikir ve görev sayfalarından: {zk} · bu sayaçtan: {elle}</span></div>".replace(",", "."),
                 unsafe_allow_html=True)
     with st.container(key="zk_halka"):
         st.markdown(_zikir_halka(min(say, RECEP_HEDEF), RECEP_HEDEF, "#0f766e"), unsafe_allow_html=True)
         st.button("Say", key="zk_art_recep", on_click=_recep_ekle, args=(1,))
-    st.caption("Saymak için daireye dokun. Sayaç günlük sıfırlanmaz; toplam sayıdan 70.000'e kalan düşer.")
-    st.button("↶ Geri al", key="recep_geri_al", on_click=_recep_ekle, args=(-1,), disabled=say == 0, use_container_width=True)
+    st.caption("Saymak için daireye dokun. Günlük Zikir ve Günlük Görevler sayfalarında çektiğin “Estağfirullah” da (Recep başından beri) buraya otomatik eklenir.")
+    st.button("↶ Geri al", key="recep_geri_al", on_click=_recep_ekle, args=(-1,), disabled=elle == 0, use_container_width=True)
     st.markdown("**Elle say** (tespih, başka yerde çektiklerin)")
     _elle_ekle("recep_el", _recep_ekle)
     st.markdown("**Bugüne kadar yaptıklarımı ekle**")
