@@ -7294,10 +7294,25 @@ show(false);
 """
 
 
+_KS_UYGUN = re.compile(r"^https://(cdn\.islamic\.network/quran/audio/|everyayah\.com/data/)")
+
+
 def oynatici(urls, etiketler, bas=0):
-    """Ayet seslerini sırayla çalan basit oynatıcı."""
+    """Tek oynatıcı: ayet sesleri sunucuda birleştirilir (ekran kapanınca da kesilmez), okunan ayet işaretlenir. Birleştirilemezse eski oynatıcıya düşer."""
     import streamlit.components.v1 as components
 
+    pen = 40
+    sec = list(urls[bas:bas + pen])
+    if sec and all(_KS_UYGUN.match(u or "") for u in sec):
+        try:
+            with st.spinner("Ses hazırlanıyor…"):
+                veri_b, tl = _ks_birlestir(tuple(sec), 128)
+            kimlik = "ks-" + str(abs(hash((tuple(urls[:3]), bas, len(urls)))) % 10**9)
+            et = [etiketler[i] if i < len(etiketler) else "" for i in range(bas, bas + len(sec))]
+            _ks_cal(veri_b, tl, bas, et[0] if et else "Kuran", kimlik, oto=False, etiketler=et, ilk=bas, toplam=len(urls))
+            return
+        except Exception:
+            pass
     veri = json.dumps({"u": urls, "l": etiketler, "b": bas}, ensure_ascii=False).replace("</", "<\\/")
     components.html(_OYNATICI.replace("__DATA__", veri), height=225)
 
@@ -7368,6 +7383,40 @@ baglan(bul());setInterval(function(){baglan(bul());},700);
 }catch(e){}})();</script>"""
 
 
+_KS_KART = _OYNATICI.split('<audio id="a"')[0] + """<script>(function(){
+var D=__DATA__,$=function(id){return document.getElementById(id)};
+var w,d;try{w=window.parent;d=w.document;void d.body;}catch(e){return;}
+var T=D.t,L=D.l,hz=[0.75,1,1.25,1.5],hi=1,ol=false,a=null,j=0,gz=false;
+var PL='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
+function bul(){var m=d.getElementById(D.id);if(!m)return null;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,x=null;
+for(var n=c.nextElementSibling,k=0;n&&k<4&&!x;n=n.nextElementSibling,k++)x=n.querySelector('audio');
+if(x){var ec=x.closest('[data-testid="stElementContainer"]');if(ec&&!ec.__gz){ec.__gz=1;ec.style.cssText='position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;margin:0;padding:0';}}
+return x;}
+function bas(q){return q>0?T[q-1]:0;}
+function idx(t){var q=0;t+=0.12;while(q<T.length-1&&t>=T[q])q++;return q;}
+function sn(t){if(!isFinite(t)||t<0)return'0:00';t=Math.floor(t);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0');}
+function ui(){if(!a)return;var t=a.currentTime;j=idx(t);var s=bas(j),e=T[j],du=Math.max(0.1,e-s),f=Math.min(1,Math.max(0,(t-s)/du));
+$('lbl').textContent=L[j]||'';$('cnt').textContent=(D.i+j+1)+' / '+D.n;$('ov').style.width=(100*(D.i+j+1)/D.n)+'%';
+if(!gz){$('sk').value=1000*f;$('sk').style.setProperty('--p',(f*100)+'%');}$('t0').textContent=sn(t-s);$('t1').textContent=sn(du);
+$('p').disabled=(j<=0&&t-s<0.3);$('n').disabled=j>=T.length-1;$('pp').innerHTML=a.paused?PL:PA;$('pp').setAttribute('aria-label',a.paused?'Oynat':'Duraklat');}
+function bagla(x){if(x.__kk)return;x.__kk=1;['play','pause','timeupdate','loadedmetadata','seeked'].forEach(function(ev){x.addEventListener(ev,ui);});
+x.addEventListener('play',function(){x.playbackRate=hz[hi];});
+try{var ms=w.navigator.mediaSession;ms.setActionHandler('previoustrack',function(){$('p').click();});ms.setActionHandler('nexttrack',function(){$('n').click();});}catch(e){}}
+function tik(){var x=bul();if(x&&x!==a){a=x;bagla(a);a.playbackRate=hz[hi];}if(!a)return;
+if(ol&&!a.paused){var r=0,tt=a.currentTime;while(r<T.length-1&&tt>=T[r])r++;if(tt>=T[r]-0.07){a.currentTime=bas(r)+0.01;}}
+if(a.playbackRate!==hz[hi])a.playbackRate=hz[hi];ui();}
+setInterval(tik,60);tik();
+$('pp').onclick=function(){if(!a)return;if(a.paused){var p=a.play();if(p&&p.catch)p.catch(function(){});}else a.pause();};
+$('p').onclick=function(){if(!a)return;var s=bas(j);if(a.currentTime-s>3||j===0){a.currentTime=s+0.01;}else{a.currentTime=bas(j-1)+0.01;}ui();};
+$('n').onclick=function(){if(!a||j>=T.length-1)return;a.currentTime=T[j]+0.01;ui();};
+$('sk').addEventListener('input',function(e){if(!a)return;gz=true;var s=bas(j),du=T[j]-s;a.currentTime=s+du*e.target.value/1000;e.target.style.setProperty('--p',(e.target.value/10)+'%');});
+$('sk').addEventListener('change',function(){gz=false;});
+$('sp').onclick=function(){hi=(hi+1)%hz.length;$('sp').textContent=hz[hi]+'x';if(a)a.playbackRate=hz[hi];};
+$('lp').onclick=function(){ol=!ol;$('lp').classList.toggle('on',ol);};
+$('sp').classList.add('on');$('pp').innerHTML=PL;
+})();</script>"""
+
+
 def _mp3_sure(b: bytes, kbps: int) -> float:
     """MP3 süresini kare başlıklarından hesaplar (ID3 etiketlerini sayma); çözülemezse bayttan tahmin eder."""
     n = len(b)
@@ -7417,6 +7466,7 @@ def _ks_birlestir(urls: tuple, kbps: int):
 
 def _kesintisiz_ayet(urls, etiketler, bas, kbps):
     """Ayetleri tek ses dosyası olarak çalar: ekran kapanınca bile kesilmez, okunan ayet işaretlenir."""
+    return  # artık oynatıcı kendiliğinden kesintisiz; ikinci oynatıcı yok
     import streamlit.components.v1 as components
     if not st.toggle("🔒 Kesintisiz dinle (ekran kapanınca da devam eder)", key="ks_ac_" + str(abs(hash(tuple(urls[:3]))) % 10**6)):
         return
@@ -7442,7 +7492,7 @@ b.onclick=function(){L=!L;g();var a=bul();if(a)a.loop=L;};g();
 setInterval(function(){var a=bul();if(a&&a.loop!==L)a.loop=L;},500);}catch(e){}})();</script>"""
 
 
-def _ks_cal(veri, tl, bas, baslik, kimlik, dongu=False, oto=True, buton=False, son=None):
+def _ks_cal(veri, tl, bas, baslik, kimlik, dongu=False, oto=True, buton=False, son=None, etiketler=None, ilk=0, toplam=None):
     """Birleşik sesi çalar; Media Session ile ekran kapanınca da sürer. buton: oynatıcının altına Tekrar düğmesi koyar."""
     import streamlit.components.v1 as components
     st.markdown(f"<span id='{kimlik}'></span>", unsafe_allow_html=True)
@@ -7450,8 +7500,11 @@ def _ks_cal(veri, tl, bas, baslik, kimlik, dongu=False, oto=True, buton=False, s
     components.html(_KS_JS.replace("__TL__", json.dumps(tl)).replace("__BAS__", str(bas))
                     .replace("__ID__", json.dumps(kimlik)).replace("__LOOP__", "true" if dongu else "false").replace("__BASLIK__", json.dumps(baslik))
                     .replace("__SON__", json.dumps(son) if son else "null"), height=0)
-    if buton:
-        components.html(_KS_BTN.replace("__ID__", json.dumps(kimlik)), height=46)
+    if buton or etiketler:
+        et = list(etiketler or [])
+        et = (et + [baslik] * len(tl))[:len(tl)]
+        veri_k = json.dumps({"id": kimlik, "t": tl, "l": et, "i": ilk, "n": toplam or len(tl)}, ensure_ascii=False).replace("</", "<\\/")
+        components.html(_KS_KART.replace("__DATA__", veri_k), height=225)
 
 
 def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay", hepsi_acik=False):
@@ -8419,14 +8472,11 @@ def _cuz_oto(n):
     ss[f"cz_ses_{ss.get('cuz_no', 1)}_{sf}"] = "ac"
 
 
-def _cuz_ses(no, sf, urls, kari, n=1, sayfa_no=None):
+def _cuz_ses(no, sf, urls, kari, n=1, sayfa_no=None, etik=None):
     """Sayfadaki âyetleri tek dokunuşla sırayla çalar; çalan âyet metinde ➤ ile işaretlenir ve takip edilir."""
     ss = st.session_state
     sk = f"cz_ses_{no}_{sf}"
-    if not ss.get(sk):
-        st.button("▶ Dinle (okla takip)", key=f"{sk}_b", on_click=lambda: ss.__setitem__(sk, "ac"), use_container_width=True)
-        return
-    oto = ss[sk] == "ac"
+    oto = ss.get(sk) == "ac"  # önceki sayfadan otomatik geçildiyse kendiliğinden çalar
     ss[sk] = "hazir"
     try:
         with st.spinner("Ses hazırlanıyor…"):
@@ -8438,7 +8488,7 @@ def _cuz_ses(no, sf, urls, kari, n=1, sayfa_no=None):
     if devam:  # ses bitince görünmez düğme sonraki sayfaya geçirir
         with st.container(key="cz_otoh"):
             st.button("sonraki sayfa (otomatik)", key="cz_oto", on_click=_cuz_oto, args=(n,))
-    _ks_cal(veri, tl, 0, f"{no}. cüz, sayfa {sayfa_no or sf + 1}", f"cz-ks-{no}-{sf}", oto=oto, buton=True, son='.st-key-cz_otoh' if devam else None)
+    _ks_cal(veri, tl, 0, f"{no}. cüz, sayfa {sayfa_no or sf + 1}", f"cz-ks-{no}-{sf}", oto=oto, buton=True, etiketler=[f"{(sayfa_no or sf + 1)}. sayfa · {e}" for e in (etik or [])], son='.st-key-cz_otoh' if devam else None)
 
 
 def _cuz_oku(no, mushaf=False):
@@ -8472,7 +8522,7 @@ def _cuz_oku(no, mushaf=False):
     for ad_ in k["ay"]:
         onceki.append(onceki[-1] + len(ad_))
     kelime_takip = bool(ss.get("cuz_kelime", True))
-    urls = []  # bu sayfanın ses adresleri; ➤ ile takip için her öğenin data-i değeri buradaki sırası
+    urls, etik = [], []  # bu sayfanın ses adresleri ve etiketleri; ➤ ile takip için her öğenin data-i değeri buradaki sırası
     try:
         sayfa_ay = sayfalar[sf]
     except Exception:
@@ -8485,12 +8535,14 @@ def _cuz_oku(no, mushaf=False):
             if sn not in (1, 9):
                 parcalar.append(f'<div class="cz-bes"><span class="ay-s" data-i="{len(urls)}">{lafza_kirmizi(BESMELE)}</span></div>')
                 urls.append(_ses_url(kari, 1))
+                etik.append(f"{k['ad'][sn - 1]} · Besmele")
         goster = lafza_kirmizi(strip_bismillah(metin, sn, an))
         parcalar.append(f'<span class="ay-s"{" data-w=1" if kelime_takip else ""} data-i="{len(urls)}">{_kelime_sar(goster) if kelime_takip else goster} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
         urls.append(_ses_url(kari, onceki[sn - 1] + an))
+        etik.append(f"{k['ad'][sn - 1]} {an}")
         if okunus_ac:
             ok_parca.append(f"{okunus_c(metin, sn, an)} <sup>({an})</sup>")
-    _cuz_ses(no, sf, urls, kari, n, sf_no0 + sf)
+    _cuz_ses(no, sf, urls, kari, n, sf_no0 + sf, etik)
     if mushaf:
         ilk_sure = k["ad"][sayfalar[sf][0][0] - 1]
         st.markdown(
@@ -9847,7 +9899,8 @@ def _hifz_sesler(no, bas, son, k, anahtar="x"):
     except Exception:
         st.caption("Ses şu an hazırlanamadı (internet gerekir).")
         return
-    _ks_cal(veri, tl, 0 if anahtar == "bir" else 100000, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}", oto=oto, buton=True)
+    _ks_cal(veri, tl, 0 if anahtar == "bir" else 100000, f"{_sure_adi(no)} {no}:{bas2}–{son}", f"hf-is-{anahtar}-{no}", oto=oto, buton=True,
+           etiketler=(["Besmele"] if len(urls) == son - bas2 + 2 else []) + [f"{_sure_adi(no)} {a}" for a in range(bas2, son + 1)])
 
 
 def _hifz_gizli_goster(no, bas, son, k):
