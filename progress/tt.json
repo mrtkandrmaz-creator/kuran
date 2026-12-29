@@ -424,7 +424,9 @@
   },
   "kari": "Yâsir ed-Dosârî (Yasser Al-Dosari)",
   "recep": {
-    "say": 500,
-    "gun": {}
+    "say": 900,
+    "gun": {
+      "2026-12-29": 400
+    }
   }
 }
