@@ -8449,7 +8449,17 @@ def render_cuzler():
     st.button("◀ Tüm cüzler", key="cz_geri", on_click=_cuz_kapat)
     st.subheader(f"{no}. Cüz — {CUZLER[no - 1][1]}")
     _, ad, sure_no, ayet_no = CUZLER[no - 1]
-    mod = st.radio("Görünüm", ["📜 Mushaf", "📖 Oku", "🎧 Ses, okunuş ve meal"], horizontal=True, key="cuz_mod", label_visibility="collapsed")
+    st.markdown("""<style>
+.st-key-cuz_mod [role="radiogroup"]{display:flex!important;flex-wrap:nowrap!important;gap:.5rem;width:100%}
+.st-key-cuz_mod [role="radiogroup"]>label{flex:1 1 0;min-width:0;justify-content:center;text-align:center;margin:0!important;padding:.8rem .2rem;border-radius:14px;border:1px solid rgba(128,128,128,.3);background:rgba(128,128,128,.07);cursor:pointer;transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
+.st-key-cuz_mod [role="radiogroup"]>label>div:first-child{display:none!important}
+.st-key-cuz_mod [role="radiogroup"]>label p{margin:0;font-weight:700;font-size:.95rem;white-space:nowrap}
+.st-key-cuz_mod [role="radiogroup"]>label:hover{transform:translateY(-2px);border-color:#1b7f5a}
+.st-key-cuz_mod [role="radiogroup"]>label:has(input:checked){border:2px solid #1b7f5a;background:color-mix(in srgb,#1b7f5a 20%,transparent);box-shadow:0 5px 14px color-mix(in srgb,#1b7f5a 28%,transparent)}
+.st-key-cuz_mod [role="radiogroup"]>label:has(input:checked) p{font-weight:800}
+</style>""", unsafe_allow_html=True)
+    mod = st.radio("Görünüm", ["📜 Mushaf", "📖 Oku", "🎧 Ses, okunuş ve meal"], horizontal=True, key="cuz_mod", label_visibility="collapsed",
+                   format_func=lambda x: x if not x.startswith("🎧") else "🎧 Ses · meal")
     if not mod.startswith("🎧"):
         with st.expander("Yazı ayarları"):
             st.select_slider("Yazı boyutu", options=[1.6, 1.9, 2.2, 2.6, 3.0], value=2.2, key="cuz_boy")
