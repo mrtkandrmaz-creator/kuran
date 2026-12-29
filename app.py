@@ -12733,12 +12733,18 @@ def render_meal():
     st.markdown(h, unsafe_allow_html=True)
     if not dua:
         _meal_ses(no, a1, a2, besmele=(not seri and sf == 0 and no not in (1, 9)))
-    c1, c2 = st.columns(2)
-    c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_pg_git, args=(-1, n, sf_anahtar), disabled=sf == 0, use_container_width=True)
-    c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_pg_git, args=(1, n, sf_anahtar), disabled=sf == n - 1, use_container_width=True)
+    if n > 1:  # tek sayfada ya da baş/sonda gereksiz düğme gösterilmez
+        if 0 < sf < n - 1:
+            c1, c2 = st.columns(2)
+        else:
+            c1 = c2 = st.container()
+        if sf > 0:
+            c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_pg_git, args=(-1, n, sf_anahtar), use_container_width=True)
+        if sf < n - 1:
+            c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_pg_git, args=(1, n, sf_anahtar), use_container_width=True)
     if not dua:
         st.button("📤 Bu sayfayı resim olarak paylaş", key="ml_paylas", on_click=_meal_paylas, args=(no, a1, a2, tema or "", baslik), use_container_width=True)
-    st.caption("📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer. Meal: Diyanet İşleri. "
+    st.caption(("📖 Sayfayı sola kaydırınca sonraki, sağa kaydırınca önceki sayfaya geçer. " if n > 1 else "") + "Meal: Diyanet İşleri. "
                "Sayfa başlıkları (ör. “Allah'ı övüyoruz”) kısa özet niteliğindedir; bir din görevlisinin gözden geçirmesi iyi olur.")
     components.html(_SV_KAYDIR_JS, height=0)
 
