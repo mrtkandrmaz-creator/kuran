@@ -7559,7 +7559,10 @@ def ayet_listesi(ayetler_ar, ayetler_tr, ayetler_ses, sayfa_boyutu=10, key="ay",
                     ok_parca.append(f"<b>{kq['tr'][sn - 1]}</b> " + okunus(BESMELE))
             ar_parca.append(f'<span class="ay-s" data-i="{_ai}">{lafza_kirmizi(strip_bismillah(a["text"], sn, an))} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
             ok_parca.append(f"<span class=\"ay-s\" data-i=\"{_ai}\">{okunus_c(a['text'], sn, an)} <sup>({an})</sup></span>")
-        st.markdown(f'<div class="ar cz-metin" style="font-size:{st.session_state.get("cuz_boy", 2.2)}rem">{"".join(ar_parca)}</div>', unsafe_allow_html=True)
+        _s0, _s1 = dilim[0][0]["surah"]["number"], dilim[-1][0]["surah"]["number"]
+        _ad = kq["ad"][_s0 - 1] + ("" if _s0 == _s1 else " – " + kq["ad"][_s1 - 1])
+        st.markdown(_mushaf_kutu("".join(ar_parca), _ad, f"{dilim[0][0]['numberInSurah']}–{dilim[-1][0]['numberInSurah']}" if _s0 == _s1 else "",
+                                 str(sayfa).translate(_AR_RAKAM) if sayfa_sayisi > 1 else "", st.session_state.get("cuz_boy", 2.2)), unsafe_allow_html=True)
         if sec["okunus"]:
             st.markdown("<div style='line-height:1.9;font-size:1.05rem'><i>" + " ".join(ok_parca) + "</i></div>", unsafe_allow_html=True)
         if sec["meal"]:
@@ -9857,6 +9860,13 @@ def _hifz_ayet_goster(no, bas, son, mod, k, ses=False):
                 _hifz_sesler(no, a, a, k, f"dinle-{a}-")
 
 
+def _mushaf_kutu(ar_html, sag="", sol="", alt="", boyut=2.0):
+    """Arapça metni mushaf sayfası çerçevesinde gösterir (üstte sûre/sayfa bilgisi, altta numara)."""
+    return (f'<div class="mushaf"><div class="mh"><span>{sag}</span><span>{sol}</span></div>'
+            f'<div class="ar cz-metin" style="font-size:{boyut}rem">{ar_html}</div>'
+            + (f'<div class="mf">{alt}</div>' if alt else "") + '</div>')
+
+
 def _hifz_tek_parca(no, bas, son, k):
     """Ayetleri tek metin bloğu olarak gösterir; çalan ayet ➤ ile işaretlenir (ses oynarken takip)."""
     rakam = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
@@ -9874,7 +9884,7 @@ def _hifz_tek_parca(no, bas, son, k):
         ar.append(f'<span class="ay-s" data-i="{i}">{lafza_kirmizi(strip_bismillah(ham, no, a))} ﴿{str(a).translate(rakam)}﴾</span>')
         ot = okunus_renkli(ham, no, a).replace("<div style='font-size:1.05rem;line-height:1.7'>", "").replace("</div>", "")
         ok.append(f'<span class="ay-s" data-i="{i}">{ot} <small>({a})</small></span>')
-    st.markdown(f'<div class="ar" style="font-size:2rem;text-align:right">{" ".join(ar)}</div>', unsafe_allow_html=True)
+    st.markdown(_mushaf_kutu(" ".join(ar), _sure_adi(no), f"{no}:{bas}–{son}", "", 2.0), unsafe_allow_html=True)
     st.markdown("<div style='font-size:1.05rem;line-height:1.8'>" + " ".join(ok) + "</div>", unsafe_allow_html=True)
 
 
@@ -12947,27 +12957,30 @@ def render_meal():
     a1, a2 = (grup[0], grup[-1]) if grup else (0, 0)
     aralik = f"{a1}. ÂYET" if a1 == a2 else f"{a1}–{a2}. ÂYETLER"
     ust = dua["ad"] + " · " + tema if dua else (f"{aralik} · {tema}" if seri else f"{aralik} · {_sure_adi(no)} SÛRESİ")
-    h = (f'<div class="ml-sf" lang="tr"><div class="ml-ust">KUR\'AN · MEAL<i></i><b>{sf + 1:02d} / {n:02d}</b></div>'
-         f'<div class="ml-no">{sf + 1:02d}</div>'
-         f'<div class="ml-alt">{_h.escape(ust)}</div><div class="ml-bas">{_h.escape(baslik)}</div>')
+    ar_parca, sat = [], ""
     if not seri and sf == 0 and no not in (1, 9):  # besmele, Fâtiha ve Tevbe dışında her sûrenin başında ayrı satır
-        h += (f'<div class="ml-sat"><div class="ml-n">✦</div><div class="ml-g"><div class="ml-m">Rahmân ve Rahîm olan Allah’ın adıyla.</div>'
-              f'<div class="ml-o">{_h.escape(BESMELE_OKUNUS)}</div><div class="ml-a ar">{lafza_kirmizi(BESMELE)}</div></div></div>')
+        ar_parca.append(f'<div class="cz-bes">{lafza_kirmizi(BESMELE)}</div>')
+        sat += (f'<div class="ml-sat"><div class="ml-n">✦</div><div class="ml-g"><div class="ml-m">Rahmân ve Rahîm olan Allah’ın adıyla.</div>'
+                f'<div class="ml-o">{_h.escape(BESMELE_OKUNUS)}</div></div></div>')
     if dua:
-        for i, (ar_, ok_, ml_) in enumerate(dua["satirlar"], 1):
-            h += (f'<div class="ml-sat"><div class="ml-n">{i}</div><div class="ml-g">'
-                  f'<div class="ml-m">{_h.escape(ml_)}</div><div class="ml-o">{_h.escape(ok_)}</div>'
-                  f'<div class="ml-a ar">{lafza_kirmizi(ar_)}</div></div></div>')
+        for i_, (ar_, ok_, ml_) in enumerate(dua["satirlar"], 1):
+            ar_parca.append(f'<div style="text-align:center">{lafza_kirmizi(ar_)}</div>')
+            sat += (f'<div class="ml-sat"><div class="ml-n">{i_}</div><div class="ml-g">'
+                    f'<div class="ml-m">{_h.escape(ml_)}</div><div class="ml-o">{_h.escape(ok_)}</div></div></div>')
     for an in grup:
         ham = k["ay"][no - 1][an - 1]
         ar = ham if no == 1 else strip_bismillah(ham, no, an)
         ok = BESMELE_OKUNUS if (no == 1 and an == 1) else okunus_c(ham, no, an)
-        h += (f'<div class="ml-sat"><div class="ml-n">{an}</div><div class="ml-g">'
-              f'<div class="ml-m">{_h.escape(meal.get(an, "…"))}</div>'
-              f'<div class="ml-o">{_h.escape(ok)}</div>'
-              f'<div class="ml-a ar">{lafza_kirmizi(ar)}</div></div></div>')
+        ar_parca.append(f'<span>{lafza_kirmizi(ar)} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
+        sat += (f'<div class="ml-sat"><div class="ml-n">{an}</div><div class="ml-g">'
+                f'<div class="ml-m">{_h.escape(meal.get(an, "…"))}</div>'
+                f'<div class="ml-o">{_h.escape(ok)}</div></div></div>')
     alt = "Namazda ne okuyoruz?" if seri else _sure_adi(no)
-    h += f'<div class="ml-alt2">{_h.escape(alt)} · ' + (_h.escape(dua["ad"]) if dua else f"{no}:{a1}–{a2}") + '</div></div>'
+    ust_sol = dua["ad"] if dua else (_sure_adi(no) if not seri else "Namazda")
+    h = _mushaf_kutu("".join(ar_parca), ust_sol, f"{sf + 1} / {n}", "﴿ " + str(sf + 1).translate(_AR_RAKAM) + " ﴾", 2.0)
+    h += (f'<div class="ml-sf" lang="tr"><div class="ml-alt" style="margin-top:.2rem">{_h.escape(ust)}</div>'
+          f'<div class="ml-bas">{_h.escape(baslik)}</div>{sat}'
+          f'<div class="ml-alt2">{_h.escape(alt)} · ' + (_h.escape(dua["ad"]) if dua else f"{no}:{a1}–{a2}") + '</div></div>')
     st.markdown(h, unsafe_allow_html=True)
     if not dua:
         _meal_ses(no, a1, a2, besmele=(not seri and sf == 0 and no not in (1, 9)))
