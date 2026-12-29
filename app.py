@@ -492,6 +492,29 @@ def lafza_kirmizi(text: str, tecvid=None) -> str:
     return _tc_kelimeler(text, tecvid)
 
 
+def _kelime_sar(html: str) -> str:
+    """Renklendirilmiş Arapça HTML'i kelimelere böler; her kelime <span class="ay-k"> içine alınır (kelime kelime takip için).
+    Etiketler kelime içinde dengeli olduğu için boşluklardan bölmek güvenlidir."""
+    kelimeler, cur, derinlik = [], "", 0
+    for parca in re.split(r"(<[^>]*>)", html):
+        if parca.startswith("<"):
+            cur += parca
+            if parca.startswith("</"):
+                derinlik -= 1
+            elif not parca.endswith("/>"):
+                derinlik += 1
+        else:
+            for j, kisim in enumerate(parca.split(" ")):
+                if j > 0 and derinlik == 0:
+                    if cur:
+                        kelimeler.append(cur)
+                    cur = ""
+                cur += kisim
+    if cur:
+        kelimeler.append(cur)
+    return " ".join(f'<span class="ay-k">{w}</span>' for w in kelimeler if w.strip())
+
+
 def tecvid_secici(anahtar="tc_w"):
     """Tecvid renklerini açıp kapatan kutu ve renk anahtarı."""
     ss = st.session_state
@@ -7319,9 +7342,19 @@ _KS_JS = """<script>(function(){try{var w=window.parent,d=w.document,T=__TL__,BA
 function bul(){var m=d.getElementById(__ID__);if(!m)return null;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
 for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');return a;}
 function baglan(a){if(!a||a.__ks)return;a.__ks=1;var son=-1,kul=false;a.loop=__LOOP__;
-function isr(){var t=a.currentTime+0.12,j=0;while(j<T.length-1&&t>=T[j])j++;var i=BAS+j;if(i===son)return;son=i;
+var sk='';
+function kelime(i,j,t){var ks=d.querySelectorAll('.ay-s[data-i="'+i+'"] .ay-k');if(!ks.length)return;
+var b=j>0?T[j-1]:0,e=T[j],f=e>b?(t-b)/(e-b):0;f=Math.min(1,Math.max(0,(f-0.03)/0.92));
+var w=[],top=0;ks.forEach(function(k){var n=k.textContent.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').length+1;w.push(n);top+=n;});
+var c=0,x=0;for(x=0;x<w.length-1;x++){c+=w[x];if(f*top<c)break;}
+var key=i+':'+x;if(key===sk)return;sk=key;
+d.querySelectorAll('.ay-wk').forEach(function(q){q.classList.remove('ay-wk')});ks[x].classList.add('ay-wk');}
+function isr(){var t=a.currentTime+0.12,j=0;while(j<T.length-1&&t>=T[j])j++;var i=BAS+j;
+if(i!==son){son=i;sk='';
 d.querySelectorAll('.ay-on').forEach(function(e){e.classList.remove('ay-on')});
+d.querySelectorAll('.ay-wk').forEach(function(q){q.classList.remove('ay-wk')});
 var hs=d.querySelectorAll('.ay-s[data-i="'+i+'"]');hs.forEach(function(e){e.classList.add('ay-on')});if(hs[0])hs[0].scrollIntoView({block:'center',behavior:'smooth'});}
+kelime(i,j,t);}
 a.addEventListener('timeupdate',isr);setInterval(function(){if(!a.paused)isr();},60);
 a.addEventListener('pause',function(){if(!kul&&d.hidden&&!a.ended)setTimeout(function(){if(!kul)a.play().catch(function(){});},250);});
 a.addEventListener('play',function(){kul=false;son=-1;try{w.navigator.mediaSession.playbackState='playing';}catch(e){}});
@@ -8373,7 +8406,7 @@ def _cuz_oku(no, mushaf=False):
                 parcalar.append(f'<div class="cz-bes"><span class="ay-s" data-i="{len(urls)}">{lafza_kirmizi(BESMELE)}</span></div>')
                 urls.append(_ses_url(kari, 1))
         goster = lafza_kirmizi(strip_bismillah(metin, sn, an))
-        parcalar.append(f'<span class="ay-s" data-i="{len(urls)}">{goster} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
+        parcalar.append(f'<span class="ay-s" data-w="1" data-i="{len(urls)}">{_kelime_sar(goster)} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
         urls.append(_ses_url(kari, onceki[sn - 1] + an))
         if okunus_ac:
             ok_parca.append(f"{okunus_c(metin, sn, an)} <sup>({an})</sup>")
@@ -11401,6 +11434,7 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 .sy-p{font-family:Georgia,"Times New Roman",serif;font-size:1.06rem;line-height:1.75;margin:0;text-indent:1.5em;text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;word-spacing:-.02em}
 .sy-p.ilk{text-indent:0}
 .ay-on{background:rgba(255,196,0,.28);border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.ay-on::before{content:"➤ ";color:#1b7f5a;font-weight:700;direction:ltr}
+.ay-on[data-w]{background:none}.ay-wk{background:rgba(255,196,0,.55);border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .ah-on{background:rgba(255,196,0,.25);border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}.ah-on::before{content:"➤ ";color:#1b7f5a;font-weight:700}
 .sv-an{animation:svSayfa .28s ease-out}@keyframes svSayfa{from{opacity:.25;transform:translateX(14px)}to{opacity:1;transform:none}}
 .sy-pn{text-align:center;font-family:Georgia,serif;font-size:.85rem;opacity:.65;margin-top:1rem;letter-spacing:.2em}
