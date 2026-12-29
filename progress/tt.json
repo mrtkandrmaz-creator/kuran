@@ -422,5 +422,9 @@
       "ogr": 4
     }
   },
-  "kari": "Yâsir ed-Dosârî (Yasser Al-Dosari)"
+  "kari": "Yâsir ed-Dosârî (Yasser Al-Dosari)",
+  "recep": {
+    "say": 500,
+    "gun": {}
+  }
 }
