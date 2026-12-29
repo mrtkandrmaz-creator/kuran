@@ -4,3 +4,4 @@ __pycache__/
 .venv/
 .streamlit/secrets.toml
 meal_onbellek/
+mushaf_onbellek/

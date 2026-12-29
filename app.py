@@ -8333,7 +8333,62 @@ def _kuran_metni():
 
 
 @st.cache_data(show_spinner=False)
+def _mushaf_aralik(no: int):
+    """Medine mushafı (604 sayfa): cüzün ilk ve son sayfa numarası."""
+    return (1 if no == 1 else 20 * (no - 1) + 2), (604 if no == 30 else 20 * no + 1)
+
+
+def _mushaf_dosya(p: int):
+    return Path(__file__).parent / "mushaf_onbellek" / f"{p}.json"
+
+
+def _mushaf_sayfa(p: int):
+    """Mushafın p. sayfasındaki [(sûre, âyet)] listesi. İnternetten alınır (2 deneme), diske yazılır; yoksa diskteki kopya."""
+    hata = None
+    for _ in range(2):
+        try:
+            v = [(int(x["surah"]["number"]), int(x["numberInSurah"])) for x in api_get(f"/page/{p}/quran-simple")["ayahs"]]
+            if v:
+                try:
+                    f = _mushaf_dosya(p)
+                    f.parent.mkdir(exist_ok=True)
+                    f.write_text(json.dumps(v), encoding="utf-8")
+                except Exception:
+                    pass
+                return v
+        except Exception as e:
+            hata = e
+    try:
+        return [tuple(x) for x in json.loads(_mushaf_dosya(p).read_text(encoding="utf-8"))]
+    except Exception:
+        raise hata or RuntimeError("sayfa yok")
+
+
+class _MushafSayfalari:
+    """Cüzün gerçek mushaf sayfaları; her sayfa istenince alınır (liste gibi davranır)."""
+    gercek = True
+
+    def __init__(self, no):
+        self.a, self.z = _mushaf_aralik(no)
+
+    def __len__(self):
+        return self.z - self.a + 1
+
+    def __getitem__(self, i):
+        k = _kuran_metni()
+        return [(sn, an, k["ay"][sn - 1][an - 1]) for sn, an in _mushaf_sayfa(self.a + i)]
+
+
 def _cuz_sayfalari(no: int):
+    """Gerçek mushaf sayfaları; ilk sayfaya ulaşılamazsa yaklaşık bölme (internetsiz) kullanılır."""
+    try:
+        _mushaf_sayfa(_mushaf_aralik(no)[0])
+        return _MushafSayfalari(no)
+    except Exception:
+        return _cuz_sayfalari_yaklasik(no)
+
+
+def _cuz_sayfalari_yaklasik(no: int):
     """Cüzün ayetlerini, yaklaşık bir mushaf sayfası uzunluğunda parçalara böler (internet gerekmez)."""
     k = _kuran_metni()
     bas = (CUZLER[no - 1][2], CUZLER[no - 1][3])
@@ -8364,7 +8419,7 @@ def _cuz_oto(n):
     ss[f"cz_ses_{ss.get('cuz_no', 1)}_{sf}"] = "ac"
 
 
-def _cuz_ses(no, sf, urls, kari, n=1):
+def _cuz_ses(no, sf, urls, kari, n=1, sayfa_no=None):
     """Sayfadaki âyetleri tek dokunuşla sırayla çalar; çalan âyet metinde ➤ ile işaretlenir ve takip edilir."""
     ss = st.session_state
     sk = f"cz_ses_{no}_{sf}"
@@ -8383,7 +8438,7 @@ def _cuz_ses(no, sf, urls, kari, n=1):
     if devam:  # ses bitince görünmez düğme sonraki sayfaya geçirir
         with st.container(key="cz_otoh"):
             st.button("sonraki sayfa (otomatik)", key="cz_oto", on_click=_cuz_oto, args=(n,))
-    _ks_cal(veri, tl, 0, f"{no}. cüz, sayfa {sf + 1}", f"cz-ks-{no}-{sf}", oto=oto, buton=True, son='.st-key-cz_otoh' if devam else None)
+    _ks_cal(veri, tl, 0, f"{no}. cüz, sayfa {sayfa_no or sf + 1}", f"cz-ks-{no}-{sf}", oto=oto, buton=True, son='.st-key-cz_otoh' if devam else None)
 
 
 def _cuz_oku(no, mushaf=False):
@@ -8393,6 +8448,8 @@ def _cuz_oku(no, mushaf=False):
     k = _kuran_metni()
     sayfalar = _cuz_sayfalari(no)
     n = len(sayfalar)
+    gercek = getattr(sayfalar, "gercek", False)
+    sf_no0 = _mushaf_aralik(no)[0] if gercek else 1  # ekranda gösterilen sayfa = sf_no0 + sf
     ss["cuz_sf"] = min(max(ss.get("cuz_sf", 0), 0), n - 1)
     sf = ss["cuz_sf"]
     il = dict(get_prog("hatim_ilerleme", {}))
@@ -8406,7 +8463,7 @@ def _cuz_oku(no, mushaf=False):
     def gezgin(kk):
         c1, c2, c3 = st.columns([1, 2, 1])
         c1.button("◀ Önceki", key=f"cz_onc_{kk}", on_click=_cuz_sf, args=(-1, n), disabled=sf == 0, use_container_width=True)
-        c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Sayfa {sf + 1} / {n}</b></div>", unsafe_allow_html=True)
+        c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Sayfa {sf_no0 + sf}{' / 604' if gercek else f' / {n} (yaklaşık)'}</b></div>", unsafe_allow_html=True)
         c3.button("Sonraki ▶", key=f"cz_snr_{kk}", on_click=_cuz_sf, args=(1, n), disabled=sf == n - 1, use_container_width=True)
 
     parcalar, ok_parca = [], []
@@ -8416,7 +8473,13 @@ def _cuz_oku(no, mushaf=False):
         onceki.append(onceki[-1] + len(ad_))
     kelime_takip = bool(ss.get("cuz_kelime", True))
     urls = []  # bu sayfanın ses adresleri; ➤ ile takip için her öğenin data-i değeri buradaki sırası
-    for sn, an, metin in sayfalar[sf]:
+    try:
+        sayfa_ay = sayfalar[sf]
+    except Exception:
+        st.warning("Bu sayfa şu an alınamadı (internet gerekir). Biraz sonra tekrar deneyin.")
+        gezgin("alt")
+        return
+    for sn, an, metin in sayfa_ay:
         if an == 1:
             parcalar.append(f'<div class="cz-sure">{k["ad"][sn - 1]} · <small>{k["tr"][sn - 1]}</small></div>')
             if sn not in (1, 9):
@@ -8427,13 +8490,13 @@ def _cuz_oku(no, mushaf=False):
         urls.append(_ses_url(kari, onceki[sn - 1] + an))
         if okunus_ac:
             ok_parca.append(f"{okunus_c(metin, sn, an)} <sup>({an})</sup>")
-    _cuz_ses(no, sf, urls, kari, n)
+    _cuz_ses(no, sf, urls, kari, n, sf_no0 + sf)
     if mushaf:
         ilk_sure = k["ad"][sayfalar[sf][0][0] - 1]
         st.markdown(
             f'<div class="mushaf"><div class="mh"><span>الجزء {str(no).translate(_AR_RAKAM)}</span><span>{ilk_sure}</span></div>'
             f'<div class="ar cz-metin" style="font-size:{boyut}rem">{"".join(parcalar)}</div>'
-            f'<div class="mf">﴿ {str(sf + 1).translate(_AR_RAKAM)} ﴾</div></div>', unsafe_allow_html=True)
+            f'<div class="mf">﴿ {str(sf_no0 + sf).translate(_AR_RAKAM)} ﴾</div></div>', unsafe_allow_html=True)
     else:
         st.markdown(f'<div class="ar cz-metin" style="font-size:{boyut}rem">{"".join(parcalar)}</div>', unsafe_allow_html=True)
     if okunus_ac and not mushaf:
@@ -10976,7 +11039,7 @@ def render_kible():
 def _hatim_oran(no, okunan, ilerleme):
     if no in okunan:
         return 1.0
-    toplam = len(_cuz_sayfalari(no))
+    toplam = len(_MushafSayfalari(no))
     return min(int(ilerleme.get(str(no), 0)), toplam) / toplam if toplam else 0.0
 
 
@@ -11016,7 +11079,7 @@ def render_hatim():
 
     if ac in oranlar:
         no, ad, _, ay = CUZLER[ac - 1]
-        toplam = len(_cuz_sayfalari(no))
+        toplam = len(_MushafSayfalari(no))
         st.button("◀ Tüm cüzler", key="hm_geri", on_click=_hatim_ac, args=(None,))
         st.subheader(f"{no}. Cüz · {ad}")
         yuzde = round(oranlar[no] * 100)
