@@ -8294,6 +8294,24 @@ def _cuz_sayfalari(no: int):
     return sayfalar
 
 
+def _cuz_ses(no, sf, urls, kari):
+    """Sayfadaki âyetleri tek dokunuşla sırayla çalar; çalan âyet metinde ➤ ile işaretlenir ve takip edilir."""
+    ss = st.session_state
+    sk = f"cz_ses_{no}_{sf}"
+    if not ss.get(sk):
+        st.button("▶ Dinle (okla takip)", key=f"{sk}_b", on_click=lambda: ss.__setitem__(sk, "ac"), use_container_width=True)
+        return
+    oto = ss[sk] == "ac"
+    ss[sk] = "hazir"
+    try:
+        with st.spinner("Ses hazırlanıyor…"):
+            veri, tl = _ks_birlestir(tuple(urls[:120]), int(_KARI_BITRATE.get(kari, 128)))
+    except Exception:
+        st.caption("Ses şu an hazırlanamadı (internet gerekir).")
+        return
+    _ks_cal(veri, tl, 0, f"{no}. cüz, sayfa {sf + 1}", f"cz-ks-{no}-{sf}", oto=oto, buton=True)
+
+
 def _cuz_oku(no, mushaf=False):
     import streamlit.components.v1 as _cmp
     _cmp.html(_SV_KAYDIR_JS, height=0)  # sağa/sola kaydırarak sayfa çevirme
@@ -8318,15 +8336,23 @@ def _cuz_oku(no, mushaf=False):
         c3.button("Sonraki ▶", key=f"cz_snr_{kk}", on_click=_cuz_sf, args=(1, n), disabled=sf == n - 1, use_container_width=True)
 
     parcalar, ok_parca = [], []
+    kari = ss["_hf_kari"] = kari_sec()
+    onceki = [0]
+    for ad_ in k["ay"]:
+        onceki.append(onceki[-1] + len(ad_))
+    urls = []  # bu sayfanın ses adresleri; ➤ ile takip için her öğenin data-i değeri buradaki sırası
     for sn, an, metin in sayfalar[sf]:
         if an == 1:
             parcalar.append(f'<div class="cz-sure">{k["ad"][sn - 1]} · <small>{k["tr"][sn - 1]}</small></div>')
             if sn not in (1, 9):
-                parcalar.append(f'<div class="cz-bes">{lafza_kirmizi(BESMELE)}</div>')
+                parcalar.append(f'<div class="cz-bes"><span class="ay-s" data-i="{len(urls)}">{lafza_kirmizi(BESMELE)}</span></div>')
+                urls.append(_ses_url(kari, 1))
         goster = lafza_kirmizi(strip_bismillah(metin, sn, an))
-        parcalar.append(f'{goster} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span> ')
+        parcalar.append(f'<span class="ay-s" data-i="{len(urls)}">{goster} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
+        urls.append(_ses_url(kari, onceki[sn - 1] + an))
         if okunus_ac:
             ok_parca.append(f"{okunus_c(metin, sn, an)} <sup>({an})</sup>")
+    _cuz_ses(no, sf, urls, kari)
     if mushaf:
         ilk_sure = k["ad"][sayfalar[sf][0][0] - 1]
         st.markdown(
