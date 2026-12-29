@@ -515,16 +515,20 @@ def _kelime_sar(html: str) -> str:
     return " ".join(f'<span class="ay-k">{w}</span>' for w in kelimeler if w.strip())
 
 
+def _tc_degisti(anahtar):
+    ss = st.session_state
+    ss["tecvid_renk"] = bool(ss.get(anahtar))
+    set_prog("tecvid_renk", ss["tecvid_renk"])  # tercih profilde saklanır; varsayılan açık
+
+
 def tecvid_secici(anahtar="tc_w"):
-    """Tecvid renklerini açıp kapatan kutu ve renk anahtarı."""
+    """Tecvid renklerini açıp kapatan kutu ve renk anahtarı (tüm sayfalarda aynı durumu gösterir, varsayılan seçili)."""
     ss = st.session_state
     if "tecvid_renk" not in ss:
         ss["tecvid_renk"] = bool(get_prog("tecvid_renk", True))
-    ac = st.checkbox("🎨 Tecvid renkleri", value=bool(ss["tecvid_renk"]), key=anahtar,
+    ss[anahtar] = bool(ss["tecvid_renk"])  # eski/eksik kutu durumu ne olursa olsun ortak tercihi göster
+    ac = st.checkbox("🎨 Tecvid renkleri", key=anahtar, on_change=_tc_degisti, args=(anahtar,),
                      help="Med, gunne, kalkale, iklâb, ihfâ ve idgam kurallarını renklendirir")
-    if ac != bool(get_prog("tecvid_renk", True)):
-        set_prog("tecvid_renk", ac)  # tercih profilde saklanır; varsayılan açık
-    ss["tecvid_renk"] = ac
     if ac:
         st.markdown("<div style='font-size:.85rem;line-height:1.9'>" + " · ".join(
             f'<span class="{k}">●</span> {a}' for k, a, _ in TECVID_RENKLER) + "</div>", unsafe_allow_html=True)
