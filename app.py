@@ -8516,7 +8516,7 @@ def _cuz_oku(no, mushaf=False):
     def gezgin(kk):
         c1, c2, c3 = st.columns([1, 2, 1])
         c1.button("◀ Önceki", key=f"cz_onc_{kk}", on_click=_cuz_sf, args=(-1, n), disabled=sf == 0, use_container_width=True)
-        c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Sayfa {sf_no0 + sf}{' / 604' if gercek else f' / {n} (yaklaşık)'}</b></div>", unsafe_allow_html=True)
+        c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Sayfa {sf + 1} / {n}{'' if gercek else ' (yaklaşık)'}</b>{f'<br><small style="opacity:.7">Mushaf sayfası {sf_no0 + sf}</small>' if gercek else ''}</div>", unsafe_allow_html=True)
         c3.button("Sonraki ▶", key=f"cz_snr_{kk}", on_click=_cuz_sf, args=(1, n), disabled=sf == n - 1, use_container_width=True)
 
     parcalar, ok_parca = [], []
