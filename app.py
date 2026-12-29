@@ -12541,13 +12541,13 @@ def _meal_ses(no, a1, a2, besmele=False):
 
 
 def _meal_sayfalar(no: int):
-    """Sûrenin ayetlerini kitap sayfalarına böler: en çok 4 ayet ve yaklaşık 330 harf."""
+    """Sûrenin ayetlerini kitap sayfalarına böler: en çok 8 ayet ve yaklaşık 700 harf."""
     ay = _kuran_metni()["ay"][no - 1]
     if no == 1:  # Fâtiha tek sayfa
         return [list(range(1, len(ay) + 1))]
     sf, cur, uz = [], [], 0
     for an, m in enumerate(ay, 1):
-        if cur and (len(cur) >= 4 or uz + len(m) > 330):
+        if cur and (len(cur) >= 8 or uz + len(m) > 700):
             sf.append(cur)
             cur, uz = [], 0
         cur.append(an)
