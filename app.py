@@ -8423,13 +8423,16 @@ class _MushafSayfalari:
 
     def __init__(self, no):
         self.a, self.z = _mushaf_aralik(no)
+        self.bas = (CUZLER[no - 1][2], CUZLER[no - 1][3])
+        self.bit = (CUZLER[no][2], CUZLER[no][3]) if no < 30 else (115, 1)
 
     def __len__(self):
         return self.z - self.a + 1
 
     def __getitem__(self, i):
         k = _kuran_metni()
-        return [(sn, an, k["ay"][sn - 1][an - 1]) for sn, an in _mushaf_sayfa(self.a + i)]
+        # yalnızca bu cüzün âyetleri (sayfa sınırında komşu cüzden âyet gelirse alınmaz)
+        return [(sn, an, k["ay"][sn - 1][an - 1]) for sn, an in _mushaf_sayfa(self.a + i) if self.bas <= (sn, an) < self.bit]
 
 
 def _cuz_sayfalari(no: int):
