@@ -8317,7 +8317,6 @@ def _cuz_oku(no, mushaf=False):
         c2.markdown(f"<div style='text-align:center;padding-top:.4rem'><b>Sayfa {sf + 1} / {n}</b></div>", unsafe_allow_html=True)
         c3.button("Sonraki ▶", key=f"cz_snr_{kk}", on_click=_cuz_sf, args=(1, n), disabled=sf == n - 1, use_container_width=True)
 
-    gezgin("ust")
     parcalar, ok_parca = [], []
     for sn, an, metin in sayfalar[sf]:
         if an == 1:
