@@ -12124,13 +12124,18 @@ def _sv_git(fark, n):
     ss["sv_sf"] = min(max(int(ss.get("sv_sf", 0)) + fark, 0), n - 1)
 
 
-_SV_KAYDIR_JS = """<script>(function(){try{var d=window.parent.document;if(d.__svK)return;d.__svK=1;var x=0,y=0;
+_SV_KAYDIR_JS = """<script>(function(){try{var d=window.parent.document;
+if(d.__svK){try{d.removeEventListener('touchstart',d.__svK.a,true);d.removeEventListener('touchend',d.__svK.b,true);d.removeEventListener('keydown',d.__svK.c,true);}catch(e){}}
+var x=0,y=0;
 function git(s){var b=d.querySelector(s+' button');if(b&&!b.disabled)b.click();}
-d.addEventListener('touchstart',function(e){x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY;},{passive:true});
-d.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;
-if(Math.abs(dx)>70&&Math.abs(dx)>1.6*Math.abs(dy)){git(dx<0?'.st-key-sv_snr':'.st-key-sv_onc');}},{passive:true});
-d.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-if(e.key==='ArrowRight')git('.st-key-sv_snr');else if(e.key==='ArrowLeft')git('.st-key-sv_onc');});}catch(e){}})();</script>"""
+function a(e){var t=e.changedTouches[0];x=t.clientX;y=t.clientY;}
+function b(e){var t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;
+if(Math.abs(dx)>50&&Math.abs(dx)>1.4*Math.abs(dy)){git(dx<0?'.st-key-sv_snr':'.st-key-sv_onc');}}
+function c(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+if(e.key==='ArrowRight')git('.st-key-sv_snr');else if(e.key==='ArrowLeft')git('.st-key-sv_onc');}
+d.__svK={a:a,b:b,c:c};
+d.addEventListener('touchstart',a,{passive:true,capture:true});d.addEventListener('touchend',b,{passive:true,capture:true});d.addEventListener('keydown',c,true);
+}catch(e){}})();</script>"""
 
 
 def render_savaslar():
