@@ -7306,6 +7306,8 @@ def _ay_git(k, d, mx):
 def _ay_alt(key, sayfa, sayfa_sayisi):
     if sayfa_sayisi <= 1:
         return
+    import streamlit.components.v1 as _cmp
+    _cmp.html(_SV_KAYDIR_JS, height=0)  # sağa/sola kaydırarak sayfa çevirme
     k = f"{key}_sayfa"
     c1, c2, c3 = st.columns([1, 1, 1])
     c1.button("◀ Önceki sayfa", key=f"cz_ayonc_{key}", on_click=_ay_git, args=(k, -1, sayfa_sayisi), disabled=sayfa <= 1, use_container_width=True)
@@ -8293,6 +8295,8 @@ def _cuz_sayfalari(no: int):
 
 
 def _cuz_oku(no, mushaf=False):
+    import streamlit.components.v1 as _cmp
+    _cmp.html(_SV_KAYDIR_JS, height=0)  # sağa/sola kaydırarak sayfa çevirme
     ss = st.session_state
     k = _kuran_metni()
     sayfalar = _cuz_sayfalari(no)
@@ -12127,12 +12131,13 @@ def _sv_git(fark, n):
 _SV_KAYDIR_JS = """<script>(function(){try{var d=window.parent.document;
 if(d.__svK){try{d.removeEventListener('touchstart',d.__svK.a,true);d.removeEventListener('touchend',d.__svK.b,true);d.removeEventListener('keydown',d.__svK.c,true);}catch(e){}}
 var x=0,y=0;
-function git(s){var b=d.querySelector(s+' button');if(b&&!b.disabled)b.click();}
+var SN='.st-key-sv_snr,[class*="st-key-cz_snr_"],[class*="st-key-cz_aysnr_"]',ON='.st-key-sv_onc,[class*="st-key-cz_onc_"],[class*="st-key-cz_ayonc_"]';
+function git(s){var e=d.querySelector(s),b=e&&e.querySelector('button');if(b&&!b.disabled)b.click();}
 function a(e){var t=e.changedTouches[0];x=t.clientX;y=t.clientY;}
 function b(e){var t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;
-if(Math.abs(dx)>50&&Math.abs(dx)>1.4*Math.abs(dy)){git(dx<0?'.st-key-sv_snr':'.st-key-sv_onc');}}
+if(Math.abs(dx)>50&&Math.abs(dx)>1.4*Math.abs(dy)){git(dx<0?SN:ON);}}
 function c(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-if(e.key==='ArrowRight')git('.st-key-sv_snr');else if(e.key==='ArrowLeft')git('.st-key-sv_onc');}
+if(e.key==='ArrowRight')git(SN);else if(e.key==='ArrowLeft')git(ON);}
 d.__svK={a:a,b:b,c:c};
 d.addEventListener('touchstart',a,{passive:true,capture:true});d.addEventListener('touchend',b,{passive:true,capture:true});d.addEventListener('keydown',c,true);
 }catch(e){}})();</script>"""
