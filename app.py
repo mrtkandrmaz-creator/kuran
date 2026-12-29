@@ -297,7 +297,7 @@ def set_prog(key: str, value) -> None:
     veri[key] = value
     _yerel_yaz(ss["_prog_profil"], veri)
     ss["_prog_kirli"] = bool(ss["_prog_fark"])
-    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "recep", "yasin41", "zikir_son", "cuz_son", "sure_son", "savas_son", "son_sayfa", "tb_kayit"):
+    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "recep", "yasin41", "tecvid_renk", "tecvid_v2", "zikir_son", "cuz_son", "sure_son", "savas_son", "son_sayfa", "tb_kayit"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
         return
@@ -13890,6 +13890,10 @@ def main(islevler: dict):
         giris_ekrani()
         return
 
+    if not get_prog("tecvid_v2", False):  # bir defaya mahsus: eski kayıtlı "kapalı" tercihi sıfırlanır, tecvid renkleri otomatik açık gelir
+        set_prog("tecvid_renk", True)
+        set_prog("tecvid_v2", True)
+        st.session_state["tecvid_renk"] = True
     if "tecvid_renk" not in st.session_state:
         st.session_state["tecvid_renk"] = bool(get_prog("tecvid_renk", True))  # tecvid renkleri varsayılan olarak açık gelir
     with st.sidebar:
