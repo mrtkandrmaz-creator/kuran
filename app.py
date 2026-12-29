@@ -8281,7 +8281,7 @@ def _cuz_liste():
             with col, st.container(key=f"kart_zkc{n}"):
                 st.markdown(f'<div class="kz"><div class="kz-ic" style="font-weight:800">{n}</div><div class="kz-t">{n}. Cüz</div>'
                             f'<div class="kz-d">{ad}{(" · " + ek) if ek else ""}</div></div>', unsafe_allow_html=True)
-                st.button(f"{n}. Cüz", key=f"cz_git{n}", on_click=_cuz_sec, args=(n, max(int(il.get(str(n), 1)) - 1, 0)))
+                st.button(f"{n}. Cüz", key=f"git_cz{n}", on_click=_cuz_sec, args=(n, max(int(il.get(str(n), 1)) - 1, 0)))
 
 
 def _cuz_sf(d, sf_say):
@@ -12684,7 +12684,7 @@ def _namaz_liste():
             with col, st.container(key=f"kart_zkn{i}"):
                 st.markdown(f'<div class="kz"><div class="kz-ic" style="font-weight:800">{i + 1}</div><div class="kz-t">{ad}</div>'
                             f'<div class="kz-d">{tema}</div></div>', unsafe_allow_html=True)
-                st.button(ad, key=f"ml_nm{i}", on_click=_meal_ac, args=("s", i))
+                st.button(ad, key=f"git_mlnm{i}", on_click=_meal_ac, args=("s", i))
 
 
 def _meal_liste():
@@ -12697,7 +12697,7 @@ def _meal_liste():
         with st.container(key="kart_zkmseri"):
             st.markdown('<div class="kz"><div class="kz-ic">🕌</div><div class="kz-t">Namazda ne okuyoruz?</div>'
                         '<div class="kz-o">Fâtiha ve namazda okunan sûreler, sayfa sayfa</div></div>', unsafe_allow_html=True)
-            st.button("Namazda ne okuyoruz?", key="ml_git_seri", on_click=_meal_ac, args=("seri",))
+            st.button("Namazda ne okuyoruz?", key="git_mlseri", on_click=_meal_ac, args=("seri",))
         son = get_prog("meal_son", None)
         if isinstance(son, int) and 1 <= son <= 114:
             st.button(f"↩ Kaldığım yer: {_sure_adi(son)}", key="ml_son", on_click=_meal_ac, args=(son,), use_container_width=True)
@@ -12710,7 +12710,7 @@ def _meal_liste():
             with col, st.container(key=f"kart_zkm{n}"):
                 st.markdown(f'<div class="kz"><div class="kz-ic" style="font-weight:800">{n}</div><div class="kz-t">{_sure_adi(n)}</div>'
                             f'<div class="kz-d">{len(k["ay"][n - 1])} âyet</div></div>', unsafe_allow_html=True)
-                st.button(_sure_adi(n), key=f"ml_git{n}", on_click=_meal_ac, args=(n,))
+                st.button(_sure_adi(n), key=f"git_ml{n}", on_click=_meal_ac, args=(n,))
 
 
 def _meal_paylas(no, a1, a2, tema, baslik):
