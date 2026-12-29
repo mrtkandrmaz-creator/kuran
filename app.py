@@ -4268,6 +4268,16 @@ SIYER = [
     "ders": "Misafirliğin kıymeti, ev sahibinin gösterdiği saygı ve fedakârlıkta, misafirin gösterdiği incelik ve kolaylıkta gizlidir."
    },
    {
+    "baslik": "Ailenin Medine’ye Gelişi",
+    "tarih": "623 (Hicrî 1)",
+    "metin": [
+     "Peygamberimiz (s.a.v.) Medine’de Mescid-i Nebevî’nin ve odalarının yapımını tamamlayınca, Mekke’de kalan ailesini getirtmek istedi. Bu iş için azatlısı Zeyd b. Hârise ile Ebû Râfi’yi yolladı. Kaynaklarda yol masrafı için bir miktar para ve develer verildiği nakledilir; miktarı konusunda rivayetler farklıdır. Bu iki sadık yardımcı, Mekke’ye gidip aileyi güvenle yola çıkardı.",
+     "Gelenler arasında Peygamberimiz’in kızları Hz. Fâtıma ile Hz. Ümmü Gülsüm, hanımı Hz. Sevde, Zeyd’in hanımı Ümmü Eymen ve oğlu Üsâme vardı. Hz. Peygamber’in kızı Hz. Zeyneb ise kocasıyla birlikte Mekke’de kalmıştı. Ümmü Eymen, Peygamberimiz’i çocukluğundan beri tanıyan, ona annesi gibi bakan vefalı bir hanımdı. Yolculuk uzundu, fakat bu aile sonunda Medine’de Resûlullah’a kavuştu. Bu yolculuk, Medine’deki yeni hayatın aile yönünden de tamamlanması anlamına geliyordu.",
+     "Aynı günlerde Hz. Ebû Bekir’in ailesi de Medine’ye geldi. Hz. Âişe, annesi Ümmü Rûmân ve kız kardeşi Esmâ onların arasındaydı. Esmâ yolda hamileydi ve Medine yakınındaki Kubâ’ya varınca oğlu Abdullah b. Zübeyr’i dünyaya getirdi. Müslümanlar, hicretten sonra Medine’de doğan ilk Muhacir çocuğu olduğu için sevindiler. Böylece Mekke’den ayrılan ailelerin çoğu yeni yurtta yeniden bir araya gelmeye başladı.",
+    ],
+    "ders": "Aile bağları, zor zamanlarda bile korunması gereken en değerli emanetlerdir."
+   },
+   {
     "baslik": "Mescid-i Nebevî’nin İnşası",
     "tarih": "622-623 (Hicrî 1)",
     "metin": [
@@ -4278,6 +4288,36 @@ SIYER = [
     "ders": "İslâm toplumunun merkezi, süslü bir saray değil; herkesin eşit biçimde bir araya geldiği sade bir mescid olmuştur."
    },
    {
+    "baslik": "Medine’nin Havası ve Peygamberimiz’in Medine Duası",
+    "tarih": "623 (Hicrî 1)",
+    "metin": [
+     "Muhacirler Medine’ye geldiğinde şehrin iklimi onlara ağır geldi. Buhârî’de Hz. Âişe’nin anlattığına göre Hz. Ebû Bekir ile Bilâl-i Habeşî gibi birçok sahâbî hummaya yakalandı. Mekke’nin kuru havasına alışmış olanlar için Medine’nin nemi ve hastalıkları bir imtihan oldu. Hasta sahâbîler, yurtlarından uzak oldukları için bazen Mekke’yi hatırlayıp hüzünlendiler. Peygamberimiz hasta olanları ziyaret eder, onlar için dua ederdi.",
+     "Hz. Âişe durumu Peygamberimiz’e anlatınca Resûlullah dua etti. Buhârî’deki rivayete göre şöyle buyurdu: Allah’ım, Mekke’yi bize sevdirdiğin gibi, hatta daha çok Medine’yi sevdir. Medine’yi sağlıklı kıl, ölçeklerimizde bereket ver ve oradaki humma hastalığını Cuhfe’ye nakleyle. Cuhfe, Mekke yolu üzerinde bir yerdi. Bu dua, Medine’yi yeni yurtları olarak kabul eden Müslümanlar için büyük bir teselli oldu.",
+     "Peygamberimiz Medine’yi hep sevdi ve şehrin kutsallığını bildirdi. Zamanla hastalıklar azaldı, Muhacirler şehre alıştı. Ensâr’ın yardımı, güzel komşuluk ve ibadet birliği, gurbetin acısını hafifletti. Bu olay bize, Peygamberimiz’in insanların dertlerine kayıtsız kalmadığını, yaşadıkları yeri sevmeyi ve o yer için hayır duası etmeyi öğrettiğini gösterir. Dua, mümin için hem sığınak hem de umuttur.",
+    ],
+    "ders": "Yaşadığımız yeri sevmek ve ona hayır duası etmek, güzel bir imanın göstergesidir."
+   },
+   {
+    "baslik": "Hannâne Direği ve Minberin Yapılışı",
+    "tarih": "Hicrî 1-8 arası (tarihi kaynaklarda ihtilaflıdır)",
+    "metin": [
+     "Mescid-i Nebevî’nin duvarları kerpiçten, direkleri hurma kütüğündendi. Peygamberimiz (s.a.v.) hutbe verirken bu hurma kütüklerinden birine yaslanıp ayakta dururdu. Cemaat çoğalıp arkadakiler Peygamberimiz’i görmekte zorlanınca, bir minber yapılması önerildi. Buhârî’deki rivayete göre Resûlullah, marangoz bir kölesi olan bir Ensâr hanımına haber gönderdi ve ondan minberi yapmasını istedi.",
+     "Minber üç basamaklıydı ve rivayete göre Medine yakınındaki Ğâbe’nin ağacından yapıldı. Minberin tam yapılış tarihi kaynaklarda farklı nakledilir. Minber yapılıp Peygamberimiz ilk kez üzerine çıktığında, o zamana kadar yaslandığı hurma kütüğünden çocuk ağlamasına benzer bir inleme sesi duyuldu. Buhârî’de Câbir b. Abdullah bu olayı kendi gözleriyle gördüğünü anlatır ve bu kütüğe daha sonra Hannâne, yani inleyen denmiştir.",
+     "Rivayete göre Peygamberimiz minberden inip kütüğe sarıldı ve kütük çocuk gibi hıçkırarak sustu. Hz. Hasan-ı Basrî gibi alimler bu olayı hatırlatıp şöyle derdi: Bir ağaç Resûlullah’a böyle bağlandıysa, insanın ona bağlanmaya daha çok hakkı vardır. Bu olay, Peygamberimiz’in güzel ahlakını ve ondan sonra gelen Müslümanların ona duyduğu sevgiyi anlatan en tatlı hatıralardan biri olmuştur.",
+    ],
+    "ders": "Peygamberimiz’e duyulan sevgi sadece insanlarda değil, bütün varlıkta kendini gösteren bir güzelliktir."
+   },
+   {
+    "baslik": "Medine’de İlk Cuma Namazı",
+    "tarih": "Rebîülevvel, 622 (Hicrî 1)",
+    "metin": [
+     "Peygamberimiz (s.a.v.) hicret yolculuğunda Mekke’den çıkıp Medine yakınındaki Kubâ’ya ulaşmış ve orada birkaç gün kalmıştı. Kubâ’da kaldığı gün sayısı kaynaklarda farklı nakledilir. Cuma sabahı Medine’ye doğru yola çıktı. Ensâr’dan birçok kişi onunla birlikte yürüdü. Yol, Medine’nin eteklerindeki Sâlim b. Avf oğullarının yurdundan geçiyordu ve namaz vakti geldi.",
+     "Peygamberimiz, burada Ranûnâ vadisi denilen yerde Müslümanlarla birlikte ilk Cuma namazını kıldı. Rivayete göre cemaat yüz kadar kişiydi; sayı konusunda kaynaklar kesin bir şey söylemez. Peygamberimiz öncelikle hutbe okudu, Allah’a hamd etti, Müslümanlara takvayı tavsiye etti ve ardından iki rekât Cuma namazını kıldı. Bu yer, sonradan orada yapılan mescitle Mescid-i Cuma diye anılmıştır.",
+     "Cuma Sûresi’nin 9. âyetinde, Cuma günü ezan okunduğunda Allah’ı anmaya koşmak ve alışverişi bırakmak gerektiği bildirilir. Mekke’de Cuma namazını açıkça kılmak mümkün olmamıştı. Medine’de ise Müslümanlar ilk kez özgürce toplanabildi. Cuma, o günden beri Müslümanların haftalık birlik ve kardeşlik günü olmuştur. İnsanlar o gün toplanır, hutbeyi dinler ve birbirleriyle selamlaşır. Bu sebeple Cuma, Müslümanların haftalık bayramı olarak da anılır; birlikte ibadet etmenin sevincini yaşatır.",
+    ],
+    "ders": "Cuma, Müslümanları haftada bir kez bir araya getiren, birlik ve kardeşlik günüdür."
+   },
+   {
     "baslik": "Suffe ve Ashâb-ı Suffe",
     "tarih": "623 ve sonrası (Hicrî 1-2)",
     "metin": [
@@ -4286,6 +4326,16 @@ SIYER = [
      "Suffe, bir yönüyle sosyal yardım müessesesi, bir yönüyle ilk yatılı medrese sayılabilir. Bu mektepten çıkan kişiler zamanla ordulara komutan, bölgelere öğretmen, şehirlere kadı olarak gönderildi. Kur’ân’ın öğretilmesi için çeşitli kabilelere yollanan hafızlar da çoğunlukla bu çevreden seçildi. Dünyalık bakımından hiçbir şeyi olmayan bu insanlar, ilmin ve ibadetin kapısını bekleyerek, ümmetin ilk öğretmenlerinden biri hâline geldiler."
     ],
     "ders": "Yoksulluk bir engel değil, ilme ve ibadete sarılanlar için bir imtihandır; toplum da onların ihtiyacını gidermekle yükümlüdür."
+   },
+   {
+    "baslik": "Mescid-i Nebevî’de Kur’an Öğretimi",
+    "tarih": "Hicrî 1 sonrası (Medine dönemi)",
+    "metin": [
+     "Mescid-i Nebevî, Medine’de yalnız namaz kılınan bir yer değildi; aynı zamanda bir okul gibiydi. Peygamberimiz (s.a.v.) Kur’an âyetlerini gelen vahiyle birlikte sahâbîlere okur ve öğretirdi. Mescitteki Suffe denilen bölümde barınan fakir Muhacirler de çoğu zaman bu derslere katılırdı. Kur’an’ı ezberlemek ve anlamak, o günün Müslümanları için en büyük gayretlerden biriydi. Bu öğretim usulü, ilmin mescitte ve Peygamberimiz’in huzurunda yayıldığını gösterir.",
+     "Peygamberimiz’e vahiy geldiğinde, âyetleri yazan kâtipler vardı. Bunların arasında Hz. Ebû Bekir, Hz. Ömer, Hz. Osman, Hz. Ali, Zeyd b. Sâbit ve Ubey b. Ka’b gibi isimler yaygın olarak sayılır. Buhârî’de Enes b. Mâlik, Peygamberimiz zamanında Kur’an’ı tamamen toplayanlar arasında Ubey b. Ka’b, Muâz b. Cebel, Zeyd b. Sâbit ve Ebû Zeyd’i anar. Bu isimler Kur’an’ı hem ezberleyip hem öğretmişlerdi.",
+     "Peygamberimiz ayrıca Ubey b. Ka’b’a bir gün Kur’an’ı kendisine okumasını söylemiştir. Ubey şaşırıp sevinçle Allah’ın kendisini ismiyle andığını sordu ve ağladı. Bu rivayet Buhârî ve Müslim’de geçer. Sahâbîler Kur’an’ı sadece okumaz, âyetlerdeki emirleri yaşamaya da çalışırdı. Bu yüzden Kur’an, bir kitap olduğu kadar hayatın içine yerleşmiş bir yol göstericiydi.",
+    ],
+    "ders": "Kur’an’ı ezberlemek ve öğrenmek, onu hayatta yaşamakla tamamlanan güzel bir yolculuktur."
    },
    {
     "baslik": "Hz. Peygamber’in Evleri",
@@ -4388,6 +4438,26 @@ SIYER = [
     "ders": "Oruç nefsi, zekât malı arındırır; ikisi birlikte bireyi de toplumu da olgunlaştırır."
    },
    {
+    "baslik": "Ramazan Orucu ve İlk Bayram Namazı",
+    "tarih": "624 (Hicrî 2)",
+    "metin": [
+     "Hicretin ikinci yılında, Şaban ayında oruç farz kılındı. Bakara Sûresi’nin 183-185. âyetlerinde, oruç önceki ümmetlere de farz kılındığı gibi Müslümanlara da farz kılınmıştır ve Ramazan, Kur’an’ın indirilmeye başlandığı ay olarak anılır. Müslümanlar ilk Ramazan’ı Medine’de, Bedir Savaşı’ndan kısa süre önce tuttular. Oruç, onlara sabrı ve Allah’a yakınlığı öğretti. Oruç ibadeti, Müslümanlara nefsini terbiye etmeyi ve açların hâlini anlamayı da öğretir.",
+     "Ramazan bittikten sonra Müslümanlar ilk Ramazan Bayramı’nı kutladı. Rivayete göre bu, Bedir Savaşı’ndan sonraya rastlar. Bu bayramda fıtır sadakası da emredildi; bu sadakanın amacı, fakirlerin de bayramı sevinçle geçirmesidir. Peygamberimiz (s.a.v.) Buhârî’deki rivayetlere göre bayram namazı için şehir dışında musallâ denilen açık alana çıkardı. Böylece bayram, ibadetin sonunda toplumun tamamını kapsayan bir sevince dönüştü.",
+     "Bayram namazında ezan ve kamet okunmaz. Namaz, hutbeden önce kılınır. Peygamberimiz bayram namazına gidip gelirken yolunu değiştirirdi; bu Câbir’den Buhârî’de nakledilir. Bayramda insanlar birbirini ziyaret eder, helalleşir ve çocuklar hediye alırdı. Bu ilk bayram, Müslümanların Medine’de özgürce toplanıp sevinebildikleri ilk büyük günlerden biri olmuştur.",
+    ],
+    "ders": "Oruç ve bayram, sabrın karşılığının sevinçle paylaşıldığı bir ibadet ve kardeşlik yoludur."
+   },
+   {
+    "baslik": "Kurban İbadeti ve Bayram Sabahı",
+    "tarih": "624 (Hicrî 2)",
+    "metin": [
+     "Hicretin ikinci yılında Ramazan Bayramı’ndan sonra Kurban Bayramı da ilk kez kutlandı. Kaynaklarda bu ibadetin meşru kılınma zamanı konusunda ayrıntılar farklı nakledilebilse de, Medine döneminin ilk yıllarında Müslümanların kurban kesmeye başladığı bilinir. Kevser Sûresi’nin 2. âyetinde Peygamberimiz’e Rabbi için namaz kılması ve kurban kesmesi emredilir.",
+     "Kurbanın kökü Hz. İbrahim’in oğlu İsmail ile yaşadığı büyük imtihana dayanır. Sâffât Sûresi’nin 102-107. âyetlerinde baba ile oğlun Allah’a teslimiyeti, sonra Allah’ın bir kurbanlık bağışlaması anlatılır. Hac Sûresi’nin 36. âyetinde kurbanlık hayvanlardan hem yemek hem de fakirlere yedirmek gerektiği bildirilir. Kurban bir hayvan kesmekten fazlası, Allah’a yakınlık ve paylaşma ibadetidir. Kurban, bu yönüyle hem bir kulluk hem de toplumsal yardımlaşma vesilesidir.",
+     "Buhârî’de Enes b. Mâlik, Peygamberimiz’in boynuzlu iki koçu kendi eliyle Allah’ın adını anarak kestiğini anlatır. Peygamberimiz bayram namazından önce kurban kesilmeyeceğini de öğretmiştir. Rivayete göre kurban kesemeyen ümmeti adına da kurban kesmiştir; bu ayrıntı bazı kaynaklarda geçer. Kurban etinden yemek, komşulara ve ihtiyaç sahiplerine pay vermek, bayram sevincini herkese ulaştırmanın güzel yoludur.",
+    ],
+    "ders": "Kurban, Allah’a teslimiyetin ve ihtiyaç sahipleriyle paylaşmanın ibadetidir."
+   },
+   {
     "baslik": "İlk Seriyyeler",
     "tarih": "623-624 (Hicrî 1-2)",
     "metin": [
@@ -4458,6 +4528,26 @@ SIYER = [
     "ders": "Zafer, sayıdan değil, Allah’a güvenen az bir topluluğun sabrından ve ilâhî yardımdan gelebilir."
    },
    {
+    "baslik": "Bedir’de Ebû Cehil’in Sonu",
+    "tarih": "624 (Hicrî 2, 17 Ramazan)",
+    "metin": [
+     "Bedir Savaşı’nda Kureyşli müşriklerin en azılı düşmanlarından biri Ebû Cehil’di. Buhârî’de Abdurrahman b. Avf’ın anlattığına göre, savaş saflarında iki genç Ensâr ona yaklaştı ve Ebû Cehil’i kendisine göstermesini istedi. Genç Ensârî’ler onun Peygamberimiz’e verdiği eziyetleri duymuştu. Abdurrahman’ın gösterdiği Ebû Cehil’e doğru koşup ona hücum ettiler. Ebû Cehil, Mekke’de Müslümanlara uzun yıllar eziyet eden müşrik liderlerdendi.",
+     "Gençler ona ağır yaralar açtı ve Ebû Cehil yere düştü. Sonra Peygamberimiz’e gelip her biri kendisinin öldürdüğünü söyledi. Resûlullah kılıçlarına baktı ve ikisinin de öldürdüğünü söyledi; Buhârî’ye göre Ebû Cehil’in eşyası Muâz b. Amr b. Cemûh’a verildi. Gençlerin isimleri kaynaklarda Muâz b. Amr b. Cemûh ve Muâz veya Muavviz b. Afrâ olarak nakledilir; ayrıntı rivayetlerde değişir.",
+     "Rivayete göre savaştan sonra Abdullah b. Mes’ûd, yaralı hâlde yatan Ebû Cehil’i buldu ve onun işini bitirdi. Peygamberimiz Ebû Cehil’in öldüğünü haber alınca Allah’a şükretti. Bedir’de Kureyş’in önde gelen birçok lideri öldürüldü. Bu olay, kibir ve zulmün sonunda hüsran getirdiğini, buna karşılık sabır ve inancın Allah’ın yardımıyla zafere ulaştığını gösterir. Bedir’deki zafer, sayıca az olan Müslümanların Allah’a güvenle kazandığı ilk büyük mücadele olarak hatırlanır.",
+    ],
+    "ders": "Kibir ve zulüm sonunda kaybeder; Allah’a güvenen ve sabreden kazanır."
+   },
+   {
+    "baslik": "Bedir Şehitleri ve Bedir Ehlinin Fazileti",
+    "tarih": "624 (Hicrî 2)",
+    "metin": [
+     "Bedir Savaşı’nda Müslümanlardan şehit olanların sayısı, kaynaklarda genellikle on dört olarak nakledilir; altısının Muhacir, sekizinin Ensâr’dan olduğu söylenir. Bunlar arasında Ubeyde b. Hâris ve Umeyr b. Ebû Vakkâs gibi isimler anılır. Bu kahramanlar şehit olduktan sonra Bedir’de defnedildi. Allah yolunda canlarını verenlerin değeri Müslümanlar arasında hep yüce tutuldu.",
+     "Buhârî’de anlatılır ki Hârise b. Sürâka, Bedir’de bir ok isabetiyle şehit düştü. Annesi Peygamberimiz’e gelip oğlunun nerede olduğunu sordu ve sabredeceğini söyledi. Resûlullah ona cennetin birçok derecesi olduğunu ve oğlunun en yüksek dereceye, Firdevs’e ulaştığını müjdeledi. Bu rivayet, şehit annelerine verilen manevi teselliyi gösterir. Annenin sabrı ve teslimiyeti, sahâbî kadınların imanındaki olgunluğu gösterir.",
+     "Yine Buhârî’de Rifâa b. Râfi’den nakledildiğine göre Cebrâil, Peygamberimiz’e Bedir’e katılanları Müslümanlar arasında nasıl gördüğünü sordu; Resûlullah onların en üstünlerinden olduklarını söyledi. Bir başka rivayette Resûlullah, Allah’ın Bedir ehline bakıp onları bağışladığını bildirmiştir. Bedir’e katılanlar, Müslümanlar arasında her zaman büyük bir saygıyla anılmıştır; ancak bu üstünlük, onlara bir ayrıcalık değil, sorumluluk yüklemiştir.",
+    ],
+    "ders": "Allah yolunda gayret edenlerin fedakârlığı unutulmaz; onlara saygı göstermek de bizim vazifemizdir."
+   },
+   {
     "baslik": "Bedir Esirleri ve Fidye",
     "tarih": "624, Ramazan-Şevval (Hicrî 2)",
     "metin": [
@@ -4466,6 +4556,16 @@ SIYER = [
      "Fidye miktarı, esirlerin servetine göre bin ile dört bin dirhem arasında değişirdi. Okuma yazma bilen fakat parası olmayan bazı esirlerin, on Medineli çocuğa yazı öğretmesi karşılığında serbest bırakıldığı rivayet edilir. Peygamber’in damadı Ebü’l-Âs b. Rebî, eşi Zeynep’in Hz. Hatice’den kalma gerdanlığını fidye olarak gönderdi; Peygamber bunu görünce duygulanıp ashâbın rızasıyla iade etti, Ebü’l-Âs de Zeynep’i Medine’ye göndermeyi vaat etti. Nadr b. Hâris ve Ukbe b. Ebî Mu‘ayt gibi Müslümanlara eziyetleri ağır olan iki kişi ise öldürüldü."
     ],
     "ders": "Savaş meydanında bile merhamet esastır; esirlere iyi davranmak ve onlara bilgiyle özgürlük yolu açmak bu dinin ahlâkındandır."
+   },
+   {
+    "baslik": "Bedir Esirleri ve Okuma Yazma Öğretimi",
+    "tarih": "624 (Hicrî 2)",
+    "metin": [
+     "Bedir’de müşriklerden yaklaşık yetmiş kişi esir alındı; sayı kaynaklarda küçük farklarla verilir. Peygamberimiz (s.a.v.) esirlerin iyi davranılmasını tavsiye etti. İbn Hişâm’da nakledildiğine göre esirlerden biri olan Ebû Azîz, Müslümanların kendisine ekmek verip hurmayı kendileri yediğini anlatmış ve bu davranıştan çok etkilendiğini belirtmiştir. Bu, esirlere gösterilen merhametin güzel bir örneğidir.",
+     "Esirlerin çoğu fidye karşılığı serbest bırakıldı. Fidyenin miktarı kaynaklarda farklı nakledilir ve esirin durumuna göre değiştiği söylenir. Mekke’deki yakınları gelip fidye ödedi. Savaşın ardından esirler hakkında Hz. Ebû Bekir, Hz. Ömer ve diğer sahâbîlere danışıldı. Enfâl Sûresi’nin 67-69. âyetleri, bu konuda uyarıcı ve yol gösterici hükümler getirmiştir.",
+     "Bir rivayete göre okuma yazma bilen ve fidye ödeyecek durumda olmayan bazı esirlerin, Medineli on çocuğa yazı yazmayı öğretmesi karşılığında serbest bırakılması istendi. Bu bilgi bazı kaynaklarda rivayet olarak geçer. Doğruysa, ilim öğretmenin ne kadar değerli görüldüğünü gösterir. Müslüman toplumun daha ilk yıllarında bilgi ve eğitime verdiği önem, bu rivayette de kendini gösterir. Bu uygulama, esirlere ilim öğretme karşılığında serbestlik tanıyan merhametli bir yaklaşım olarak değerlendirilir.",
+    ],
+    "ders": "İlim öğretmek ve esirlere merhametle davranmak, İslâm’ın insana verdiği değerin göstergesidir."
    },
    {
     "baslik": "Hz. Rukiyye’nin Vefatı",
@@ -4478,6 +4578,26 @@ SIYER = [
     "ders": "Peygamber evinde bile acı yaşanır; asıl olgunluk, ölüm karşısında merhametle sabrı bir arada göstermektir."
    },
    {
+    "baslik": "Hz. Zeyneb ve Ebü’l-Âs b. Rebî’",
+    "tarih": "624-628 (Hicrî 2-6)",
+    "metin": [
+     "Hz. Zeyneb, Peygamberimiz’in büyük kızıydı. Hz. Hatice’nin hala oğlu Ebü’l-Âs b. Rebî’ ile evliydi. Peygamberimiz Medine’ye hicret ettiğinde Zeyneb Mekke’de kocasının yanında kalmıştı. Ebü’l-Âs Bedir Savaşı’nda müşriklerin yanında yer aldı ve Müslümanlara esir düştü. Zeyneb, kocasının fidyesi olarak Mekke’den bir gerdanlık gönderdi; rivayete göre bu, annesi Hz. Hatice’nin ona hediyesiydi.",
+     "Peygamberimiz gerdanlığı görünce Hz. Hatice’yi hatırlayıp duygulandı. Sahâbîlere durumu anlatıp rızalarıyla Ebü’l-Âs’ı fidyesiz serbest bırakmayı ve gerdanlığı Zeyneb’e geri vermeyi teklif etti; onlar da kabul etti. Rivayete göre Ebü’l-Âs, Zeyneb’i Medine’ye göndermeye söz verdi. Zeyneb daha sonra Medine’ye hicret etti. Yolculuğun ayrıntıları ve zorlukları kaynaklarda farklı anlatılır.",
+     "Yıllar sonra, Hicrî 6 civarında Ebü’l-Âs ticaret kervanıyla Şam dönüşü Müslümanlara yakalandı ve Zeyneb’in himayesine sığındı. Zeyneb ona aman verdi; Peygamberimiz bu amanı geçerli saydı ve mallarını iade ettirdi. Ebü’l-Âs Mekke’de herkese emanetlerini teslim ettikten sonra Müslüman oldu ve Medine’ye geldi. Kaynaklara göre Zeyneb’le tekrar bir arada yaşadılar. Zeyneb ise Hicrî 8’de vefat etti. Bu hikâye, ayrı inançlarda olan akrabalar arasında bile adalet ve vefanın korunabileceğini gösterir.",
+    ],
+    "ders": "Vefa, emanete sadakat ve af, hem aile hem de toplum hayatını güzelleştirir."
+   },
+   {
+    "baslik": "Hz. Hafsa ile Evlilik",
+    "tarih": "Hicrî 3 (kaynaklarda Hicrî 2 sonu da geçer)",
+    "metin": [
+     "Hz. Hafsa, Hz. Ömer’in kızıydı. İlk eşi Huneys b. Huzâfe, Bedir Savaşı’na katılmış bir sahâbîydi ve Medine’de vefat etti. Hz. Hafsa genç yaşta dul kalınca babası Hz. Ömer, kızı için uygun bir eş aradı. Önce Hz. Osman’a, sonra Hz. Ebû Bekir’e teklifte bulundu. Hz. Osman o sırada evlenmek istemediğini söyledi. Bu dönemde Müslümanlar Bedir Savaşı’nın ardından hem sevinç hem de kayıplarla dolu günler yaşıyordu.",
+     "Buhârî’de Hz. Ömer’in anlattığına göre, Hz. Ebû Bekir teklif karşısında bir şey söylemedi. Hz. Ömer bu sessizlikten kırılmıştı. Sonra Peygamberimiz (s.a.v.) Hz. Hafsa’ya talip oldu ve evlendiler. Hz. Ebû Bekir sonradan Hz. Ömer’e, Resûlullah’ın Hafsa’yı andığını bildiğini ama onun sırrını ifşa etmek istemediğini söyleyerek kırgınlığı giderdi. Hz. Ebû Bekir’in bu sessizliği, sır saklamanın ne kadar ağır ve değerli bir sorumluluk olduğunu gösterir.",
+     "Hz. Hafsa, Peygamberimiz’in vefatından sonra da saygın bir hanım olarak yaşadı. Hz. Ebû Bekir zamanında Kur’an sahifeleri toplandığında, bu nüsha Hz. Ömer’e, ondan sonra da Hz. Hafsa’ya emanet edildi. Daha sonra Hz. Osman döneminde yazılan mushaflar için örnek olarak bu sahifelerden yararlanıldı. Bu, Hz. Hafsa’nın Kur’an’a olan hizmetinin önemli bir bölümüdür.",
+    ],
+    "ders": "Dostluk ve sır tutmak, sözle ifade edilmediğinde bile değerli bir olgunluktur."
+   },
+   {
     "baslik": "Hz. Fâtıma ile Hz. Ali’nin Evliliği",
     "tarih": "624 (Hicrî 2)",
     "metin": [
@@ -4488,6 +4608,16 @@ SIYER = [
     "ders": "Evlilikte asıl servet, sadelik, karşılıklı sabır ve Allah’ın zikriyle bereketlenen bir yuvadır."
    },
    {
+    "baslik": "Hz. Osman’ın Ümmü Gülsüm ile Evliliği",
+    "tarih": "624-625 (Hicrî 2-3)",
+    "metin": [
+     "Peygamberimiz’in dört kızı vardı: Zeyneb, Rukiyye, Ümmü Gülsüm ve Fâtıma. Hz. Rukiyye, Hz. Osman ile evliydi. Bedir Savaşı sırasında Rukiyye ağır hastaydı. Peygamberimiz Hz. Osman’a eşinin yanında kalmasını söyledi. Bu yüzden Hz. Osman savaşa katılamadı; Buhârî’ye göre Resûlullah onun için Bedir’e katılanlar gibi sevap ve ganimet payı olduğunu bildirdi. Hz. Osman, Medine’de çok sevilen, haya ve cömertlikle tanınan bir sahâbîydi.",
+     "Hz. Rukiyye, Bedir haberleri Medine’ye ulaştığı sıralarda vefat etti. Hz. Osman büyük bir hüzne uğradı. Daha sonra Peygamberimiz, Hz. Osman’ı diğer kızı Ümmü Gülsüm ile evlendirdi; bu evlilik Hicrî 3’te gerçekleşti. Hz. Osman’a Zinnûreyn, yani iki nur sahibi denmesinin sebebi, Peygamberimiz’in iki kızıyla evlenmiş olmasıdır. Bu kayıp Peygamberimiz’in ve ailesinin üzüntüsünü artırdı.",
+     "Hz. Ümmü Gülsüm, Hicrî 9’da vefat etti. Hz. Fâtıma ise Hz. Ali ile evlenmişti ve Peygamberimiz’in vefatından yaklaşık altı ay sonra dünyadan ayrıldı. Hz. Zeyneb Hicrî 8’de vefat etmişti. Peygamberimiz kızlarına karşı çok şefkatliydi. Onların hepsi, Hz. Hatice’nin çocuklarıdır ve Müslümanlar için örnek olmuşlardır. Hz. Peygamber’in aile hayatı, merhamet ve sevgiyle doluydu.",
+    ],
+    "ders": "Hz. Osman’ın vefası, hizmetini ve Peygamberimiz’in kızlarına verdiği değeri gösterir."
+   },
+   {
     "baslik": "Benî Kaynukâ Olayı",
     "tarih": "624, Şevval-Zilkade (Hicrî 2)",
     "metin": [
@@ -4496,6 +4626,16 @@ SIYER = [
      "Kaynukâ teslim olmak zorunda kaldı. Peygamber başlangıçta cezalarının ağır olmasını istedi; ancak Abdullah b. Übey araya girip ısrar etti: “Ey Muhammed, bunlara iyi davran!” Sonunda Peygamber bu isteği kabul etti ve onlara şehri terk etmeleri şartıyla canlarını bağışladı. Hz. Ubâde b. Sâmit, onlarla olan ittifakından açıkça vazgeçip Peygamber’in yanında yer aldı. Kaynukâ Şam bölgesine göç etti, mal ve silahlarına Müslümanlar el koydu. Bu olay, Medine’nin iç dengesinde yeni bir dönemin başlangıcı oldu."
     ],
     "ders": "Verilen sözü çiğneyen, hukukun karşısında kalır; adalet ise merhametle birlikte yürütüldüğünde toplumu korur."
+   },
+   {
+    "baslik": "Sevîk Gazvesi",
+    "tarih": "624 (Hicrî 2, Zilhicce)",
+    "metin": [
+     "Bedir’de uğradıkları ağır mağlubiyetten sonra Kureyş’in lideri Ebû Süfyân, intikam almak istedi. Kaynaklara göre iki yüz kadar süvarisiyle Medine’nin çevresine gizlice yaklaştı. Bu sayı konusunda rivayetler küçük farklarla anlatılır. Medine yakınındaki Urayz denilen yere ulaşıp hurmalıkların bir kısmını yaktı ve Ensâr’dan iki kişiyi öldürdü. Ardından Mekke’ye doğru kaçmaya başladı.",
+     "Peygamberimiz (s.a.v.) haberi alınca iki yüz kadar sahâbîyle Ebû Süfyân’ı takip etti. Medine’de yerine Ebû Lübâbe’yi vekil bıraktığı nakledilir. Kureyşliler takip edildiklerini anlayınca yüklerini hafifletmek için taşıdıkları azıklarını attı. Bu azıkların çoğu sevîk, yani kavrulmuş arpa veya buğday unuydu. Müslümanlar bu sevîk torbalarını topladı. Bu hareket Medine’de panik yaratmak ve Müslümanlara gözdağı vermek amacı taşıyordu.",
+     "Bu yüzden olay Sevîk Gazvesi diye adlandırıldı. Müslümanlar Karkaratü’l-Kudr denilen yere kadar ilerledi, fakat Ebû Süfyân’a yetişemedi. Savaş yapılmadan Medine’ye dönüldü. Bu olay, Medine’nin etrafının artık güvenli olmadığını ve Müslümanların uyanık bulunması gerektiğini gösterdi. Bedir’den sonra Kureyş’in intikam hevesi de sürüyordu. Ebû Süfyân’ın bu baskını, Kureyş’in Bedir’den sonra da düşmanlığını sürdürdüğünü ortaya koyar.",
+    ],
+    "ders": "Tedbirli ve uyanık olmak, topluluğu ani tehlikelerden korur."
    },
    {
     "baslik": "Gatafan Seferleri: Necid’deki Tehdit",
@@ -4588,6 +4728,26 @@ SIYER = [
     "ders": "Yenilgi, doğru okunduğunda bir mektebe dönüşür; Kur’an, hatayı gizlemez fakat umudu da söndürmez."
    },
    {
+    "baslik": "Uhud Şehitleri ve Uhud Sevgisi",
+    "tarih": "625 (Hicrî 3)",
+    "metin": [
+     "Uhud Savaşı’nda Müslümanlardan yetmiş kadar sahâbî şehit oldu; kaynaklarda sayı bu civarda verilir. Şehitler arasında Peygamberimiz’in amcası Hz. Hamza, Mus’ab b. Umeyr, Abdullah b. Cahş ve Câbir’in babası Abdullah b. Amr da vardı. Enes b. Nadr de Buhârî’de anlatıldığı gibi büyük bir cesaretle şehit düştü. Âl-i İmrân Sûresi’nin 169. âyeti, Allah yolunda öldürülenlerin ölü sayılmayıp Rableri katında rızıklandırılan diri oldukları bildirir.",
+     "Şehitler yıkanmadan ve kefenlenmeden, üzerlerindeki elbiselerle gömüldü. Bazen iki üç kişi bir mezara konuldu. Buhârî’de Peygamberimiz’in Kur’an’ı daha çok bilen şehidi kabre ilk koyduğu anlatılır. Mus’ab’ın kefeni kısa kalmıştı; başı örtülünce ayakları açıkta kalıyordu. Resûlullah başının örtülmesini, ayaklarının ise bir ot ile kapatılmasını söyledi.",
+     "Peygamberimiz Uhud’u çok severdi. Buhârî’de Ebû Humeyd’den nakledilen bir hadiste Resûlullah Uhud için, bizi seven ve bizim de sevdiğimiz bir dağdır buyurdu. Uhud şehitlerinin kabirleri bu dağın eteğindedir. Resûlullah ve sahâbîler zaman zaman onları ziyaret ederek dualar etti. Uhud, bir yenilginin acısıyla birlikte sabır, sadakat ve fedakârlığın hatırası olarak yaşamıştır. Bu hatıralar, şehitlere duyulan saygının nesilden nesile aktarılmasına vesile olmuştur.",
+    ],
+    "ders": "Şehitleri anmak, vefa borcumuzdur; onların fedakârlığı bize sabrı ve sadakati öğretir."
+   },
+   {
+    "baslik": "Ümmü Umâre ve Uhud’da Kadın Sahâbîler",
+    "tarih": "625 (Hicrî 3)",
+    "metin": [
+     "Uhud Savaşı’nda yalnız erkekler değil, kadınlar da önemli hizmetler gördü. Ümmü Umâre, yani Nesîbe bint Ka’b, Ensâr’dan cesur bir hanımdı. Medine’ye hicretten önce Akabe biatinde bulunmuş sahâbîlerden biriydi. Uhud’a yaralılara su vermek ve onlara yardım etmek için gelmişti. Savaş sırasında müşriklerin Peygamberimiz’e doğru yaklaştığını görünce kılıç ve yay alıp onu savundu. Onun bu davranışı, kadınların da toplum hayatında önemli roller üstlendiğini gösterir.",
+     "Rivayete göre Ümmü Umâre savaşta vücudunda onlarca yara aldı; kaynaklarda on iki civarında yara izinden söz edilir ve sayı konusunda anlatımlar farklıdır. Peygamberimiz onun cesaretini takdir etti ve ona hayır dualar etti. Oğulları Abdullah ile Habîb de Müslümanlara hizmet ettiler. Ümmü Umâre, daha sonraki yıllarda da Müslümanlara katılmaya devam etti.",
+     "Uhud’da başka kadın sahâbîler de hizmet etti. Buhârî’de Enes b. Mâlik, Hz. Âişe ile Ümmü Süleym’in sırtlarında su taşıyıp yaralıları suladığını anlatır. Hz. Fâtıma, Peygamberimiz’in yüzündeki yarayı yıkamış, Hz. Ali de su dökmüştür; bu rivayet Sehl b. Sa’d’dan Buhârî’de nakledilir. Bu kadınlar, hem cesaretleri hem de fedakârlıklarıyla İslâm tarihinin güzel örnekleri arasındadır. Bu hatıralar, kadınların sadece geri planda kalmadığını da hatırlatır.",
+    ],
+    "ders": "Cesaret ve fedakârlık, kadın erkek herkesin imanının güzel bir göstergesi olabilir."
+   },
+   {
     "baslik": "Racî’ ve Bi’r-i Maûne: Davetçilerin Şehadeti",
     "tarih": "Hicrî 4. yıl, Safer",
     "metin": [
@@ -4618,6 +4778,16 @@ SIYER = [
     "ders": "Zorluk içinde bile ibadet terk edilmez; Müslümanın gücü silâhından çok Allah’a bağlılığındadır."
    },
    {
+    "baslik": "İstiskâ Namazı ve Yağmur Duası",
+    "tarih": "Medine dönemi (tam tarihi kesin değildir)",
+    "metin": [
+     "Medine’de yağmurlar kesilip kıtlık baş gösterdiğinde, Peygamberimiz (s.a.v.) Müslümanlarla birlikte yağmur duasına çıkardı. Buna istiskâ denir. İstiskânın tam hangi yılda yapıldığı konusunda kaynaklar kesin bilgi vermez; Medine döneminde birkaç kez yapıldığı nakledilir. Nûh Sûresi’nin 10-11. âyetlerinde Allah’tan bağışlanma dilemenin, yağmurun bereketle gelmesine vesile olduğu bildirilir. Müslümanlar bu duada birlikte Allah’a yönelip yalnızca O’ndan yardım dilerdi.",
+     "Buhârî’de Abdullah b. Zeyd’in anlattığına göre Peygamberimiz musallâya çıktı, kıbleye döndü, dua etti, ridâsını çevirdi ve iki rekât namaz kıldı. Bir başka rivayette Enes b. Mâlik, kıtlık günlerinde bir Cuma hutbesinde bir adamın kalkıp mallar helak oluyor diye yardım istediğini ve Peygamberimiz’in ellerini kaldırıp yağmur duası yaptığını anlatır. Gökte hiç bulut yokken bulutlar toplanıp yağmur yağmıştı.",
+     "Rivayete göre yağmur çok yağınca, başka bir adam evler yıkılıyor diye yardım istedi. Peygamberimiz bu sefer yağmurun etraflarına yağmasını, üzerlerine yağmamasını diledi ve bulutlar açıldı. Daha sonra Hz. Ömer de kıtlıkta Peygamberimiz’in amcası Abbâs’ın duasıyla istiskâ yaptı. Bu rivayet de Buhârî’de nakledilir. İstiskâ, yağmuru yalnız Allah’ın verdiğini hatırlatan güzel bir ibadettir.",
+    ],
+    "ders": "Yağmur da rızık da Allah’tandır; ona sığınmak ve tövbe etmek en güzel çaredir."
+   },
+   {
     "baslik": "Aile Hayatı: Zeyneb bint Huzeyme, Ümmü Seleme, Hasan ve Hüseyin",
     "tarih": "Hicrî 3-4. yıllar",
     "metin": [
@@ -4646,6 +4816,16 @@ SIYER = [
      "Nihayet Nûr sûresinin on ayeti (11-20) inerek Hz. Âişe’nin tertemiz olduğunu ilân etti. Peygamberimiz sevinçle, “Müjde ey Âişe, Allah senin berâetini indirdi” dedi. Annesi, “Kalk ona git” deyince Âişe, “Hayır, sadece Allah’a şükrederim” cevabını verdi. Hz. Ebû Bekir, söylentiye katılan akrabası Mistah’a yaptığı yardımı kesmeye karar vermişti; Nûr 22. âyetle affetmeye teşvik edilince yardıma yeniden başladı. İftiracılara had cezası uygulandığı rivayet edilir. Abdullah b. Übey ise bu hadisede cezadan kurtuldu, ancak halkın gözünde itibarını yitirdi."
     ],
     "ders": "İftira, bir toplumun ahlâk dokusuna yapılan saldırıdır; sabr-ı cemîl ve Allah’a güven, iftiraya uğrayanın en güçlü dayanağıdır, ibret ise ümmetindir."
+   },
+   {
+    "baslik": "Peygamberimiz’in Ev Hayatı",
+    "tarih": "Medine dönemi",
+    "metin": [
+     "Peygamberimiz (s.a.v.) evde ailesine karşı sevgi ve merhametle davranırdı. Buhârî’de Hz. Âişe’ye Peygamberimiz’in evde ne yaptığı sorulur; Hz. Âişe, ev halkının hizmetinde olurdu, namaz vakti gelince namaza çıkardı diye cevap verir. Başka rivayetlerde Peygamberimiz’in elbisesini yamadığı, ayakkabısını diktiği ve ev işlerinde yardımcı olduğu da anlatılır. Bu davranışları, güçlü bir önderin aynı zamanda alçakgönüllü bir aile reisi olduğunu gösterir.",
+     "Müslim’de Hz. Âişe, Resûlullah’ın hiçbir kadına ve hiçbir hizmetçiye el kaldırmadığını bildirir. Tirmizî’de nakledilen bir hadiste ise Peygamberimiz, sizin en hayırlınız ailesine karşı en hayırlı olanınızdır, ben de aileme karşı en iyi davranırım der. Peygamberimiz hanımlarıyla konuşur, onların görüşlerini dinler ve duygularına saygı gösterirdi. Hz. Âişe’nin bu anlatımları, Peygamberimiz’in evdeki güzel ahlakını bize en yakından aktaran kaynaklardır.",
+     "Rivayete göre Peygamberimiz Hz. Âişe ile koşu yarışı bile yapmıştır. Buhârî’de Hz. Âişe, bir bayram günü Habeşlilerin mescitte oyun oynamasını Peygamberimiz’in yanında dururken seyrettiğini anlatır. Çocuklara karşı da şefkatliydi, onlarla oyun oynardı. Peygamberimiz’in ev hayatı, güçlü bir önderin ailesinde nasıl tatlı ve alçakgönüllü olabileceğini gösterir.",
+    ],
+    "ders": "Ailesine iyi davranmak, imanın ve güzel ahlakın en gerçek göstergelerinden biridir."
    },
    {
     "baslik": "Hendek’e Hazırlık: Selmân’ın Fikri ve Siperin Kazılması",
@@ -4708,6 +4888,16 @@ SIYER = [
     "ders": "İslâm’ı kabul etmek, kabilenin önderi için kavmini de doğru yola çağırma sorumluluğudur; imanla ölen dostun arkasından Allah’ın rahmeti kuşatır."
    },
    {
+    "baslik": "Hendek’ten Sonra: Savunmadan Fetih Yoluna",
+    "tarih": "627 (Hicrî 5)",
+    "metin": [
+     "Hendek Savaşı, Kureyş ve müttefiklerinin Medine’yi kuşattığı en zorlu dönemlerden biriydi. Müslümanlar hendek kazarak şehri koruyup soğuk, açlık ve korku içinde sabretti. Sonunda Allah’ın yardımıyla müşrik ittifakı dağıldı. Savaş bitip Müslümanlar Medine’ye döndüğünde, ortamın artık değiştiği anlaşıldı. Düşmanlar Medine’yi tek bir saldırıyla alamayacaklarını görmüşlerdi. Bu zorlu günler, Müslümanların iman ve dayanışma gücünü gösterdi.",
+     "Buhârî’de Süleymân b. Surad’dan nakledildiğine göre Hendek’ten sonra Peygamberimiz şöyle buyurdu: Bundan sonra biz onlara savaş açacağız, onlar bize savaş açamayacak; biz onların üzerine yürüyeceğiz. Bu söz, Müslümanların artık sürekli savunmada kalmayıp inisiyatifi ele alacağı bir dönemin müjdesi olarak anlaşılmıştır. Hendek’ten sonra Kureyş, Medine’ye bir daha büyük bir ordu toplayıp gelemedi.",
+     "Hendek’ten sonra Beni Kurayza meselesi çözüldü. Ardından Hicrî 6’da Hudeybiye Barışı, Hicrî 7’de Hayber ve Hicrî 8’de Mekke’nin fethi gerçekleşti. Elbette bunlar kısa sürede olmuş olaylar değildir; yıllar süren sabrın ve hazırlığın sonucuydu. Hendek, Müslümanların sabrının ve Allah’a tevekkülünün zaferle sonuçlandığı bir dönüm noktası olarak hatırlanır. Bu dönemde Müslümanların güveni artmış, toplum daha huzurlu bir hâle gelmişti.",
+    ],
+    "ders": "Sabır ve tevekkülle geçilen zorluklar, çoğu zaman yeni bir dönemin başlangıcı olur."
+   },
+   {
     "baslik": "Zeyneb bint Cahş ile Evlilik ve Hicâb Âyetleri",
     "tarih": "Hicrî 5. yıl",
     "metin": [
@@ -4716,6 +4906,16 @@ SIYER = [
      "Bunun üzerine Ahzâb 53. âyet indi: Peygamber’in evlerine izinsiz girilmemesi, davet edilmedikçe yemek vakti beklenmemesi, hanımlarından bir şey istenirse perde arkasından istenmesi hükmü getirildi. Bu âyet “hicâb âyeti” diye bilinir. Ardından Ahzâb 59. âyette, mümin kadınların dışarı çıkarken örtülerine bürünmeleri, böylece tanınıp rahatsız edilmemeleri bildirildi. Ahzâb 33. âyetle Peygamber hanımlarına evlerinde vakarla oturmaları ve cahiliye süslenmesinden kaçınmaları emredildi. Peygamberimizin hanımları “Mü’minlerin anneleri” oldu ve onlarla başkalarının evlenmesi haram kılındı. Bu hükümler, toplumun ahlâkî düzenini koruyan ve aile mahremiyetini güvence altına alan düzenlemeler olarak anlaşıldı."
     ],
     "ders": "Allah’ın emri, geleneğin ve nefsin üstündedir; hayâ ve edep, toplumun güvenliğini koruyan bir kalkandır."
+   },
+   {
+    "baslik": "Zeyd b. Hârise ve Evlat Edinme Anlayışı",
+    "tarih": "Hicrî 5 civarı (kaynaklarda ihtilaf vardır)",
+    "metin": [
+     "Zeyd b. Hârise, çocukken esir düşüp köle olarak satılmış, sonra Hz. Hatice aracılığıyla Peygamberimiz’in yanına gelmişti. Peygamberimiz onu azat etti. Babası ve amcası onu bulup götürmek istediklerinde, Zeyd Peygamberimiz’in yanında kalmayı seçti. Peygamberimiz onu evlat edindi ve o dönemde ona Zeyd b. Muhammed denirdi. Zeyd, çok sevilen bir sahâbî oldu. Zeyd’in Peygamberimiz’e bağlılığı, tarih boyunca vefa örneği olarak anılmıştır.",
+     "Ahzâb Sûresi’nin 4-5. âyetlerinde, Allah’ın evlatlıkları öz evlat yapmadığı, onların babalarının adıyla çağrılması gerektiği bildirilir. Böylece evlat edinilen kişiler, miras ve evlilik gibi konularda öz evlat sayılmadı. Zeyd de artık babasının adıyla, Zeyd b. Hârise diye anıldı. Bu, aile hukukunun net bir şekilde düzenlenmesi anlamına geliyordu. Bu hüküm, hem hakların korunmasını hem de nesep bağlarının açıklığını amaçlar.",
+     "Zeyd daha sonra Peygamberimiz’in halası kızı Zeynep bint Cahş ile evlendi, ancak evlilikleri devam etmedi. Ahzâb Sûresi’nin 37. âyetinde, Allah’ın Peygamberimiz’i Zeynep ile evlendirdiği ve evlatlıkların boşadığı eşlerle evlenmekte müminler için bir sakınca olmadığı bildirilir. Zeyd’in adı Kur’an’da geçen tek sahâbîdir. Zeyd, Hicrî 8’de Mûte’de şehit düştü; oğlu Üsâme de Peygamberimiz’in sevdiği bir gençti.",
+    ],
+    "ders": "İslâm, aile ilişkilerini adalet ve açıklık üzerine kurar; kimsenin hakkı bir adla değiştirilemez."
    },
    {
     "baslik": "Hudeybiye Yolculuğu: Umre Niyetiyle Mekke’ye",
