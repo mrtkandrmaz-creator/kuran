@@ -4938,6 +4938,26 @@ SIYER = [
     "ders": "Görünürde kayıp, uzun vadede en büyük zaferin zeminini hazırlayabilir; sabır ve Peygamber’e teslimiyet, aklın ilk anda kavrayamadığı hikmetlere ulaştırır."
    },
    {
+    "baslik": "Hudeybiye’de Hz. Ömer’in Sorusu ve Hz. Ebû Bekir’in Cevabı",
+    "tarih": "628 (Hicrî 6)",
+    "metin": [
+     "Hudeybiye’de Kureyş’le yapılan anlaşmanın şartları, Müslümanların birçoğuna ağır geldi. Sahâbe umre yapmak için yola çıkmıştı, fakat o yıl Mekke’ye girmeden geri dönülecekti. Ayrıca Mekke’den Müslüman olarak Medine’ye sığınan biri geri gönderilecek, Medine’den Kureyş’e giden ise geri istenmeyecekti. Bu şartlar yazıya geçirilirken sahâbenin gönlü sıkıldı; Peygamberimizin (s.a.v.) bu anlaşmayı neden kabul ettiğini hemen anlayamadılar.",
+     "Buhârî’deki rivayete göre Hz. Ömer önce Hz. Ebû Bekir’e gitti. “O, Allah’ın Resûlü değil mi? Biz Müslüman değil miyiz? Onlar müşrik değil mi? Öyleyse dinimizde neden bu geri adımı atıyoruz?” diye sordu. Hz. Ebû Bekir sakin bir cevap verdi: Peygamber’in yanından ayrılmamasını, çünkü onun gerçekten Allah’ın Resûlü olduğunu söyledi. Hz. Ömer aynı soruları Peygamberimize de yöneltti. Peygamberimiz, kendisinin Allah’ın kulu ve Resûlü olduğunu, Allah’ın emrine aykırı hareket etmeyeceğini ve Allah’ın kendisini yardımsız bırakmayacağını bildirdi.",
+     "Rivayete göre Hz. Ömer daha sonra bu sözlerinden ötürü pişmanlık duydu; bunun telâfisi için sadaka verdi, oruç tuttu, namaz kıldı, köle âzat etti. Fetih sûresi inip anlaşmanın aslında büyük bir kazanç olduğu görülünce, Hz. Ebû Bekir’in teslimiyetinin ne kadar yerinde olduğu anlaşıldı. Hz. Ebû Bekir, olayların akışına bakıp değil, Peygamber’e duyduğu güvenle hareket etmişti. Hudeybiye bu yönüyle sabrın ve teslimiyetin dersi olarak anılır.",
+    ],
+    "ders": "Bir işin hikmetini hemen anlayamasak da, Allah’a ve Resûlü’ne güvenip sabretmek sonunda hayra çıkar."
+   },
+   {
+    "baslik": "Fetih Sûresi’nin İnişi",
+    "tarih": "628 (Hicrî 6)",
+    "metin": [
+     "Hudeybiye’den Medine’ye dönülürken Müslümanların çoğu hâlâ hüzünlüydü. Umre yapamamışlar, kurbanlarını Hudeybiye’de kesip geri dönmüşlerdi. Rivayetlere göre bu dönüş yolunda Fetih sûresi indi. Peygamberimiz (s.a.v.) bu sûrenin kendisine, üzerine güneşin doğduğu her şeyden daha sevimli geldiğini söylemiştir (Buhârî). Sûrenin ilk âyeti şöyle başlar: “Biz sana apaçık bir fetih verdik” (Fetih, 1).",
+     "Sûrede Allah’ın bu fetih sayesinde Peygamberine nimetini tamamlayacağı, onu doğru yola ileteceği ve ona güçlü bir yardımla yardım edeceği bildirilir (Fetih, 1-3). Hudeybiye’de ağacın altında biat edenlerden Allah’ın razı olduğu, kalplerine sükûnet indirdiği haber verilir (Fetih, 18). Ayrıca Peygamberin gördüğü rüyanın gerçek çıkacağı, Müslümanların güven içinde Mescid-i Harâm’a gireceği müjdelenir (Fetih, 27).",
+     "Hudeybiye anlaşması savaşı durdurduğu için insanlar birbirleriyle güvenle görüşme imkânı buldu; bu ortamda İslâm’ı tanıyanlar hızla çoğaldı. Kaynaklarda, iki yıl sonra Mekke’nin fethine giden ordunun Hudeybiye’ye gidenlerden çok daha kalabalık olduğu anlatılır. Böylece zâhirde geri dönüş gibi görünen olay, Kur’ân’ın ifadesiyle “apaçık bir fetih”in başlangıcı oldu. Sahâbe bu müjdeyi duyunca üzüntüleri yerini umuda ve şükre bıraktı; Peygamberimizin sözüne olan güvenleri bir kez daha pekişti.",
+    ],
+    "ders": "Allah’ın vaadi bazen zor görünen bir olayın içinde gizlidir; barış ve güven, İslâm’ın yayılmasının en güçlü zeminidir."
+   },
+   {
     "baslik": "Ebû Basîr Olayı ve Antlaşmanın Hikmeti",
     "tarih": "Hicrî 6. yıl, Zilhicce-Hicrî 7. yıl",
     "metin": [
@@ -4946,6 +4966,16 @@ SIYER = [
      "Mekke’den kaçan diğer Müslümanlar da Ebû Basîr’in yanına katıldı; Ebû Cendel de onlardan biriydi. Yetmişe kadar insanın bu grupta toplandığı rivayet edilir. Bu topluluk, Kureyş’in Şam’a giden ticaret kervanlarını kesmeye başladı. Sıkışan Kureyş, antlaşmanın bu maddesini kaldırması için Peygamberimize başvurdu ve bu kişilerin Medine’ye alınmasını rica etti. Resûlullah da onları çağırdı. Ebû Basîr, Resûlullah’ın mektubu elindeyken vefat etti; ona mescit yapıldığı rivayet edilir. Böylece Hudeybiye’deki sabrın hikmeti ortaya çıktı: Kimse Allah’ın Resûlü’nün sözünden dışarı çıkmadan, hem zayıflar kurtuldu hem de şart kendiliğinden kalktı."
     ],
     "ders": "Sözünde durmak, kısa vadede kayıp gibi görünse de sonunda Allah’ın izniyle hem hakkı hem de kurtuluşu getirir; sabır ve teslimiyet, ilâhî planın en güzel tecellisidir."
+   },
+   {
+    "baslik": "Hz. Ümmü Seleme’nin Tavsiyesi ve Kurbanların Kesilmesi",
+    "tarih": "628 (Hicrî 6)",
+    "metin": [
+     "Hudeybiye anlaşması yazılıp bitince Peygamberimiz (s.a.v.) sahâbeye kurbanlarını kesmelerini ve saçlarını tıraş etmelerini söyledi. Buhârî’deki rivayete göre bu emri üç kez tekrarladı, fakat hiç kimse yerinden kalkmadı. Sahâbe isyan etmiyordu; yalnızca umre yapamadan dönmenin üzüntüsü ağır basmıştı ve belki de şartların değişeceğini bekliyorlardı. Peygamberimiz de bu durumdan üzüntü duydu ve eşine danıştı.",
+     "Peygamberimiz çadırına, eşi Hz. Ümmü Seleme’nin yanına girdi ve durumu anlattı. Hz. Ümmü Seleme, bu emrin yerine getirilmesini istiyorsa kimseyle konuşmadan çıkıp kendi kurbanını kesmesini ve berberini çağırıp tıraş olmasını tavsiye etti. Peygamberimiz çıktı, hiç kimseyle konuşmadan dediği gibi yaptı. Onu görenler hemen kalkıp kurbanlarını kesti ve birbirlerinin saçlarını tıraş etmeye başladı. Rivayete göre sahâbenin üzüntüsü o kadar yoğundu ki bu kalabalık bir telâş içinde gerçekleşti.",
+     "Bu olay, Peygamberimizin eşlerine ve onların görüşlerine verdiği değeri gösterir. Zor bir anda, kimseyi suçlamadan ve ısrarla zorlamadan, güzel bir örnek olmanın insanları harekete geçirdiğini de öğretir. Hudeybiye’de kesilen kurbanlar ve yapılan tıraşla ihramdan çıkıldı ve Medine’ye dönüş başladı. Peygamberimizin hiç kimseyi azarlamadan, yalnızca kendi davranışıyla yol göstermesi, liderlikte yumuşak ve etkili bir yöntemin örneği olarak anılır.",
+    ],
+    "ders": "Doğru ve isabetli bir görüş, kimden gelirse gelsin dinlenmeli; lider önce kendisi uygulayarak örnek olmalıdır."
    },
    {
     "baslik": "Hayber'e Yürüyüş ve Kuşatma",
@@ -4966,6 +4996,26 @@ SIYER = [
      "Hz. Peygamber, bu isteği kabul ederek ortakçılık (müsâkât) esasına dayanan bir anlaşma yaptı. Hayber halkı hurmalıkları ve tarlaları işlemeye devam edecek, ürünün yarısını Müslümanlara verecekti. Ürünü tahmin etmek için Abdullah b. Revâha her yıl bölgeye gönderilirdi. Anlaşma, Müslümanları toprağı bizzat işleme külfetinden kurtarırken Yahudilere de geçimlerini sürdürme imkânı tanıyordu. Hayber ganimetleri, Hudeybiye'ye katılanlar arasında paylaştırıldı; böylece Müslümanların uzun süren maddî sıkıntısı bir ölçüde hafifledi."
     ],
     "ders": "Güç, onu kullanan kişinin ahlâkıyla anlam kazanır; zafer sonrasında bile adaletli ve karşılıklı çıkara dayalı bir düzen kurmak, Hz. Peygamber'in siyasetinin ayırt edici yönüdür."
+   },
+   {
+    "baslik": "Hayber’de Hz. Ali ve Sancak",
+    "tarih": "628-629 (Hicrî 7)",
+    "metin": [
+     "Hayber’in kaleleri kuşatılırken fetih bir türlü gerçekleşmiyordu. Buhârî ve Müslim’deki rivayete göre Peygamberimiz (s.a.v.) bir gün şöyle buyurdu: “Sancağı yarın Allah ve Resûlü’nü seven, Allah’ın da onun eliyle fetih nasip edeceği bir kişiye vereceğim.” Sahâbe o gece, bu şeref kime nasip olacak diye heyecanla sabahladı. Herkes bu müjdeye mazhar olmayı istiyordu.",
+     "Sabah olunca Peygamberimiz Hz. Ali’yi sordu. Gözleri ağrıdığı için ordugâhta kalmıştı. Getirilince Peygamberimiz mübarek tükürüğünü gözlerine sürdü ve dua etti; rivayete göre gözleri hemen iyileşti, sanki hiç ağrımamış gibi oldu. Sancağı ona verdi. Hz. Ali, düşmanla Müslüman oluncaya kadar mı savaşacağını sordu. Peygamberimiz ona yavaş ve ağırbaşlı gitmesini, onları önce İslâm’a davet etmesini ve Allah’a karşı üzerlerindeki hakları bildirmesini söyledi.",
+     "Peygamberimizin o sırada söylediği şu anlamdaki söz de rivayet edilir: Allah, senin vesilenle bir kişiye hidayet verirse bu, senin için kırmızı develere sahip olmaktan daha hayırlıdır. Burada ölçü, savaşın zaferi değil insanın doğru yola girmesidir. Hayber kalelerinin fethi, Hicrî 7. yılın başlarında tamamlandı. Bölge halkı topraklarında kalıp mahsulün bir kısmını Müslümanlara vermek şartıyla anlaştı.",
+    ],
+    "ders": "İslâm’da asıl hedef insanları yenmek değil, onların doğru yola girmesine vesile olmaktır; üstün sevgi Allah ve Resûlü sevgisidir."
+   },
+   {
+    "baslik": "Ebû Hüreyre’nin Müslüman Oluşu ve Hadis Rivayeti",
+    "tarih": "629 (Hicrî 7)",
+    "metin": [
+     "Ebû Hüreyre, Yemen’in Devs kabilesindendir. Asıl adı konusunda kaynaklarda ihtilâf vardır; en çok Abdurrahman b. Sahr adı zikredilir. Kabilesinden Tufeyl b. Amr’ın tebliğiyle Müslüman oldu. Hicrî 7. yılda, Peygamberimiz (s.a.v.) Hayber’deyken Medine’ye gelip Müslümanlarla birlikte Hayber’de ona kavuştuğu rivayet edilir. Peygamberimizin yanında geçirdiği süre, İslâm’ı sonraki nesillere aktarma bakımından çok değerli oldu.",
+     "Müslim’deki rivayete göre Ebû Hüreyre, müşrik olan annesini İslâm’a davet etmiş ve onun için Peygamberimizden dua istemişti. Peygamberimizin duasından sonra annesi de Müslüman oldu. Ebû Hüreyre, Medine’de Mescid-i Nebevî’nin Suffe denilen kısmında kalan, ilim isteyen fakir sahâbîlerdendi. Buhârî’deki sözlerine göre Muhâcirler çarşıda, Ensâr da bahçelerinde meşgulken o, karnı doysun diye Peygamberin yanından ayrılmazdı.",
+     "Hafızasını Peygamberimizin duasına bağlayan Ebû Hüreyre, işittiklerini unutmadığını anlatır (Buhârî). Hadis kitaplarında en çok rivayeti olan sahâbîdir; rivayetlerinin sayısı hakkında ayrıntılı çalışmalar yapılmıştır. Vefat tarihi de kaynaklarda Hicrî 57-59 arasında farklı verilir. Onun hayatı, ilme duyulan sevginin ve Peygamberin yanında bulunmanın değerini gösterir.",
+    ],
+    "ders": "İlim yolunda sabır ve devamlılık, fakirlik içinde bile insanı çok önemli bir hizmete ulaştırabilir."
    },
    {
     "baslik": "Hz. Safiyye ile Evlilik",
@@ -5006,6 +5056,16 @@ SIYER = [
      "Mühür, gümüş bir yüzüktü. Üzerine üç satır hâlinde ‘Muhammed Resûlullah’ yazılmıştı. ‘Allah’ lafzı en üstte, ‘Resûl’ ortada, ‘Muhammed’ ise en altta yer alıyordu. Hz. Peygamber, bu yüzüğü devlet yazışmalarında kullandı. Vefatından sonra sırasıyla Hz. Ebû Bekir, Hz. Ömer ve Hz. Osman'ın elinde kaldı; Hz. Osman'ın hilafetinin ilk yıllarında Medine yakınındaki Eris kuyusuna düştü ve bulunamadı. Bu olay, kaynaklarda ilerideki karışıklıkların habercisi sayılarak anlatılır."
     ],
     "ders": "İslâm'ın daveti sadece Arap Yarımadası'na değil, tüm insanlığadır; Peygamber bunu diplomatik nezaket ve resmî usulle duyurmuştur."
+   },
+   {
+    "baslik": "Peygamberimizin Mühür Yüzüğü ve Mektupların Mühürlenmesi",
+    "tarih": "628-629 (Hicrî 6-7)",
+    "metin": [
+     "Hudeybiye’den sonra Peygamberimiz (s.a.v.) çevredeki hükümdarlara ve kabile reislerine İslâm’a davet mektupları göndermeye hazırlanıyordu. Buhârî’deki rivayete göre kendisine, Rumlar gibi bazı hükümdarların mühürsüz mektubu okumadıklarını söylediler. Bunun üzerine Peygamberimiz gümüşten bir mühür yüzüğü yaptırdı. Böylece gönderilen her mektubun Peygamber’den geldiği kolayca anlaşılabilecekti.",
+     "Rivayetlere göre yüzüğün üzerinde “Muhammedün Resûlullah” yazılıydı. Yazı üç satır hâlindeydi; “Muhammed” bir satırda, “Resûl” bir satırda, “Allah” ise bir satırda yer alıyordu. Gümüş yüzük, o günün hükümdarlarının resmî yazışmalarında kullandığı mühür geleneğine uygun, sade bir eşyaydı. Peygamberimiz yüzüğü parmağında taşır, mektupları bununla mühürlerdi. Mektuplar arasında Bizans, İran, Habeşistan ve Mısır hükümdarlarına gönderilenler en çok bilinenlerdir.",
+     "Peygamberimizin vefatından sonra yüzük sırasıyla Hz. Ebû Bekir’in, Hz. Ömer’in ve Hz. Osman’ın elinde kaldı. Buhârî’deki rivayete göre Hz. Osman’ın döneminde Eris adlı kuyuya düştü ve bulunamadı. Yüzüğün üzerindeki yazı, Peygamberimizin tebliğinde her şeyin açık, düzenli ve güvenilir olmasına verdiği önemi gösterir. Resmî yazışmada mühür, bugünkü imza ve onayın yerini tutuyordu. Bu uygulama, Peygamberimizin tebliğ görevini devlet adamlığı ciddiyetiyle ve kâğıt üzerinde de saygın biçimde yürüttüğünü gösterir.",
+    ],
+    "ders": "Güvenilirlik ve düzen, tebliğin ve her işin temelidir; Peygamberimiz mektuplarını bile titizlikle mühürletmiştir."
    },
    {
     "baslik": "Necâşî'ye Mektup ve Cevabı",
@@ -5058,6 +5118,16 @@ SIYER = [
     "ders": "Verilen söze sadakat, en zor şartlarda bile güveni ve itibarı artırır; Müslümanların ahde vefası, gönülleri fethetmiştir."
    },
    {
+    "baslik": "Umretü’l-Kazâ’da Hz. Meymûne ile Evlilik",
+    "tarih": "629 (Hicrî 7)",
+    "metin": [
+     "Hudeybiye’de verilen söz gereği, Müslümanlar ertesi yıl Zilkâde ayında umre için Mekke’ye girdi. Buna “Umretü’l-Kazâ” denir. Kureyş anlaşmaya uyarak şehri üç gün için boşalttı; Müslümanlar Kâbe’yi tavaf etti ve Safâ ile Merve arasında sa’y yaptı. Bu, hicretten yaklaşık yedi yıl sonra Müslümanların Mekke’ye ilk toplu dönüşüydü ve birçok muhâcir için büyük bir duygu yükü taşıyordu.",
+     "Bu umre sırasında Peygamberimiz (s.a.v.) Meymûne bint Hâris ile evlendi. Hz. Meymûne, Hz. Abbas’ın eşi Ümmü’l-Fadl’ın kız kardeşiydi; bu yüzden İbn Abbas ve Hâlid b. Velîd’in teyzesi olurdu. Evliliğin ihramlıyken mi yoksa ihramdan çıktıktan sonra mı olduğu konusunda rivayetler farklıdır: Buhârî’de İbn Abbas’tan ihramlıyken olduğu nakledilir, Müslim’de ise Hz. Meymûne’nin kendisinden ve bir başka kaynaktan ihramsızken olduğu aktarılır.",
+     "Kaynaklarda anlatıldığına göre üç günün sonunda Kureyş’ten gelenler Peygamberimizden Mekke’yi terk etmesini istedi. Peygamberimiz düğün yemeğine onları da çağırmayı teklif ettiyse de kabul edilmedi ve Mekke’den ayrılındı. Hz. Meymûne, Mekke’ye yakın Serif denilen yerde Peygamberimizin yanına geldi ve “müminlerin annesi” oldu. Bu evlilik, Kureyş’le bağların güçlenmesine de vesile olmuştur.",
+    ],
+    "ders": "Verilen söze sadakat, güven doğurur; bu güven Mekke’nin kapılarının barışla açılmasına zemin hazırlamıştır."
+   },
+   {
     "baslik": "Hâlid b. Velîd ve Amr b. Âs'ın Müslüman Olması",
     "tarih": "Safer 8 / Mayıs 629",
     "metin": [
@@ -5076,6 +5146,26 @@ SIYER = [
      "Bütün bunlar olurken Hz. Peygamber, Medine'de vahiyle savaşın seyrini sahâbîlere anlatıyor, komutanların birer birer şehit düştüğünü haber veriyordu. Gözleri yaşlı bir hâlde, ‘Sonra sancağı Allah'ın kılıçlarından bir kılıç aldı ve Allah ona fetih nasip etti’ buyurdu. Hâlid'in ordusu Medine'ye döndüğünde bazı kimseler onlara ‘kaçaklar’ diye seslendi. Hz. Peygamber ise bunlara ‘Hayır, bunlar tekrar saldıracak olanlardır’ diyerek onları savundu. Ca'fer'in ailesine yemek gönderilmesini de buyurdu."
     ],
     "ders": "Savaşın ölçüsü sadece galibiyet değildir; ordusunu kurtarmak ve ilkelerinden taviz vermemek de büyük başarıdır."
+   },
+   {
+    "baslik": "Mûte’de Zeyd, Cafer ve Abdullah b. Revâha",
+    "tarih": "629 (Hicrî 8)",
+    "metin": [
+     "Peygamberimiz (s.a.v.) Busrâ hâkimine gönderdiği elçiyi, Şam sınırında Gassânîlerden birinin öldürmesi üzerine, Cemâziyelevvel ayında üç bin kişilik bir ordu hazırladı. Kaynaklarda düşman sayısı çok farklı anlatılır, fakat Müslüman ordusunun sayıca çok az olduğu ortaktır. Ordu, Medine’den kuzeye, Şam yönüne doğru uzun bir yolculuğa çıktı; Peygamberimiz onları uğurlarken çocuklara, kadınlara ve yaşlılara dokunulmamasını da tavsiye etti. Peygamberimiz sefere çıkan ordunun başına üç komutan tayin etti.",
+     "Buhârî’deki rivayete göre Peygamberimiz şöyle buyurdu: önce Zeyd b. Hârise komutan olacak; o şehit olursa Cafer b. Ebû Tâlib, o da şehit olursa Abdullah b. Revâha komutan olacaktı. Zeyd, Peygamberimizin azatlısı ve çok sevdiği bir sahâbîydi. Cafer, Habeşistan’a hicret edenlerin sözcüsüydü. Abdullah b. Revâha ise şiirleri ve cesaretiyle tanınan bir Ensâr’dandı. Ordu Mûte’de düşmanla karşılaştı.",
+     "Üç komutan da sırasıyla sancağı alıp savaştı ve şehit oldu. Peygamberimiz o sırada Medine’de mescidde bulunuyordu ve vahiyle olanı gözyaşları içinde cemaate haber verdi (Buhârî). Hz. Cafer hakkında, rivayetlere göre, “Cennette kanatlarıyla uçan” anlamında “Tayyâr” sözü kullanılmıştır. Bu bölüm, Peygamberimizin emanet ve sorumluluğu sırayla en uygun kimselere verdiğini ve sahâbenin komuta karşısındaki teslimiyetini gösterir.",
+    ],
+    "ders": "Dava uğruna canını veren fedakârlar, hem komuta hem itaat konusunda en güzel örnektir; bayrak elden ele devredilir ama dava devam eder."
+   },
+   {
+    "baslik": "Hâlid b. Velîd’in “Allah’ın Kılıcı” Lakabı",
+    "tarih": "629 (Hicrî 8)",
+    "metin": [
+     "Hâlid b. Velîd, Kureyş’in en parlak süvarilerindendi ve Uhud’da Müslümanlar aleyhine savaşmıştı. Hicrî 8. yılın başlarında, Mekke’nin fethinden önce Müslüman olup Medine’ye geldi. Aynı sıralarda Amr b. el-Âs ve Osman b. Talha da İslâm’a girmişti; Kureyş’in önde gelenlerinden bu isimlerin Müslüman olması, Mekke’nin fethine giden yolda dikkat çekici bir gelişmeydi. Kısa süre sonra gönderilen Mûte seferinde de bir asker olarak yer aldı. İslâm’a girişinden itibaren askerlik yeteneğini bu yeni davanın hizmetine verdi.",
+     "Mûte’de üç komutan şehit olunca, Müslümanlar kendi aralarında Hâlid b. Velîd’i komutan seçti ve sancağı o aldı. Kendisinden aktarılan bir söze göre, o gün elinde dokuz kılıç kırılmıştı (Buhârî). Savaşın geri kalanını nasıl yönettiği konusunda rivayetler farklıdır; kaynaklara göre ordu düzenini değiştirmiş ve düşmanın baskısını azaltarak Müslümanların büyük kayıp vermeden geri dönmesini sağlamıştır.",
+     "Peygamberimiz (s.a.v.) Medine’de, vahiyle bu bilgiyi alıp cemaate anlatırken, sancağı “Allah’ın kılıçlarından bir kılıcın” aldığını ve nihayet Allah’ın Müslümanlara fetih nasip ettiğini söyledi (Buhârî). Bu söz üzerine Hâlid “Seyfullah”, yani “Allah’ın kılıcı” diye anıldı. Hz. Ebû Bekir döneminde ridde savaşlarında ve Şam fetihlerinde önemli görevler aldı; Hicrî 21. yıl civarında Humus’ta vefat etti.",
+    ],
+    "ders": "Geçmişte hata yapmış biri, samimi tövbe ve hizmetle Allah katında yüksek bir yere ulaşabilir."
    },
    {
     "baslik": "Hudeybiye'nin Bozulması",
@@ -5118,6 +5208,16 @@ SIYER = [
     "ders": "Kâbe, tevhidin merkezi olarak yeniden kurulurken, ezanı okuyan sesin bir eski köleye ait oluşu, İslâm'ın üstünlüğü ırk ve statüyle değil takvâyla ölçtüğünü gösterir."
    },
    {
+    "baslik": "Mekke Fethinde Ümmü Hânî’nin Sığınma Vermesi",
+    "tarih": "630 (Hicrî 8)",
+    "metin": [
+     "Mekke fethedildiği gün Peygamberimizin (s.a.v.) amcası Ebû Tâlib’in kızı Ümmü Hânî, onun yanına gitti. Buhârî ve Müslim’de anlatıldığına göre Peygamberimiz yıkanıyordu ve kızı Hz. Fâtıma onu bir bez ile örtmüştü. Ümmü Hânî selâm verdi, kendini tanıttı; Peygamberimiz “Hoş geldin Ümmü Hânî” buyurdu. Yıkanmasını bitirince sekiz rekât namaz kıldı. Bu namaz, fetih günü kılınan duhâ namazı olarak da anılır.",
+     "Ümmü Hânî, Peygamberimize kardeşi Hz. Ali’nin, kendisinin sığınma verdiği bir kişiyi, kocasının yakınlarından biri olarak, öldürmek istediğini söyledi. Peygamberimiz şu anlamda cevap verdi: “Ey Ümmü Hânî, senin sığınma verdiğine biz de sığınma verdik.” Rivayetlerde bu kişinin bir veya iki kişi olduğu ve isimlerinin farklı zikredildiği görülür. Burada önemli olan, bir Müslüman kadının verdiği emânın da geçerli sayılmasıdır.",
+     "Fetih günü Peygamberimizin genel tavrı intikam değil af idi. Kâbe’nin yanında Kureyşlilere “Gidin, hepiniz serbestsiniz” anlamında bir af ilân ettiği rivayet edilir (İbn Hişâm). Ümmü Hânî’nin hikâyesi, emânın önemini ve kadınların toplumdaki sözünün değerini gösterir. Bu fethin kan dökülmeden tamamlanmasında Peygamberimizin hoşgörüsü ve bu tür sığınmaların payı büyüktür.",
+    ],
+    "ders": "Verilen eman kutsaldır; İslâm’da en küçük Müslümanın bile güven vermesi toplumun güvencesi sayılır."
+   },
+   {
     "baslik": "Genel Af ve İkrime ile Safvân'ın Affı",
     "tarih": "Ramazan 8 / Ocak 630",
     "metin": [
@@ -5126,6 +5226,16 @@ SIYER = [
      "Ümeyye'nin oğlu Safvân da Cidde'ye kaçmak istedi. Amcasının oğlu Umeyr b. Vehb, Hz. Peygamber'den onun için aman aldı ve emân işareti olarak Hz. Peygamber'in sarığını götürdü. Safvân henüz Müslüman olmamıştı; dört ay süre istedi ve verildi. Daha sonra Huneyn'e Müslümanlarla birlikte katıldı ve sonra İslâm'ı kabul etti. Böylece Mekke'nin en inatçı muhaliflerinin bile büyük bölümü, Hz. Peygamber'in merhameti sayesinde saflara katıldı."
     ],
     "ders": "Affetmek, sadece güçlüyken anlam kazanır; Hz. Peygamber'in merhameti, düşmanları dostlara çevirmiştir."
+   },
+   {
+    "baslik": "Mekke’de Kadınların Biatı ve Hind bint Utbe",
+    "tarih": "630 (Hicrî 8)",
+    "metin": [
+     "Mekke fethinden sonra erkekler Peygamberimize (s.a.v.) biat etti, ardından kadınlar da biat için geldi. Kadınların biatının esasları Mümtehine sûresinin 12. âyetinde bildirilir: Allah’a hiçbir şeyi ortak koşmamak, hırsızlık yapmamak, zinâ etmemek, çocuklarını öldürmemek, iftira atmamak ve doğru olan işte Peygamber’e karşı gelmemek. Biat bu şartlar üzerine alındı.",
+     "Hz. Âişe’nin anlatımına göre Peygamberimiz kadınlarla yalnızca sözle biat etti; eli hiçbir kadının eline değmedi (Buhârî). Biat edenler arasında Ebû Süfyân’ın eşi Hind bint Utbe de vardı. Hind, Uhud’da Hz. Hamza’ya yapılanlarla anılan, İslâm’a en sert düşman olanlardan biriydi. Ancak Mekke fethinden sonra Müslüman oldu. Peygamberimize, daha önce yeryüzünde en çok zelil olmasını istediği evin onun ev halkı olduğunu, şimdi ise en çok aziz olmasını istediği evin yine o olduğunu söylemiştir (Buhârî).",
+     "Aynı rivayette Hind, kocası Ebû Süfyân’ın cimri bir adam olduğunu, ailesine yetecek kadar vermediğini söyleyip onun haberi olmadan mal almanın câiz olup olmadığını sordu. Peygamberimiz, ona ve çocuklarına yetecek kadarını örfe uygun şekilde almasını söyledi (Buhârî, Müslim). Bu olay, İslâm’ın kadınlara hak ve söz hakkı verdiğini, geçmişi ne olursa olsun samimi biatın kapısının açık olduğunu gösterir.",
+    ],
+    "ders": "Geçmiş ne olursa olsun, samimi dönüş kabul görür; İslâm kadını da toplumsal ve hukukî bir muhatap olarak görür."
    },
    {
     "baslik": "Mekke'de Biatlar ve Fetih Sonrası Düzen",
@@ -5148,6 +5258,16 @@ SIYER = [
     "ders": "Çokluğa güvenmek yenilgiye götürür; zafer ancak Allah'a tevekkül, sabır ve liderin metanetiyle kazanılır."
    },
    {
+    "baslik": "Huneyn’de Peygamberimizin Sebatı ve Hevâzin Esirleri",
+    "tarih": "630 (Hicrî 8)",
+    "metin": [
+     "Mekke’nin fethinden sonra Hevâzin ve Sakîf kabileleri Müslümanlara karşı toplandı. Peygamberimiz (s.a.v.) Şevvâl ayında, Mekke’nin yeni Müslümanlarıyla birlikte yaklaşık on iki bin kişilik bir orduyla Huneyn’e yürüdü (rivayetlerde sayı birazcık farklı verilir). Müslümanlar ilk defa sayıca çok olmanın verdiği güvenle savaşa girdi. Ancak pusuya düşüp saldırıya uğrayınca ordunun bir kısmı dağıldı.",
+     "Bu sırada Peygamberimiz katırı üzerinde yerinden ayrılmadı ve şu anlamda seslendi: “Ben Peygamberim, yalan yok; ben Abdülmuttalib’in oğluyum.” Amcası Hz. Abbas’ın çağrısıyla sahâbe toparlanıp geri döndü ve savaş kazanıldı. Tevbe sûresi bu olayı şöyle hatırlatır: Çokluğunuz sizi böbürlendirmişti, ama size hiçbir yararı olmadı; yeryüzü genişliğine rağmen size dar geldi, sonra dönüp kaçtınız. Sonra Allah Peygamberine ve müminlere sükûnet indirdi ve görmediğiniz ordular gönderdi (Tevbe, 25-26).",
+     "Savaşın sonunda çok sayıda esir ve ganimet alındı. Bir süre sonra Hevâzin heyeti Peygamberimize gelip Müslüman olduklarını bildirdi ve esirlerinin geri verilmesini istedi. Peygamberimiz onlara esirlerini mi yoksa mallarını mı tercih ettiklerini sordu; onlar esirlerini seçti (Buhârî). Peygamberimiz kendi payını ve ailesinin payını bağışladı, sahâbe de gönül rızasıyla hakkından vazgeçti. Böylece esirler özgürlüğe kavuştu.",
+    ],
+    "ders": "Çokluğa ve güce değil Allah’a güvenmek gerekir; zaferden sonra bile merhamet ve cömertlik esastır."
+   },
+   {
     "baslik": "Tâif Kuşatması ve Cirâne'de Ganimetlerin Taksimi",
     "tarih": "Şevval-Zilkade 8 / Şubat-Mart 630",
     "metin": [
@@ -5156,6 +5276,16 @@ SIYER = [
      "Hz. Peygamber, ‘Mallarınız mı, yoksa esirleriniz mi daha sevgili?’ diye sordu. Onlar esirleri seçti. Hz. Peygamber, kendi payı ve Abdülmuttalib oğullarının payını verdi; Müslümanlar da gönüllü olarak esirleri serbest bıraktı. Mallar ise, İslâm'a yeni girmiş ve kalpleri ısındırılması gereken (müellefe-i kulûb) Ebû Süfyân, Hakîm b. Hizâm, Safvân ve Mâlik b. Avf gibi kişilere ağırlıklı olarak dağıtıldı; bazılarına yüz deve verildi. Bu durum Ensâr'ın bir kısmında gönül kırıklığı yarattı. Hz. Peygamber onları topladı ve ‘Ey Ensâr! Sizi dalâlette bulmadım mı, Allah beni vesile ederek sizi hidayete erdirmedi mi?’ diyerek hatırlattı. ‘İnsanlar deve ve koyunla dönerken, siz Resûlullah'la dönmeye razı değil misiniz?’ deyince Ensâr hıçkırarak ağladı ve ‘Razıyız’ dedi. Hz. Peygamber, bu görüşmenin ardından Cirâne'den umre yaptı ve Medine'ye döndü."
     ],
     "ders": "Liderlik, gönülleri gözetmeyi gerektirir; Peygamber, dünyalık payı yeni Müslümanlara, ebedî payı ise Ensâr'a bırakmıştır."
+   },
+   {
+    "baslik": "Ci’râne Ganimetleri ve Ensâr’ın Gönlünün Alınması",
+    "tarih": "630 (Hicrî 8)",
+    "metin": [
+     "Huneyn ganimetleri Ci’râne’de toplandı ve burada paylaştırıldı. Peygamberimiz (s.a.v.) Mekke’nin yeni Müslüman olmuş, gönülleri henüz İslâm’a ısınmamış ileri gelenlerine bol hediye verdi. Rivayete göre Ebû Süfyân, Safvân b. Ümeyye gibi kimselere yüzer deve verilmişti (Müslim). Bu tür yardımlar Kur’ân’da “gönülleri kazanılacaklar” (Tevbe, 60) olarak anılır ve onları İslâm’a yaklaştırmayı hedefler.",
+     "Ensâr’ın bazı gençleri bunu yanlış anladı. Kendi kılıçlarından düşmanın kanı damlarken ganimetin Kureyş’e verilmesine üzüldüler. Peygamberimiz Ensâr’ı bir araya topladı ve onlara hitap etti. Buhârî’deki rivayete göre şöyle sordu: İnsanlar mallarla evlerine dönerken, sizin Allah’ın Resûlü’yle evlerinize dönmeniz sizin için yeterli değil mi? Ensâr buna razı olduklarını söyledi; rivayete göre ağlayıp sakallarını ıslattılar.",
+     "Peygamberimiz Ensâr için bir benzetme yaptı: Ensâr onun iç elbisesi gibidir, diğer insanlar ise dış elbisesi. İnsanlar bir vadiye, Ensâr başka bir vadiye gitse kendisi Ensâr’ın vadisine giderdi. Ayrıca Ensâr’a ve onların çocuklarına dua etti. Bu olay, adaletin ve gönül alma sanatının birlikte yürütülebileceğini; yöneticinin hem yeni Müslümanları hem de en eski dostlarını gözetmesi gerektiğini gösterir.",
+    ],
+    "ders": "Gönül kırıldığında açık ve sevgi dolu bir konuşma, en büyük ganimetten daha çok işe yarar."
    },
    {
     "baslik": "Hz. İbrâhim'in Doğumu ve Hz. Zeyneb'in Vefatı",
@@ -5176,6 +5306,16 @@ SIYER = [
      "Binek bulamayıp gözyaşları içinde geri dönen yoksul sahâbîler, ‘Bekkâîn’ yani ağlayanlar diye anıldı; onların üzüntüsü Tevbe sûresinde yer alır. Münafıklar ise çeşitli bahanelerle katılmadı. Hz. Peygamber, Medine'de vekil bıraktı, Hz. Ali'yi de ailesinin başına koydu; Hz. Ali'nin üzülmesi üzerine ‘Sen bana Mûsâ'ya Hârûn gibi değil misin?’ buyurdu. Yaklaşık otuz bin kişilik ordu yola çıktı."
     ],
     "ders": "Davası için malını esirgemeyenler, tarihe not düşer; samimi infak, imanın sınavıdır."
+   },
+   {
+    "baslik": "Tebük Hazırlığında İnfak Yarışı",
+    "tarih": "630 (Hicrî 9)",
+    "metin": [
+     "Hicrî 9. yılda Peygamberimiz (s.a.v.) Bizans sınırına doğru büyük bir sefere hazırlanıyordu. Bu seferin zorluğu yüzünden orduya “Ceyşü’l-Usre”, yani zorluk ordusu denir. Mevsim aşırı sıcaktı, hurma hasat zamanıydı, yol çok uzundu ve taşıt eksikti. Peygamberimiz Müslümanları Allah yolunda mal harcamaya çağırdı; sahâbe yardım için yarıştı. Tevbe sûresi de binek bulamadığı için ağlayarak dönen fakir sahâbîleri anar (Tevbe, 92).",
+     "Tirmizî ve Ebû Dâvûd’da nakledilen bir rivayete göre Hz. Ömer, o gün malının yarısını getirdiğini ve bu sayede Hz. Ebû Bekir’i geçeceğini düşündüğünü anlatır. Hz. Ebû Bekir ise malının tamamını getirmişti. Peygamberimiz, ailesine ne bıraktığını sorunca Hz. Ebû Bekir “Allah’ı ve Resûlü’nü bıraktım” diye cevap verdi. Hz. Ömer de onunla hiçbir hayır işinde yarışamayacağını söyledi. Rivayetin senedi hakkında âlimler farklı değerlendirme yapmıştır.",
+     "Aynı hazırlıkta Hz. Osman’ın da orduyu donatmak için çok yardımda bulunduğu kaynaklarda anlatılır; miktarlar rivayetlere göre değişir. Böylece ordu büyük çabayla hazırlandı. Bu olay, sahâbenin mallarını da canlarını da dava için seferber ettiğini; zenginin de fakirin de payına düşeni verdiğini gösterir. Güzel yarışın konusu makam değil, Allah rızasıdır.",
+    ],
+    "ders": "Hayır yarışında rakip değil kardeş vardır; asıl zenginlik kalbi Allah ve Resûlü’ne bağlamaktır."
    },
    {
     "baslik": "Tebük'e Yürüyüş ve Mescid-i Dırâr",
@@ -5216,6 +5356,16 @@ SIYER = [
      "Heyetin içindeki en genç üye olan Osman b. Ebi'l-Âs, dine olan ilgisi ve Kur'an'ı öğrenme isteği sebebiyle Tâif'e vali tayin edildi. Rivayetlere göre Peygamberimiz ona, namazı cemaatin en zayıfını gözeterek kıldırmasını tavsiye etti. Böylece Arabistan'ın en inatçı şehirlerinden biri, silahla değil diyalog ve sabırla İslâm'a girmiş oldu."
     ],
     "ders": "Peygamberimiz ilkelerde taviz vermez, ama muhatabına sabır ve saygı gösterirdi; esneklik, ilkelerden vazgeçmek demek değildir."
+   },
+   {
+    "baslik": "Abdülkays Heyeti ve Peygamberimizin Öğrettikleri",
+    "tarih": "630-631 (Hicrî 8-9)",
+    "metin": [
+     "Hicrî 9. yıl, çeşitli kabilelerin heyetler hâlinde Medine’ye geldiği “heyetler yılı” olarak anılır. Bunlardan biri, Bahreyn bölgesinden gelen Abdülkays kabilesinin heyetidir. Buhârî’deki rivayete göre Peygamberimiz (s.a.v.) onları “Hoş geldiniz; utanmayan ve pişman olmayan heyet” sözleriyle karşıladı. Heyet, aralarında müşrik Mudar kabilesinin bulunduğunu, yalnızca haram aylarda Peygamber’e ulaşabildiklerini söyledi.",
+     "Heyet, kendilerine geri dönüp kavimlerine aktaracakları ve bu sayede cennete girecekleri kısa bir tavsiye istedi. Peygamberimiz onlara Allah’a iman etmeyi, namaz kılmayı, zekât vermeyi, Ramazan orucunu tutmayı ve ganimetten beşte birini ödemeyi emretti. Ayrıca bazı kapların kullanımını yasakladı; bunlar, o dönemde içkinin yapıldığı kaplardı. Rivayetin değişik tariflerinde sayılan emirler biraz farklı sıralanmıştır, fakat özü aynıdır.",
+     "Müslim’de, Peygamberimizin heyetin başkanı Eşecc’e, onda Allah’ın sevdiği iki özellik bulunduğunu söylediği aktarılır: yumuşak huy ve ağırbaşlılık. Ayrıca Buhârî’de, Abdülkays kabilesinin Medine dışında Cuvâsâ’da kurduğu mescidde Cuma namazı kılındığı, bunun Medine’deki ilk Cumadan sonraki ilk Cuma olduğu bildirilir. Bu heyet, İslâm’ın temel ibadetlerinin kısa, açık ve herkesin anlayacağı şekilde öğretildiğini gösterir.",
+    ],
+    "ders": "Din, kısa ve açık ilkelerle öğretilir; huy güzelliği ve ağırbaşlılık Allah’ın sevdiği hasletlerdendir."
    },
    {
     "baslik": "Temîm Heyeti ve Hucurât Âyetleri",
@@ -5266,6 +5416,16 @@ SIYER = [
      "Bu idare modeli, merkezî bir otoriteyle yerel örfün dengelendiği bir sistemdi. Valiler sadece vergi toplamaz, aynı zamanda Kur'an öğretir, namaz kıldırır ve hüküm verirdi. Peygamberimizin vefatından sonra bu bölgelerde meydana gelen irtidat hareketleri, işte bu idarî ağın ne kadar hayatî olduğunu bir kez daha ortaya koydu. Bu yapı, daha sonra Raşid halifelerin kuracağı geniş devlet teşkilâtının temelini oluşturdu."
     ],
     "ders": "Güvenilir ve ehil insanlara görev vermek, adaletli bir düzenin ilk şartıdır."
+   },
+   {
+    "baslik": "Hz. Ali’nin Yemen’e Gönderilmesi ve Kadılık Öğüdü",
+    "tarih": "631 (Hicrî 10)",
+    "metin": [
+     "Hicrî 10. yılda Peygamberimiz (s.a.v.) Yemen halkına İslâm’ı anlatmak ve aralarında hüküm vermek için sahâbîleri oraya gönderdi. Bunlardan biri de Hz. Ali idi. Buhârî’de Hz. Ali ve Hâlid b. Velîd’in Yemen’e gönderildiği, Hz. Ali’nin Veda haccı için Yemen’den Mekke’ye geldiği anlatılır. Yemen, İslâm’ın hızla yayıldığı bir bölgeydi ve halk, Medine’den gelen yöneticilerden dinî bilgi bekliyordu.",
+     "Ebû Dâvûd ve Tirmizî’deki bir rivayete göre Hz. Ali, kendisinin genç olduğunu ve insanlar arasında hüküm vermek konusunda bilgisinin sınırlı olduğunu söyledi. Peygamberimiz elini onun göğsüne koyup şöyle dua etti: “Allah’ım, onun kalbini doğru yola ilet ve dilini sabit kıl.” Ardından şu öğüdü verdi: İki kişi sana dava getirdiğinde, ötekinin sözünü de dinlemeden birincisine hüküm verme. Bu öğüt, adil yargılamanın temel ilkesidir.",
+     "Aynı rivayette Hz. Ali, bu dua ve öğütten sonra verdiği hükümlerde tereddüt yaşamadığını söyler. Hadisin senedi hakkında âlimlerin değerlendirmeleri farklılık gösterse de, anlamı İslâm hukukunun genel ilkelerine uygundur: iki tarafı da dinlemek ve acele etmemek. Bu olay, yönetici ve hâkimlerin yalnızca bilgiye değil, Allah’tan yardım dilemeye ve sabırlı olmaya da ihtiyaç duyduğunu gösterir.",
+    ],
+    "ders": "Adil hüküm vermenin yolu iki tarafı da dinlemekten ve acele etmemekten geçer."
    },
    {
     "baslik": "Muâz ve Ebû Mûsâ Yemen'de",
@@ -5328,6 +5488,16 @@ SIYER = [
     "ders": "Üstünlük soy ve renkte değil, takvâdadır; can, mal ve namus dokunulmazdır."
    },
    {
+    "baslik": "Veda Haccı’nda “Menâsikinizi Benden Alın”",
+    "tarih": "632 (Hicrî 10)",
+    "metin": [
+     "Hicrî 10. yılın Zilkâde ayının sonunda Peygamberimiz (s.a.v.) çok kalabalık bir topluluğla Medine’den hac için yola çıktı. Müslim’deki Câbir hadisinde bu hac ayrıntılı olarak anlatılır. Zülhuleyfe’de ihrama girildi ve telbiye getirildi. Peygamberimiz hac boyunca şu anlamda bir söz söyledi: “Hac ibadetinizin (menâsikinizin) usullerini benden öğrenin; çünkü ben bu haccımdan sonra bir daha hacca gelip gelemeyeceğimi bilmiyorum.”",
+     "Mekke’de Peygamberimiz Kâbe’yi tavaf etti, Makâm-ı İbrâhîm’in arkasında namaz kıldı, Safâ ile Merve arasında sa’y yaptı. Terviye günü Mina’ya çıkıldı, ertesi gün Arafat’a geçildi. Arafat’ta öğle ve ikindi namazları birlikte kılındı ve meşhur Veda Hutbesi okundu. Güneş batınca Müzdelife’ye gidildi, akşam ve yatsı namazları orada birleştirildi ve sabaha kadar kalındı; sonra vakfe yapıldı.",
+     "Kurban bayramı günü Mina’da cemre atıldı, kurban kesildi ve tıraş olundu. Müslim’deki rivayete göre Peygamberimiz kurbanların bir kısmını kendi eliyle kesti, geri kalanını Hz. Ali’ye bıraktı; toplam sayı yüz deve olarak nakledilir. Sonra Mekke’ye gidip ziyaret tavafı yapıldı. Böylece haccın bütün temel uygulamaları, ümmete örnek olacak şekilde gösterilmiş oldu. Bu hacdan sonra Peygamberimiz Medine’ye döndü.",
+    ],
+    "ders": "İbadetler Peygamberimizin gösterdiği şekilde yapılınca tam olur; hac, kardeşlik ve eşitliğin en güzel örneğidir."
+   },
+   {
     "baslik": "“Bugün Dininizi Kemâle Erdirdim”",
     "tarih": "Arafat, 9 Zilhicce, 10. yıl (632)",
     "metin": [
@@ -5358,6 +5528,16 @@ SIYER = [
     "ders": "Liyakat yaşta değil, ehliyettedir; verilen emre sadakat, en zor zamanlarda bile terk edilmez."
    },
    {
+    "baslik": "Son Ramazan: Cebrâil ile Mukabele ve İtikâf",
+    "tarih": "631-632 (Hicrî 10)",
+    "metin": [
+     "Peygamberimiz (s.a.v.) Ramazan ayında her zamankinden çok cömert olurdu. İbn Abbas’ın anlattığına göre Cebrâil, Ramazan’ın her gecesi gelir ve Kur’ân’ı birlikte karşılıklı okurlardı; Peygamberimiz bu aylarda, esen hayır rüzgârından bile daha cömertti (Buhârî). Bu karşılıklı okuma, Kur’ân’ın korunmasında ve düzenli biçimde ezberlenmesinde önemli bir rol oynadı. Bugünkü mukabele geleneğinin kaynağı da bu örnektir.",
+     "Hz. Âişe’nin ve diğer sahâbîlerin anlattığına göre, Peygamberimiz hayatının son yılında Kur’ân’ı Cebrâil’le iki defa karşılıklı okudu. Aynı şekilde, Ramazan’ın son on gününde itikâfa çekilmek adetiydi; vefat ettiği yıl ise yirmi gün itikâf yaptı (Buhârî). Bu gelişme, Peygamberimizin ibadetlerini bu yıl artırdığını, sahâbenin de bunun ecelinin yaklaştığına işaret olabileceğini düşündüğünü gösterir.",
+     "Buhârî ve Müslim’de, Hz. Fâtıma’ya fısıldanan bir sır da nakledilir: Cebrâil her yıl Kur’ân’ı bir kez okuyup dinlerdi, bu yıl iki kez yapmıştı ve Peygamberimiz bunun ecelinin yaklaşmasının işareti olduğunu düşündü. Hz. Fâtıma bunu duyunca ağladı, ardından ehlinden kendisine ilk kavuşacak kişinin o olduğu söylenince güldü. Bu anlatım, Peygamberimizin son aylarını huzur ve Kur’ân’la dolu geçirdiğini gösterir.",
+    ],
+    "ders": "Ramazan, Kur’ân’la bağ kurmanın ve cömertliğin ayıdır; sevgili Peygamberimiz bunu son yılına kadar artırarak sürdürmüştür."
+   },
+   {
     "baslik": "Son Hastalık",
     "tarih": "Safer sonu - Rebîülevvel başı, 11. yıl (632)",
     "metin": [
@@ -5376,6 +5556,16 @@ SIYER = [
      "Rivayetlere göre bir gün Peygamberimiz biraz iyileşip iki kişinin yardımıyla mescide geldi. Ebû Bekir geriye çekilmek isteyince onu işaretle yerinde bıraktı ve yanına oturdu. Ebû Bekir Peygamberimize uyarak, cemaat de Ebû Bekir'e uyarak namaz kıldı. Pazartesi sabahı ise, Enes b. Mâlik'in anlattığına göre, Peygamberimiz odasının perdesini kaldırıp mescidde saf tutan cemaate gülümseyerek baktı; cemaat sevinçten namazlarını bozacak gibi oldu. Peygamberimiz ise işaretle namazlarına devam etmelerini bildirdi ve perdeyi indirdi."
     ],
     "ders": "Liderliğin işareti, ona duyulan güven ve sorumluluğu taşıyabilme yeteneğidir."
+   },
+   {
+    "baslik": "Mescide Açılan Kapıların Kapatılması ve Hz. Ebû Bekir’in Kapısı",
+    "tarih": "632 (Hicrî 11)",
+    "metin": [
+     "Peygamberimiz (s.a.v.) vefatından birkaç gün önce, hasta hâlinde minbere çıkıp bir konuşma yaptı. Buhârî’deki rivayete göre şöyle buyurdu: Allah bir kulunu dünya ile kendi katındakiler arasında serbest bıraktı; o kul Allah katındakini seçti. Hz. Ebû Bekir bunu duyunca ağlamaya başladı. Ebû Saîd el-Hudrî, onun ağlamasına şaştıklarını, meğer o kulun bizzat Peygamberimiz olduğunu ve Hz. Ebû Bekir’in en bilgilileri olduğunu anlattı.",
+     "Peygamberimiz konuşmasında, arkadaşlığı ve malıyla kendisine en çok ihsan eden kişinin Ebû Bekir olduğunu söyledi. Ümmetinden bir dost edinecek olsa Hz. Ebû Bekir’i edineceğini, fakat İslâm kardeşliği ve sevgisinin yeterli olduğunu bildirdi. Ardından mescide açılan kapıların kapatılmasını, yalnızca Hz. Ebû Bekir’in kapısının kalmasını emretti (Buhârî). Bunun, Hz. Ebû Bekir’in mescide en kolay giriş çıkışı sağlaması bakımından bir takdir ve değer işareti olduğu anlaşılmıştır.",
+     "Peygamberimizin hastalığı sırasında imamlık görevini Hz. Ebû Bekir’e vermesi de aynı saygıyı gösterir. Bu ve benzeri olaylar, Hz. Ebû Bekir’in Peygamberimizden sonra ümmetin başına geçmesinde sahâbenin ortak kanaatine temel oldu. Rivayetlerde başka sahâbîlerin evleriyle ilgili ayrıntılar da bulunur; bu sayfada yalnızca Buhârî’deki bu ana olay özetlenmiştir.",
+    ],
+    "ders": "Samimi dostluk ve fedakârlık, Allah’ın elçisi tarafından da takdir edilir; vefadan sonra bile hatırlanır."
    },
    {
     "baslik": "Son Vasiyetler",
@@ -5416,6 +5606,16 @@ SIYER = [
      "Defin yeri konusunda, Hz. Ebû Bekir'in, “Peygamber hangi yerde vefat ederse orada gömülür” diye bir hadis rivayet ettiği aktarılır. Bu sebeple Hz. Âişe'nin odasında, vefat ettiği yerde bir kabir kazıldı. Ebû Talha lahit açan kişiydi. Defin işlemi, rivayetlere göre Salı gününü Çarşamba'ya bağlayan gece sona erdi; ancak bu konudaki ayrıntılar farklı kaynaklarda değişiklik gösterir. Bugün Mescid-i Nebevî'nin içinde bulunan Ravza-i Mutahhara, bu odanın yerindedir."
     ],
     "ders": "Peygamberimiz sade bir kefenle, sade bir mezara girdi; büyüklük görkemde değil, hakikatte aranır."
+   },
+   {
+    "baslik": "Peygamberimizin Mirası: “Bizim Mirasımız Sadakadır”",
+    "tarih": "632 (Hicrî 11)",
+    "metin": [
+     "Peygamberimiz (s.a.v.) vefat ettiğinde geriye çok az dünyalık bıraktı. Buhârî’deki bir rivayete göre dinar, dirhem, köle veya câriye bırakmadı; yalnızca beyaz katırını, silahlarını ve sadaka olarak ayırdığı bir arazi bıraktı. Hz. Ebû Bekir’in aktardığına göre Peygamberimiz şöyle buyurmuştu: “Biz (peygamberler) miras bırakmayız; bıraktığımız sadakadır” (Buhârî, Müslim).",
+     "Hz. Fâtıma ve Hz. Abbas, Peygamberimizin Medine’deki, Fedek’teki ve Hayber’deki mallarından miras istedi. Hz. Ebû Bekir, işittiği hadisi aktararak bu malların Peygamberimizin döneminde olduğu gibi idare edileceğini ve gelirlerinin, Peygamberimizin ailesinin ihtiyaçları ile Müslümanların ortak hayrı için harcanacağını söyledi. Peygamberin yakınlarını gözetmenin kendisi için, kendi yakınlarıyla ilgilenmekten daha sevimli olduğunu da belirtti (Buhârî).",
+     "Hz. Ebû Bekir, başka bir yerde “Muhammed’i, ehl-i beytinde gözetin” sözünü de söylemiştir (Buhârî). Hz. Ömer döneminde Medine’deki sadakaların idaresi, aynı şartlarla Hz. Ali ve Hz. Abbas’a bırakıldı. Bu konudaki görüşler ve rivayetler çok ayrıntılıdır; burada yalnızca yaygın ve sakin anlatım verilmiştir. Asıl ders şudur: Peygamberimiz ardında servet değil, Kur’ân, sünnet ve güzel ahlâk bıraktı.",
+    ],
+    "ders": "Peygamberimizin asıl mirası mal değil ilimdir; ona sevgi, onun ailesine de saygıyı gerektirir."
    },
    {
     "baslik": "Sakîfe ve Hilâfet",
