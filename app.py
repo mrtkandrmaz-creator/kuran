@@ -8281,7 +8281,7 @@ def _cuz_liste():
             with col, st.container(key=f"kart_zkc{n}"):
                 st.markdown(f'<div class="kz"><div class="kz-ic" style="font-weight:800">{n}</div><div class="kz-t">{n}. Cüz</div>'
                             f'<div class="kz-d">{ad}{(" · " + ek) if ek else ""}</div></div>', unsafe_allow_html=True)
-                st.button(f"{n}. Cüz", key=f"git_cz{n}", on_click=_cuz_sec, args=(n, max(int(il.get(str(n), 1)) - 1, 0)))
+                st.button(f"{n}. Cüz", key=f"git_cuzk{n}", on_click=_cuz_sec, args=(n, max(int(il.get(str(n), 1)) - 1, 0)))
 
 
 def _cuz_sf(d, sf_say):
