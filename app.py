@@ -9851,6 +9851,17 @@ def _mushaf_kutu(ar_html, sag="", sol="", alt="", boyut=2.0):
 def _hifz_ayet_goster(no, bas, son, mod, k, ses=False):
     """Sabak/tekrar ayetleri mushaf sayfası tasarımında; okunuş altta, istenirse her ayetin altında tek ayetlik oynatıcı."""
     rakam = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+    if ses:  # dinleme adımı: her ayet kendi mushaf kutusunda, okunuşu ve oynatıcısı hemen altında
+        if _besmele_var(no, bas):
+            st.markdown(_mushaf_kutu(f'<div class="cz-bes">{lafza_kirmizi(BESMELE)}</div>', _sure_adi(no), "Besmele", "", 1.8), unsafe_allow_html=True)
+        for a in range(bas, son + 1):
+            ham = k["ay"][no - 1][a - 1]
+            st.markdown(_mushaf_kutu(f'<span>{lafza_kirmizi(strip_bismillah(ham, no, a))} <span class="cz-no">﴿{str(a).translate(rakam)}﴾</span></span>',
+                                     _sure_adi(no), f"{no}:{a}", "", 2.0), unsafe_allow_html=True)
+            if mod == "Açık":
+                st.markdown(okunus_renkli(ham, no, a), unsafe_allow_html=True)
+            _hifz_sesler(no, a, a, k, f"dinle-{a}-")
+        return
     parca, ok = [], []
     if _besmele_var(no, bas):
         parca.append(f'<div class="cz-bes">{lafza_kirmizi(BESMELE)}</div>')
@@ -9865,10 +9876,6 @@ def _hifz_ayet_goster(no, bas, son, mod, k, ses=False):
     st.markdown(_mushaf_kutu("".join(parca), _sure_adi(no), f"{no}:{bas}–{son}", "", 2.0), unsafe_allow_html=True)
     if ok:
         st.markdown("".join(ok), unsafe_allow_html=True)
-    if ses:  # her ayetin altında tek ayetlik oynatıcı (tek dokunuş + Tekrar)
-        for a in range(bas, son + 1):
-            st.caption(f"{no}:{a}")
-            _hifz_sesler(no, a, a, k, f"dinle-{a}-")
 
 
 def _hifz_tek_parca(no, bas, son, k):
