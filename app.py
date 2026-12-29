@@ -9841,34 +9841,34 @@ def okunus_renkli(metin, no, a):
     return f"<div style='font-size:1.05rem;line-height:1.7'><i>{t}</i></div>"
 
 
-def _hifz_ayet_goster(no, bas, son, mod, k, ses=False):
-    if _besmele_var(no, bas):
-        with st.container(border=True):
-            _besmele_goster()
-    for a in range(bas, son + 1):
-        metin = strip_bismillah(k["ay"][no - 1][a - 1], no, a)
-        with st.container(border=True):
-            if mod == "Açık":
-                arabic(metin, 2.0)
-                st.markdown(okunus_renkli(k["ay"][no - 1][a - 1], no, a), unsafe_allow_html=True)
-            else:
-                kelime = metin.split()
-                if mod == "İlk kelime":
-                    arabic(" ".join(kelime[:1]) + " …", 2.0)
-                else:
-                    st.markdown(f"**{no}:{a}** — ayeti ezberden oku")
-                with st.expander("Kontrol et"):
-                    arabic(metin, 2.0)
-            st.caption(f"{no}:{a}")
-            if ses:  # her ayetin altında tek ayetlik oynatıcı (tek dokunuş + Tekrar)
-                _hifz_sesler(no, a, a, k, f"dinle-{a}-")
-
-
 def _mushaf_kutu(ar_html, sag="", sol="", alt="", boyut=2.0):
     """Arapça metni mushaf sayfası çerçevesinde gösterir (üstte sûre/sayfa bilgisi, altta numara)."""
     return (f'<div class="mushaf"><div class="mh"><span>{sag}</span><span>{sol}</span></div>'
             f'<div class="ar cz-metin" style="font-size:{boyut}rem">{ar_html}</div>'
             + (f'<div class="mf">{alt}</div>' if alt else "") + '</div>')
+
+
+def _hifz_ayet_goster(no, bas, son, mod, k, ses=False):
+    """Sabak/tekrar ayetleri mushaf sayfası tasarımında; okunuş altta, istenirse her ayetin altında tek ayetlik oynatıcı."""
+    rakam = str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")
+    parca, ok = [], []
+    if _besmele_var(no, bas):
+        parca.append(f'<div class="cz-bes">{lafza_kirmizi(BESMELE)}</div>')
+    for a in range(bas, son + 1):
+        ham = k["ay"][no - 1][a - 1]
+        metin = strip_bismillah(ham, no, a)
+        if mod == "İlk kelime":
+            metin = " ".join(metin.split()[:1]) + " …"
+        parca.append(f'<span>{lafza_kirmizi(metin)} <span class="cz-no">﴿{str(a).translate(rakam)}﴾</span></span> ')
+        if mod == "Açık":
+            ok.append(f'<div style="font-size:1.05rem;line-height:1.7"><b>{a}.</b> ' + okunus_renkli(ham, no, a).replace("<div style='font-size:1.05rem;line-height:1.7'>", "").replace("</div>", "") + "</div>")
+    st.markdown(_mushaf_kutu("".join(parca), _sure_adi(no), f"{no}:{bas}–{son}", "", 2.0), unsafe_allow_html=True)
+    if ok:
+        st.markdown("".join(ok), unsafe_allow_html=True)
+    if ses:  # her ayetin altında tek ayetlik oynatıcı (tek dokunuş + Tekrar)
+        for a in range(bas, son + 1):
+            st.caption(f"{no}:{a}")
+            _hifz_sesler(no, a, a, k, f"dinle-{a}-")
 
 
 def _hifz_tek_parca(no, bas, son, k):
