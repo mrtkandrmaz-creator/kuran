@@ -7344,10 +7344,12 @@ for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.que
 function baglan(a){if(!a||a.__ks)return;a.__ks=1;var son=-1,kul=false;a.loop=__LOOP__;
 var sk='';
 function kelime(i,j,t){var ks=d.querySelectorAll('.ay-s[data-i="'+i+'"] .ay-k');if(!ks.length)return;
-var b=j>0?T[j-1]:0,e=T[j],f=e>b?(t-b)/(e-b):0;f=Math.min(1,Math.max(0,(f-0.03)/0.92));
-var w=[],top=0;ks.forEach(function(k){var n=k.textContent.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').length+1;w.push(n);top+=n;});
+var b=j>0?T[j-1]:0,e=T[j],du=e-b,bas=Math.min(0.15,du*0.08),son=Math.min(0.45,du*0.15),f=du>0?(t-b-bas)/Math.max(0.1,du-bas-son):0;f=Math.min(1,Math.max(0,f));
+var w=[],top=0;ks.forEach(function(k){var m=k.textContent,h=m.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,''),n=h.length+0.5*(m.split('\u0651').length-1)+2*(m.split('\u0653').length-1)+0.5*(m.split('\u0670').length-1)+0.5*((m.match(/[\u064B\u064C\u064D]/g)||[]).length)+0.4*((h.slice(1).match(/[\u0627\u0648\u064A\u0649]/g)||[]).length)+1;w.push(n);top+=n;});
 var c=0,x=0;for(x=0;x<w.length-1;x++){c+=w[x];if(f*top<c)break;}
-var key=i+':'+x;if(key===sk)return;sk=key;
+var key=i+':'+x;if(key===sk)return;
+var ps=sk.split(':');if(ps[0]==String(i)&&+ps[1]>x&&Math.abs(t-(a.__lt||t))<1)return;
+sk=key;a.__lt=t;
 d.querySelectorAll('.ay-wk').forEach(function(q){q.classList.remove('ay-wk')});ks[x].classList.add('ay-wk');}
 function isr(){var t=a.currentTime+0.12,j=0;while(j<T.length-1&&t>=T[j])j++;var i=BAS+j;
 if(i!==son){son=i;sk='';
@@ -8398,6 +8400,7 @@ def _cuz_oku(no, mushaf=False):
     onceki = [0]
     for ad_ in k["ay"]:
         onceki.append(onceki[-1] + len(ad_))
+    kelime_takip = bool(ss.get("cuz_kelime", True))
     urls = []  # bu sayfanın ses adresleri; ➤ ile takip için her öğenin data-i değeri buradaki sırası
     for sn, an, metin in sayfalar[sf]:
         if an == 1:
@@ -8406,7 +8409,7 @@ def _cuz_oku(no, mushaf=False):
                 parcalar.append(f'<div class="cz-bes"><span class="ay-s" data-i="{len(urls)}">{lafza_kirmizi(BESMELE)}</span></div>')
                 urls.append(_ses_url(kari, 1))
         goster = lafza_kirmizi(strip_bismillah(metin, sn, an))
-        parcalar.append(f'<span class="ay-s" data-w="1" data-i="{len(urls)}">{_kelime_sar(goster)} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
+        parcalar.append(f'<span class="ay-s"{" data-w=1" if kelime_takip else ""} data-i="{len(urls)}">{_kelime_sar(goster) if kelime_takip else goster} <span class="cz-no">﴿{str(an).translate(_AR_RAKAM)}﴾</span></span> ')
         urls.append(_ses_url(kari, onceki[sn - 1] + an))
         if okunus_ac:
             ok_parca.append(f"{okunus_c(metin, sn, an)} <sup>({an})</sup>")
@@ -8451,6 +8454,8 @@ def render_cuzler():
         with st.expander("Yazı ayarları"):
             st.select_slider("Yazı boyutu", options=[1.6, 1.9, 2.2, 2.6, 3.0], value=2.2, key="cuz_boy")
             st.checkbox("Okunuşu altta göster", key="cuz_ok")
+            st.checkbox("Kelime kelime takip (yaklaşık)", value=True, key="cuz_kelime",
+                        help="Kapalıysa okunan âyetin tamamı işaretlenir; daha sabit ama daha az ayrıntılıdır.")
             tecvid_secici("tc_cuz")
             st.caption("Kur'an metni uygulamanın içindedir, internet gerekmez. Ses, okunuş ve meal için internet gerekir. Metin: Tanzil Projesi (tanzil.net), CC BY 3.0.")
         _cuz_oku(no, mushaf=mod.startswith("📜"))
