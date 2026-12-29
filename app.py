@@ -12499,9 +12499,45 @@ _ML_CSS = """<style>
 </style>"""
 
 
-@st.cache_data(show_spinner=False)
+def _meal_dosya(no: int):
+    from pathlib import Path
+    return Path(__file__).resolve().parent / "meal_onbellek" / f"{no}.json"
+
+
 def _meal_sure(no: int):
-    return {x["numberInSurah"]: x["text"] for x in api_get(f"/surah/{no}/tr.diyanet")["data"]["ayahs"]}
+    """Diyanet meali {âyet no: metin}. İnternetten alınır (2 deneme), başarılıysa diske yazılır; ulaşılamazsa diskteki kopya kullanılır."""
+    hata = None
+    for _ in range(2):
+        try:
+            v = {int(x["numberInSurah"]): x["text"] for x in api_get(f"/surah/{no}/tr.diyanet")["ayahs"]}
+            if v:
+                try:
+                    f = _meal_dosya(no)
+                    f.parent.mkdir(exist_ok=True)
+                    f.write_text(json.dumps(v, ensure_ascii=False), encoding="utf-8")
+                except Exception:
+                    pass
+                return v
+        except Exception as e:
+            hata = e
+    try:
+        return {int(a): m for a, m in json.loads(_meal_dosya(no).read_text(encoding="utf-8")).items()}
+    except Exception:
+        raise hata or RuntimeError("meal yok")
+
+
+def _meal_ses(no, a1, a2, besmele=False):
+    """Eski, sade oynatıcı: âyetler sırayla çalar (sunucuda birleştirme yok, daha sağlam)."""
+    ss = st.session_state
+    kari = ss.get("_hf_kari", VARSAYILAN_KARI)
+    g = sum(len(_kuran_metni()["ay"][i]) for i in range(no - 1))
+    urls = [_ses_url(kari, g + a) for a in range(a1, a2 + 1)]
+    etik = [f"{_sure_adi(no)} {no}:{a}" for a in range(a1, a2 + 1)]
+    if besmele:
+        urls.insert(0, _ses_url(kari, 1))
+        etik.insert(0, "Besmele")
+    st.caption("🔊 Dinle")
+    oynatici(urls, etik, 0)
 
 
 def _meal_sayfalar(no: int):
@@ -12554,13 +12590,41 @@ NAMAZ_DUALARI = {
 _ML_RENK = ["#1b7f5a", "#2b70c9", "#9a3412", "#7c3aed"]
 
 
-def _meal_ac(x):
+def _meal_ac(x, sf2=0):
     ss = st.session_state
     ss["ml_ac"] = x
     ss["ml_sf"] = 0
-    ss["ml_sf2"] = 0
+    ss["ml_sf2"] = sf2
     if isinstance(x, int):
         set_prog("meal_son", x)
+
+
+def _namaz_sayfa_listesi():
+    """Namazda okunanlar sırayla: (sûre no, âyetler, tema, başlık, dua|None)."""
+    sub, tah = NAMAZ_DUALARI["sub"], NAMAZ_DUALARI["tah"]
+    return ([(0, [], sub["tema"], sub["baslik"], sub)]
+            + [(x[0], list(range(x[1], x[2] + 1)), x[3], x[4], None) for x in NAMAZ_SERISI]
+            + [(0, [], tah["tema"], tah["baslik"], tah)])
+
+
+def _namaz_liste():
+    """Namazda okunan her madde ayrı kart; dokununca o sayfa açılır (sonra sırayla ilerlenebilir)."""
+    st.caption("Görmek istediğin maddeye dokun. Açılınca sonraki sayfalara geçerek sırayla da okuyabilirsin.")
+    sayfalar = _namaz_sayfa_listesi()
+    st.markdown("<style>" + "".join(f".st-key-kart_zkn{i}{{--c:{_ML_RENK[i % 4]}}}" for i in range(len(sayfalar))) + "</style>", unsafe_allow_html=True)
+    k = _kuran_metni()
+    for j in range(0, len(sayfalar), 2):
+        for col, i in zip(st.columns(2), range(j, min(j + 2, len(sayfalar)))):
+            no, grup, tema, _b, dua = sayfalar[i]
+            if dua:
+                ad = dua["ad"]
+            else:
+                tam = len(grup) == len(k["ay"][no - 1])
+                ad = _sure_adi(no) + ("" if tam else f" {grup[0]}" if len(grup) == 1 else f" {grup[0]}–{grup[-1]}")
+            with col, st.container(key=f"kart_zkn{i}"):
+                st.markdown(f'<div class="kz"><div class="kz-ic" style="font-weight:800">{i + 1}</div><div class="kz-t">{ad}</div>'
+                            f'<div class="kz-d">{tema}</div></div>', unsafe_allow_html=True)
+                st.button(ad, key=f"ml_nm{i}", on_click=_meal_ac, args=("s", i))
 
 
 def _meal_liste():
@@ -12608,13 +12672,16 @@ def render_meal():
     if ac is None:
         _meal_liste()
         return
-    st.button("◀ Tüm sûreler", key="ml_geri", on_click=_meal_ac, args=(None,))
-    seri = ac == "seri"
+    if ac == "seri":
+        st.button("◀ Tüm sûreler", key="ml_geri", on_click=_meal_ac, args=(None,))
+        st.subheader("Namazda ne okuyoruz?")
+        _namaz_liste()
+        return
+    seri = isinstance(ac, str)
+    st.button("◀ Namaz listesi" if seri else "◀ Tüm sûreler", key="ml_geri", on_click=_meal_ac, args=("seri" if seri else None,))
     if seri:
         st.subheader("Namazda ne okuyoruz?")
-        sayfalar = ([(0, [], NAMAZ_DUALARI["sub"]["tema"], NAMAZ_DUALARI["sub"]["baslik"], NAMAZ_DUALARI["sub"])]
-                    + [(x[0], list(range(x[1], x[2] + 1)), x[3], x[4], None) for x in NAMAZ_SERISI]
-                    + [(0, [], NAMAZ_DUALARI["tah"]["tema"], NAMAZ_DUALARI["tah"]["baslik"], NAMAZ_DUALARI["tah"])])
+        sayfalar = _namaz_sayfa_listesi()
         sf_anahtar = "ml_sf2"
     else:
         no0 = int(ac)
@@ -12659,7 +12726,7 @@ def render_meal():
     h += f'<div class="ml-alt2">{_h.escape(alt)} · ' + (_h.escape(dua["ad"]) if dua else f"{no}:{a1}–{a2}") + '</div></div>'
     st.markdown(h, unsafe_allow_html=True)
     if not dua:
-        _hifz_sesler(no, a1, a2, k, "ml")
+        _meal_ses(no, a1, a2, besmele=(not seri and sf == 0 and no not in (1, 9)))
     c1, c2 = st.columns(2)
     c1.button("◀ Önceki sayfa", key="sv_onc", on_click=_pg_git, args=(-1, n, sf_anahtar), disabled=sf == 0, use_container_width=True)
     c2.button("Sonraki sayfa ▶", key="sv_snr", on_click=_pg_git, args=(1, n, sf_anahtar), disabled=sf == n - 1, use_container_width=True)
