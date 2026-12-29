@@ -261,11 +261,12 @@
     "1_1"
   ],
   "esma_ezber": [],
-  "cuz_son": 5,
+  "cuz_son": 2,
   "hatim_ilerleme": {
     "1": 10,
     "30": 34,
-    "5": 1
+    "5": 1,
+    "2": 1
   },
   "profil_bilgi": {
     "ad": "Test",
@@ -581,7 +582,8 @@
         "30:33",
         "1:8",
         "1:9",
-        "5:0"
+        "5:0",
+        "2:0"
       ],
       "yasin41": [
         "0"
@@ -746,7 +748,7 @@
     }
   },
   "tecvid_renk": true,
-  "son_sayfa": "elifba",
+  "son_sayfa": "cuzler",
   "ezber_tekrar": {
     "2026-12-27": [
       36
