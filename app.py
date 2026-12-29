@@ -8255,8 +8255,33 @@ def _cuz_sec(no, sf=0):
     ss = st.session_state
     no = min(max(no, 1), 30)
     ss["cuz_sec"] = f"{no}. Cüz — {CUZLER[no - 1][1]}"
+    ss["cuz_no"] = no
+    ss["cuz_ac"] = True
     ss["cuz_sf"] = sf
     set_prog("cuz_son", no)
+
+
+def _cuz_kapat():
+    st.session_state["cuz_ac"] = False
+
+
+def _cuz_liste():
+    """30 cüz: yan yana iki kart."""
+    il = get_prog("hatim_ilerleme", {})
+    okunan = set(get_prog("hatim", []))
+    son = get_prog("cuz_son", None)
+    st.caption("Bir cüze dokun; Mushaf, Oku ve Ses görünümleriyle aç. Sayfaları sağa-sola kaydırarak çevir.")
+    st.markdown("<style>" + "".join(f".st-key-kart_zkc{n}{{--c:{_ML_RENK[(n - 1) % 4]}}}" for n in range(1, 31)) + "</style>", unsafe_allow_html=True)
+    if isinstance(son, int) and 1 <= son <= 30:
+        st.button(f"↩ Kaldığım yer: {son}. cüz", key="cz_son_kart", on_click=_cuz_sec, args=(son, max(int(il.get(str(son), 1)) - 1, 0)), use_container_width=True)
+    for j in range(0, 30, 2):
+        for col, n in zip(st.columns(2), (j + 1, j + 2)):
+            ad = CUZLER[n - 1][1]
+            ek = "✓ okundu" if n in okunan else (f"sayfa {int(il[str(n)])} okundu" if il.get(str(n)) else "")
+            with col, st.container(key=f"kart_zkc{n}"):
+                st.markdown(f'<div class="kz"><div class="kz-ic" style="font-weight:800">{n}</div><div class="kz-t">{n}. Cüz</div>'
+                            f'<div class="kz-d">{ad}{(" · " + ek) if ek else ""}</div></div>', unsafe_allow_html=True)
+                st.button(f"{n}. Cüz", key=f"cz_git{n}", on_click=_cuz_sec, args=(n, max(int(il.get(str(n), 1)) - 1, 0)))
 
 
 def _cuz_sf(d, sf_say):
@@ -8381,13 +8406,12 @@ def _cuz_oku(no, mushaf=False):
 def render_cuzler():
     st.title("📖 Kur'an-ı Kerîm")
     ss = st.session_state
-    secenekler = [f"{n}. Cüz — {ad}" for n, ad, _, _ in CUZLER]
-    if "cuz_sec" not in ss:
-        son = get_prog("cuz_son", 1)
-        ss["cuz_sec"] = secenekler[min(max(int(son) if str(son).isdigit() else 1, 1), 30) - 1]
-        ss["cuz_sf"] = 0
-    secim = st.selectbox("Cüz seçin", secenekler, key="cuz_sec", on_change=lambda: ss.update(cuz_sf=0))
-    no = secenekler.index(secim) + 1
+    if not ss.get("cuz_ac"):
+        _cuz_liste()
+        return
+    no = min(max(int(ss.get("cuz_no", 1)), 1), 30)
+    st.button("◀ Tüm cüzler", key="cz_geri", on_click=_cuz_kapat)
+    st.subheader(f"{no}. Cüz — {CUZLER[no - 1][1]}")
     _, ad, sure_no, ayet_no = CUZLER[no - 1]
     mod = st.radio("Görünüm", ["📜 Mushaf", "📖 Oku", "🎧 Ses, okunuş ve meal"], horizontal=True, key="cuz_mod", label_visibility="collapsed")
     if not mod.startswith("🎧"):
