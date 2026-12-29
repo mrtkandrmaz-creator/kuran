@@ -12543,6 +12543,8 @@ def _meal_ses(no, a1, a2, besmele=False):
 def _meal_sayfalar(no: int):
     """Sûrenin ayetlerini kitap sayfalarına böler: en çok 4 ayet ve yaklaşık 330 harf."""
     ay = _kuran_metni()["ay"][no - 1]
+    if no == 1:  # Fâtiha tek sayfa
+        return [list(range(1, len(ay) + 1))]
     sf, cur, uz = [], [], 0
     for an, m in enumerate(ay, 1):
         if cur and (len(cur) >= 4 or uz + len(m) > 330):
@@ -12557,8 +12559,7 @@ def _meal_sayfalar(no: int):
 
 # "Namazda ne okuyoruz?" serisi: (sûre, ilk âyet, son âyet, sayfa teması, başlık)
 NAMAZ_SERISI = [
-    (1, 1, 4, "Allah'ı övüyoruz", "Ne diyoruz?"),
-    (1, 5, 7, "Ondan yardım ve doğru yol istiyoruz", "Ne istiyoruz?"),
+    (1, 1, 7, "Allah'ı övüyor, ondan yardım ve doğru yol istiyoruz", "Ne diyoruz?"),
     (105, 1, 5, "Allah'ın kudretini hatırlıyoruz", "Ne diyoruz?"),
     (106, 1, 4, "Kâbe'nin Rabbine kulluk ediyoruz", "Ne diyoruz?"),
     (108, 1, 3, "Verilen nimeti hatırlıyoruz", "Ne diyoruz?"),
