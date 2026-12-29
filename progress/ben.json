@@ -591,7 +591,8 @@
       ],
       "sure": [
         "36",
-        "1"
+        "1",
+        "94"
       ],
       "peygamberler": [
         "0"
@@ -714,7 +715,7 @@
     "id": "tebuk",
     "sf": 0
   },
-  "sure_son": 1,
+  "sure_son": 94,
   "ezber_liste": [
     36
   ],
