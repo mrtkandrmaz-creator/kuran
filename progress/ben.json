@@ -761,5 +761,11 @@
   },
   "ezber": [],
   "meal_son": 11,
-  "tecvid_v2": true
+  "tecvid_v2": true,
+  "recep": {
+    "say": 30,
+    "gun": {
+      "2026-12-29": 30
+    }
+  }
 }
