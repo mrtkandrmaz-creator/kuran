@@ -137,7 +137,8 @@
     },
     "2026-12-29": {
       "Sübhânallahi ve bihamdihî": 100,
-      "Hasbiyallâhü lâ ilâhe illâ hû": 7
+      "Hasbiyallâhü lâ ilâhe illâ hû": 7,
+      "Bismillâhillezî lâ yedurru": 1
     }
   },
   "esma_ezber": [
@@ -339,7 +340,7 @@
     "1": 2,
     "28": 1
   },
-  "zikir_son": 16,
+  "zikir_son": 23,
   "zikir_hedef": {
     "Hacet duası (Lâ ilâhe illallâhül halîmül kerîm)": 33,
     "Lâ ilâhe illallâh (500)": 100,
