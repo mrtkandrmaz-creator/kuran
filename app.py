@@ -7358,6 +7358,7 @@ d.querySelectorAll('.ay-wk').forEach(function(q){q.classList.remove('ay-wk')});
 var hs=d.querySelectorAll('.ay-s[data-i="'+i+'"]');hs.forEach(function(e){e.classList.add('ay-on')});if(hs[0])hs[0].scrollIntoView({block:'center',behavior:'smooth'});}
 kelime(i,j,t);}
 a.addEventListener('timeupdate',isr);setInterval(function(){if(!a.paused)isr();},60);
+var SON=__SON__;if(SON)a.addEventListener('ended',function(){var e=d.querySelector(SON),b=e&&e.querySelector('button');if(b)b.click();});
 a.addEventListener('pause',function(){if(!kul&&d.hidden&&!a.ended)setTimeout(function(){if(!kul)a.play().catch(function(){});},250);});
 a.addEventListener('play',function(){kul=false;son=-1;try{w.navigator.mediaSession.playbackState='playing';}catch(e){}});
 try{var ms=w.navigator.mediaSession;ms.metadata=new w.MediaMetadata({title:__BASLIK__,artist:'Kuran'});
@@ -7441,13 +7442,14 @@ b.onclick=function(){L=!L;g();var a=bul();if(a)a.loop=L;};g();
 setInterval(function(){var a=bul();if(a&&a.loop!==L)a.loop=L;},500);}catch(e){}})();</script>"""
 
 
-def _ks_cal(veri, tl, bas, baslik, kimlik, dongu=False, oto=True, buton=False):
+def _ks_cal(veri, tl, bas, baslik, kimlik, dongu=False, oto=True, buton=False, son=None):
     """Birleşik sesi çalar; Media Session ile ekran kapanınca da sürer. buton: oynatıcının altına Tekrar düğmesi koyar."""
     import streamlit.components.v1 as components
     st.markdown(f"<span id='{kimlik}'></span>", unsafe_allow_html=True)
     st.audio(veri, format="audio/mp3", autoplay=oto)
     components.html(_KS_JS.replace("__TL__", json.dumps(tl)).replace("__BAS__", str(bas))
-                    .replace("__ID__", json.dumps(kimlik)).replace("__LOOP__", "true" if dongu else "false").replace("__BASLIK__", json.dumps(baslik)), height=0)
+                    .replace("__ID__", json.dumps(kimlik)).replace("__LOOP__", "true" if dongu else "false").replace("__BASLIK__", json.dumps(baslik))
+                    .replace("__SON__", json.dumps(son) if son else "null"), height=0)
     if buton:
         components.html(_KS_BTN.replace("__ID__", json.dumps(kimlik)), height=46)
 
@@ -8354,7 +8356,15 @@ def _cuz_sayfalari(no: int):
     return sayfalar
 
 
-def _cuz_ses(no, sf, urls, kari):
+def _cuz_oto(n):
+    """Ses bitince çağrılır: sonraki sayfaya geçer ve orada sesi otomatik başlatır."""
+    ss = st.session_state
+    sf = min(int(ss.get("cuz_sf", 0)) + 1, n - 1)
+    ss["cuz_sf"] = sf
+    ss[f"cz_ses_{ss.get('cuz_no', 1)}_{sf}"] = "ac"
+
+
+def _cuz_ses(no, sf, urls, kari, n=1):
     """Sayfadaki âyetleri tek dokunuşla sırayla çalar; çalan âyet metinde ➤ ile işaretlenir ve takip edilir."""
     ss = st.session_state
     sk = f"cz_ses_{no}_{sf}"
@@ -8369,7 +8379,11 @@ def _cuz_ses(no, sf, urls, kari):
     except Exception:
         st.caption("Ses şu an hazırlanamadı (internet gerekir).")
         return
-    _ks_cal(veri, tl, 0, f"{no}. cüz, sayfa {sf + 1}", f"cz-ks-{no}-{sf}", oto=oto, buton=True)
+    devam = bool(ss.get("cuz_devam", True)) and sf < n - 1
+    if devam:  # ses bitince görünmez düğme sonraki sayfaya geçirir
+        with st.container(key="cz_otoh"):
+            st.button("sonraki sayfa (otomatik)", key="cz_oto", on_click=_cuz_oto, args=(n,))
+    _ks_cal(veri, tl, 0, f"{no}. cüz, sayfa {sf + 1}", f"cz-ks-{no}-{sf}", oto=oto, buton=True, son='.st-key-cz_otoh' if devam else None)
 
 
 def _cuz_oku(no, mushaf=False):
@@ -8413,7 +8427,7 @@ def _cuz_oku(no, mushaf=False):
         urls.append(_ses_url(kari, onceki[sn - 1] + an))
         if okunus_ac:
             ok_parca.append(f"{okunus_c(metin, sn, an)} <sup>({an})</sup>")
-    _cuz_ses(no, sf, urls, kari)
+    _cuz_ses(no, sf, urls, kari, n)
     if mushaf:
         ilk_sure = k["ad"][sayfalar[sf][0][0] - 1]
         st.markdown(
@@ -8464,6 +8478,7 @@ def render_cuzler():
         with st.expander("Yazı ayarları"):
             st.select_slider("Yazı boyutu", options=[1.6, 1.9, 2.2, 2.6, 3.0], value=2.2, key="cuz_boy")
             st.checkbox("Okunuşu altta göster", key="cuz_ok")
+            st.checkbox("Sayfalar kesintisiz devam etsin (cüzün sonuna kadar)", value=True, key="cuz_devam")
             st.checkbox("Kelime kelime takip (yaklaşık)", value=True, key="cuz_kelime",
                         help="Kapalıysa okunan âyetin tamamı işaretlenir; daha sabit ama daha az ayrıntılıdır.")
             tecvid_secici("tc_cuz")
@@ -11331,6 +11346,7 @@ CSS = """
 [class*="st-key-kart_srt"] .kt-d{font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kt-go{margin-left:auto;flex:none;font-size:1.7rem;line-height:1;opacity:.3;transition:transform .14s ease,opacity .14s ease,color .14s ease}
 [class*="st-key-kart_"]:hover .kt-go{opacity:1;color:var(--c);transform:translateX(4px)}
+.st-key-cz_otoh{display:none!important}
 .st-key-zk_halka{position:relative;width:min(176px,50vw);margin:0 auto}
 [class*="st-key-elle_"]{margin:6px 0 2px}
 [class*="st-key-elle_"] [data-testid="stHorizontalBlock"]{flex-wrap:nowrap!important;gap:.4rem!important;align-items:center}
