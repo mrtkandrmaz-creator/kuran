@@ -273,13 +273,14 @@
     "av": "👦"
   },
   "siyer_ilerleme": {
-    "mekke": 101,
-    "mekke_maks": 102,
+    "mekke": 102,
+    "mekke_maks": 103,
     "son": "mekke",
     "okunan": [
       "mekke:8",
       "mekke:9",
-      "mekke:101"
+      "mekke:101",
+      "mekke:102"
     ]
   },
   "aktivite": {
@@ -625,6 +626,9 @@
     "2026-12-30": {
       "ezber": [
         "0"
+      ],
+      "siyer": [
+        "mekke:101"
       ]
     }
   },
