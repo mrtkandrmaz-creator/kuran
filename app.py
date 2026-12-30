@@ -12496,6 +12496,7 @@ _SY_TEMA = {"mekke": ("#b8963e", "#8a7a3a", "#a67c1f"), "medine": ("#c2557a", "#
 def _sy_kitap_css() -> str:
     """Mekke/Medine kitap sayfası: Kur'an mushaf sayfasındaki krem sayfa, yeşil-altın çerçeve ve yeşil başlık bandı."""
     return """
+.st-key-sy_otoh{display:none!important}
 .sy-kitap{position:relative;margin:.6rem 0 1rem;padding:.95rem 1.05rem .7rem;border:0;border-radius:12px;color:#1d1a14;
 background:linear-gradient(180deg,#fbf4dc,#f1e5bd);
 box-shadow:inset 0 0 0 5px #fbf4dc,inset 0 0 0 7px #0f6b4c,inset 0 0 0 10px #fbf4dc,inset 0 0 0 11px #b8963e,0 10px 30px rgba(0,0,0,.4);overflow:hidden}
@@ -12516,7 +12517,8 @@ font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;font-weight:700;lin
 
 def _sy_git(m, kitap, fark, n):
     sf = min(max(st.session_state.get(m + "_sf", 0) + fark, 0), n - 1)
-    st.session_state["sy_yon"] = 1 if fark > 0 else -1  # sayfa çevirme animasyonunun yönü
+    st.session_state["sy_yon"] = 1 if fark > 0 else -1
+    st.session_state["sy_seek"] = sf  # oynatıcı o sayfaya atlasın
     st.session_state[m + "_sf"] = sf
     _sy_kaydet(m, kitap, sf)
 
@@ -12545,6 +12547,127 @@ def _sh_grup(g):
 def _kitap_par(p):
     """Sahâbî sayfasının okunan/işaretlenen paragrafları (başlık hariç)."""
     return list(p["metin"]) + ([("Bu sayfadan: " + p["ders"])] if p.get("ders") else [])
+
+
+_SY_PEN = 6  # tek ses dosyasında hazırlanan sayfa sayısı (kesintisiz okuma penceresi)
+
+_SY_JS = """<script>(function(){try{var w=window.parent,d=w.document,D=__DATA__;
+function bul(){var m=d.getElementById(D.id);if(!m)return null;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,x=null;
+for(var n=c.nextElementSibling,k=0;n&&k<4&&!x;n=n.nextElementSibling,k++)x=n.querySelector('audio');return x;}
+function span(i){return d.querySelector('.ah-s[data-s="'+i+'"]');}
+function dsf(){var e=d.querySelector('.sy-kitap');return e?parseInt(e.getAttribute('data-sf')):-1;}
+function tikla(s){var e=d.querySelector(s),b=e&&e.querySelector('button');if(b&&!b.disabled){b.click();return true;}return false;}
+var T=D.t,TL=D.tl,a=null,son='',kul=false,fark=0,once=false;
+function bas(q){return q>0?T[q-1]:0;}
+function pj(t){var q=0;t+=0.12;while(q<T.length-1&&t>=T[q])q++;return q;}
+function ayar(){if(!a||D.seek<0||w.__sySeek===D.nonce)return;w.__sySeek=D.nonce;
+var g=function(){a.currentTime=bas(D.seek)+0.01;};if(a.readyState>=1)g();else a.addEventListener('loadedmetadata',g,{once:true});}
+function bagla(x){if(x.__syOff)x.__syOff();a=x;
+var bit=function(){var o=d.querySelector('.ah-on');if(o)o.classList.remove('ah-on');tikla('.st-key-sy_oto_pen');};
+var dur=function(){if(!kul&&d.hidden&&!x.ended&&x.currentTime<x.duration-0.3)setTimeout(function(){if(!kul)x.play().catch(function(){});},250);};
+var oyn=function(){kul=false;try{w.navigator.mediaSession.playbackState='playing';}catch(e){}};
+x.addEventListener('ended',bit);x.addEventListener('pause',dur);x.addEventListener('play',oyn);
+x.__syOff=function(){x.removeEventListener('ended',bit);x.removeEventListener('pause',dur);x.removeEventListener('play',oyn);};
+try{var ms=w.navigator.mediaSession;ms.metadata=new w.MediaMetadata({title:D.baslik,artist:'Ahmet'});
+ms.setActionHandler('play',function(){kul=false;x.play();});ms.setActionHandler('pause',function(){kul=true;x.pause();});
+ms.setActionHandler('seekbackward',function(){x.currentTime=Math.max(0,x.currentTime-10);});ms.setActionHandler('seekforward',function(){x.currentTime+=10;});}catch(e){}
+ayar();}
+function tik(){var x=bul();if(x&&x!==a)bagla(x);if(!a)return;var t=a.currentTime,j=pj(t),ds=dsf();
+if(ds===D.bas+j){fark=0;var k=-1;for(var q=0;q<TL.length;q++){if(TL[q][1]<=t)k=q;else break;}
+if(k>=0){var id=TL[k][0];if(Math.floor(id/1000)===j&&String(id)!==son){son=String(id);var o=d.querySelector('.ah-on');if(o)o.classList.remove('ah-on');
+var e=span(id%1000);if(e){e.classList.add('ah-on');var r=e.getBoundingClientRect();if(r.top<80||r.bottom>w.innerHeight-120)e.scrollIntoView({block:'center',behavior:'smooth'});}}}}
+else if(ds>=0&&!a.paused){if(!fark)fark=Date.now();else if(Date.now()-fark>900){fark=Date.now()+1500;tikla(ds<D.bas+j?'.st-key-sy_oto_s':'.st-key-sy_oto_o');}}}
+setInterval(tik,100);tik();
+}catch(e){}})();</script>"""
+
+
+def _sy_oto(m, kid, fark, n):
+    """Ses ilerleyince sayfa kendiliğinden döner (sesi/oynatıcıyı bozmaz)."""
+    ss = st.session_state
+    sf = max(0, min(n - 1, int(ss.get(m + "_sf", 0)) + fark))
+    ss[m + "_sf"] = sf
+    _sy_kaydet(m, kid, sf)
+
+
+def _sy_pen_ileri(m, kid, yeni, n):
+    ss = st.session_state
+    if yeni < n:
+        ss["sy_pen"] = (kid, yeni)
+        ss["sy_oto"] = True  # yeni dilimin sesi kendiliğinden başlar
+        ss[m + "_sf"] = yeni
+        _sy_kaydet(m, kid, yeni)
+
+
+def _sy_cum(kt, bas):
+    """Dilimin seslendirilecek cümleleri: yalnızca sayfa metinleri (başlık ve 'Bu sayfadan' okunmaz). Kimlik = sayfa*1000 + cümle no."""
+    out = []
+    for j, pg in enumerate(kt["sayfalar"][bas:bas + _SY_PEN]):
+        for no, c in _ses_cumleleri(pg["metin"]):
+            out.append((j * 1000 + no, c))
+    return tuple(out)
+
+
+@st.fragment(run_every=2)
+def _sy_bekle(cum):
+    """Ses hazırlanırken sayfa hemen açılır; hazır olunca oynatıcı kendiliğinden gelir."""
+    ss = st.session_state
+    dep = _ses_deposu()
+    if _ses_anahtar(cum) in dep["d"]:
+        st.rerun()
+        return
+    t0 = ss.setdefault("sy_bekle_t0", time.time())
+    if time.time() - t0 > 150:
+        st.caption("🎙️ Ses şu an hazırlanamadı (internet ya da ses servisi). Sayfayı yeniden açınca tekrar denenir.")
+        return
+    _edge_onyukle(cum)
+    st.caption("🎙️ Ahmet sayfaları okumaya hazırlanıyor… (ilk seferde yarım dakika kadar sürebilir)")
+
+
+def _sy_oynat(m, kt, kid, sf, n):
+    """Tek oynatıcı: sayfa metinlerini Ahmet okur, kitabın sonuna kadar kesintisiz sürer, sayfa kendiliğinden döner."""
+    import importlib.util
+    import streamlit.components.v1 as components
+    ss = st.session_state
+    if importlib.util.find_spec("edge_tts") is None:
+        return
+    pen = ss.get("sy_pen")
+    if not (pen and pen[0] == kid and pen[1] <= sf < pen[1] + _SY_PEN):
+        pen = (kid, sf)
+        ss["sy_pen"] = pen
+    bas = pen[1]
+    cum = _sy_cum(kt, bas)
+    # sayfa ve düğmeler gizli: ses ilerleyince sayfa döner, dilim bitince sonraki dilim başlar
+    with st.container(key="sy_otoh"):
+        st.button("s", key="sy_oto_s", on_click=_sy_oto, args=(m, kid, 1, n))
+        st.button("o", key="sy_oto_o", on_click=_sy_oto, args=(m, kid, -1, n))
+        st.button("p", key="sy_oto_pen", on_click=_sy_pen_ileri, args=(m, kid, bas + _SY_PEN, n))
+    dep = _ses_deposu()
+    sonuc = dep["d"].get(_ses_anahtar(cum))
+    if sonuc is None:
+        _sy_bekle(cum)
+        return
+    ss.pop("sy_bekle_t0", None)
+    veri, tl = sonuc
+    sayfalar = kt["sayfalar"][bas:bas + _SY_PEN]
+    ilk = {}
+    for sid, t0 in tl:
+        ilk.setdefault(int(sid) // 1000, t0)
+    toplam = len(veri) / 6000.0
+    bit = [ilk.get(j + 1, toplam) for j in range(len(sayfalar))]
+    seek = ss.pop("sy_seek", None)
+    kimlik = f"sy-{kid}-{bas}"
+    oto = bool(ss.pop("sy_oto", False))
+    st.markdown(f'<span id="{kimlik}"></span>', unsafe_allow_html=True)
+    st.audio(veri, format="audio/mp3", autoplay=oto)
+    et = [f"{bas + j + 1}. sayfa · {pg['baslik']}" for j, pg in enumerate(sayfalar)]
+    kart = json.dumps({"id": kimlik, "t": bit, "l": et, "i": bas, "n": n}, ensure_ascii=False).replace("</", "<\\/")
+    components.html(_KS_KART.replace("__DATA__", kart).replace("Ayeti tekrarla", "Sayfayı tekrarla"), height=225)
+    sv = json.dumps({"id": kimlik, "t": bit, "tl": tl, "bas": bas,
+                     "seek": (seek - bas) if (seek is not None and bas <= seek < bas + _SY_PEN) else -1,
+                     "nonce": f"{kimlik}:{seek}", "baslik": f"{kt['ad']} · {bas + 1}–{bas + len(sayfalar)}"}, ensure_ascii=False).replace("</", "<\\/")
+    components.html(_SY_JS.replace("__DATA__", sv), height=0)
+    if bas + _SY_PEN < n:
+        _edge_onyukle(_sy_cum(kt, bas + _SY_PEN))  # sonraki dilim arka planda hazırlansın
 
 
 def _sy_seslendir(p, oto=True):
@@ -12600,7 +12723,7 @@ def _kitap_oku(m):
             st.progress((sf + 1) / n, text=f"{kt['ad']} · Sayfa {sf + 1} / {n}")
         if kitap_tasarim:
             yon = "sy-geri" if ss.pop("sy_yon", 1) < 0 else "sy-ileri"
-            html = (f'<div class="sy-sf sy-kitap k-{kid} {yon}" lang="tr">'
+            html = (f'<div class="sy-sf sy-kitap k-{kid} {yon}" data-sf="{sf}" lang="tr">'
                     f'<div class="sy-ust"><span>{kt["emoji"]} {_h.escape(kt["ad"])}</span><span>{_h.escape(p.get("tarih", ""))}</span></div>'
                     f'<div class="sy-bas">{_h.escape(p["baslik"])}</div>')
         else:
@@ -12625,10 +12748,13 @@ def _kitap_oku(m):
         elif not sh:
             html += f'<div class="sy-pn">— {sf + 1} —</div>'
         st.markdown(html + "</div>", unsafe_allow_html=True)
-        st.caption("🎙️ Dinle'ye basınca Ahmet sayfayı okur; okunan cümle ➤ ile işaretlenir.")
-        _sy_seslendir(p, oto=True)
-        _edge_onyukle(_ses_cumleleri(_tum_par(kt, sf)))  # düğmeye basılınca beklememek için arka planda hazırla
-        st.button(f"🎧 Bu sayfadan sonraki {_TUM_N} sayfayı kesintisiz dinle (ekran kapanınca da sürer)", key=f"{m}_tum_ac", on_click=_sy_tum, args=(m, True), use_container_width=True)
+        if kitap_tasarim:
+            _sy_oynat(m, kt, kid, sf, n)  # tek oynatıcı: ▶'e bas, kitabın sonuna kadar kesintisiz sürer (başlık ve 'Bu sayfadan' okunmaz)
+        else:
+            st.caption("🎙️ Dinle'ye basınca Ahmet sayfayı okur; okunan cümle ➤ ile işaretlenir.")
+            _sy_seslendir(p, oto=True)
+            _edge_onyukle(_ses_cumleleri(_tum_par(kt, sf)))  # düğmeye basılınca beklememek için arka planda hazırla
+            st.button(f"🎧 Bu sayfadan sonraki {_TUM_N} sayfayı kesintisiz dinle (ekran kapanınca da sürer)", key=f"{m}_tum_ac", on_click=_sy_tum, args=(m, True), use_container_width=True)
         c1, c2 = st.columns(2)
         if m == "sahabe":
             c1.empty(); c2.empty()
