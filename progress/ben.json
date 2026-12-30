@@ -261,12 +261,13 @@
     "1_1"
   ],
   "esma_ezber": [],
-  "cuz_son": 2,
+  "cuz_son": 23,
   "hatim_ilerleme": {
     "1": 10,
     "30": 34,
     "5": 1,
-    "2": 2
+    "2": 2,
+    "23": 1
   },
   "profil_bilgi": {
     "ad": "Test",
@@ -856,6 +857,9 @@
       ],
       "peygamberler": [
         "0"
+      ],
+      "kuran": [
+        "23:0"
       ]
     }
   },
