@@ -12496,21 +12496,21 @@ _SY_TEMA = {"mekke": ("#b8963e", "#8a7a3a", "#a67c1f"), "medine": ("#c2557a", "#
 def _sy_kitap_css() -> str:
     """Mekke/Medine kitap sayfası: Kur'an mushaf sayfasındaki krem sayfa, yeşil-altın çerçeve ve yeşil başlık bandı."""
     return """
-.sy-kitap{position:relative;margin:.6rem 0 1rem;padding:1.15rem 1.15rem .85rem;border:0;border-radius:12px;color:#1d1a14;
+.sy-kitap{position:relative;margin:.6rem 0 1rem;padding:.95rem 1.05rem .7rem;border:0;border-radius:12px;color:#1d1a14;
 background:linear-gradient(180deg,#fbf4dc,#f1e5bd);
 box-shadow:inset 0 0 0 5px #fbf4dc,inset 0 0 0 7px #0f6b4c,inset 0 0 0 10px #fbf4dc,inset 0 0 0 11px #b8963e,0 10px 30px rgba(0,0,0,.4);overflow:hidden}
-.sy-kitap .sy-ust{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.78rem;color:#6b5420;border-bottom:1px solid rgba(184,150,62,.65);padding:.1rem .2rem .35rem;margin:.25rem .25rem .6rem}
+.sy-kitap .sy-ust{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.78rem;color:#6b5420;border-bottom:1px solid rgba(184,150,62,.65);padding:.1rem .2rem .35rem;margin:.2rem .25rem .45rem}
 .sy-kitap .sy-ust span{color:#6b5420!important}
 .sy-kitap .sy-ust span:first-child{white-space:nowrap;flex:none;font-weight:700}
 .sy-kitap .sy-ust span:last-child{text-align:right;font-style:italic;line-height:1.25}
 .sy-kitap .sy-bas{background:linear-gradient(90deg,#0f6b4c,#17996b,#0f6b4c);color:#f7e6a6!important;border:2px solid #b8963e;border-radius:10px;
-font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;font-weight:700;line-height:1.25;text-align:center;margin:.3rem .15rem .7rem;padding:.55rem .6rem;box-shadow:0 0 0 3px #fbf4dc,0 0 0 4px #b8963e}
-.sy-kitap .sy-p{color:#1d1a14;font-size:1rem;line-height:1.62}
-.sy-kitap .sy-p.ilk::first-letter{font-size:2.6rem;font-weight:700;float:left;line-height:.9;margin:.2rem .4rem 0 0;color:#0f6b4c;font-family:Georgia,serif}
+font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;font-weight:700;line-height:1.2;text-align:center;margin:.25rem .15rem .55rem;padding:.4rem .55rem;box-shadow:0 0 0 3px #fbf4dc,0 0 0 4px #b8963e}
+.sy-kitap .sy-p{color:#1d1a14;font-size:.95rem;line-height:1.5}
+.sy-kitap .sy-p.ilk::first-letter{font-size:2.3rem;font-weight:700;float:left;line-height:.9;margin:.2rem .4rem 0 0;color:#0f6b4c;font-family:Georgia,serif}
 .sy-kitap .ah-on{background:rgba(184,150,62,.35)}
-.sy-kitap .sy-ders{color:#1d1a14;margin-top:.8rem;padding:.55rem .8rem;font-size:.9rem;line-height:1.45;border-radius:4px 14px 14px 4px;border-left:4px solid #0f6b4c;background:rgba(15,107,76,.1)}
-.sy-kitap .sy-pn{text-align:center;margin-top:.7rem;color:#6b5420;font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.1em;border-top:1px solid rgba(184,150,62,.65);padding-top:.4rem}
-@media (max-width:420px){.sy-kitap{padding:1.1rem 1rem .8rem}.sy-kitap .sy-bas{font-size:1.18rem}.sy-kitap .sy-p{font-size:.98rem}}
+.sy-kitap .sy-ders{color:#1d1a14;margin-top:.55rem;padding:.4rem .7rem;font-size:.85rem;line-height:1.35;border-radius:4px 14px 14px 4px;border-left:4px solid #0f6b4c;background:rgba(15,107,76,.1)}
+.sy-kitap .sy-pn{text-align:center;margin-top:.45rem;color:#6b5420;font-family:Georgia,serif;font-size:.95rem;letter-spacing:.1em;border-top:1px solid rgba(184,150,62,.65);padding-top:.25rem}
+@media (max-width:420px){.sy-kitap{padding:.9rem .9rem .65rem}.sy-kitap .sy-bas{font-size:1.1rem}.sy-kitap .sy-p{font-size:.93rem}}
 """
 
 
