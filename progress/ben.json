@@ -273,8 +273,8 @@
     "av": "👦"
   },
   "siyer_ilerleme": {
-    "mekke": 115,
-    "mekke_maks": 116,
+    "mekke": 116,
+    "mekke_maks": 117,
     "son": "mekke",
     "okunan": [
       "mekke:8",
@@ -293,7 +293,8 @@
       "mekke:112",
       "mekke:113",
       "mekke:114",
-      "mekke:115"
+      "mekke:115",
+      "mekke:116"
     ]
   },
   "aktivite": {
@@ -653,7 +654,8 @@
         "mekke:111",
         "mekke:112",
         "mekke:113",
-        "mekke:114"
+        "mekke:114",
+        "mekke:115"
       ],
       "peygamberler": [
         "0"
@@ -801,7 +803,7 @@
     }
   },
   "tecvid_renk": true,
-  "son_sayfa": "peygamberler",
+  "son_sayfa": "siyer",
   "ezber_tekrar": {
     "2026-12-27": [
       36
