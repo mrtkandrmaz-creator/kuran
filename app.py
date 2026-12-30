@@ -12494,32 +12494,27 @@ _SY_TEMA = {"mekke": ("#b8963e", "#8a7a3a", "#a67c1f"), "medine": ("#c2557a", "#
 
 
 def _sy_kitap_css() -> str:
-    c = ""
-    for kid, (gul, yaprak, vurgu) in _SY_TEMA.items():
-        c += f".sy-kitap.k-{kid}{{--g:{gul};--y:{yaprak};--v:{vurgu};}}"
-    return c + """
-.sy-kitap{position:relative;border:1px solid var(--g);border-radius:10px 22px 22px 10px;padding:1.25rem 1.45rem .85rem;margin:.5rem 0 1rem;
-background:linear-gradient(90deg,rgba(0,0,0,.09) 0,rgba(0,0,0,0) 5%),linear-gradient(180deg,rgba(184,150,62,.16),rgba(184,150,62,.05));
-box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(184,150,62,.45),3px 3px 0 -1px rgba(128,128,128,.18),6px 6px 0 -2px rgba(128,128,128,.12),0 8px 22px rgba(0,0,0,.12);overflow:hidden}
-.sy-kitap .kose{position:absolute;font-size:1.35rem;line-height:1;color:var(--g);opacity:.9}
-.sy-kitap .kose.a{top:.3rem;left:.5rem}.sy-kitap .kose.b{top:.3rem;right:.5rem;transform:scaleX(-1)}
-.sy-kitap .kose.c{bottom:.3rem;left:.5rem;transform:scaleY(-1)}.sy-kitap .kose.d{bottom:.3rem;right:.5rem;transform:scale(-1,-1)}
-.sy-kitap .sy-ust{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--v);padding-bottom:.35rem;border-bottom:1px solid rgba(184,150,62,.4)}
-.sy-kitap .sy-ust span:first-child{white-space:nowrap;flex:none}.sy-kitap .sy-ust span:last-child{font-size:.72rem;line-height:1.25;text-align:right;text-transform:none;letter-spacing:.02em;font-style:italic;font-weight:600;opacity:.85}
-.sy-kitap .sy-bas{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;font-weight:700;line-height:1.25;margin:.6rem .2rem .15rem;color:inherit}
-.sy-kitap .sy-sus{display:flex;align-items:center;justify-content:center;gap:.6rem;color:var(--g);margin:.1rem 0 .55rem}
-.sy-kitap .sy-sus i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent);opacity:.7}
-.sy-kitap .sy-p{font-size:1rem;line-height:1.62}
-.sy-kitap .sy-p.ilk::first-letter{font-size:2.6rem;font-weight:700;float:left;line-height:.9;margin:.2rem .4rem 0 0;color:var(--v);font-family:Georgia,serif}
-.sy-kitap .sy-ders{margin-top:.8rem;padding:.55rem .8rem;font-size:.9rem;line-height:1.45;border-radius:4px 14px 14px 4px;border-left:4px solid var(--v);background:rgba(184,150,62,.13);position:relative}
-.sy-kitap .sy-pn{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:.7rem;font-family:Georgia,serif;font-size:.95rem;letter-spacing:.12em;color:var(--v);opacity:.95}
-.sy-kitap .sy-pn::before,.sy-kitap .sy-pn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--g));opacity:.6}
-.sy-kitap .sy-pn::after{transform:scaleX(-1)}
+    """Mekke/Medine kitap sayfası: Kur'an mushaf sayfasındaki krem sayfa, yeşil-altın çerçeve ve yeşil başlık bandı."""
+    return """
+.sy-kitap{position:relative;margin:.6rem 0 1rem;padding:1.15rem 1.15rem .85rem;border:0;border-radius:12px;color:#1d1a14;
+background:linear-gradient(180deg,#fbf4dc,#f1e5bd);
+box-shadow:inset 0 0 0 5px #fbf4dc,inset 0 0 0 7px #0f6b4c,inset 0 0 0 10px #fbf4dc,inset 0 0 0 11px #b8963e,0 10px 30px rgba(0,0,0,.4);overflow:hidden}
+.sy-kitap .sy-ust{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.78rem;color:#6b5420;border-bottom:1px solid rgba(184,150,62,.65);padding:.1rem .2rem .35rem;margin:.25rem .25rem .6rem}
+.sy-kitap .sy-ust span{color:#6b5420!important}
+.sy-kitap .sy-ust span:first-child{white-space:nowrap;flex:none;font-weight:700}
+.sy-kitap .sy-ust span:last-child{text-align:right;font-style:italic;line-height:1.25}
+.sy-kitap .sy-bas{background:linear-gradient(90deg,#0f6b4c,#17996b,#0f6b4c);color:#f7e6a6!important;border:2px solid #b8963e;border-radius:10px;
+font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;font-weight:700;line-height:1.25;text-align:center;margin:.3rem .15rem .7rem;padding:.55rem .6rem;box-shadow:0 0 0 3px #fbf4dc,0 0 0 4px #b8963e}
+.sy-kitap .sy-p{color:#1d1a14;font-size:1rem;line-height:1.62}
+.sy-kitap .sy-p.ilk::first-letter{font-size:2.6rem;font-weight:700;float:left;line-height:.9;margin:.2rem .4rem 0 0;color:#0f6b4c;font-family:Georgia,serif}
+.sy-kitap .ah-on{background:rgba(184,150,62,.35)}
+.sy-kitap .sy-ders{color:#1d1a14;margin-top:.8rem;padding:.55rem .8rem;font-size:.9rem;line-height:1.45;border-radius:4px 14px 14px 4px;border-left:4px solid #0f6b4c;background:rgba(15,107,76,.1)}
+.sy-kitap .sy-pn{text-align:center;margin-top:.7rem;color:#6b5420;font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.1em;border-top:1px solid rgba(184,150,62,.65);padding-top:.4rem}
 .sy-kitap.sy-ileri{animation:syIleri .38s cubic-bezier(.2,.7,.2,1)}.sy-kitap.sy-geri{animation:syGeri .38s cubic-bezier(.2,.7,.2,1)}
 @keyframes syIleri{from{opacity:.2;transform:translateX(26px) rotateY(-8deg)}to{opacity:1;transform:none}}
 @keyframes syGeri{from{opacity:.2;transform:translateX(-26px) rotateY(8deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sy-kitap.sy-ileri,.sy-kitap.sy-geri{animation:none}}
-@media (max-width:420px){.sy-kitap{padding:1.2rem 1.3rem .8rem}.sy-kitap .sy-bas{font-size:1.28rem}.sy-kitap .sy-p{font-size:.98rem}}
+@media (max-width:420px){.sy-kitap{padding:1.1rem 1rem .8rem}.sy-kitap .sy-bas{font-size:1.18rem}.sy-kitap .sy-p{font-size:.98rem}}
 """
 
 
@@ -12609,11 +12604,9 @@ def _kitap_oku(m):
             st.progress((sf + 1) / n, text=f"{kt['ad']} · Sayfa {sf + 1} / {n}")
         if kitap_tasarim:
             yon = "sy-geri" if ss.pop("sy_yon", 1) < 0 else "sy-ileri"
-            koseler = "".join(f'<span class="kose {k_}" aria-hidden="true">❧</span>' for k_ in "abcd")
-            html = (f'<div class="sy-sf sy-kitap k-{kid} {yon}" lang="tr">{koseler}'
+            html = (f'<div class="sy-sf sy-kitap k-{kid} {yon}" lang="tr">'
                     f'<div class="sy-ust"><span>{kt["emoji"]} {_h.escape(kt["ad"])}</span><span>{_h.escape(p.get("tarih", ""))}</span></div>'
-                    f'<div class="sy-bas">{_h.escape(p["baslik"])}</div>'
-                    f'<div class="sy-sus"><i></i>{_SY_GUL}<i></i></div>')
+                    f'<div class="sy-bas">{_h.escape(p["baslik"])}</div>')
         else:
             html = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(kt["ad"]) if sh else _h.escape(kt["ad"]) + f" · {sf + 1}. sayfa"}</div><div class="sy-bas">{_h.escape(p["baslik"])}</div>'
         if p.get("tarih") and not kitap_tasarim:
@@ -12632,7 +12625,7 @@ def _kitap_oku(m):
             if p.get("ders"):
                 html += f'<div class="sy-ders"><b>Bu sayfadan:</b> {_h.escape(p["ders"])}</div>'
         if kitap_tasarim:
-            html += f'<div class="sy-pn">❦ {sf + 1} ❦</div>'
+            html += f'<div class="sy-pn">{sf + 1}</div>'
         elif not sh:
             html += f'<div class="sy-pn">— {sf + 1} —</div>'
         st.markdown(html + "</div>", unsafe_allow_html=True)
