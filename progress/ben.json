@@ -273,7 +273,7 @@
     "av": "👦"
   },
   "siyer_ilerleme": {
-    "mekke": 3,
+    "mekke": 0,
     "mekke_maks": 132,
     "son": "mekke",
     "okunan": [
@@ -405,7 +405,10 @@
       "mekke:6",
       "mekke:5",
       "mekke:4",
-      "mekke:3"
+      "mekke:3",
+      "mekke:2",
+      "mekke:1",
+      "mekke:0"
     ]
   },
   "aktivite": {
@@ -847,7 +850,9 @@
         "mekke:34",
         "mekke:33",
         "mekke:32",
-        "mekke:13"
+        "mekke:13",
+        "mekke:3",
+        "mekke:0"
       ],
       "peygamberler": [
         "0"
