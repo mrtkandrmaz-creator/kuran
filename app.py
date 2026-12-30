@@ -297,7 +297,7 @@ def set_prog(key: str, value) -> None:
     veri[key] = value
     _yerel_yaz(ss["_prog_profil"], veri)
     ss["_prog_kirli"] = bool(ss["_prog_fark"])
-    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "recep", "yasin41", "tecvid_renk", "tecvid_v2", "zikir_son", "cuz_son", "sure_son", "savas_son", "son_sayfa", "tb_kayit"):
+    if key in ("zikir", "gorev_say", "hatim_ilerleme", "aktivite", "tefriciye", "recep", "yasin41", "tecvid_renk", "tecvid_v2", "zikir_son", "cuz_son", "sure_son", "savas_son", "son_sayfa", "tb_kayit", "siyer_ilerleme", "sahabe_ilerleme", "savas_ilerleme"):
         if time.time() - ss.get("_prog_son", 0) >= GH_ARALIK:
             kaydet_bulut_arka()
         return
@@ -12510,7 +12510,7 @@ font-family:Georgia,"Times New Roman",serif;font-size:1.3rem;font-weight:700;lin
 .sy-kitap .ah-on{background:rgba(184,150,62,.35)}
 .sy-kitap .sy-ders{color:#1d1a14;margin-top:.8rem;padding:.55rem .8rem;font-size:.9rem;line-height:1.45;border-radius:4px 14px 14px 4px;border-left:4px solid #0f6b4c;background:rgba(15,107,76,.1)}
 .sy-kitap .sy-pn{text-align:center;margin-top:.7rem;color:#6b5420;font-family:Georgia,serif;font-size:1.05rem;letter-spacing:.1em;border-top:1px solid rgba(184,150,62,.65);padding-top:.4rem}
-.sy-kitap.sy-ileri{animation:syIleri .38s cubic-bezier(.2,.7,.2,1)}.sy-kitap.sy-geri{animation:syGeri .38s cubic-bezier(.2,.7,.2,1)}
+.sy-kitap.sy-ileri{animation:syIleri .22s ease-out}.sy-kitap.sy-geri{animation:syGeri .22s ease-out}
 @keyframes syIleri{from{opacity:.2;transform:translateX(26px) rotateY(-8deg)}to{opacity:1;transform:none}}
 @keyframes syGeri{from{opacity:.2;transform:translateX(-26px) rotateY(8deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sy-kitap.sy-ileri,.sy-kitap.sy-geri{animation:none}}
@@ -12894,12 +12894,14 @@ _SV_KAYDIR_JS = """<script>(function(){try{var d=window.parent.document;
 if(d.__svK){try{d.removeEventListener('touchstart',d.__svK.a,true);d.removeEventListener('touchend',d.__svK.b,true);d.removeEventListener('keydown',d.__svK.c,true);}catch(e){}}
 var x=0,y=0;
 var SN='.st-key-sv_snr,[class*="st-key-cz_snr_"],[class*="st-key-cz_aysnr_"],.st-key-cz_siyer_snr',ON='.st-key-sv_onc,[class*="st-key-cz_onc_"],[class*="st-key-cz_ayonc_"],.st-key-cz_siyer_onc';
-function git(s){var e=d.querySelector(s),b=e&&e.querySelector('button');if(b&&!b.disabled)b.click();}
+function git(s,dx){var e=d.querySelector(s),b=e&&e.querySelector('button');if(b&&!b.disabled){
+var k=d.querySelector('.sy-kitap,.mushaf,.sy-sf');if(k&&dx){k.style.transition='transform .12s ease-out,opacity .12s';k.style.transform='translateX('+(dx<0?-34:34)+'px)';k.style.opacity='.35';setTimeout(function(){try{k.style.transform='';k.style.opacity='';}catch(e){}},2500);}
+b.click();}}
 function a(e){var t=e.changedTouches[0];x=t.clientX;y=t.clientY;}
 function b(e){var t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;
-if(Math.abs(dx)>50&&Math.abs(dx)>1.4*Math.abs(dy)){git(dx<0?SN:ON);}}
+if(Math.abs(dx)>50&&Math.abs(dx)>1.4*Math.abs(dy)){git(dx<0?SN:ON,dx);}}
 function c(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
-if(e.key==='ArrowRight')git(SN);else if(e.key==='ArrowLeft')git(ON);}
+if(e.key==='ArrowRight')git(SN,-1);else if(e.key==='ArrowLeft')git(ON,1);}
 d.__svK={a:a,b:b,c:c};
 d.addEventListener('touchstart',a,{passive:true,capture:true});d.addEventListener('touchend',b,{passive:true,capture:true});d.addEventListener('keydown',c,true);
 }catch(e){}})();</script>"""
