@@ -12475,8 +12475,60 @@ def _sy_ac(m, kitap, sf=None):
         _sy_kaydet(m, kitap, sf)
 
 
+def _sy_motif(gul: str, yaprak: str) -> str:
+    """Sayfa kenarındaki sade, ince yapraklı dal deseni (gül yalnızca arada bir küçük bir tomurcuk)."""
+    yap = "".join(f'<ellipse cx="{x}" cy="{y}" rx="4" ry="1.7" transform="rotate({r} {x} {y})" fill="{yaprak}" opacity=".7"/>'
+                  for x, y, r in ((8, 16, -40), (18, 34, 40), (8, 52, -40), (18, 70, 40), (8, 124, -40), (18, 142, 40), (8, 160, -40), (18, 178, 40)))
+    svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="26" height="200" viewBox="0 0 26 200">'
+           f'<path d="M13 0C7 50 19 100 13 200" fill="none" stroke="{yaprak}" stroke-width="1" opacity=".7"/>{yap}'
+           f'<circle cx="13" cy="98" r="3" fill="{gul}" opacity=".7"/><circle cx="13" cy="98" r="1.1" fill="#fff" opacity=".6"/></svg>')
+    return "url(\"data:image/svg+xml;utf8," + svg.replace("#", "%23").replace('"', "'").replace("<", "%3C").replace(">", "%3E") + "\")"
+
+
+_SY_GUL = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><g fill="currentColor">'
+           '<circle cx="12" cy="7" r="4.6"/><circle cx="17" cy="11" r="4.6"/><circle cx="15" cy="17" r="4.6"/>'
+           '<circle cx="9" cy="17" r="4.6"/><circle cx="7" cy="11" r="4.6"/></g><circle cx="12" cy="12.5" r="3.2" fill="#fff" opacity=".5"/></svg>')
+
+# Mekke: kum/altın tonları; Medine: yeşil ve gül tonları
+_SY_TEMA = {"mekke": ("#b8963e", "#8a7a3a", "#a67c1f"), "medine": ("#c2557a", "#3f8a5f", "#1b7f5a")}
+
+
+def _sy_kitap_css() -> str:
+    c = ""
+    for kid, (gul, yaprak, vurgu) in _SY_TEMA.items():
+        c += (f".sy-kitap.k-{kid}{{--g:{gul};--y:{yaprak};--v:{vurgu};}}"
+              f".sy-kitap.k-{kid}::before,.sy-kitap.k-{kid}::after{{background-image:{_sy_motif(gul, yaprak)}}}")
+    return c + """
+.sy-kitap{position:relative;border:1px solid var(--g);border-radius:10px 22px 22px 10px;padding:1.5rem 2.7rem 1.1rem;margin:.5rem 0 1rem;
+background:linear-gradient(90deg,rgba(0,0,0,.09) 0,rgba(0,0,0,0) 5%),linear-gradient(180deg,rgba(184,150,62,.16),rgba(184,150,62,.05));
+box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(184,150,62,.45),3px 3px 0 -1px rgba(128,128,128,.18),6px 6px 0 -2px rgba(128,128,128,.12),0 8px 22px rgba(0,0,0,.12);overflow:hidden}
+.sy-kitap::before,.sy-kitap::after{content:"";position:absolute;top:2.6rem;bottom:2.6rem;width:26px;background-repeat:repeat-y;background-size:26px 200px;opacity:.55;pointer-events:none}
+.sy-kitap::before{left:.55rem}.sy-kitap::after{right:.55rem;transform:scaleX(-1)}
+.sy-kitap .kose{position:absolute;font-size:1.35rem;line-height:1;color:var(--g);opacity:.9}
+.sy-kitap .kose.a{top:.3rem;left:.5rem}.sy-kitap .kose.b{top:.3rem;right:.5rem;transform:scaleX(-1)}
+.sy-kitap .kose.c{bottom:.3rem;left:.5rem;transform:scaleY(-1)}.sy-kitap .kose.d{bottom:.3rem;right:.5rem;transform:scale(-1,-1)}
+.sy-kitap .sy-ust{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--v);padding-bottom:.35rem;border-bottom:1px solid rgba(184,150,62,.4)}
+.sy-kitap .sy-ust span:first-child{white-space:nowrap;flex:none}.sy-kitap .sy-ust span:last-child{font-size:.72rem;line-height:1.25;text-align:right;text-transform:none;letter-spacing:.02em;font-style:italic;font-weight:600;opacity:.85}
+.sy-kitap .sy-bas{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;font-weight:700;line-height:1.28;margin:.9rem .2rem .3rem;color:inherit}
+.sy-kitap .sy-sus{display:flex;align-items:center;justify-content:center;gap:.6rem;color:var(--g);margin:.15rem 0 .9rem}
+.sy-kitap .sy-sus i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent);opacity:.7}
+.sy-kitap .sy-p{font-size:1.07rem;line-height:1.82}
+.sy-kitap .sy-p.ilk::first-letter{font-size:3.1rem;font-weight:700;float:left;line-height:.9;margin:.28rem .45rem 0 0;color:var(--v);font-family:Georgia,serif}
+.sy-kitap .sy-ders{margin-top:1.1rem;border-radius:4px 14px 14px 4px;border-left:4px solid var(--v);background:rgba(184,150,62,.13);position:relative}
+.sy-kitap .sy-pn{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:1.1rem;font-family:Georgia,serif;font-size:.95rem;letter-spacing:.12em;color:var(--v);opacity:.95}
+.sy-kitap .sy-pn::before,.sy-kitap .sy-pn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--g));opacity:.6}
+.sy-kitap .sy-pn::after{transform:scaleX(-1)}
+.sy-kitap.sy-ileri{animation:syIleri .38s cubic-bezier(.2,.7,.2,1)}.sy-kitap.sy-geri{animation:syGeri .38s cubic-bezier(.2,.7,.2,1)}
+@keyframes syIleri{from{opacity:.2;transform:translateX(26px) rotateY(-8deg)}to{opacity:1;transform:none}}
+@keyframes syGeri{from{opacity:.2;transform:translateX(-26px) rotateY(8deg)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.sy-kitap.sy-ileri,.sy-kitap.sy-geri{animation:none}}
+@media (max-width:420px){.sy-kitap{padding:1.4rem 2.55rem 1rem}.sy-kitap .sy-bas{font-size:1.32rem}.sy-kitap .sy-p{font-size:1.03rem}}
+"""
+
+
 def _sy_git(m, kitap, fark, n):
     sf = min(max(st.session_state.get(m + "_sf", 0) + fark, 0), n - 1)
+    st.session_state["sy_yon"] = 1 if fark > 0 else -1  # sayfa çevirme animasyonunun yönü
     st.session_state[m + "_sf"] = sf
     _sy_kaydet(m, kitap, sf)
 
@@ -12550,10 +12602,24 @@ def _kitap_oku(m):
             if sf > 0:
                 st.button(f"◀ Önceki {_TUM_N} sayfa", key=f"{m}_tum_onc", on_click=_sy_git, args=(m, kid, -_TUM_N, n), use_container_width=True)
             return
-        if not sh:
+        kitap_tasarim = m == "siyer" and kid in _SY_TEMA
+        if kitap_tasarim:
+            import streamlit.components.v1 as _cmp_sy
+            st.markdown(f"<style>{_sy_kitap_css()}</style>", unsafe_allow_html=True)
+            _cmp_sy.html(_SV_KAYDIR_JS, height=0)  # sağa/sola kaydırarak sayfa çevirme
+            st.progress((sf + 1) / n, text=f"{kt['ad']} · Sayfa {sf + 1} / {n}  (sağa-sola kaydır)")
+        elif not sh:
             st.progress((sf + 1) / n, text=f"{kt['ad']} · Sayfa {sf + 1} / {n}")
-        html = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(kt["ad"]) if sh else _h.escape(kt["ad"]) + f" · {sf + 1}. sayfa"}</div><div class="sy-bas">{_h.escape(p["baslik"])}</div>'
-        if p.get("tarih"):
+        if kitap_tasarim:
+            yon = "sy-geri" if ss.pop("sy_yon", 1) < 0 else "sy-ileri"
+            koseler = "".join(f'<span class="kose {k_}" aria-hidden="true">❧</span>' for k_ in "abcd")
+            html = (f'<div class="sy-sf sy-kitap k-{kid} {yon}" lang="tr">{koseler}'
+                    f'<div class="sy-ust"><span>{kt["emoji"]} {_h.escape(kt["ad"])}</span><span>{_h.escape(p.get("tarih", ""))}</span></div>'
+                    f'<div class="sy-bas">{_h.escape(p["baslik"])}</div>'
+                    f'<div class="sy-sus"><i></i>{_SY_GUL}<i></i></div>')
+        else:
+            html = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(kt["ad"]) if sh else _h.escape(kt["ad"]) + f" · {sf + 1}. sayfa"}</div><div class="sy-bas">{_h.escape(p["baslik"])}</div>'
+        if p.get("tarih") and not kitap_tasarim:
             html += f'<span class="sy-tar">{_h.escape(p["tarih"])}</span>'
         if True:
             _no = 0
@@ -12568,7 +12634,9 @@ def _kitap_oku(m):
                 html += f'<div class="sy-p{" ilk" if i == 0 else ""}">{_h.escape(mt)}</div>'
             if p.get("ders"):
                 html += f'<div class="sy-ders"><b>Bu sayfadan:</b> {_h.escape(p["ders"])}</div>'
-        if not sh:
+        if kitap_tasarim:
+            html += f'<div class="sy-pn">❦ {sf + 1} ❦</div>'
+        elif not sh:
             html += f'<div class="sy-pn">— {sf + 1} —</div>'
         st.markdown(html + "</div>", unsafe_allow_html=True)
         st.caption("🎙️ Dinle'ye basınca Ahmet sayfayı okur; okunan cümle ➤ ile işaretlenir.")
@@ -12835,7 +12903,7 @@ def _sv_git(fark, n):
 _SV_KAYDIR_JS = """<script>(function(){try{var d=window.parent.document;
 if(d.__svK){try{d.removeEventListener('touchstart',d.__svK.a,true);d.removeEventListener('touchend',d.__svK.b,true);d.removeEventListener('keydown',d.__svK.c,true);}catch(e){}}
 var x=0,y=0;
-var SN='.st-key-sv_snr,[class*="st-key-cz_snr_"],[class*="st-key-cz_aysnr_"]',ON='.st-key-sv_onc,[class*="st-key-cz_onc_"],[class*="st-key-cz_ayonc_"]';
+var SN='.st-key-sv_snr,[class*="st-key-cz_snr_"],[class*="st-key-cz_aysnr_"],.st-key-cz_siyer_snr',ON='.st-key-sv_onc,[class*="st-key-cz_onc_"],[class*="st-key-cz_ayonc_"],.st-key-cz_siyer_onc';
 function git(s){var e=d.querySelector(s),b=e&&e.querySelector('button');if(b&&!b.disabled)b.click();}
 function a(e){var t=e.changedTouches[0];x=t.clientX;y=t.clientY;}
 function b(e){var t=e.changedTouches[0],dx=t.clientX-x,dy=t.clientY-y;
