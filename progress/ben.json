@@ -893,6 +893,9 @@
       ],
       "recep": [
         "0"
+      ],
+      "elifba": [
+        "0"
       ]
     }
   },
@@ -1055,7 +1058,7 @@
     }
   },
   "tecvid_renk": true,
-  "son_sayfa": "sahabe",
+  "son_sayfa": "elifba",
   "ezber_tekrar": {
     "2026-12-27": [
       36
