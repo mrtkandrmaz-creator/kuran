@@ -12496,33 +12496,30 @@ _SY_TEMA = {"mekke": ("#b8963e", "#8a7a3a", "#a67c1f"), "medine": ("#c2557a", "#
 def _sy_kitap_css() -> str:
     c = ""
     for kid, (gul, yaprak, vurgu) in _SY_TEMA.items():
-        c += (f".sy-kitap.k-{kid}{{--g:{gul};--y:{yaprak};--v:{vurgu};}}"
-              f".sy-kitap.k-{kid}::before,.sy-kitap.k-{kid}::after{{background-image:{_sy_motif(gul, yaprak)}}}")
+        c += f".sy-kitap.k-{kid}{{--g:{gul};--y:{yaprak};--v:{vurgu};}}"
     return c + """
-.sy-kitap{position:relative;border:1px solid var(--g);border-radius:10px 22px 22px 10px;padding:1.5rem 2.7rem 1.1rem;margin:.5rem 0 1rem;
+.sy-kitap{position:relative;border:1px solid var(--g);border-radius:10px 22px 22px 10px;padding:1.25rem 1.45rem .85rem;margin:.5rem 0 1rem;
 background:linear-gradient(90deg,rgba(0,0,0,.09) 0,rgba(0,0,0,0) 5%),linear-gradient(180deg,rgba(184,150,62,.16),rgba(184,150,62,.05));
 box-shadow:inset 0 0 0 5px transparent,inset 0 0 0 6px rgba(184,150,62,.45),3px 3px 0 -1px rgba(128,128,128,.18),6px 6px 0 -2px rgba(128,128,128,.12),0 8px 22px rgba(0,0,0,.12);overflow:hidden}
-.sy-kitap::before,.sy-kitap::after{content:"";position:absolute;top:2.6rem;bottom:2.6rem;width:26px;background-repeat:repeat-y;background-size:26px 200px;opacity:.55;pointer-events:none}
-.sy-kitap::before{left:.55rem}.sy-kitap::after{right:.55rem;transform:scaleX(-1)}
 .sy-kitap .kose{position:absolute;font-size:1.35rem;line-height:1;color:var(--g);opacity:.9}
 .sy-kitap .kose.a{top:.3rem;left:.5rem}.sy-kitap .kose.b{top:.3rem;right:.5rem;transform:scaleX(-1)}
 .sy-kitap .kose.c{bottom:.3rem;left:.5rem;transform:scaleY(-1)}.sy-kitap .kose.d{bottom:.3rem;right:.5rem;transform:scale(-1,-1)}
 .sy-kitap .sy-ust{display:flex;justify-content:space-between;align-items:center;gap:.5rem;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--v);padding-bottom:.35rem;border-bottom:1px solid rgba(184,150,62,.4)}
 .sy-kitap .sy-ust span:first-child{white-space:nowrap;flex:none}.sy-kitap .sy-ust span:last-child{font-size:.72rem;line-height:1.25;text-align:right;text-transform:none;letter-spacing:.02em;font-style:italic;font-weight:600;opacity:.85}
-.sy-kitap .sy-bas{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;font-weight:700;line-height:1.28;margin:.9rem .2rem .3rem;color:inherit}
-.sy-kitap .sy-sus{display:flex;align-items:center;justify-content:center;gap:.6rem;color:var(--g);margin:.15rem 0 .9rem}
+.sy-kitap .sy-bas{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;font-weight:700;line-height:1.25;margin:.6rem .2rem .15rem;color:inherit}
+.sy-kitap .sy-sus{display:flex;align-items:center;justify-content:center;gap:.6rem;color:var(--g);margin:.1rem 0 .55rem}
 .sy-kitap .sy-sus i{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--g),transparent);opacity:.7}
-.sy-kitap .sy-p{font-size:1.07rem;line-height:1.82}
-.sy-kitap .sy-p.ilk::first-letter{font-size:3.1rem;font-weight:700;float:left;line-height:.9;margin:.28rem .45rem 0 0;color:var(--v);font-family:Georgia,serif}
-.sy-kitap .sy-ders{margin-top:1.1rem;border-radius:4px 14px 14px 4px;border-left:4px solid var(--v);background:rgba(184,150,62,.13);position:relative}
-.sy-kitap .sy-pn{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:1.1rem;font-family:Georgia,serif;font-size:.95rem;letter-spacing:.12em;color:var(--v);opacity:.95}
+.sy-kitap .sy-p{font-size:1rem;line-height:1.62}
+.sy-kitap .sy-p.ilk::first-letter{font-size:2.6rem;font-weight:700;float:left;line-height:.9;margin:.2rem .4rem 0 0;color:var(--v);font-family:Georgia,serif}
+.sy-kitap .sy-ders{margin-top:.8rem;padding:.55rem .8rem;font-size:.9rem;line-height:1.45;border-radius:4px 14px 14px 4px;border-left:4px solid var(--v);background:rgba(184,150,62,.13);position:relative}
+.sy-kitap .sy-pn{display:flex;align-items:center;justify-content:center;gap:.7rem;margin-top:.7rem;font-family:Georgia,serif;font-size:.95rem;letter-spacing:.12em;color:var(--v);opacity:.95}
 .sy-kitap .sy-pn::before,.sy-kitap .sy-pn::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--g));opacity:.6}
 .sy-kitap .sy-pn::after{transform:scaleX(-1)}
 .sy-kitap.sy-ileri{animation:syIleri .38s cubic-bezier(.2,.7,.2,1)}.sy-kitap.sy-geri{animation:syGeri .38s cubic-bezier(.2,.7,.2,1)}
 @keyframes syIleri{from{opacity:.2;transform:translateX(26px) rotateY(-8deg)}to{opacity:1;transform:none}}
 @keyframes syGeri{from{opacity:.2;transform:translateX(-26px) rotateY(8deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.sy-kitap.sy-ileri,.sy-kitap.sy-geri{animation:none}}
-@media (max-width:420px){.sy-kitap{padding:1.4rem 2.55rem 1rem}.sy-kitap .sy-bas{font-size:1.32rem}.sy-kitap .sy-p{font-size:1.03rem}}
+@media (max-width:420px){.sy-kitap{padding:1.2rem 1.3rem .8rem}.sy-kitap .sy-bas{font-size:1.28rem}.sy-kitap .sy-p{font-size:.98rem}}
 """
 
 
