@@ -12481,7 +12481,7 @@ def _sy_motif(gul: str, yaprak: str) -> str:
                   for x, y, r in ((8, 16, -40), (18, 34, 40), (8, 52, -40), (18, 70, 40), (8, 124, -40), (18, 142, 40), (8, 160, -40), (18, 178, 40)))
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="26" height="200" viewBox="0 0 26 200">'
            f'<path d="M13 0C7 50 19 100 13 200" fill="none" stroke="{yaprak}" stroke-width="1" opacity=".7"/>{yap}'
-           f'<circle cx="13" cy="98" r="3" fill="{gul}" opacity=".7"/><circle cx="13" cy="98" r="1.1" fill="#fff" opacity=".6"/></svg>')
+           '</svg>')
     return "url(\"data:image/svg+xml;utf8," + svg.replace("#", "%23").replace('"', "'").replace("<", "%3C").replace(">", "%3E") + "\")"
 
 
