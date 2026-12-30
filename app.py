@@ -3538,6 +3538,16 @@ SIYER = [
     "ders": "Haklı bir dava, alaya ve baskıya karşı öfkeyle değil, sebat ve ahlâkla yürütülür."
    },
    {
+    "baslik": "Alak Sûresi ve Kâbe’de Namaza Engel Olmak",
+    "tarih": "Mekke dönemi (yaklaşık 614-617)",
+    "metin": [
+     "Müslim ve Buhârî’de Ebû Cehil’in, Peygamberimiz’in Kâbe’de namaz kılmasına engel olmak istediği anlatılır. Ebû Cehil kalabalığa, Muhammed’i secde ederken görürse boynuna basacağını söylemişti. Bu tehdit, Mekke’de Müslümanlara uygulanan baskının ne kadar açık hâle geldiğini gösterir.",
+     "Bu olayla ilgili olarak Alak sûresinin sonraki âyetlerinin indiği rivayet edilir. Âyetlerde mealen, namaz kılan bir kulu engelleyen kimsenin hâlinin düşünülmesi, Allah’ın her şeyi gördüğünü bilmemesinin yanlışlığı ve “Sakın ona uyma, secde et ve yaklaş” emri yer alır (Alak, 9-19). İnişinin tam sebebi ve zamanı konusunda âlimlerin değerlendirmeleri farklı olabilir; ama sûrenin son âyeti Müslümanlara secdeyi bir yaklaşma ve güç kaynağı olarak anlatır.",
+     "Peygamberimiz tehditlere rağmen ibadetini bırakmadı. Rivayete göre Ebû Cehil namaz kılan Peygamberimiz’e yaklaşıp korkuyla geri döndü; bu ayrıntı rivayetlerde farklı anlatılmıştır. Müslümanlar bu olaylardan, baskı karşısında ibadetten vazgeçmemeyi ve Allah’a sığınmayı öğrendiler.",
+    ],
+    "ders": "Baskı ve tehdit karşısında ibadetten vazgeçmemek, kulun Rabbine yaklaşmasının yoludur."
+   },
+   {
     "baslik": "Bilâl-i Habeşî’nin Sabrı",
     "tarih": "614 civarı, Mekke",
     "metin": [
@@ -3598,7 +3608,27 @@ SIYER = [
     ],
     "ders": "Hakikati görüp inkâr etmek, bilgisizlikten değil, kibirden doğan bir bilinçli tercihtir."
    },
+   {
+    "baslik": "Nadr b. Hâris’in Hikâyeleri ve Kur’an’a Karşı Rekabet",
+    "tarih": "Mekke dönemi (yaklaşık 615-619)",
+    "metin": [
+     "Kureyş’in önde gelenlerinden Nadr b. Hâris, ticaret için Hîre gibi bölgelere gitmiş, İran krallarına ve kahramanlarına ait hikâyeleri öğrenmişti. İbn İshâk’ın nakline göre Peygamberimiz bir mecliste insanlara Allah’ı ve geçmiş kavimlerin hâllerini anlatıp kalktığında Nadr yerine geçer ve “Ben ondan daha güzel anlatırım” diyerek bu hikâyeleri aktarırdı.",
+     "Nadr, Kur’an’a karşı bu yolu seçerek insanları dinden uzaklaştırmaya çalışıyordu. Kur’an’da, “Bazı insanlar, bilgisizce Allah yolundan saptırmak için boş sözleri satın alırlar” (Lokmân, 6) âyeti, âlimlerin bir kısmına göre bu tür tutumları anlatır; inişinin Nadr hakkında olduğu da rivayet edilir, ancak bu konuda âlimler arasında farklı görüşler vardır.",
+     "Nadr, Kur’an’a “eskilerin masalları” demekte de başı çekenlerdendi. Bedir’de müşriklerin arasında yer aldı ve Müslümanlara esir düştü. Kaynaklara göre hakkında Peygamberimiz’in kararıyla hüküm verildi; bu ayrıntılar siyer kitaplarında farklı biçimlerde anlatılır. Olay, hak sözle oyalayıcı sözün aynı kefeye konulamayacağını gösterir.",
+    ],
+    "ders": "Eğlendirici söz her zaman faydalı değildir; insanı hakikate götüren söz değerlidir."
+   },
    {"baslik": "Abdullah b. Mes’ûd ve Kur’an’ı Açıktan Okumak", "tarih": "615 civarı, Mekke", "metin": ["İbn İshâk’ın anlattığına göre sahâbîler bir gün şöyle konuştular: Kureyş, Kur’an’ın açıktan okunduğunu henüz kimseden dinlememişti. Bunu yapacak biri çıkmalıydı. Abdullah b. Mes’ûd gönüllü oldu. Arkadaşları, onun başına bir iş gelmesinden korktukları için, kabilesi güçlü birinin bunu yapmasını tercih ettiklerini söylediler. Fakat İbn Mes’ûd, Allah’ın onu koruyacağına güvenerek kararlıydı.", "Sabah vakti, Kureyşliler Kâbe çevresinde toplanmışken Abdullah, Makâm-ı İbrâhîm’in yanına gitti ve yüksek sesle Rahmân sûresini okumaya başladı. Mekkeliler önce “Ümmü Abd’in oğlu ne okuyor?” diye şaşırdılar; sonra bunun Muhammed’e inen söz olduğunu anlayınca kalkıp yüzüne vurmaya başladılar. Abdullah bir süre okumayı sürdürdü, sonra arkadaşlarının yanına döndüğünde yüzü yaralanmıştı.", "Arkadaşları üzüldü ve onun hakkında korktukları şeyin olduğunu söylediler. Abdullah, bu insanların hiçbir zaman Allah’ın düşmanları kadar kendisine küçük görünmediğini; isterlerse ertesi gün yine aynısını yapabileceğini ifade etti. Arkadaşları onu bu kadarının yeterli olduğunu söyleyerek vazgeçirdi; çünkü Kureyş’e istenmeyen bir şey duyurulmuştu. Abdullah b. Mes’ûd, küçük yapılı biriydi; cesareti ise bunun çok ötesindeydi. Sonraki yıllarda Kur’an bilgisiyle sahâbenin önde gelenlerinden oldu."], "ders": "Cesaret bedende değil kalptedir; hakkı duyurmak için gereken şey sağlam bir güvendir."},
+   {
+    "baslik": "Ukbe b. Ebî Muayt’ın Saldırısı ve Ebû Bekir’in Müdahalesi",
+    "tarih": "Mekke dönemi (yaklaşık 615-619)",
+    "metin": [
+     "Buhârî’de Abdullah b. Amr b. Âs’ın anlattığına göre, müşriklerin Peygamberimiz’e yaptığı en ağır muamelelerden biri şöyle yaşandı: Peygamberimiz Kâbe’nin yanında namaz kılarken Ukbe b. Ebî Muayt yaklaşıp elbisesini Peygamberimiz’in boynuna doladı ve şiddetle sıktı.",
+     "Bunu gören Hz. Ebû Bekir koşup Ukbe’yi omzundan tuttu ve onu Peygamberimiz’in yanından uzaklaştırdı. Hz. Ebû Bekir ona, “Rabbim Allah’tır dediği için bir adamı mı öldürüyorsunuz?” dedi; Kur’an’daki bu ifade Mü’min sûresi 28’de Firavun’un adamından biri hakkında geçen sözlere benzer (Mü’min, 28). Ayetin bu olayda anıldığı yönünde rivayet vardır, ama âlimler arasında farklı değerlendirme bulunabilir.",
+     "Peygamberimiz namazını bitirdikten sonra müşriklere sabır ve vakarla cevap verdi. Bu olay, Ebû Bekir’in Mekke dönemindeki cesaretini ve Müslümanların birbirini koruma çabasını gösterir. Ukbe daha sonra Bedir’de esir alındı; sonunun nasıl olduğu rivayetlerde farklı anlatılır.",
+    ],
+    "ders": "Hakka yardım etmek, zor anda dostunu yalnız bırakmamakla başlar."
+   },
    {
     "baslik": "Habeşistan’a Birinci Hicret",
     "tarih": "615, Recep ayı",
@@ -3663,7 +3693,27 @@ SIYER = [
     ],
     "ders": "Hak, makam ve maldan daha değerlidir; inançta pazarlığa yer olmaz."
    },
+   {
+    "baslik": "Kureyş’in Mucize Talepleri ve Kur’an’ın Cevabı",
+    "tarih": "Mekke dönemi (yaklaşık 615-620)",
+    "metin": [
+     "Kureyş’in ileri gelenleri, Peygamberimiz’in peygamberliğine inanmak yerine çeşitli olağanüstü şeyler istediler. İsrâ sûresinde mealen, müşriklerin yerden bir pınar fışkırtmasını, bir hurmalık veya üzüm bağı çıkarmasını, gökten parçalar düşürmesini, altından bir ev yapmasını veya gökyüzüne çıkıp onlara bir kitap indirmesini istedikleri anlatılır (İsrâ, 90-93).",
+     "Furkân sûresinde de aynı tutum görülür: “Bu peygambere ne oluyor ki yemek yiyor, çarşıda dolaşıyor? Ona bir melek indirilse de onunla birlikte uyarıcı olsa olmaz mıydı?” gibi sözler aktarılır (Furkân, 7-8). Kur’an bu isteklere, Peygamberimiz’in yalnızca Allah’ın elçisi bir insan olduğunu hatırlatarak cevap verir; İsrâ sûresinde “Rabbimi tenzih ederim; ben sadece elçi olan bir insanım” buyrulur (İsrâ, 93).",
+     "Müşriklerin bu talepleri, gerçek bir arayıştan çok inatla delil aramaktan kaynaklanıyordu. Kur’an, en büyük mucize olarak okunan âyetleri gösterir. Peygamberimiz ise bu isteklere rağmen sabırla davetini sürdürdü ve insanlara aklı ve kalbi ile düşünmeyi öğütledi.",
+    ],
+    "ders": "İman, inat edenin değil, gerçeği arayan kalbin kazancıdır; peygamber bir insandır ve vahye hizmet eder."
+   },
    {"baslik": "Utbe b. Rebîa’nın Dinlediği Sûre", "tarih": "616 civarı, Mekke", "metin": ["Kureyş’in ileri gelenlerinden Utbe b. Rebîa, Hz. Hamza’nın Müslüman olmasından sonra Müslümanların sayısının arttığını görünce, Peygamberimizle konuşmayı önerdi. Rivayete göre Kâbe’nin yanında tek başına oturan Peygamberimize gidip ona çeşitli tekliflerde bulundu: mal, makam, evlilik ya da bir hastalığı varsa tedavi. Utbe, Kureyş adına bu işi çözebileceğini düşünüyordu.", "Peygamberimiz onu sabırla dinledi. Utbe sözünü bitirince Fussilet sûresinden ilk âyetleri okudu. Utbe ellerini arkasına dayayıp sessizce dinlemeye başladı. Peygamberimiz secde âyetine gelince secde etti. Utbe ise ne diyeceğini bilemeyerek ayağa kalkıp arkadaşlarının yanına döndü.", "Arkadaşlarına, daha önce hiç duymadığı türden bir söz işittiğini; bunun ne şiir, ne büyü, ne de kâhinlik olduğunu söyledi ve Kureyş’i, Muhammed’i kendi haline bırakmaya çağırdı. Arkadaşları ise onun da Muhammed’in dilinden etkilendiğini söyleyerek tavsiyesini kabul etmediler. Bu rivayet İbn İshâk’ta yer alır. Utbe Müslüman olmadı; ancak olay, Kur’an’ın en sert muhalifleri üzerinde bile derin bir etki bıraktığını gösterir."], "ders": "Güzel söz, kalbi önyargıdan çok daha güçlü biçimde etkiler; dinlemek, anlamanın ilk adımıdır."},
+   {
+    "baslik": "Abese Sûresi ve İbn Ümmü Mektûm",
+    "tarih": "Mekke dönemi (yaklaşık 616-617)",
+    "metin": [
+     "Tirmizî’deki rivayete göre Peygamberimiz Mekke’de bazı önde gelen Kureyşlilerle İslâm’ı konuşurken, görme engelli sahâbî Abdullah b. Ümmü Mektûm yanına gelip bir şey sormak istedi ve konuşmasını birkaç kez tekrarladı. Peygamberimiz, ileri gelenleri Müslüman olabileceği ümidiyle bir an ona yönelmedi.",
+     "Bunun üzerine Abese sûresinin başı indi: “O, yüzünü ekşitti ve döndü; kendisine âmâ geldi diye” (Abese, 1-2). Âyetler, Peygamberimiz’i nazikçe uyardı ve gerçek bir arayış içinde gelen kişinin ihmal edilmemesi gerektiğini bildirdi. Bu olay, vahyin Peygamberimiz’i bile gerektiğinde uyardığını ve Kur’an’ın dürüst bir kitap olduğunu gösterir.",
+     "Rivayete göre Peygamberimiz bundan sonra İbn Ümmü Mektûm’a büyük ikram gösterdi, ona “Rabbimin hakkında beni uyardığı kişi” diyerek hoş geldin dediği nakledilir; bu ayrıntı rivayetlerde değişir. İbn Ümmü Mektûm daha sonra Medine’de Hz. Bilâl ile birlikte müezzinlik yaptı ve Peygamberimiz’in yokluğunda Medine’de bir süre imamlık görevini üstlendi.",
+    ],
+    "ders": "Bir insanın değeri makamıyla değil, hakikati arayışıyla ölçülür; yardım isteyeni asla küçümsememeli."
+   },
    {
     "baslik": "Hz. Ömer’in Müslüman Olması",
     "tarih": "616 civarı, Mekke",
