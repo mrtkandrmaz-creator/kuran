@@ -958,6 +958,9 @@
     },
     "2026-12-29": {
       "Estağfirullah": 1000
+    },
+    "2026-12-30": {
+      "Estağfirullah": 400
     }
   },
   "umre_tavaf_savt": 7,
@@ -1046,7 +1049,7 @@
     }
   },
   "tecvid_renk": true,
-  "son_sayfa": "zikir",
+  "son_sayfa": "gorevler",
   "ezber_tekrar": {
     "2026-12-27": [
       36
