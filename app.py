@@ -10949,110 +10949,10 @@ def _sp(par: str, n: int):
     return " ".join(parcalar), n
 
 
-def _google_anahtar() -> str:
-    try:
-        return str(st.secrets.get("GOOGLE_TTS_KEY", "") or "")
-    except Exception:
-        return ""
-
-
-def _google_uret(cum: tuple, anahtar: str):
-    """Google Cloud Text-to-Speech (Chirp 3 HD) ile üretir; (mp3, [[cümle no, başlangıç sn], ...]) döner."""
-    import base64
-    from concurrent.futures import ThreadPoolExecutor
-    try:
-        ses = str(st.secrets.get("GOOGLE_TTS_SES", "") or "")
-    except Exception:
-        ses = ""
-    ses = ses or "tr-TR-Chirp3-HD-Orus"
-    gruplar, cur, n = [], [], 0
-    for i, c in cum:
-        if cur and n + len(c) + 1 > 600:
-            gruplar.append(cur)
-            cur, n = [], 0
-        cur.append((i, c))
-        n += len(c) + 1
-    if cur:
-        gruplar.append(cur)
-
-    def tek(g):
-        metin = _ses_sade(" ".join(c for _, c in g))
-        govde = {"input": {"text": metin}, "voice": {"languageCode": "tr-TR", "name": ses},
-                 "audioConfig": {"audioEncoding": "MP3", "speakingRate": 1.0}}
-        r = requests.post("https://texttospeech.googleapis.com/v1/text:synthesize", params={"key": anahtar}, json=govde, timeout=60)
-        r.raise_for_status()
-        b = base64.b64decode(r.json()["audioContent"])
-        if not b:
-            raise RuntimeError("boş ses")
-        return b
-
-    with ThreadPoolExecutor(6) as ex:
-        parcalar = list(ex.map(tek, gruplar))
-    veri, tl, t0 = b"".join(parcalar), [], 0.0
-    for g, pb in zip(gruplar, parcalar):
-        sure = _mp3_sure(pb, 32)
-        top, acc = sum(len(c) + 1 for _, c in g), 0
-        for i, c in g:
-            tl.append([i, round(t0 + sure * acc / top, 2)])
-            acc += len(c) + 1
-        t0 += sure
-    return veri, tl
-
-
-_SES_VARSAYILAN = "tr-TR-AhmetNeural"
-_SES_SECENEKLER = {
-    "Ahmet (varsayılan, Türkçe)": "tr-TR-AhmetNeural",
-    "Andrew (çok dilli, deneme)": "en-US-AndrewMultilingualNeural",
-    "Brian (çok dilli, deneme)": "en-US-BrianMultilingualNeural",
-    "Rémy (çok dilli, deneme)": "fr-FR-RemyMultilingualNeural",
-    "Florian (çok dilli, deneme)": "de-DE-FlorianMultilingualNeural",
-}
-_SES_SECIM = {"v": _SES_VARSAYILAN}
-
-
-def _ses_sec() -> str:
-    """Seçili ses; arka plan iş parçacığında session_state yoksa son bilinen seçim kullanılır."""
-    try:
-        v = st.session_state.get("ses_motor_v")
-        if v is None:
-            v = get_prog("ses_motor_v", _SES_VARSAYILAN)
-            st.session_state["ses_motor_v"] = v
-        if v in _SES_SECENEKLER.values():
-            _SES_SECIM["v"] = v
-    except Exception:
-        pass
-    return _SES_SECIM["v"]
-
-
-def _ses_sec_kaydet():
-    v = st.session_state.get("ses_motor_w")
-    if v in _SES_SECENEKLER.values():
-        st.session_state["ses_motor_v"] = v
-        _SES_SECIM["v"] = v
-        set_prog("ses_motor_v", v)
-
-
-def _edge_uret(cum: tuple, ses: str = None):
-    """Seçili sesle üretir; seçili ses çalışmazsa Ahmet'e döner."""
-    ses = ses or _ses_sec()
-    try:
-        return _edge_uret_t(cum, ses)
-    except Exception:
-        if ses == _SES_VARSAYILAN:
-            raise
-        return _edge_uret_t(cum, _SES_VARSAYILAN)
-
-
-def _edge_uret_t(cum: tuple, ses: str = "tr-TR-AhmetNeural"):
+def _edge_uret(cum: tuple, ses: str = "tr-TR-AhmetNeural"):
     """Cümleleri ~260 karakterlik gruplara ayırıp AYNI ANDA, her grubu kendi duygusuyla (hız/perde/şiddet)
     Ahmet (Microsoft neural) ile üretir. (mp3 baytları, [[cümle no, başlangıç sn], ...]) döner."""
     import asyncio
-    gk = _google_anahtar()
-    if gk:  # isteğe bağlı: Google Chirp 3 HD (daha doğal); herhangi bir hatada Edge'e düşer
-        try:
-            return _google_uret(cum, gk)
-        except Exception:
-            pass
     import edge_tts
     gruplar, cur, n = [], [], 0
     for i, c in cum:
@@ -11120,7 +11020,7 @@ def _ses_deposu():
 
 def _ses_anahtar(cum: tuple) -> str:
     import hashlib
-    return hashlib.md5(("v5" + ("g" if _google_anahtar() else "") + ("" if _ses_sec() == _SES_VARSAYILAN else _ses_sec()) + json.dumps(cum, ensure_ascii=False)).encode("utf-8")).hexdigest()
+    return hashlib.md5(("v5" + json.dumps(cum, ensure_ascii=False)).encode("utf-8")).hexdigest()
 
 
 _SES_DEPO_VARSAYILAN = "mrtkandrmaz-creator/kuran"
@@ -11284,11 +11184,6 @@ def _ses_toplu_panel():
     import sys
     import importlib.util
     with st.expander("🎙️ Ses deposu (yönetici)"):
-        _sv = _ses_sec()
-        st.selectbox("Anlatıcı sesi", list(_SES_SECENEKLER.values()), index=list(_SES_SECENEKLER.values()).index(_sv), key="ses_motor_w",
-                     format_func=lambda v: next(k for k, x in _SES_SECENEKLER.items() if x == v),
-                     on_change=_ses_sec_kaydet,
-                     help="Seçince sayfaları ilk açışında yeni sesle üretilir (~30 sn). Çalışmazsa Ahmet'e döner.")
         if importlib.util.find_spec("edge_tts") is None or not _gh():
             st.caption("Bunun için Ahmet paketi ve GitHub ayarı (Secrets) gerekir.")
             return
