@@ -9426,6 +9426,63 @@ def _cuz_ses(no, sf, urls, kari, n=1, sayfa_no=None, etik=None):
     _ks_cal(veri, tl, 0, f"{no}. cüz, sayfa {sayfa_no or sf + 1}", f"cz-ks-{no}-{sf}", oto=oto, buton=True, etiketler=[f"{(sayfa_no or sf + 1)}. sayfa · {e}" for e in (etik or [])], son='.st-key-cz_otoh' if devam else None)
 
 
+# ---- İniş sebepleri (sebeb-i nüzûl): (sûre, âyet) -> (başlık, açıklama, kaynak)
+_INIS_SEBEPLERI = {
+ (2, 144): ("Kıblenin Kâbe’ye çevrilmesi", "Peygamberimiz Medine’de bir süre Beytülmakdis’e dönerek namaz kıldı; ama yüzünü Kâbe’ye çevirmeyi gönülden arzu ediyor ve vahyi bekliyordu. Bu âyet inince, namazda olan bir cemaatin namazın ortasında yönünü Kâbe’ye çevirdiği anlatılır.", "Buhârî, Müslim (Berâ b. Âzib)"),
+ (2, 158): ("Safâ ile Merve arasında sa’y", "Bazı Ensâr cahiliyede bu iki tepedeki putlar yüzünden aralarında dolaşmayı günah sanmıştı. Hz. Âişe’nin anlattığına göre âyet, bu tereddüdü gidermek için indi: Safâ ve Merve Allah’ın şiarlarındandır.", "Buhârî, Müslim (Hz. Âişe)"),
+ (2, 187): ("Beyaz iplik, siyah iplik", "Adî b. Hâtim, sahurda yastığının altına bir beyaz bir siyah ip koyup bakmaya çalıştığını Peygamberimize anlattı. Peygamberimiz, âyetteki ifadenin gecenin karanlığı ile gündüzün aydınlığını kasteden bir benzetme olduğunu açıkladı.", "Buhârî, Müslim (Adî b. Hâtim)"),
+ (2, 256): ("Dinde zorlama yoktur", "Bazı rivayetlere göre Ensâr’dan bazı kimselerin müşrik çocukları vardı; onları İslâm’a girmeye zorlamak istediler. Bunun üzerine bu âyetin indiği anlatılır. Müfessirler başka sebepler de zikreder.", "Ebû Dâvûd, tefsir kaynakları (İbn Abbas)"),
+ (3, 61): ("Necrân heyeti ve mübâhele", "Necrân Hıristiyanlarının heyeti Hz. Îsâ hakkında Peygamberimizle tartıştı. Âyet, hakikatin ortaya çıkması için karşılıklı lanet duası (mübâhele) teklif edilmesini bildirir. Heyet bu teklifi kabul etmeyip cizye anlaşması yaptı.", "Müslim, tefsir ve siyer kaynakları"),
+ (3, 128): ("Uhud’da yaralanma", "Uhud’da yüzü yaralanan ve dişi kırılan Peygamberimiz, “Peygamberlerini yaralayan bir kavim nasıl kurtulur?” dedi. Âyet, işin Allah’a ait olduğunu bildirip Peygamberimizi bu tür bir beddua yapmaktan alıkoydu.", "Buhârî, Müslim (Enes b. Mâlik)"),
+ (3, 139): ("Uhud sonrası teselli", "Uhud’daki yenilgi ve kayıplardan sonra Müslümanlar üzülünce Allah onları teselli etti: “Gevşemeyin, üzülmeyin; inanmışsanız en üstün sizsiniz.” Âyetler Uhud’un derslerini anlatan bölümde yer alır.", "Tefsir ve siyer kaynakları (İbn Abbas, İbn İshak)"),
+ (3, 169): ("Şehitler ölü değildir", "Uhud şehitleri için inen âyet, Allah yolunda öldürülenleri “ölü saymayın, onlar Rableri katında diridirler ve rızıklandırılırlar” diye bildirir. Abdullah b. Mes’ûd’dan gelen rivayette Peygamberimiz şehitlerin ruhlarının cennetteki hâli de anlatır.", "Müslim, Ebû Dâvûd (Abdullah b. Mes’ûd)"),
+ (3, 172): ("Hamrâülesed", "Uhud’dan sonra, yaralı olmalarına rağmen Peygamberimizin çağrısına uyup düşmanı takibe çıkan sahâbîler övülür. Tefsirlere göre âyet bu çıkışla ilgilidir; Medine’ye dönüşte müşrikler Mekke’ye yöneldi.", "Tefsir ve siyer kaynakları"),
+ (4, 43): ("Teyemmüm ve Âişe’nin gerdanlığı", "Bir seferde Hz. Âişe’nin gerdanlığı kaybolunca Peygamberimiz ve sahâbîler onu aramak için konakladılar; su yoktu. Sabah namazı vakti geldiğinde teyemmüm âyeti indi. Usayd b. Hudayr, “Bu sizin ilk bereketiniz değil, ey Ebû Bekir ailesi” dedi.", "Buhârî, Müslim (Hz. Âişe); aynı rivayette Mâide 6 da anılır"),
+ (4, 95): ("Özürlüler ve cihad", "Âyet ilk indiğinde “özürsüz” kaydı yoktu. Âmâ sahâbî Abdullah b. Ümmü Mektûm özrü olanların durumunu sorunca, Peygamberimiz Zeyd b. Sâbit’e “özürlüler hariç” kaydını yazdırdı.", "Buhârî, Müslim (Zeyd b. Sâbit, Berâ b. Âzib)"),
+ (5, 3): ("Dini kemâle erdirme", "Bir Yahudi, Hz. Ömer’e “Siz bir âyet okuyorsunuz; o bizim üzerimize inseydi o günü bayram edinirdik” dedi. Hz. Ömer, âyetin Arafat’ta Cuma günü, Veda Haccı’nda indiğini söyledi.", "Buhârî, Müslim (Tarık b. Şihâb, Hz. Ömer)"),
+ (6, 52): ("Fakir sahâbîleri yanından kovma", "Kureyş’in ileri gelenleri Peygamberimize, yanındaki yoksul sahâbîleri uzaklaştırırsa onunla oturacaklarını söylediler. Sa’d b. Ebî Vakkâs’ın anlattığına göre, bu istek üzerine âyet inip yoksulları kovmama emri geldi.", "Müslim (Sa’d b. Ebî Vakkâs)"),
+ (8, 9): ("Bedir’de melekli yardım", "Bedir’de Peygamberimiz Rabbine yardım için dua etti. Âyet, Allah’ın ardı ardına gelen bin melekle yardım edeceğini bildirir. Savaşta müminlere cesaret ve huzur vermek için verildiği belirtilir.", "Müslim (Abdullah b. Abbas, Hz. Ömer)"),
+ (9, 84): ("Münafığın cenaze namazı", "Münafık Abdullah b. Übey ölünce oğlu Peygamberimizden cenaze namazını kıldırmasını istedi. Hz. Ömer itiraz etti; Peygamberimiz yine de kıldırdı. Sonra bu âyet inerek münafıkların cenaze namazının kılınmamasını bildirdi.", "Buhârî, Müslim (Abdullah b. Ömer, Hz. Ömer)"),
+ (9, 108): ("Kubâ Mescidi", "Âyet, “ilk günden takvâ üzerine kurulan mescidi” ve orada temizlenmeyi seven erkekleri över. Bu mescidin Kubâ olduğu söylenir; fakat Mescid-i Nebevî olduğu yönünde de bir rivayet vardır ve âlimler her ikisinde de bu özelliğin bulunduğunu belirtmiştir.", "Tirmizî, Müslim; tefsir kaynakları"),
+ (9, 118): ("Geri kalan üç sahâbî", "Tebük’e katılmayan Kâ’b b. Mâlik, Mürâre b. Rebî’ ve Hilâl b. Ümeyye’nin elli gün süren sıkıntısı ve tövbelerinin kabulü bu âyette anlatılır. Kâ’b’ın kendi anlatımı hadis kitaplarında uzun uzun yer alır.", "Buhârî, Müslim (Kâ’b b. Mâlik)"),
+ (17, 1): ("İsrâ", "Âyet, Peygamberimizin bir gece Mescid-i Haram’dan Mescid-i Aksâ’ya götürüldüğünü bildirir. Bu olay İsrâ ve Mi’râc hâdisesinin başlangıcıdır; Kureyşlilerin buna tepkisi ve Hz. Ebû Bekir’in tasdiki kaynaklarda anlatılır.", "Buhârî, Müslim; siyer kaynakları"),
+ (17, 85): ("Ruh nedir?", "Yahudi âlimlerinin tavsiyesiyle Mekkeliler Peygamberimize ruhu sordu. Abdullah b. Mes’ûd’un anlattığına göre vahiy gelince Peygamberimiz sustu ve âyet indi: “Ruh Rabbimin emrindendir; size ilimden pek az şey verilmiştir.”", "Buhârî, Müslim (Abdullah b. Mes’ûd)"),
+ (18, 23): ("İnşallah demeyi unutmak", "Kureyş’in sorduğu üç soruya Peygamberimiz “Yarın cevap veririm” deyip “inşallah” dememişti; vahiy günlerce gecikti. Sonra Kehf sûresi indi ve geleceğe dair söz verirken “inşallah” denmesi öğretildi.", "Siyer ve tefsir kaynakları (İbn İshak, İbn Abbas)"),
+ (22, 39): ("Savaş izni", "Mekke’de sabrederek eziyet gören Müslümanlara, hicret sırasında veya sonrasında, haksızlığa uğradıkları için savaşma izni verildi. Bu âyetin ilk savaş izni olduğu bildirilir.", "Tirmizî, Nesâî (İbn Abbas)"),
+ (24, 11): ("İfk olayı", "Beni Mustalik dönüşünde Hz. Âişe’ye atılan iftira üzerine, Allah onun temiz olduğunu on âyetle bildirdi. Hz. Âişe’nin “Allah beni aklayacak” sözü ve âyetlerin sevinçle karşılanışı Buhârî’de anlatılır.", "Buhârî, Müslim (Hz. Âişe)"),
+ (26, 214): ("Yakınlarını uyar", "Âyet inince Peygamberimiz Safâ Tepesi’ne çıkıp Kureyş boylarını adlarıyla çağırdı. Ebû Leheb, “Bunun için mi bizi topladın, kahrolasın” dedi. Bunun üzerine Tebbet sûresi indi.", "Buhârî, Müslim (İbn Abbas)"),
+ (30, 1): ("Rûm sûresi", "Bizans’ın İran’a yenilmesi üzerine müşrikler Müslümanları alaya aldı. Âyetler, Bizans’ın birkaç yıl içinde galip geleceğini bildirdi. Hz. Ebû Bekir bu konuda Übey b. Halef’le bahse girdi; haber doğrulandı.", "Tirmizî (İbn Abbas)"),
+ (33, 23): ("Verdikleri sözde duranlar", "Enes b. Nadr, Bedir’de bulunamadığı için üzülmüş ve “Bir daha bir savaşta bulunursam Allah ne yaptığımı görecek” demişti. Uhud’da büyük bir cesaretle savaşıp şehit düştü; vücudunda seksenden fazla yara bulundu. Bu âyet onun gibi sahâbîler için okunur.", "Buhârî, Müslim (Enes b. Mâlik)"),
+ (33, 37): ("Zeyneb bint Cahş’ın evliliği", "Âyet, Zeyd b. Hârise’nin boşadığı Zeyneb’in Peygamberimizle evlenmesini ve evlatlıkların gerçek evlât sayılmayacağını bildirir. Böylece cahiliyedeki evlatlık uygulamasının hukuki sonuçları kaldırılmış oldu.", "Buhârî, Müslim (Enes b. Mâlik); tefsir kaynakları"),
+ (33, 53): ("Hicâb ve misafir adabı", "Peygamberimiz Zeyneb ile evlendiği sabah davete gelen bazı kimseler yemekten sonra uzun süre oturdu. Peygamberimiz rahatsız olduğunu söyleyemedi. Âyet misafirlerin davetsiz girmemesini ve yemekten sonra dağılmasını öğretti.", "Buhârî, Müslim (Enes b. Mâlik)"),
+ (48, 1): ("Fetih sûresi", "Hudeybiye’den dönerken, Müslümanlar üzgün ve yorgunken Fetih sûresi indi. Peygamberimiz “Bu gece bana dünyadan daha sevgili bir sûre indi” buyurdu. Sûre, Hudeybiye barışını “apaçık bir fetih” olarak bildirdi.", "Buhârî, Müslim (Hz. Ömer, Enes b. Mâlik)"),
+ (49, 2): ("Peygamberin yanında ses yükseltmek", "Bir heyet gelince Hz. Ebû Bekir ve Hz. Ömer, heyete kimin emîr olacağı konusunda tartışırken seslerini yükselttiler. Âyet Peygamber huzurunda sesi yükseltmeyi yasakladı. Bunun üzerine Hz. Ömer çok kısık sesle konuşur oldu.", "Buhârî (Abdullah b. Zübeyr)"),
+ (54, 1): ("Ayın yarılması", "Müşrikler Peygamberimizden delil isteyince ayın iki parçaya ayrıldığı, Peygamberimizin “Şahit olun” dediği anlatılır. Müşrikler buna rağmen “sihir” dediler.", "Buhârî, Müslim (Abdullah b. Mes’ûd, Enes b. Mâlik)"),
+ (58, 1): ("Havle bint Sa’lebe", "Havle, kocasının kendisine zıhâr yapmasından (anneme benzersin demesinden) sonra durumunu Peygamberimize ve Allah’a arz etti. Âyetler onun şikâyetini işittiğini bildirip zıhâr hükmünü açıkladı.", "Ebû Dâvûd, İbn Mâce (Hz. Âişe)"),
+ (59, 9): ("Ensâr’ın ikramı", "Aç bir misafiri evine götüren Ebû Talha ve eşi Ümmü Süleym, çocukların yemeğini misafire yedirip kendileri aç yattılar. Sabah Peygamberimiz onlara Allah’ın memnun olduğunu bildirdi ve âyet indi.", "Buhârî, Müslim (Ebû Hüreyre)"),
+ (60, 1): ("Hâtıb b. Ebî Beltaa’nın mektubu", "Mekke’nin fethinden önce Hâtıb, ailesini korumak niyetiyle Kureyş’e gizlice bir mektup yazdı. Peygamberimiz mektubu ele geçirtti. Hz. Ömer idamını isterken Peygamberimiz Hâtıb’ın Bedir ehlinden olduğunu hatırlattı.", "Buhârî, Müslim (Hz. Ali)"),
+ (62, 11): ("Cuma hutbesi ve kervan", "Peygamberimiz Cuma hutbesi okurken bir ticaret kervanı geldi ve cemaatin çoğu hutbeyi bırakıp çıktı; yalnız on iki kişi kaldı. Âyet “Allah’ın yanındaki, eğlenceden ve ticaretten daha hayırlıdır” diye uyardı.", "Buhârî, Müslim (Câbir b. Abdullah)"),
+ (63, 8): ("Aziz zelili çıkarır sözü", "Beni Mustalik seferinde münafık Abdullah b. Übey “Medine’ye dönersek aziz olan zelili oradan çıkaracak” dedi. Zeyd b. Erkam bunu Peygamberimize bildirdi. Âyet, Zeyd’in doğruyu söylediğini bildirdi.", "Buhârî, Müslim (Zeyd b. Erkam)"),
+ (74, 1): ("Müddessir: vahiy yeniden başlıyor", "Fetret döneminden sonra Cebrâil’i gökle yer arasında bir kürsüde gören Peygamberimiz korkup eve gitti ve “Beni örtün” dedi. Bunun üzerine Müddessir sûresi indi.", "Buhârî, Müslim (Câbir b. Abdullah)"),
+ (80, 1): ("Abese: âmâ sahâbî", "Peygamberimiz Kureyş büyükleriyle konuşurken âmâ sahâbî Abdullah b. Ümmü Mektûm gelip ondan öğretmesini istedi. Peygamberimiz o an meşgul olduğu için hoşnut olmadı. Bunun üzerine Abese sûresi indi ve Peygamberimiz uyarıldı.", "Tirmizî (Hz. Âişe)"),
+ (93, 1): ("Duhâ: vahiy kesilince", "Peygamberimiz hastalanıp bir iki gece kalkamadı; biri “Şeytanın seni bıraktığını sanıyorum” dedi. Bunun üzerine Duhâ sûresi indi: Rabbin seni ne terk etti ne de sana darıldı.", "Buhârî, Müslim (Cündeb b. Abdullah)"),
+ (96, 1): ("İlk vahiy: Alak", "Hira’da Cebrâil “Oku!” dedi; Peygamberimiz “Ben okuma bilmem” karşılığını verdi. Üç kez sıkıp bıraktıktan sonra ilk beş âyet indi. Peygamberimiz heyecanla Hz. Hatice’nin yanına döndü.", "Buhârî, Müslim (Hz. Âişe)"),
+ (110, 1): ("Nasr: fetih müjdesi", "Hz. Âişe’ye göre bu sûre inince Peygamberimiz rükû ve secdede “Sübhânekellâhümme Rabbenâ ve bihamdik, Allâhümmağfir lî” duasını çok okurdu. İbn Abbas’a göre bu sûre Peygamberimizin ecelinin yaklaştığına işaret eder.", "Buhârî, Müslim (Hz. Âişe, İbn Abbas)"),
+ (111, 1): ("Tebbet: Ebû Leheb", "Peygamberimiz Safâ Tepesi’nde Kureyş’i toplayıp onları uyardı. Amcası Ebû Leheb “Kahrolasın, bunun için mi bizi topladın?” dedi. Bunun üzerine Tebbet sûresi indi.", "Buhârî, Müslim (İbn Abbas)"),
+ (112, 1): ("İhlâs: Rabbini anlat", "Müşriklerin, Peygamberimize “Rabbini bize anlat, soyu nedir?” diye sorduğu rivayet edilir. Bunun üzerine İhlâs sûresi indi. Bu rivayetin senedi hakkında âlimler farklı değerlendirmeler yapmıştır.", "Tirmizî ve tefsir kaynakları (Übey b. Ka’b)"),
+}
+
+
+def _inis_kutulari(sayfa_ay):
+    """Sayfadaki âyetlerden iniş sebebi bilinenleri açılır kutularla gösterir."""
+    for sn, an, _m in sayfa_ay:
+        v = _INIS_SEBEPLERI.get((sn, an))
+        if v:
+            with st.expander(f"📜 İniş sebebi: {v[0]} ({sn}:{an})"):
+                st.write(v[1])
+                st.caption("Kaynak: " + v[2] + ". İniş sebebi rivayetleri hakkında âlimlerin farklı değerlendirmeleri olabilir; ayrıntı için tefsir kitaplarına bakınız.")
+
+
 def _cuz_oku(no, mushaf=False):
     import streamlit.components.v1 as _cmp
     _cmp.html(_SV_KAYDIR_JS, height=0)  # sağa/sola kaydırarak sayfa çevirme
@@ -9489,6 +9546,7 @@ def _cuz_oku(no, mushaf=False):
     if okunus_ac and not mushaf:
         st.caption(OKUNUS_NOT)
         st.markdown("<div style='line-height:1.9;font-size:1.05rem'><i>" + " ".join(ok_parca) + "</i></div>", unsafe_allow_html=True)
+    _inis_kutulari(sayfa_ay)
     gezgin("alt")
     if sf == n - 1:
         okunan = set(get_prog("hatim", []))
