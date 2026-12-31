@@ -12698,6 +12698,14 @@ _SIYER_RESIM_AD = {
     "tebuk": ("Tebük'e Yürüyüş", "Tebük yolu: öğle sıcağında çöl ve uzaktaki vaha (tasvir)."),
     "huneyn": ("Huneyn Savaşı", "Huneyn: sabah sisinde dar ve sarp vadi (tasvir)."),
     "kuba": ("Kubâ’ya Varış ve Kubâ Mescidi", "Kubâ Mescidi, İslâm’ın ilk mescidi (tasvir)."),
+    "fil": ("Ebrehe ve Fil Olayı", "Fil Olayı: Mekke üzerinde kuş sürüleri (tasvir). Kur’ân’da Fîl sûresinde anlatılır."),
+    "zemzem": ("Abdülmuttalib ve Zemzem", "Zemzem kuyusu, şafak (tasvir)."),
+    "sib": ("Şi'b-i Ebî Tâlib'e Çekilmek", "Şi'b-i Ebî Tâlib: dağların arasında kapalı vadi, akşam (tasvir)."),
+    "safa": ("Safâ Tepesinde Açık Davet", "Safâ Tepesi ve ufukta Kâbe, şafak (tasvir)."),
+    "mute": ("Mûte Savaşı", "Mûte: akşam tozu içinde vadi ve yere dikilmiş sancak (tasvir)."),
+    "medine": ("Medine’ye Giriş ve Hz. Ebû Eyyûb", "Medine: hurmalık ve taş evler, akşam (tasvir)."),
+    "carsi": ("Çarşı Düzeni ve Ticaret", "Medine çarşısı: gölgelikli tezgâhlar, hurma ve kumaşlar (tasvir)."),
+    "kubbe": ("Vefat", "Mescid-i Nebevî ve Yeşil Kubbe, şafak (bugünkü hâliyle tasvir)."),
 }
 
 
