@@ -279,7 +279,7 @@
     "av": "👦"
   },
   "siyer_ilerleme": {
-    "mekke": 83,
+    "mekke": 90,
     "mekke_maks": 132,
     "son": "mekke",
     "okunan": [
@@ -978,7 +978,14 @@
         "mekke:79",
         "mekke:80",
         "mekke:81",
-        "mekke:82"
+        "mekke:82",
+        "mekke:83",
+        "mekke:84",
+        "mekke:85",
+        "mekke:86",
+        "mekke:87",
+        "mekke:88",
+        "mekke:89"
       ]
     }
   },
