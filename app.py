@@ -12690,6 +12690,14 @@ _SIYER_RESIM_AD = {
     "mescid": ("Mescid-i Nebevî’nin İnşası", "İlk Mescid-i Nebevî: kerpiç duvar, hurma kütüğü direkler ve hurma yaprağı çatı (tasvir)."),
     "kabe": ("Kâbe'nin Putlardan", "Kâbe, fetih sabahı (tasvir)."),
     "arafat": ("Arafat'ta Veda Hutbesi", "Arafat ve Rahmet Dağı, gün batımı (tasvir)."),
+    "tif": ("Tâif'te Taşlanma ve Dua", "Tâif'in dağları ve bağları, akşam (tasvir)."),
+    "akabe": ("Akabe Gecesi", "Akabe: Mina yakınında iki kayalık arasından geçen dar yol, gece (tasvir)."),
+    "isra": ("İsrâ: Mescid-i Haram", "İsrâ gecesi: Mescid-i Haram’dan Mescid-i Aksâ’ya uzanan nur yolu (sembolik tasvir)."),
+    "hudeybiye": ("Rıdvan Biatı ve Hudeybiye", "Hudeybiye vadisinde büyük bir ağaç ve sabah ışığı (tasvir)."),
+    "hayber": ("Hayber'in Fethi", "Hayber: kara bazalt arazide kayalık bir tepede taş kale (tasvir)."),
+    "tebuk": ("Tebük'e Yürüyüş", "Tebük yolu: öğle sıcağında çöl ve uzaktaki vaha (tasvir)."),
+    "huneyn": ("Huneyn Savaşı", "Huneyn: sabah sisinde dar ve sarp vadi (tasvir)."),
+    "kuba": ("Kubâ’ya Varış ve Kubâ Mescidi", "Kubâ Mescidi, İslâm’ın ilk mescidi (tasvir)."),
 }
 
 
