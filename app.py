@@ -5702,6 +5702,55 @@ SIYER = [
 ]
 
 
+_SIYER_SIRA = {
+    "mekke": [
+        ('Babasız Bir Bekleyiş: Âmine’nin Hamileliği', 'Abdullah’ın Kurtuluşu ve Âmine ile Evlilik'),
+        ('Kureyş’in Yaz ve Kış Kervanları', 'Kış ve Yaz Kervanları: İlâf Anlaşmaları'),
+        ('Kur’an’ın Yazılması ve İlk Yazıcılar', "Mekke'de Sabır ve Ahlâk Eğitimi"),
+        ('Ebû Bekir ve İbnü’d-Dağına’nın Himâyesi', 'Osman b. Maz’ûn: Allah’ın Himâyesi Yeter'),
+        ('Hz. Âişe ile Nikâh', 'Hz. Sevde ile Evlilik'),
+    ],
+    "medine": [
+        ('Medine’de İlk Cuma Namazı', 'Medine’ye Giriş ve Hz. Ebû Eyyûb’un Evi'),
+        ('Ailenin Medine’ye Gelişi', 'Medine’nin Havası ve Peygamberimiz’in Medine Duası'),
+        ('Hz. Peygamber’in Evleri', 'Ailenin Medine’ye Gelişi'),
+        ('Ezanın Başlaması ve Bilâl-i Habeşî', 'Hz. Peygamber’in Evleri'),
+        ('Hannâne Direği ve Minberin Yapılışı', 'Mescid-i Nebevî’de Kur’an Öğretimi'),
+        ('İlk Seriyyeler', 'Çarşı Düzeni ve Ticaret Ahlâkı'),
+        ('Nahle Olayı', 'İlk Seriyyeler'),
+        ('Ramazan Orucu ve İlk Bayram Namazı', 'Bedir Esirleri ve Okuma Yazma Öğretimi'),
+        ('Kurban İbadeti ve Bayram Sabahı', 'Sevîk Gazvesi'),
+        ('Hz. Fâtıma ile Hz. Ali’nin Evliliği', 'Hz. Zeyneb ve Ebü’l-Âs b. Rebî’'),
+        ('Peygamberimiz’in Ev Hayatı', 'Aile Hayatı: Zeyneb bint Huzeyme, Ümmü Seleme, Hasan ve Hüseyin'),
+        ('Devlet Başkanlarına Mektuplar', 'Hz. Ümmü Seleme’nin Tavsiyesi ve Kurbanların Kesilmesi'),
+        ('Peygamberimizin Mühür Yüzüğü ve Mektupların Mühürlenmesi', 'Devlet Başkanlarına Mektuplar'),
+        ("Necâşî'ye Mektup ve Cevabı", 'Peygamberimizin Mühür Yüzüğü ve Mektupların Mühürlenmesi'),
+        ("Heraklius'a Mektup", "Necâşî'ye Mektup ve Cevabı"),
+        ("Kisrâ'ya Mektup", "Heraklius'a Mektup"),
+        ("Mukavkıs'a Mektup ve Mısır'dan Hediyeler", "Kisrâ'ya Mektup"),
+        ("Ebû Bekir'in Haccı ve Berâe Âyetleri", 'Benî Hanîfe ve Müseylime'),
+        ('Son Ramazan: Cebrâil ile Mukabele ve İtikâf', "Hz. Fâtıma'nın Evi ve Torunlar"),
+    ],
+}
+
+
+def _siyer_sirala():
+    """Sayfaları hayatın doğal akışına göre yeniden sıralar: (taşınan başlık, hangi başlıktan sonra gelecek)."""
+    for d in SIYER:
+        sf = d["sayfalar"]
+        for tas, sonra in _SIYER_SIRA.get(d["id"], []):
+            ia = next((k for k, p in enumerate(sf) if p["baslik"] == tas), None)
+            ib = next((k for k, p in enumerate(sf) if p["baslik"] == sonra), None)
+            if ia is None or ib is None or ia == ib:
+                continue
+            p = sf.pop(ia)
+            ib = next(k for k, q in enumerate(sf) if q["baslik"] == sonra)
+            sf.insert(ib + 1, p)
+
+
+_siyer_sirala()
+
+
 # ---------- Hayâtü's-Sahâbe (menüden seçilen sahâbî sayfaları; yeni sahâbî eklemek için "sayfalar" listesine eleman ekleyin) ----------
 SAHABE = [
     {"id": "sahabe", "ad": "Hayâtü's-Sahâbe", "emoji": "🌟", "alt": "Sahâbenin hayatından sayfalar",
