@@ -12680,6 +12680,40 @@ _SY_GUL = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><
 _SY_TEMA = {"mekke": ("#b8963e", "#8a7a3a", "#a67c1f"), "medine": ("#c2557a", "#3f8a5f", "#1b7f5a")}
 
 
+_SIYER_RESIM_AD = {
+    "sevr": ("Sevr Mağarası", "Sevr Mağarası (tasvir). Rivayete göre mağaranın girişine bir örümcek ağı örülmüştür; bu rivayetin sıhhati âlimler arasında tartışmalıdır."),
+    "bedir": ("Bedir’de Dua ve Melekler", "Bedir şafağı (tasvir). Gökten inen ışıklar, Kur’ân’da bildirilen melek yardımını (Enfâl 9) hatırlatan bir semboldür."),
+    "hira": ("Hira’ya Çekilen Gönül", "Nûr Dağı ve Hira Mağarası (tasvir)."),
+    "uhud": ("Çarpışmanın Başlaması", "Uhud Dağı, gün batımı (tasvir)."),
+    "hendek": ("Hendek’e Hazırlık", "Medine önünde kazılan hendek (tasvir)."),
+    "hicret": ("Evden Çıkış", "Hicret yolu, ay ışığında çöl (tasvir)."),
+    "mescid": ("Mescid-i Nebevî’nin İnşası", "İlk Mescid-i Nebevî: kerpiç duvar, hurma kütüğü direkler ve hurma yaprağı çatı (tasvir)."),
+    "kabe": ("Kâbe'nin Putlardan", "Kâbe, fetih sabahı (tasvir)."),
+    "arafat": ("Arafat'ta Veda Hutbesi", "Arafat ve Rahmet Dağı, gün batımı (tasvir)."),
+}
+
+
+@functools.lru_cache(maxsize=16)
+def _siyer_resim_uri(ad: str) -> str:
+    try:
+        b = (Path(__file__).parent / "resim" / f"{ad}.svg").read_bytes()
+        return "data:image/svg+xml;base64," + base64.b64encode(b).decode()
+    except Exception:
+        return ""
+
+
+def _siyer_resim_html(baslik: str) -> str:
+    """Sayfa başlığına ait tasvir varsa (figür içermeyen, çizim) kart HTML'i döner."""
+    import html as _hh
+    for ad, (on, alt) in _SIYER_RESIM_AD.items():
+        if baslik.startswith(on):
+            u = _siyer_resim_uri(ad)
+            if u:
+                return (f'<div class="sy-res"><img src="{u}" alt="{_hh.escape(alt)}" loading="lazy">'
+                        f'<div class="sy-rc">{_hh.escape(alt)}</div></div>')
+    return ""
+
+
 def _sy_kitap_css() -> str:
     """Mekke/Medine kitap sayfası: Kur'an mushaf sayfasındaki krem sayfa, yeşil-altın çerçeve ve yeşil başlık bandı."""
     return """
@@ -12691,6 +12725,9 @@ box-shadow:inset 0 0 0 5px #fbf4dc,inset 0 0 0 7px #0f6b4c,inset 0 0 0 10px #fbf
 .sy-kitap .sy-ust span{color:#6b5420!important}
 .sy-kitap .sy-ust span:first-child{white-space:nowrap;flex:none;font-weight:700}
 .sy-kitap .sy-ust span:last-child{text-align:right;font-style:italic;line-height:1.25}
+.sy-kitap .sy-res{margin:.1rem 0 .7rem;border:2px solid #b8963e;border-radius:10px;overflow:hidden;background:#0c1830}
+.sy-kitap .sy-res img{display:block;width:100%;height:auto}
+.sy-kitap .sy-rc{font-size:.78rem;line-height:1.35;padding:.35rem .6rem;background:#fbf4de;color:#5a4a22;font-style:italic;border-top:1px solid #b8963e}
 .sy-kitap .sy-bas{background:linear-gradient(90deg,#0f6b4c,#17996b,#0f6b4c);color:#f7e6a6!important;border:2px solid #b8963e;border-radius:10px;
 font-family:Georgia,"Times New Roman",serif;font-size:1.2rem;font-weight:700;line-height:1.2;text-align:center;margin:.25rem .15rem .55rem;padding:.4rem .55rem;box-shadow:0 0 0 3px #fbf4dc,0 0 0 4px #b8963e}
 .sy-kitap .sy-p{color:#1d1a14;font-size:.95rem;line-height:1.5}
@@ -12912,7 +12949,7 @@ def _kitap_oku(m):
             yon = "sy-geri" if ss.pop("sy_yon", 1) < 0 else "sy-ileri"
             html = (f'<div class="sy-sf sy-kitap k-{kid} {yon}" data-sf="{sf}" lang="tr">'
                     f'<div class="sy-ust"><span>{kt["emoji"]} {_h.escape(kt["ad"])}</span><span>{_h.escape(p.get("tarih", ""))}</span></div>'
-                    f'<div class="sy-bas">{_h.escape(p["baslik"])}</div>')
+                    f'<div class="sy-bas">{_h.escape(p["baslik"])}</div>' + _siyer_resim_html(p["baslik"]))
         else:
             html = f'<div class="sy-sf" lang="tr"><div class="sy-no">{_h.escape(kt["ad"]) if sh else _h.escape(kt["ad"]) + f" · {sf + 1}. sayfa"}</div><div class="sy-bas">{_h.escape(p["baslik"])}</div>'
         if p.get("tarih") and not kitap_tasarim:
