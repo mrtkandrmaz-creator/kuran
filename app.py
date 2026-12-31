@@ -7824,7 +7824,7 @@ function isr(){var t=a.currentTime+0.12,j=0;while(j<T.length-1&&t>=T[j])j++;var 
 if(i!==son){son=i;sk='';
 d.querySelectorAll('.ay-on').forEach(function(e){e.classList.remove('ay-on')});
 d.querySelectorAll('.ay-wk').forEach(function(q){q.classList.remove('ay-wk')});
-var hs=d.querySelectorAll('.ay-s[data-i="'+i+'"]');hs.forEach(function(e){e.classList.add('ay-on')});if(hs[0])hs[0].scrollIntoView({block:'center',behavior:'smooth'});}
+var hs=d.querySelectorAll('.ay-s[data-i="'+i+'"]');hs.forEach(function(e){e.classList.add('ay-on')});if(hs[0]){if(j===0){var kb=hs[0].closest('.mushaf')||hs[0].closest('.cz-metin')||hs[0],gi=function(){kb.scrollIntoView({block:'start',behavior:'auto'});};gi();setTimeout(gi,350);setTimeout(gi,900);}else hs[0].scrollIntoView({block:'center',behavior:'smooth'});}}
 kelime(i,j,t);}
 a.addEventListener('timeupdate',isr);setInterval(function(){if(!a.paused)isr();},60);
 var SON=__SON__;if(SON)a.addEventListener('ended',function(){var e=d.querySelector(SON),b=e&&e.querySelector('button');if(b)b.click();});
