@@ -332,6 +332,15 @@
       ],
       "kissa": [
         "hicret"
+      ],
+      "siyer": [
+        "medine:0",
+        "medine:1",
+        "medine:2",
+        "medine:3",
+        "medine:4",
+        "medine:5",
+        "medine:6"
       ]
     }
   },
@@ -455,5 +464,20 @@
     }
   },
   "tecvid_renk": true,
-  "tecvid_v2": true
+  "tecvid_v2": true,
+  "siyer_ilerleme": {
+    "son": "medine",
+    "okunan": [
+      "medine:0",
+      "medine:1",
+      "medine:2",
+      "medine:3",
+      "medine:4",
+      "medine:5",
+      "medine:6",
+      "medine:7"
+    ],
+    "medine_maks": 8,
+    "medine": 7
+  }
 }
