@@ -8982,7 +8982,7 @@ def _cuz_oku(no, mushaf=False):
     onceki = [0]
     for ad_ in k["ay"]:
         onceki.append(onceki[-1] + len(ad_))
-    kelime_takip = bool(ss.get("cuz_kelime", True))
+    kelime_takip = False  # kelime kelime takip kaldırıldı; okunan ayetin başında ➤ gösterilir
     urls, etik = [], []  # bu sayfanın ses adresleri ve etiketleri; ➤ ile takip için her öğenin data-i değeri buradaki sırası
     try:
         sayfa_ay = sayfalar[sf]
@@ -9055,8 +9055,6 @@ def render_cuzler():
             st.select_slider("Yazı boyutu", options=[1.6, 1.9, 2.2, 2.6, 3.0], value=2.2, key="cuz_boy")
             st.checkbox("Okunuşu altta göster", key="cuz_ok")
             st.checkbox("Sayfalar kesintisiz devam etsin (cüzün sonuna kadar)", value=True, key="cuz_devam")
-            st.checkbox("Kelime kelime takip (yaklaşık)", value=True, key="cuz_kelime",
-                        help="Kapalıysa okunan âyetin tamamı işaretlenir; daha sabit ama daha az ayrıntılıdır.")
             tecvid_secici("tc_cuz")
             st.caption("Kur'an metni uygulamanın içindedir, internet gerekmez. Ses, okunuş ve meal için internet gerekir. Metin: Tanzil Projesi (tanzil.net), CC BY 3.0.")
         _cuz_oku(no, mushaf=mod.startswith("📜"))
