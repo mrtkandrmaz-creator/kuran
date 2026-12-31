@@ -10999,7 +10999,51 @@ def _google_uret(cum: tuple, anahtar: str):
     return veri, tl
 
 
-def _edge_uret(cum: tuple, ses: str = "tr-TR-AhmetNeural"):
+_SES_VARSAYILAN = "tr-TR-AhmetNeural"
+_SES_SECENEKLER = {
+    "Ahmet (varsayılan, Türkçe)": "tr-TR-AhmetNeural",
+    "Andrew (çok dilli, deneme)": "en-US-AndrewMultilingualNeural",
+    "Brian (çok dilli, deneme)": "en-US-BrianMultilingualNeural",
+    "Rémy (çok dilli, deneme)": "fr-FR-RemyMultilingualNeural",
+    "Florian (çok dilli, deneme)": "de-DE-FlorianMultilingualNeural",
+}
+_SES_SECIM = {"v": _SES_VARSAYILAN}
+
+
+def _ses_sec() -> str:
+    """Seçili ses; arka plan iş parçacığında session_state yoksa son bilinen seçim kullanılır."""
+    try:
+        v = st.session_state.get("ses_motor_v")
+        if v is None:
+            v = get_prog("ses_motor_v", _SES_VARSAYILAN)
+            st.session_state["ses_motor_v"] = v
+        if v in _SES_SECENEKLER.values():
+            _SES_SECIM["v"] = v
+    except Exception:
+        pass
+    return _SES_SECIM["v"]
+
+
+def _ses_sec_kaydet():
+    v = st.session_state.get("ses_motor_w")
+    if v in _SES_SECENEKLER.values():
+        st.session_state["ses_motor_v"] = v
+        _SES_SECIM["v"] = v
+        set_prog("ses_motor_v", v)
+
+
+def _edge_uret(cum: tuple, ses: str = None):
+    """Seçili sesle üretir; seçili ses çalışmazsa Ahmet'e döner."""
+    ses = ses or _ses_sec()
+    try:
+        return _edge_uret_t(cum, ses)
+    except Exception:
+        if ses == _SES_VARSAYILAN:
+            raise
+        return _edge_uret_t(cum, _SES_VARSAYILAN)
+
+
+def _edge_uret_t(cum: tuple, ses: str = "tr-TR-AhmetNeural"):
     """Cümleleri ~260 karakterlik gruplara ayırıp AYNI ANDA, her grubu kendi duygusuyla (hız/perde/şiddet)
     Ahmet (Microsoft neural) ile üretir. (mp3 baytları, [[cümle no, başlangıç sn], ...]) döner."""
     import asyncio
@@ -11076,7 +11120,7 @@ def _ses_deposu():
 
 def _ses_anahtar(cum: tuple) -> str:
     import hashlib
-    return hashlib.md5(("v5" + ("g" if _google_anahtar() else "") + json.dumps(cum, ensure_ascii=False)).encode("utf-8")).hexdigest()
+    return hashlib.md5(("v5" + ("g" if _google_anahtar() else "") + ("" if _ses_sec() == _SES_VARSAYILAN else _ses_sec()) + json.dumps(cum, ensure_ascii=False)).encode("utf-8")).hexdigest()
 
 
 _SES_DEPO_VARSAYILAN = "mrtkandrmaz-creator/kuran"
@@ -11240,6 +11284,11 @@ def _ses_toplu_panel():
     import sys
     import importlib.util
     with st.expander("🎙️ Ses deposu (yönetici)"):
+        _sv = _ses_sec()
+        st.selectbox("Anlatıcı sesi", list(_SES_SECENEKLER.values()), index=list(_SES_SECENEKLER.values()).index(_sv), key="ses_motor_w",
+                     format_func=lambda v: next(k for k, x in _SES_SECENEKLER.items() if x == v),
+                     on_change=_ses_sec_kaydet,
+                     help="Seçince sayfaları ilk açışında yeni sesle üretilir (~30 sn). Çalışmazsa Ahmet'e döner.")
         if importlib.util.find_spec("edge_tts") is None or not _gh():
             st.caption("Bunun için Ahmet paketi ve GitHub ayarı (Secrets) gerekir.")
             return
