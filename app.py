@@ -7732,7 +7732,7 @@ a.currentTime=0;$('sk').value=0;$('sk').style.setProperty('--p','0%');$('t0').te
 function bagla(el){
 el.onended=()=>{if(el!==a)return;if(ol){a.currentTime=0;a.play().catch(()=>{});return;}ileri();};
 el.onerror=()=>{if(el!==a)return;if(a.src&&i<D.u.length-1){setTimeout(()=>{i++;show(true);},400);}};
-el.onplay=()=>{if(el!==a)return;rate();ui();};el.onpause=()=>{if(el!==a)return;ui();let h=false;try{h=(PW||window).document.hidden;}catch(e){}if(!kul&&h&&!a.ended&&a.duration&&a.currentTime<a.duration-0.3)setTimeout(()=>{if(!kul)oyna();},250);};el.onplaying=()=>{if(el===a)hazirla();};
+el.onplay=()=>{if(el!==a)return;try{if(PW){if(PW.__ses&&PW.__ses!==el)PW.__ses.pause();PW.__ses=el;}}catch(e){}rate();ui();};el.onpause=()=>{if(el!==a)return;ui();let h=false;try{h=(PW||window).document.hidden;}catch(e){}if(!kul&&h&&!a.ended&&a.duration&&a.currentTime<a.duration-0.3)setTimeout(()=>{if(!kul)oyna();},250);};el.onplaying=()=>{if(el===a)hazirla();};
 el.ontimeupdate=()=>{if(el!==a)return;if(a.duration){const v=1000*a.currentTime/a.duration;$('sk').value=v;$('sk').style.setProperty('--p',(v/10)+'%');$('t0').textContent=sn(a.currentTime);}};
 el.onloadedmetadata=()=>{if(el!==a)return;$('t1').textContent=sn(a.duration);rate();};}
 bagla(a);pre.forEach(bagla);
@@ -7807,7 +7807,7 @@ def _ay_alt(key, sayfa, sayfa_sayisi):
     c3.button("Sonraki sayfa ▶", key=f"cz_aysnr_{key}", on_click=_ay_git, args=(k, 1, sayfa_sayisi), disabled=sayfa >= sayfa_sayisi, use_container_width=True)
 
 
-_KS_JS = """<script>(function(){try{var w=window.parent,d=w.document,T=__TL__,BAS=__BAS__;
+_KS_JS = """<script>(function(){try{var w=window.parent,d=w.document,T=__TL__,BAS=__BAS__;if(!w.__tekSes){w.__tekSes=1;w.__ses=null;d.addEventListener('play',function(e){var x=e.target;if(w.__ses&&w.__ses!==x){try{w.__ses.pause();}catch(_){}}w.__ses=x;},true);}
 function bul(){var m=d.getElementById(__ID__);if(!m)return null;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,a=null;
 for(var n=c.nextElementSibling,k=0;n&&k<4&&!a;n=n.nextElementSibling,k++)a=n.querySelector('audio');return a;}
 function baglan(a){if(!a||a.__ks)return;a.__ks=1;var son=-1,kul=false;a.loop=__LOOP__;
@@ -7840,6 +7840,7 @@ baglan(bul());setInterval(function(){baglan(bul());},700);
 _KS_KART = _OYNATICI.split('<audio id="a"')[0] + """<script>(function(){
 var D=__DATA__,$=function(id){return document.getElementById(id)};
 var w,d;try{w=window.parent;d=w.document;void d.body;}catch(e){return;}
+if(!w.__tekSes){w.__tekSes=1;w.__ses=null;d.addEventListener('play',function(e){var x=e.target;if(w.__ses&&w.__ses!==x){try{w.__ses.pause();}catch(_){}}w.__ses=x;},true);}
 var T=D.t,L=D.l,hz=[0.75,1,1.25,1.5],hi=1,ol=false,rl=0,a=null,j=0,gz=false;
 var PL='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PA='<svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
 function bul(){var m=d.getElementById(D.id);if(!m)return null;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,x=null;
@@ -11189,7 +11190,7 @@ def _ses_toplu_panel():
             st.button("Yenile", key="ses_toplu_yenile")
 
 
-_AHMET_JS = """<script>(function(){try{var w=window.parent,d=w.document;
+_AHMET_JS = """<script>(function(){try{var w=window.parent,d=w.document;if(!w.__tekSes){w.__tekSes=1;w.__ses=null;d.addEventListener('play',function(e){var x=e.target;if(w.__ses&&w.__ses!==x){try{w.__ses.pause();}catch(_){}}w.__ses=x;},true);}
 w.__ahT=__TL__;w.__ahK=__KEY__;w.__ahI=__ILERLE__;w.__ahB=__BASLIK__;
 if(d.__ahO)return;d.__ahO=1;
 function span(i){return d.querySelector('.ah-s[data-s="'+i+'"]');}
@@ -12550,7 +12551,7 @@ def _kitap_par(p):
 
 _SY_PEN = 6  # tek ses dosyasında hazırlanan sayfa sayısı (kesintisiz okuma penceresi)
 
-_SY_JS = """<script>(function(){try{var w=window.parent,d=w.document,D=__DATA__;
+_SY_JS = """<script>(function(){try{var w=window.parent,d=w.document,D=__DATA__;if(!w.__tekSes){w.__tekSes=1;w.__ses=null;d.addEventListener('play',function(e){var x=e.target;if(w.__ses&&w.__ses!==x){try{w.__ses.pause();}catch(_){}}w.__ses=x;},true);}
 function bul(){var m=d.getElementById(D.id);if(!m)return null;var c=m.closest('[data-testid="stElementContainer"]')||m.parentElement,x=null;
 for(var n=c.nextElementSibling,k=0;n&&k<4&&!x;n=n.nextElementSibling,k++)x=n.querySelector('audio');return x;}
 function span(i){return d.querySelector('.ah-s[data-s="'+i+'"]');}
