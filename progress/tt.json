@@ -326,6 +326,9 @@
     "2026-12-31": {
       "recep": [
         "0"
+      ],
+      "ezber": [
+        "0"
       ]
     }
   },
@@ -395,7 +398,7 @@
   "ezber_liste": [
     36
   ],
-  "son_sayfa": "recep",
+  "son_sayfa": "ezber",
   "hifz_gun": {
     "2026-12-27": {
       "36": {
