@@ -10866,7 +10866,7 @@ def _ses_temizle(m: str) -> str:
     return re.sub(r"[ \t]+", " ", m).strip()
 
 
-_SES_HIZ = 15  # % — 1.15 kat hız
+_SES_HIZ = 6  # % — doğal anlatıcı hızı (oynatıcıdan 1.25x/1.5x seçilebilir)
 
 
 def _ses_duygu(parca: str):
@@ -10883,6 +10883,14 @@ def _ses_duygu(parca: str):
         hiz, perde, ses = hiz + 2, perde + 4, ses + 8
     if "!" in parca:
         perde, ses = perde + 3, ses + 8
+    if "?" in parca:
+        perde += 3
+    # uzun, virgüllü cümleler biraz yavaş; kısa cümleler biraz canlı (nefes alan anlatıcı etkisi)
+    if len(parca) > 170:
+        hiz -= 3
+    elif len(parca) < 70:
+        hiz += 2
+        perde += 1
     return f"{hiz:+d}%", f"{perde:+d}Hz", f"{ses:+d}%"
 
 
@@ -10948,7 +10956,7 @@ def _edge_uret(cum: tuple, ses: str = "tr-TR-AhmetNeural"):
     import edge_tts
     gruplar, cur, n = [], [], 0
     for i, c in cum:
-        if cur and n + len(c) + 1 > 380:
+        if cur and n + len(c) + 1 > 200:
             gruplar.append(cur)
             cur, n = [], 0
         cur.append((i, c))
@@ -11012,7 +11020,7 @@ def _ses_deposu():
 
 def _ses_anahtar(cum: tuple) -> str:
     import hashlib
-    return hashlib.md5(("v4" + json.dumps(cum, ensure_ascii=False)).encode("utf-8")).hexdigest()
+    return hashlib.md5(("v5" + json.dumps(cum, ensure_ascii=False)).encode("utf-8")).hexdigest()
 
 
 _SES_DEPO_VARSAYILAN = "mrtkandrmaz-creator/kuran"
