@@ -340,7 +340,10 @@
         "medine:3",
         "medine:4",
         "medine:5",
-        "medine:6"
+        "medine:6",
+        "medine:7",
+        "medine:8",
+        "medine:9"
       ]
     }
   },
@@ -475,9 +478,12 @@
       "medine:4",
       "medine:5",
       "medine:6",
-      "medine:7"
+      "medine:7",
+      "medine:8",
+      "medine:9",
+      "medine:10"
     ],
-    "medine_maks": 8,
-    "medine": 7
+    "medine_maks": 11,
+    "medine": 10
   }
 }
