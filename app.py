@@ -11852,9 +11852,41 @@ def render_ilmihal():
     st.caption(_ILM_NOT)
 
 
+ISTANBUL_CAMILER = [
+    ("ayasofya", "Ayasofya-i Kebîr Câmi-i Şerîfi", "Fatih"),
+    ("sultanahmet", "Sultanahmet Camii", "Fatih"),
+    ("suleymaniye", "Süleymaniye Camii", "Fatih"),
+    ("eyup", "Eyüp Sultan Camii", "Eyüpsultan"),
+    ("fatih", "Fatih Camii", "Fatih"),
+    ("yenicami", "Yeni Cami", "Eminönü"),
+    ("beyazit", "Beyazıt Camii", "Fatih"),
+    ("sehzadebasi", "Şehzadebaşı Camii", "Fatih"),
+    ("yavuz", "Yavuz Selim Camii", "Fatih"),
+    ("rustem", "Rüstem Paşa Camii", "Eminönü"),
+    ("sokollu", "Sokollu Mehmed Paşa Camii", "Fatih"),
+    ("nuruosmaniye", "Nuruosmaniye Camii", "Fatih"),
+    ("laleli", "Laleli Camii", "Fatih"),
+    ("zeyrek", "Molla Zeyrek Camii", "Fatih"),
+    ("kariye", "Kariye Camii", "Edirnekapı"),
+    ("kilicali", "Kılıç Ali Paşa Camii", "Tophane"),
+    ("nusretiye", "Nusretiye Camii", "Tophane"),
+    ("ortakoy", "Ortaköy (Büyük Mecidiye) Camii", "Beşiktaş"),
+    ("dolmabahce", "Dolmabahçe Camii", "Beşiktaş"),
+    ("mihrimah", "Mihrimah Sultan Camii", "Üsküdar"),
+    ("yenivalide", "Yeni Valide Camii", "Üsküdar"),
+    ("hudayi", "Aziz Mahmud Hüdâyî Külliyesi", "Üsküdar"),
+    ("camlica", "Çamlıca Camii", "Üsküdar"),
+]
+
+
 def render_istanbul():
     st.title("🕌 İstanbul'un Camileri")
-    st.info("Bu bölüm hazırlanıyor. İstanbul'daki önemli cami ve mescitler, tarihçeleri ve hikâyeleriyle yakında burada olacak.")
+    secenekler = [(k, "🕌", ad, semt + " · Yakında", _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(ISTANBUL_CAMILER)]
+    sec = _alt_kartlar("ist_alt", secenekler)
+    if sec is None:
+        st.caption("İstanbul'daki önemli cami ve mescitler. Her birinin tarihçesi ve hikâyesi yakında eklenecek.")
+        return
+    st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
 
 
 def render_kutsal():
