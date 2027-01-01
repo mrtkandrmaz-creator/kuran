@@ -12109,7 +12109,7 @@ def render_istanbul():
         if not f:
             return "🕌"
         return ('<img src="https://commons.wikimedia.org/wiki/Special:FilePath/' + _up2.quote(f) + '?width=500" alt="" loading="lazy" '
-                'style="width:100%;height:110px;object-fit:cover;border-radius:10px;display:block">')
+                'style="width:100%;height:100%;object-fit:cover;display:block">')
     secenekler = [(k, _ist_ikon(k), ad, semt, _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(liste)]
     if grup == "zikir":
         _ist_zikir_listesi()
@@ -13495,6 +13495,8 @@ CSS = """
 [class*="st-key-kart_zk"]{padding:12px 10px!important;border-top:4px solid var(--c)!important;background:linear-gradient(165deg,color-mix(in srgb,var(--c) 10%,transparent),rgba(128,128,128,.05))!important}
 .kz{text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:9.2rem}
 .kz-ic{width:46px;height:46px;display:grid;place-items:center;font-size:1.6rem;border-radius:14px;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.kz-ic:has(img){width:100%;height:120px;border-radius:12px;overflow:hidden;display:block;background:none;font-size:0}
+.kz-ic img{width:100%;height:100%;object-fit:cover;display:block;margin:0}
 .kz-t{font-weight:800;font-size:.95rem;line-height:1.25;overflow-wrap:anywhere}
 .kz-o{opacity:.7;font-size:.74rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .kz-bar{width:100%;height:5px;border-radius:9px;background:rgba(128,128,128,.22);margin-top:auto;overflow:hidden}
