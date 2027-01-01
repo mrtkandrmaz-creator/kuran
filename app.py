@@ -11876,17 +11876,110 @@ ISTANBUL_CAMILER = [
     ("yenivalide", "Yeni Valide Camii", "Üsküdar"),
     ("hudayi", "Aziz Mahmud Hüdâyî Külliyesi", "Üsküdar"),
     ("camlica", "Çamlıca Camii", "Üsküdar"),
+    ("yusa", "Hz. Yûşâ Camii ve Türbesi (Yuşa Tepesi)", "Beykoz"),
+    ("iskender", "İskender Paşa Camii (Mimar Sinan)", "Beykoz · Kanlıca"),
+    ("muhassi", "Muhaşşi Sinan Camii (güneş saatli minare)", "Beykoz · Anadolu Hisarı"),
 ]
 
 
+ISTANBUL_BILGI = {
+"ayasofya": dict(yapan="Bizans İmparatoru I. Jüstinyanos; 1453’ten sonra Fâtih Sultan Mehmed camiye çevirdi", mimar="Anthemios (Tralleslı) ve Isidoros (Miletli)", yil="532–537 (kilise); 1453 (cami); 1934 (müze); 24 Temmuz 2020 (yeniden cami)",
+ neden="Önceki kilise Nika isyanında yanınca Jüstinyanos imparatorluğun en görkemli kilisesini yaptırmak istedi. İstanbul’un fethinden sonra Fâtih, şehrin en büyük yapısını camiye çevirerek fethin simgesi yaptı.",
+ hikaye=["Yapımına beş yıl kadar sürede ulaşılan ve devrine göre çok büyük olan kubbe, yüzyıllarca dünyanın en büyük kapalı mekânlarından biri sayıldı. Fâtih Sultan Mehmed 1453’te şehre girdikten sonra ilk Cuma namazını burada kıldığı ve yapıyı vakfettiği anlatılır.","Osmanlı döneminde minareler, medrese ve türbeler eklendi; Mimar Sinan da yapıyı payandalarla güçlendirdi. Cumhuriyet döneminde 1934’te müzeye çevrildi, 2020’de yeniden ibadete açıldı."],
+ adres="Sultanahmet Mh., Ayasofya Meydanı No:1, Fatih / İstanbul", zikir=None),
+"sultanahmet": dict(yapan="I. Ahmed", mimar="Sedefkâr Mehmed Ağa (Mimar Sinan’ın öğrencisi)", yil="1609–1616",
+ neden="Genç yaşta tahta çıkan I. Ahmed, devrinin durgunluğunu bir hayır eseriyle aşmak; İstanbul’a, Ayasofya’ya yakışan büyük bir selâtin camii kazandırmak istedi. Kâbe’den sonra en çok minaresi bulunan camilerden olsun diye altı minareli yapıldığı anlatılır.",
+ hikaye=["İç duvarlardaki 20 binin üzerinde İznik çinisi nedeniyle Avrupalılar ona “Mavi Cami” der. Padişahın, caminin temelini atarken kazmayı kendi eliyle vurduğu ve çalışanlara ücret verdiği anlatılır.","Altı minare konusunda, “altın” (altın) ile “altı” kelimelerinin karışması sebebiyle mimara verilen emrin yanlış anlaşıldığı yönünde bir halk rivayeti vardır; bunun tarihî bir belgesi bulunmaz."],
+ adres="Sultanahmet Mh., Atmeydanı Cd. No:7, Fatih / İstanbul", zikir="Kadiri zikri: Pazar günleri sabah namazı sonrası (istiklal.com.tr listesi, Kasım 2025)"),
+"suleymaniye": dict(yapan="Kanûnî Sultan Süleyman", mimar="Mimar Sinan", yil="1550–1557",
+ neden="Kanûnî, devletin zirve döneminde kendi adını taşıyan, medreseleri, darüşşifası, imareti ve kütüphanesiyle birlikte dev bir külliye yaptırmak istedi. Bu, bir ilim ve hizmet merkeziydi.",
+ hikaye=["Mimar Sinan’ın “kalfalık eserim” dediği Süleymaniye’de dört minare ve on şerefe bulunur; bu sayı, Süleyman’ın Osmanlı’nın dördüncü padişahı ve onuncu sultanı olması ile ilişkilendirilir. Bu ilişkilendirme bir yorum olup yapı belgelerinde yer almaz.","Külliyede Kanûnî ile eşi Hürrem Sultan’ın türbeleri, Mimar Sinan’ın kendi türbesi de bulunur. Sinan, eserine kendi türbesini caminin hemen yakınına yaptı."],
+ adres="Süleymaniye Mh., Prof. Siddik Sami Onar Cd. No:1, Fatih / İstanbul", zikir="Kadiri zikri: Çarşamba günleri akşam ile yatsı namazı arası (istiklal.com.tr listesi, Kasım 2025)"),
+"eyup": dict(yapan="Fâtih Sultan Mehmed (türbe ve ilk cami, 1458); bugünkü cami III. Selim devrinde yeniden yapıldı", mimar="Bugünkü yapının mimarı kaynaklarda farklı anılır", yil="1458 (ilk yapı); 1798–1800 (bugünkü cami)",
+ neden="Fâtih, fetihten sonra Bizans’ın kuşatması sırasında şehit düşen sahâbî Ebû Eyyûb el-Ensârî’nin kabrini buldurdu ve üzerine türbe ve cami yaptırdı.",
+ hikaye=["Ebû Eyyûb el-Ensârî, hicrette Peygamberimizin Medine’de misafir olduğu sahâbîdir. Emevî ordusuyla İstanbul’a gelen seferde yaşlı olduğu halde katıldı ve şehit düştü; vasiyeti gereği surların dibine defnedildi.","Fâtih’in hocası Akşemseddin, fetihten sonra kabrin yerini keşfetmiş kabul edilir. Osmanlı padişahları tahta çıkınca Eyüp’te kılıç kuşanma (Kılıç Alayı) törenine katılırdı."],
+ adres="Eyüp Sultan Mh., Camii Kebir Sk., Eyüpsultan / İstanbul", zikir="Kadiri zikri: Pazar günleri sabah namazı sonrası (istiklal.com.tr listesi, Kasım 2025)"),
+"fatih": dict(yapan="Fâtih Sultan Mehmed (ilk yapı); 1771’de III. Mustafa (bugünkü yapı)", mimar="İlk yapı Mimar Atik Sinan; bugünkü yapı Mehmed Tahir Ağa", yil="1463–1470 (ilk yapı); 1767–1771 (yeniden)",
+ neden="Fâtih, İstanbul’un fethinden sonra şehri Müslüman bir başkent olarak imar ederken Havariyun Kilisesi’nin bulunduğu tepeye, bir külliye olarak, “sahn-ı semân” denilen sekiz medreseyi içeren yapıyı yaptırdı.",
+ hikaye=["1766 depreminde ilk yapı büyük ölçüde yıkıldı. III. Mustafa döneminde yeniden inşa edilen yapı, barok etkili ve farklı bir plana sahip oldu; yalnızca avlu ve bazı bölümleri ilk yapıdan kalmıştır.","Külliyede Fâtih’in türbesi de bulunur. Ziyaretçi, bugün cuma ve bayram namazlarında kalabalık cemaatle dolan bu mekânda fetih tarihinin izini görür."],
+ adres="Fatih Mh., Fevzi Paşa Cd., Fatih / İstanbul", zikir=None),
+"yenicami": dict(yapan="Safiye Sultan başlattı (1597); Turhan Hatice Sultan tamamlattı (1665)", mimar="Davud Ağa (başlangıç), Dalgıç Ahmed Ağa ve Mustafa Ağa (tamamlanma)", yil="1597–1665",
+ neden="Üçüncü Murad’ın eşi Safiye Sultan Eminönü’ne, aynı zamanda Yahudi mahallesinin bulunduğu yere büyük bir valide sultan camii yaptırmak istedi; Sultan’ın ölümü ve sonraki gelişmeler inşaatı yaklaşık altmış yıl durdurdu.",
+ hikaye=["Proje, Safiye Sultan’ın oğlu III. Mehmed’in ölümü üzerine durdu; yapıyı IV. Mehmed’in annesi Turhan Hatice Sultan 1660’taki büyük yangından sonra devam ettirdi ve 1665’te bitirdi.","Yeni Cami, Eminönü meydanında Galata Köprüsü ayağındadır ve Mısır Çarşısı (Yeni Cami külliyesinin gelir kaynağı olarak) ona bağlıdır."],
+ adres="Rüstem Paşa Mh., Yeni Cami Cd., Eminönü / Fatih / İstanbul", zikir=None),
+"beyazit": dict(yapan="II. Bayezid", mimar="Mimar Hayreddin (kaynaklarda Yakub Şah veya Hayreddin olarak geçer)", yil="1501–1506",
+ neden="II. Bayezid, Fâtih’ten sonra İstanbul’un ikinci büyük selâtin camiini, külliye ile birlikte yaptırmak istedi; Beyazıt Meydanı’nın merkezi olmasını da sağladı.",
+ hikaye=["İstanbul’un ilk büyük klasik Osmanlı camisi sayılır. Ayasofya’nın etkisinde, iki yarım kubbeyle desteklenen ana kubbeli bir plan kullanıldı.","Meydanın karşısındaki Sahaflar Çarşısı, yüzyıllardır kitapçılığın merkezi olmuştur; avludaki güvercinlerin bir geleneği olduğu da bilinir."],
+ adres="Beyazıt Mh., Yeniçeriler Cd., Beyazıt Meydanı, Fatih / İstanbul", zikir=None),
+"sehzadebasi": dict(yapan="Kanûnî Sultan Süleyman", mimar="Mimar Sinan", yil="1543–1548",
+ neden="Kanûnî, genç yaşta ölen oğlu Şehzâde Mehmed’in ruhuna bir hayır eseri olarak bu külliyeyi yaptırdı.",
+ hikaye=["Mimar Sinan’ın “çıraklık” eserim dediği yapıdır; dört yarım kubbeyle çevrili büyük bir merkezî kubbe ilk kez burada denenmiştir.","Şehzâde Mehmed’in türbesi caminin bahçesinde yer alır ve çinileriyle dikkat çeker."],
+ adres="Şehzadebaşı Mh., Şehzadebaşı Cd., Fatih / İstanbul", zikir=None),
+"yusa": dict(yapan="Sadrazam Yirmisekiz Çelebizade Mehmed Said Paşa (1755); 1863’te yeniden yapıldı", mimar="Kaynaklarda belirtilmez", yil="1755 (ilk cami); 1863 (yeniden); 1990–2000 onarım",
+ neden="Yuşa Tepesi yüzyıllardır kutsal sayılan, Boğaz’ın Karadeniz’e bakan en yüksek tepesidir. 16. yüzyıldan itibaren ziyaret edilen türbenin yanında, ziyaretçilere hizmet etmek için küçük bir cami yaptırıldı.",
+ hikaye=["Halk arasında Yuşa Tepesi’ndeki 17 metrelik türbenin Hz. Yûşa’ya (Yûşa b. Nûn) ait olduğu söylenir. Uzunluğu hakkında; peygamber olmasına duyulan saygı, yerin kaybolmaması için işaretlenmesi ve tepenin eskiden “Dev Dağı” diye anılması gibi üç açıklama dile getirilir. Türbenin kime ait olduğu konusunda tarihî kesinlik yoktur; bu, halk inancı ve gelenekten gelir.","Sadrazam Mehmed Said Paşa 1755’te burada küçük bir cami yaptırmış, türbenin etrafına duvar ördürmüş ve türbeye bir bakıcı tayin etmiştir. Cami yanınca 1863’te yeniden yapılmıştır. III. Selim döneminde ziyaretçi sayısı çok artınca törenler yasaklanmıştır."],
+ adres="Anadolu Kavağı Mh., 34825 Beykoz / İstanbul (Yuşa Tepesi; yaklaşık koordinat 41.1624, 29.0853)", zikir=None),
+"iskender": dict(yapan="Gazi İskender Paşa (Kanûnî ve II. Selim devri devlet adamı, “Magosa fâtihi”)", mimar="Mimar Sinan (TDV İslâm Ansiklopedisi’ne göre külliyenin tamamı)", yil="Caminin kitâbesi 967 (1559–60); hamam 972 (1564)",
+ neden="Yapılış sebebi kaynakta açıklanmaz; İskender Paşa’nın Kanlıca’da cami, medrese, türbe ve hamamdan oluşan bir hayır külliyesi yaptırmak istemesidir.",
+ hikaye=["Kanlıca’daki İskender Paşa Camii, Beykoz ilçesinde Mimar Sinan’ın Boğaz’daki eserlerindendir. Enine dikdörtgen planlı, ahşap tavanlı ve kiremit çatılı, tek minareli bir camidir.","Külliyenin hamamı 1917 yangınından sonra harap olmuş, medrese ve çevre yapılar 1925’teki yol genişletmelerinde yıkılmıştır. Bugün cami ile İskender Paşa’nın ve oğlu Ahmed Paşa’nın yattığı türbe ayaktadır. Kanlıca iskele meydanındadır."],
+ adres="Kanlıca Mh., İskele Meydanı, Beykoz / İstanbul", zikir=None),
+"muhassi": dict(yapan="Muhaşşi Sinan Efendi (Kanûnî devri İstanbul kadısı)", mimar="Kaynakta mimar adı yok (Mimar Sinan’a atfedilmez)", yil="1574; 2018’de restore edildi",
+ neden="Kadı Muhaşşi Sinan Efendi, Anadolu Hisarı’nda halkın ibadeti için bir mahalle camii yaptırdı.",
+ hikaye=["Caminin en özel yanı, tek şerefeli minaresinin tepesindeki güneş saatidir; tarihçi Mehmet Dilbaz’a göre benzeri İstanbul’da ve Osmanlı coğrafyasında yoktur. Minarenin altında tarihî bir çeşme bulunur.","Cami ve minare, 2018’de Vakıflar Genel Müdürlüğü ve Beykoz Belediyesi tarafından onarılmıştır. Kimi kaynaklarda “Sinan” adından dolayı Mimar Sinan’a karıştırılır; yaptıran kişi Muhaşşi Sinan Efendi’dir."],
+ adres="Anadolu Hisarı Mh., Cami Sk. ile Tepeüstü Sk. kesişimi, Beykoz / İstanbul", zikir=None),
+}
+# ISTANBUL_BILGI_SON
+
+
+
+def _ist_zikir_listesi():
+    with st.expander("📿 Haftalık zikir yapılan camiler (liste)"):
+        st.markdown(
+            "- **Pazar sabah namazı sonrası:** Aziz Mahmud Hüdâyî (Üsküdar), Yahya Efendi (Beşiktaş), Sümbül Efendi (Fatih), Eyüp Sultan, Sultanahmet, Bahçekent Emlak Konut Camii (Bahçeşehir)\n"
+            "- **Salı akşam sonrası:** Hacı Pir (Beyoğlu)\n"
+            "- **Çarşamba:** Süleymaniye (akşam-yatsı arası), Şeyh Nevruz (Üsküdar, yatsı sonrası)\n"
+            "- **Perşembe:** Yahya Efendi (Beşiktaş, yatsı sonrası), Beylerbeyi Bedevî Tekkesi (Üsküdar, akşam sonrası)\n"
+            "- **Cuma akşam sonrası:** Sivas Tekkesi Camii (Fatih)\n"
+            "- **Cumartesi:** Kaptan Paşa (Üsküdar, yatsı sonrası), Sultan Şah (Eyüp, akşam sonrası), Yarhisar (Fatih, akşam sonrası)")
+        st.caption("Kaynak: istiklal.com.tr, “İstanbul’da Kadiri zikri yapılan camiler” (24 Kasım 2025). Bu program zamanla değişebilir; gitmeden önce ilgili ilçe müftülüğünden veya caminin kendisinden teyit edin.")
+
+
 def render_istanbul():
+    import urllib.parse as _up
     st.title("🕌 İstanbul'un Camileri")
-    secenekler = [(k, "🕌", ad, semt + " · Yakında", _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(ISTANBUL_CAMILER)]
+    secenekler = [(k, "🕌", ad, semt + ("" if k in ISTANBUL_BILGI else " · Yakında"), _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(ISTANBUL_CAMILER)]
     sec = _alt_kartlar("ist_alt", secenekler)
     if sec is None:
-        st.caption("İstanbul'daki önemli cami ve mescitler. Her birinin tarihçesi ve hikâyesi yakında eklenecek.")
+        st.caption("İstanbul'daki önemli cami ve mescitler: kim, ne zaman, neden yaptırdı; adresi, haritası ve haftalık zikir bilgisi. Hazır olmayanlar 'Yakında' yazar.")
+        _ist_zikir_listesi()
         return
-    st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
+    b = ISTANBUL_BILGI.get(sec)
+    if not b:
+        st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
+        return
+    ad = next(a for k, a, _ in ISTANBUL_CAMILER if k == sec)
+    st.markdown("**Yaptıran:** " + b["yapan"])
+    st.markdown("**Mimar:** " + b["mimar"])
+    st.markdown("**Ne zaman:** " + b["yil"])
+    st.markdown("**Neden yapıldı:** " + b["neden"])
+    st.markdown("#### Hikâyesi")
+    for par in b["hikaye"]:
+        st.write(par)
+    st.markdown("#### Adres ve harita")
+    st.write(b["adres"])
+    q = _up.quote(ad + " " + b["adres"] + " İstanbul")
+    c1, c2 = st.columns(2)
+    c1.link_button("🗺️ Haritada aç", "https://www.google.com/maps/search/?api=1&query=" + q, use_container_width=True)
+    c2.link_button("🧭 Yol tarifi", "https://www.google.com/maps/dir/?api=1&destination=" + q, use_container_width=True)
+    st.markdown("#### Haftalık zikir")
+    if b.get("zikir"):
+        st.write(b["zikir"])
+        st.caption("Programlar değişebilir; gitmeden önce teyit edin.")
+    else:
+        st.caption("Bilinen bir haftalık zikir programı listede yok. Emin olmak için ilçe müftülüğüne sorun.")
+    st.markdown("#### İletişim")
+    st.caption("Cami telefonları sık değişir; güncel bilgi için bağlı olduğu ilçe müftülüğüne veya Diyanet Alo 190 hattına başvurun.")
+    st.caption("Adres ve tarih bilgileri genel kaynaklardan derlenmiştir; tarihçe bölümü din görevlisi veya yerel müftülük tarafından gözden geçirilmelidir.")
 
 
 def render_kutsal():
