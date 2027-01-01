@@ -3859,6 +3859,16 @@ SIYER = [
     ],
     "ders": "Zulmün yasalaştırılmış hâli bile, vicdanlı birkaç cesur insanın birleşmesiyle kâğıt üzerindeki gücünü yitirir."
    },
+   {
+    "baslik": "Hayf-i Kinâne: Boykot Yemininin Yeri",
+    "tarih": "Yer · Muhassab (Mina ile Mekke arası), Zilhicce 10/632",
+    "metin": [
+     "Ebû Hüreyre’nin Buhârî ve Müslim’de nakledilen anlatımına göre Peygamberimiz Mina’da bir gün “Yarın inşallah Hayf-i Benî Kinâne’de konaklayacağız; Kureyş, orada küfür üzerinde yemin etmişti” buyurdu. Yani Veda Haccı’ndan sonra bu yere inmek istiyordu.",
+     "Hayf-i Kinâne, Mina yakınında Kureyş’in ve Kinâne oğullarının Hâşimoğulları ve Müslümanlar aleyhine boykot kararı aldıkları, “Onlarla evlenmeyecek, alışveriş yapmayacağız” diye antlaşma yaptıkları yerdir. Yıllar önce üç yıl süren o açlık ve kuşatmanın ilanı burada olmuştu. Şimdi aynı yerde Peygamberimiz, ashabıyla birlikte zaferle konaklıyordu.",
+     "Kaynaklarda buraya Muhassab da denir. İmam Buhârî’nin aktardığı bu sözde, Allah’ın zalimlerin planlarını nasıl tersine çevirdiği ince bir ifadeyle hatırlatılır. Bugün Mina’daki Mescid-i Hayf ile aynı bölge olduğu söylenir; yerin tespitinde farklı görüşler vardır.",
+    ],
+    "ders": "Zulmün yapıldığı yerde adaletin ve zaferin konaklaması, Allah’ın vaadinin tecellisidir."
+   },
    {"baslik": "Ebû Tâlib'in Son Günleri", "tarih": "Nübüvvetin 10. yılı (yaklaşık 619)", "metin": ["Şi’b yıllarının yorgunluğu, yaşlı Ebû Tâlib’in sağlığını bozmuştu. Peygamberimizi yıllarca korumuş, kabilesini onun yanında tutmuştu. Hastalığı ağırlaşınca Kureyş’in ileri gelenleri bir araya gelip onun yanına gitti. Kaynaklarda anlatıldığına göre, Ebû Tâlib’in ölümünden sonra Muhammed’e bir şey yapılırsa bunun kendilerine yüklenmesinden çekindiklerini söylediler.", "İbn İshâk’ın aktardığına göre bu heyette Utbe b. Rebîa, Şeybe, Ebû Cehil, Ümeyye b. Halef ve Ebû Süfyân gibi kişiler vardı. Ebû Tâlib, yeğenini çağırttı ve onlarla anlaşmak üzere konuşmalarını istedi. Peygamberimiz kendilerine, yalnız bir kelimeyi kabul etmelerini; bu sayede Arapların kendilerine boyun eğeceğini, Arap olmayanların da onlara haraç vereceğini bildirdi. Heyet bu sözü kabul etmeyip ayrıldı. Bu olayın tam ayrıntıları kaynaklarda farklı aktarılır.", "Ebû Tâlib, yeğenine olan sevgi ve bağlılığını son nefesine kadar sürdürdü. Fakat kendi atalarının dininden ayrılmadı. Bu durum Peygamberimizi çok üzdü; çünkü onun hidayeti için büyük bir arzu taşıyordu. Bu üzüntüyü hafifletecek ilâhî teselli de vahiyle sonradan geldi."], "ders": "Sevgi ve himaye, hidayetin yerini tutmaz; hidayet ancak Allah’ın dilemesiyledir."},
    {
     "baslik": "Ebû Tâlib'in Vefatı",
@@ -5255,6 +5265,16 @@ SIYER = [
     "ders": "Peygamberimiz zor günlerde sahâbesiyle aynı sıkıntıyı çekmiş, az olanı da paylaşmanın bereket getireceğini göstermiştir."
    },
    {
+    "baslik": "Mescid-i Fetih: Hendek’te Üç Günlük Dua",
+    "tarih": "Yer ve dua · Hendek, Şevval 5/627",
+    "metin": [
+     "Hendek kuşatması sırasında Medine’nin batısındaki küçük bir tepede, bugün “Mescid-i Fetih” adıyla anılan mescidin bulunduğu yerde Peygamberimizin dua ettiği anlatılır. Câbir b. Abdullah’tan nakledilen bir rivayete göre Peygamberimiz bu yerde Pazartesi, Salı ve Çarşamba günleri dua etti; duasının kabulü Çarşamba günü öğle ile ikindi arasında anlaşıldı (Ahmed b. Hanbel, Müsned). Rivayetin senedi konusunda âlimlerin değerlendirmeleri farklıdır.",
+     "Câbir, bu saatten sonra başına bir sıkıntı geldiğinde o vakitte dua ettiğini ve duasının kabul edildiğini anlatır. Hendek’te ise kuşatma sıkıntısı çok sürmedi: Allah müşriklerin üzerine şiddetli bir fırtına ve rüzgâr gönderdi, çadırları devrildi, ateşleri söndü ve ordu dağıldı. Ahzâb sûresi bu günleri şöyle hatırlatır: “Ey iman edenler! Allah’ın size olan nimetini hatırlayın...” (Ahzâb, 9).",
+     "Mescid-i Fetih, Hendek bölgesindeki birkaç küçük mescidin en bilinenidir. Yedi mescid diye anılan yerler, zamanla Hendek’te birlikte anılır olmuştur; bu adlandırma sonradan yerleşmiştir.",
+    ],
+    "ders": "Sıkıntıda ellerini kaldırmak ve Allah’a sığınmak, Hendek’te sabrın ve galibiyetin anahtarı olmuştur."
+   },
+   {
     "baslik": "Nuaym b. Mes’ûd’un Hilesi ve Hendek’te Fırtına",
     "tarih": "Hicrî 5. yıl",
     "metin": [
@@ -5393,6 +5413,16 @@ SIYER = [
      "Hudeybiye anlaşması savaşı durdurduğu için insanlar birbirleriyle güvenle görüşme imkânı buldu; bu ortamda İslâm’ı tanıyanlar hızla çoğaldı. Kaynaklarda, iki yıl sonra Mekke’nin fethine giden ordunun Hudeybiye’ye gidenlerden çok daha kalabalık olduğu anlatılır. Böylece zâhirde geri dönüş gibi görünen olay, Kur’ân’ın ifadesiyle “apaçık bir fetih”in başlangıcı oldu. Sahâbe bu müjdeyi duyunca üzüntüleri yerini umuda ve şükre bıraktı; Peygamberimizin sözüne olan güvenleri bir kez daha pekişti.",
     ],
     "ders": "Allah’ın vaadi bazen zor görünen bir olayın içinde gizlidir; barış ve güven, İslâm’ın yayılmasının en güçlü zeminidir."
+   },
+   {
+    "baslik": "Hudeybiye: Harem Sınırında Bir Konak",
+    "tarih": "Yer · Hudeybiye, Zilkade 6/628",
+    "metin": [
+     "Hudeybiye, Mekke’nin batısında, Cidde yolu üzerinde, haremin sınırına yakın bir vadidir. Kaynaklarda buranın bir kısmının harem sınırları içinde, bir kısmının dışında kaldığı belirtilir. Peygamberimiz ve ashabı Mekke’ye girmeleri engellenince burada konakladı; İslâm tarihinin en önemli antlaşmalarından biri burada yapıldı.",
+     "Ahmed b. Hanbel’in Müsned’inde nakledilen bir rivayette Peygamberimizin Hudeybiye’de çadırını haremin dışında kurduğu, namaz kılmaya gittiğinde ise harem sınırları içinde bir yerde kıldığı anlatılır. Bu ayrıntı, Peygamberimizin haremin hürmetine duyduğu saygıyı gösterir. Rivayetin sıhhat derecesi konusunda farklı değerlendirmeler vardır.",
+     "Bugün bu yer “Şümeysî” (Hudeybiye) adıyla bilinir. Mekke’den Cidde’ye giden yol üzerindedir ve hac ile umreye gidenler buradan geçerler. Rıdvan Biatı’nın yapıldığı ağaç ise kaynaklarda, sonraki yıllarda insanların ona aşırı saygı göstermesi sebebiyle Hz. Ömer tarafından kestirildiği rivayet edilir.",
+    ],
+    "ders": "Harem, barış yeridir; Peygamberimiz engellendiği yerde bile onun hürmetini gözetti."
    },
    {
     "baslik": "Ebû Basîr Olayı ve Antlaşmanın Hikmeti",
@@ -5683,6 +5713,16 @@ SIYER = [
      "Bu görevlendirmeler, fethin yalnızca bir şehrin ele geçirilmesi olmadığını, ardından adil bir yönetim ve eğitimin geldiğini gösterir. Kaynaklarda, Attâb’ın Mekke’de hac organizasyonunu yönettiği de bildirilir; ancak ayrıntılar rivayetlere göre değişebilir. Peygamberimiz, fethin hemen sonrasında halkı zorlamadan, öğretim ve güzel idare yoluyla İslâm’ı kökleştirmeyi tercih etti.",
     ],
     "ders": "Gerçek fetih, bir şehri almak değil, orada adaleti ve ilmi yerleştirmektir; Peygamberimiz bunu sağlamak için görevliler bıraktı."
+   },
+   {
+    "baslik": "Mescid-i Râye: Bayrağın Dikildiği Yer",
+    "tarih": "Yer · Mekke, Hacûn, Fetih günü, Ramazan 8/630",
+    "metin": [
+     "Mekke’nin fethinde ordu dört koldan şehre yönelirken Peygamberimiz Hacûn’da, şehrin yukarı tarafında bayrağını dikti. Kaynaklarda bu yer “Mescid-i Râye” (Bayrak Mescidi) diye anılır. Bu ayrıntı daha çok sonraki dönem tarih ve şehir kitaplarında geçen bir yerel bilgidir.",
+     "Peygamberimiz Mekke’ye başı eğik, devesinin üstünde, Fetih sûresini okuyarak girdi. Buhârî’deki rivayetlere göre secdeye varır gibi eğilmiş, ihram giymiş bir şekilde tevazu ile şehre girdi. Bu tevazu, bir fatihin zafer gösterisinden çok, Allah’a şükredenin duruşuydu.",
+     "Bayrağın dikildiği yer, Hacûn civarındaki Mescid-i Cin ve Mescid-i Şecere ile birlikte Mekke’nin yukarı tarafındaki yerlerdendir: bir yanda cinlerin iman ettiği, bir yanda ağacın geldiği, bir yanda fetih bayrağının dikildiği bölge.",
+    ],
+    "ders": "Zafer günü bile tevazu, Peygamberimizin zaferdeki en büyük ahlâkıdır."
    },
    {
     "baslik": "Kâbe'nin Putlardan Temizlenmesi ve Bilâl'in Ezanı",
@@ -6113,6 +6153,16 @@ SIYER = [
      "Mina, bu yüzden çadırların kurulduğu, taşların atıldığı ve kurbanların kesildiği gün oldu. Taş atmak İbrâhim’in şeytanı kovmasını hatırlatır; kurban ise teslimiyetin sembolüdür. Peygamberimiz bu günlerde “Bunlar yeme, içme ve Allah’ı anma günleridir” (Müslim) buyurdu.",
     ],
     "ders": "Mina, taşla şeytanı kovmayı, kurbanla paylaşmayı ve bayramda yeme-içme ile Allah’ı anmayı bir araya getirir."
+   },
+   {
+    "baslik": "Hz. Âişe Mescidi: Ten’im’den Umre",
+    "tarih": "Yer ve ibadet · Ten’im, Zilhicce 10/632",
+    "metin": [
+     "Veda Haccı’nda Hz. Âişe, Mekke’ye yaklaşırken adet görmeye başlamıştı ve umre tavafını yapamamıştı. Buhârî ve Müslim’de nakledilen rivayete göre Peygamberimiz ona “Hacılar ne yapıyorsa sen de yap; yalnız temizleninceye kadar Kâbe’yi tavaf etme” buyurdu. Âişe haccın menâsikini tamamladı, fakat umre yapmadan kalmıştı.",
+     "Hac tamamlanınca Peygamberimiz, Âişe’nin kardeşi Abdurrahmân b. Ebî Bekir’e onu Harem’in dışındaki Ten’im’e götürmesini, oradan ihrama girip umre yapmasını emretti. Âişe Ten’im’den ihrama girip gelerek umresini yaptı. Bu yer bugün “Mescid-i Âişe” adını taşır ve Mekke’de bulunanların umre için ihrama girdiği bir mîkât yeridir.",
+     "Bu olay Peygamberimizin ailesine gösterdiği şefkatin ve kadınların hac ve umredeki durumlarına verdiği kolaylığın örneğidir. Mekke’de ikamet edenlerin umre için haremin dışına çıkıp ihrama girmelerinin dayanağı olarak da bu olay gösterilir.",
+    ],
+    "ders": "Hac ve umre, şefkat ve kolaylık dini olan İslâm’ın ibadetleridir; Peygamberimiz ailesine bu kolaylığı gösterdi."
    },
    {
     "baslik": "Gadîr-i Hum Dönüşü",
