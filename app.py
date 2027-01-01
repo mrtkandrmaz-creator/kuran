@@ -11878,9 +11878,32 @@ ISTANBUL_CAMILER = [
     ("camlica", "Çamlıca Camii", "Üsküdar"),
     ("yusa", "Hz. Yûşâ Camii ve Türbesi (Yuşa Tepesi)", "Beykoz"),
     ("iskender", "İskender Paşa Camii (Mimar Sinan)", "Beykoz · Kanlıca"),
-    ("muhassi", "Muhaşşi Sinan Camii (güneş saatli minare)", "Beykoz · Anadolu Hisarı"),
+    ("muhassi", "Muhaşşi Sinan Camii (güneş saatli minare)", "Beykoz · Anadolu Hisarı"),    ("yahya", "Yahya Efendi Camii", "Beşiktaş"),
+    ("sumbul", "Sümbül Efendi Camii", "Fatih"),
+    ("sivas", "Sivas Tekkesi Camii", "Fatih"),
+    ("nevruz", "Şeyh Nevruz Camii", "Üsküdar"),
+    ("kaptanpasa", "Kaptan Paşa Camii", "Üsküdar"),
+    ("bedevi", "Beylerbeyi Bedevî Tekkesi", "Üsküdar"),
+    ("sultansah", "Sultan Şah Camii", "Eyüpsultan"),
+    ("yarhisar", "Yarhisar Camii", "Fatih"),
+    ("hacipir", "Hacı Pir Camii", "Beyoğlu"),
+    ("bahcekent", "Bahçekent Emlak Konut Camii", "Bahçeşehir"),
+    ("atikvalide", "Atik Valide Camii", "Üsküdar"),
+    ("edirnekapi", "Edirnekapı Mihrimah Sultan Camii", "Fatih"),
+    ("piyale", "Piyale Paşa Camii", "Kasımpaşa"),
+    ("zalmahmud", "Zal Mahmud Paşa Camii", "Eyüpsultan"),
+    ("semsipasa", "Şemsi Paşa Camii", "Üsküdar"),
+    ("karaahmed", "Kara Ahmed Paşa Camii", "Topkapı"),
 ]
 
+
+Z = "Kadiri zikri: {} (istiklal.com.tr listesi, Kasım 2025)"
+def zk(x): return Z.format(x)
+YOK = "Tarihçesi (kim, ne zaman, neden yaptırdı) doğrulanmış kaynaklarla hazırlanıyor; bu sayfada şimdilik zikir bilgisi ve konum yer alıyor."
+def kisa(ad, semt, zikir, ek=None):
+    h=[YOK]
+    if ek: h.insert(0,ek)
+    return dict(yapan="Hazırlanıyor", mimar="Hazırlanıyor", yil="Hazırlanıyor", neden="Hazırlanıyor", hikaye=h, adres=ad, zikir=zikir)
 
 ISTANBUL_BILGI = {
 "ayasofya": dict(yapan="Bizans İmparatoru I. Jüstinyanos; 1453’ten sonra Fâtih Sultan Mehmed camiye çevirdi", mimar="Anthemios (Tralleslı) ve Isidoros (Miletli)", yil="532–537 (kilise); 1453 (cami); 1934 (müze); 24 Temmuz 2020 (yeniden cami)",
@@ -11988,6 +12011,41 @@ ISTANBUL_BILGI = {
  neden="Üsküdar ve Ümraniye arasındaki Çamlıca Tepesi’nde İstanbul’un her yerinden görülebilen, geniş cemaat kapasiteli bir cami yapılması amaçlandı.",
  hikaye=["Cami, İstanbul’un en büyük camisi olarak anılır; çok sayıda cemaat kapasitesi, altı minare ve geniş bir külliyesi vardır.","Mimarlar, klasik Osmanlı cami mimarisini çağdaş tekniklerle birleştirmeyi hedefledi. Rakamlar için resmî kaynaklara bakınız."],
  adres="Kısıklı Mh., Çamlıca Tepesi, Üsküdar / İstanbul", zikir=None),
+
+"yahya": kisa("Yahya Efendi Sk., Beşiktaş / İstanbul","Beşiktaş",zk("Pazar günleri sabah namazı sonrası ve Perşembe günleri yatsı namazı sonrası"),"Yahya Efendi (1494–1569), Kanûnî Sultan Süleyman’ın süt kardeşi olarak anılan, Halvetî yoluna bağlı bir mutasavvıftır; kabri ve dergâhı Beşiktaş’ta bu camiyle birliktedir."),
+"sumbul": kisa("Kocamustafapaşa, Fatih / İstanbul","Fatih",zk("Pazar günleri sabah namazı sonrası"),"Sümbül Efendi Camii, Kocamustafapaşa semtinde, Halvetî-Sümbülî yolunun pîri Sümbül Sinan Efendi’nin adıyla anılır."),
+"sivas": kisa("Fatih / İstanbul","Fatih",zk("Cuma günleri akşam namazı sonrası")),
+"nevruz": kisa("Üsküdar / İstanbul","Üsküdar",zk("Çarşamba günleri yatsı namazı sonrası")),
+"kaptanpasa": kisa("Üsküdar / İstanbul","Üsküdar",zk("Cumartesi günleri yatsı namazı sonrası")),
+"bedevi": kisa("Beylerbeyi, Üsküdar / İstanbul","Üsküdar · Beylerbeyi",zk("Perşembe günleri akşam namazı sonrası")),
+"sultansah": kisa("Eyüpsultan / İstanbul","Eyüpsultan",zk("Cumartesi günleri akşam namazı sonrası")),
+"yarhisar": kisa("Fatih / İstanbul","Fatih",zk("Cumartesi günleri akşam namazı sonrası")),
+"hacipir": kisa("Beyoğlu / İstanbul","Beyoğlu",zk("Salı günleri akşam namazı sonrası")),
+"bahcekent": kisa("Bahçeşehir, Başakşehir / İstanbul","Bahçeşehir",zk("Pazar günleri sabah namazı sonrası")),
+"atikvalide": dict(yapan="Nurbanu Sultan (II. Selim’in eşi, III. Murad’ın annesi)", mimar="Mimar Sinan", yil="1579–1583",
+ neden="Valide Sultan, Üsküdar’da cami, medrese, darülkurra, tekke, hamam ve imaretten oluşan büyük bir hayır külliyesi yaptırdı.",
+ hikaye=["Atik Valide, Üsküdar’ın en yüksek tepelerinden birinde kurulmuştur. Sinan’ın geç dönem eserlerindendir; avlusu, medreseleri ve imareti ile dönemin sosyal hayatının bir parçasıydı.","Nurbanu Sultan’ın türbesi de külliyededir. Cami, Üsküdar’ın eski mahallelerine bakan bir konumdadır."],
+ adres="Valide-i Atik Mh., Çinili Camii Sk., Üsküdar / İstanbul", zikir=None),
+"edirnekapi": dict(yapan="Mihrimah Sultan", mimar="Mimar Sinan", yil="1562–1570 dolayı",
+ neden="Mihrimah Sultan, kocası Rüstem Paşa’nın vefatından sonra Edirnekapı’daki tepede büyük bir külliye yaptırdı.",
+ hikaye=["Mihrimah Sultan Camii, şehrin yedi tepesinden birinde, surların yanındadır. Yapı, geniş pencereleri ve cepheleri sayesinde içeriye bol ışık alır; bu özellik Mimar Sinan’ın başarı olarak bilinir.","Üsküdar’daki Mihrimah Sultan Camii ile birlikte anılır."],
+ adres="Edirnekapı, Fatih / İstanbul", zikir=None),
+"piyale": dict(yapan="Kaptan-ı Derya Piyale Paşa", mimar="Mimar Sinan", yil="1573",
+ neden="Piyale Paşa, Haliç kıyısında Kasımpaşa’da bir külliye yaptırmak istedi.",
+ hikaye=["Cami, klasik Osmanlı camilerinden farklı olarak altı kubbeli, geniş bir harim planına sahiptir ve bu yanıyla dikkat çeker.","Piyale Paşa, Osmanlı donanmasının kaptan-ı deryalarındandır."],
+ adres="Piyale Paşa Mh., Kasımpaşa, Beyoğlu / İstanbul", zikir=None),
+"zalmahmud": dict(yapan="Zal Mahmud Paşa (II. Selim’in damadı ve vezir)", mimar="Mimar Sinan", yil="1577–1580",
+ neden="Zal Mahmud Paşa, Eyüp’te geniş bir külliye (cami, medrese) yaptırdı.",
+ hikaye=["Mimar Sinan’ın çok pencereli, aydınlık eserlerinden biridir. Caminin iki katlı düzeni, Sinan’ın mekânı hafifleten tasarım tecrübesinin örneğidir.","Eyüp’te bulunan ve Eyüp Sultan’a giden yolda gelip geçenlerin uğradığı tarihî yapılardandır."],
+ adres="Eyüp Sultan Mh., Eyüpsultan / İstanbul", zikir=None),
+"semsipasa": dict(yapan="Şemsi Ahmed Paşa (Sultan Süleyman devri devlet adamı)", mimar="Mimar Sinan", yil="1580",
+ neden="Şemsi Paşa, Üsküdar’da Boğaz kıyısında küçük bir külliye yaptırdı.",
+ hikaye=["Cami, Boğaz kıyısında, küçük bir kubbesiyle denizden görünen şirin yapılardan biridir.","Külliyede türbe ve medrese kalıntıları da bulunur; Mimar Sinan’ın küçük ölçekli, zarif tasarımını yansıtır."],
+ adres="Mimar Sinan Mh., Şemsi Paşa Sk., Üsküdar / İstanbul", zikir=None),
+"karaahmed": dict(yapan="Kara Ahmed Paşa (Kanûnî’nin sadrazamı)", mimar="Mimar Sinan", yil="1554–1555 dolayı",
+ neden="Kara Ahmed Paşa, Topkapı surları yakınında cami ve türbe yaptırdı.",
+ hikaye=["Çinileriyle ünlü bu cami, Sinan’ın ilk dönem eserlerindendir ve süslemeleriyle Rüstem Paşa Camii’yle birlikte anılır.","Kara Ahmed Paşa’nın türbesi caminin yakınındaki mezarlıktadır."],
+ adres="Kara Ahmed Paşa Mh., Topkapı, Fatih / İstanbul", zikir=None),
 }
 # ISTANBUL_BILGI_SON
 
@@ -12008,11 +12066,21 @@ def _ist_zikir_listesi():
 def render_istanbul():
     import urllib.parse as _up
     st.title("🕌 İstanbul'un Camileri")
-    secenekler = [(k, "🕌", ad, semt + ("" if k in ISTANBUL_BILGI else " · Yakında"), _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(ISTANBUL_CAMILER)]
+    _zl = [x for x in ISTANBUL_CAMILER if (ISTANBUL_BILGI.get(x[0]) or {}).get("zikir")]
+    _dg = [x for x in ISTANBUL_CAMILER if x not in _zl]
+    grup = _alt_kartlar("ist_grup", [
+        ("zikir", "📿", "Zikirli camiler", "Haftalık zikir yapılanlar · %d cami" % len(_zl), "#7a4fb3"),
+        ("diger", "🕌", "Zikirsiz camiler", "Diğer önemli camiler · %d cami" % len(_dg), "#1b7f5a"),
+    ])
+    if grup is None:
+        st.caption("İstanbul'daki önemli cami ve mescitler: kim, ne zaman, neden yaptırdı; adresi, haritası ve haftalık zikir bilgisi. Önce bir grup seç.")
+        return
+    liste = _zl if grup == "zikir" else _dg
+    secenekler = [(k, "🕌", ad, semt + ("" if (ISTANBUL_BILGI.get(k) or {}).get("yapan", "Hazırlanıyor") != "" else " · Yakında"), _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(liste)]
+    if grup == "zikir":
+        _ist_zikir_listesi()
     sec = _alt_kartlar("ist_alt", secenekler)
     if sec is None:
-        st.caption("İstanbul'daki önemli cami ve mescitler: kim, ne zaman, neden yaptırdı; adresi, haritası ve haftalık zikir bilgisi. Hazır olmayanlar 'Yakında' yazar.")
-        _ist_zikir_listesi()
         return
     b = ISTANBUL_BILGI.get(sec)
     if not b:
