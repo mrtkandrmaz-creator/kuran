@@ -11910,7 +11910,7 @@ ISTANBUL_BILGI = {
  neden="Önceki kilise Nika isyanında yanınca Jüstinyanos imparatorluğun en görkemli kilisesini yaptırmak istedi. İstanbul’un fethinden sonra Fâtih, şehrin en büyük yapısını camiye çevirerek fethin simgesi yaptı.",
  hikaye=["Yapımına beş yıl kadar sürede ulaşılan ve devrine göre çok büyük olan kubbe, yüzyıllarca dünyanın en büyük kapalı mekânlarından biri sayıldı. Fâtih Sultan Mehmed 1453’te şehre girdikten sonra ilk Cuma namazını burada kıldığı ve yapıyı vakfettiği anlatılır.","Osmanlı döneminde minareler, medrese ve türbeler eklendi; Mimar Sinan da yapıyı payandalarla güçlendirdi. Cumhuriyet döneminde 1934’te müzeye çevrildi, 2020’de yeniden ibadete açıldı."],
  adres="Sultanahmet Mh., Ayasofya Meydanı No:1, Fatih / İstanbul", zikir=None),
-"sultanahmet": dict(yapan="I. Ahmed", mimar="Sedefkâr Mehmed Ağa (Mimar Sinan’ın öğrencisi)", yil="1609–1616",
+"sultanahmet": dict(foto="Istanbul-Sultan-Ahmet-Camii.jpg", yapan="I. Ahmed", mimar="Sedefkâr Mehmed Ağa (Mimar Sinan’ın öğrencisi)", yil="1609–1616",
  neden="Genç yaşta tahta çıkan I. Ahmed, devrinin durgunluğunu bir hayır eseriyle aşmak; İstanbul’a, Ayasofya’ya yakışan büyük bir selâtin camii kazandırmak istedi. Kâbe’den sonra en çok minaresi bulunan camilerden olsun diye altı minareli yapıldığı anlatılır.",
  hikaye=["İç duvarlardaki 20 binin üzerinde İznik çinisi nedeniyle Avrupalılar ona “Mavi Cami” der. Padişahın, caminin temelini atarken kazmayı kendi eliyle vurduğu ve çalışanlara ücret verdiği anlatılır.","Altı minare konusunda, “altın” (altın) ile “altı” kelimelerinin karışması sebebiyle mimara verilen emrin yanlış anlaşıldığı yönünde bir halk rivayeti vardır; bunun tarihî bir belgesi bulunmaz."],
  adres="Sultanahmet Mh., Atmeydanı Cd. No:7, Fatih / İstanbul", zikir="Kadiri zikri: Pazar günleri sabah namazı sonrası (istiklal.com.tr listesi, Kasım 2025)"),
@@ -12114,6 +12114,10 @@ def render_istanbul():
         st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
         return
     ad = next(a for k, a, _ in ISTANBUL_CAMILER if k == sec)
+    if b.get("foto"):
+        _fd = b["foto"]
+        st.image("https://commons.wikimedia.org/wiki/Special:FilePath/" + _up.quote(_fd) + "?width=900", use_container_width=True)
+        st.caption("Fotoğraf: Wikimedia Commons (" + _fd + "). Fotoğrafçı ve lisans bilgisi için: https://commons.wikimedia.org/wiki/File:" + _up.quote(_fd.replace(" ", "_")))
     st.markdown("**Yaptıran:** " + b["yapan"])
     st.markdown("**Mimar:** " + b["mimar"])
     st.markdown("**Ne zaman:** " + b["yil"])
