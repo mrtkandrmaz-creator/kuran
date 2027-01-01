@@ -9843,6 +9843,60 @@ def _alt_kartlar(anahtar: str, secenekler: list):
     return ac
 
 
+# ---- Esmâ-ül Hüsnâ: isimlerin geçtiği olay veya bağlam (okunuş -> (anlatım, kaynak))
+_ESMA_HIKAYE = {
+ "Er-Rahmân": ("Hudeybiye antlaşması yazılırken Peygamberimiz “Bismillâhirrahmânirrahîm yaz” dedi. Müşriklerin elçisi Süheyl b. Amr “Rahmân’ı bilmeyiz, ‘Bismike Allâhümme’ yaz” dedi. Peygamberimiz barış için bu itirazı kabul etti.", "Buhârî, Müslim (Berâ b. Âzib)"),
+ "Er-Rahîm": ("Bir savaşta esirler arasında bebeğini arayan bir kadın, bulunca onu kucaklayıp emzirdi. Peygamberimiz sahâbîlere “Bu kadın çocuğunu ateşe atar mı?” diye sorunca “Hayır” dediler. Bunun üzerine “Allah kullarına bu kadının çocuğuna olan merhametinden daha merhametlidir” buyurdu.", "Buhârî, Müslim (Hz. Ömer)"),
+ "Es-Selâm": ("Sahâbîler namazda oturunca “Allah’a selâm olsun” diyorlardı. Peygamberimiz “Allah’a selâm denmez; çünkü Allah’ın kendisi Selâm’dır” buyurdu ve teşehhüdü öğretti.", "Buhârî, Müslim (Abdullah b. Mes’ûd)"),
+ "El-Gaffâr": ("Yüz kişiyi öldürmüş bir adam tövbe etmek için bir âlime gitti; âlim “Tövbeni engelleyen kim var?” dedi ve ona iyi insanların yaşadığı bir beldeye gitmesini söyledi. Adam yolda öldü. Rahmet melekleri onu aldı.", "Buhârî, Müslim (Ebû Saîd el-Hudrî)"),
+ "El-Gafûr": ("Yüz kişiyi öldürmüş bir adam tövbe etmek için bir âlime gitti; âlim “Tövbeni engelleyen kim var?” dedi ve ona iyi insanların yaşadığı bir beldeye gitmesini söyledi. Adam yolda öldü. Rahmet melekleri onu aldı.", "Buhârî, Müslim (Ebû Saîd el-Hudrî)"),
+ "Er-Rezzâk": ("Zekeriyyâ, Meryem’in mihrabında her girişinde yanında bir rızık bulurdu. “Bu sana nereden?” diye sorunca Meryem “Allah katındandır; Allah dilediğine hesapsız rızık verir” dedi.", "Âl-i İmrân 37"),
+ "El-Kâbıd": ("Medine’de fiyatlar yükselince sahâbîler Peygamberimizden fiyat koymasını istediler. Peygamberimiz “Fiyatı koyan, daraltan, genişleten ve rızık veren Allah’tır” buyurdu.", "Ebû Dâvûd, Tirmizî (Enes b. Mâlik)"),
+ "El-Bâsıt": ("Medine’de fiyatlar yükselince sahâbîler Peygamberimizden fiyat koymasını istediler. Peygamberimiz “Fiyatı koyan, daraltan, genişleten ve rızık veren Allah’tır” buyurdu.", "Ebû Dâvûd, Tirmizî (Enes b. Mâlik)"),
+ "El-Fettâh": ("Hz. Şuayb’ın kavmi onu ve müminleri yurtlarından çıkarmakla tehdit edince Şuayb “Rabbimiz, bizimle kavmimiz arasında hak ile hükmet; sen hükmedenlerin en hayırlısısın” dedi. Hudeybiye’den sonra inen Fetih sûresi de barışı “apaçık bir fetih” diye adlandırdı.", "A’râf 89; Fetih 1"),
+ "El-Alîm": ("Hz. Mûsâ’ya “Yeryüzünde senden daha bilgili biri var mı?” diye sorulunca “Hayır” dedi. Allah ona iki denizin birleştiği yerde kendisinden ilmi olan bir kulu, Hızır’ı gösterdi. Mûsâ, ilim için yolculuğa çıktı.", "Buhârî, Müslim (İbn Abbas)"),
+ "El-Azîz": ("Beni Mustalik dönüşünde münafık Abdullah b. Übey “Medine’ye dönersek aziz olan zelili çıkaracak” dedi. Âyet indi: “İzzet Allah’ındır, Resûlü’nündür ve müminlerindir.”", "Münâfikûn 8; Buhârî, Müslim (Zeyd b. Erkam)"),
+ "Es-Semî'": ("Havle, kocasının ona zıhâr yapmasından sonra durumunu Peygamberimize anlatıp Allah’a şikâyet etti. Hz. Âişe, Allah’ın bu şikâyeti duyduğunu ve âyetlerin indiğini anlatır: “Allah, seninle tartışan kadının sözünü işitti.”", "Mücâdele 1; Buhârî (Hz. Âişe)"),
+ "El-Basîr": ("Mekke’de Ebû Cehil, Peygamberimizi Kâbe’de namaz kılarken görürse boynuna basacağını söylemişti. Alak sûresi, Allah’ın gördüğünü hatırlatır: “Allah’ın gördüğünü bilmiyor mu?”", "Alak 14; Müslim (Ebû Hüreyre)"),
+ "El-Hakem": ("Bir sahâbînin künyesi “Ebü’l-Hakem” idi. Peygamberimiz ona “Hakem Allah’tır, hüküm O’na aittir” dedi ve oğlu Şüreyh’e nispetle “Ebû Şüreyh” künyesini verdi.", "Ebû Dâvûd, Nesâî"),
+ "El-Latîf": ("Hz. Yûsuf, yıllar sonra ailesine kavuşunca “Rabbim, dilediğine karşı lütufkârdır” dedi. Kuyudan zindana, zindandan hazineye uzanan hayatta gizli bir lütuf görmüştü.", "Yûsuf 100"),
+ "El-Halîm": ("Tâif’te taşlanan Peygamberimize Cebrâil ve dağlar meleği geldi. Melek “İstersen şu iki dağı üzerlerine kapatayım” dedi. Peygamberimiz “Hayır, umarım Allah onların soyundan Allah’a ortak koşmayan kimseler çıkarır” buyurdu.", "Buhârî, Müslim (Hz. Âişe)"),
+ "Eş-Şekûr": ("Yağmur yüzünden bir mağaraya kapanan üç kişi, Allah için yaptıkları salih amellerini vesile edip dua edince kayanın önü kayarak açıldı. Allah, yapılan küçük ve samimi amele büyük karşılık verdi.", "Buhârî, Müslim (Abdullah b. Ömer)"),
+ "El-Hafîz": ("Hz. Yâkub, oğlunu onlarla göndermek istemediğinde “Allah en iyi koruyucudur, O merhametlilerin en merhametlisidir” dedi.", "Yûsuf 64"),
+ "Er-Rakîb": ("Kıyamette Hz. Îsâ’ya kavminin durumu sorulunca şöyle diyecek: “Aralarında bulunduğum sürece onlara şahit idim; beni vefat ettirince onları gözetleyen sen oldun.”", "Mâide 117"),
+ "El-Mucîb": ("Hz. Eyyûb, “Bana zarar dokundu; sen merhametlilerin en merhametlisisin” diye dua etti. Allah duasını kabul edip derdini giderdi.", "Enbiyâ 83-84"),
+ "El-Vedûd": ("Peygamberimiz, Allah’ın bir kulu sevince Cebrâil’e bunu söylediğini, Cebrâil’in göktekilere duyurduğunu ve yeryüzünde o kula sevgi konulduğunu bildirdi.", "Buhârî, Müslim (Ebû Hüreyre); Meryem 96"),
+ "El-Vekîl": ("Uhud’dan sonra müşrikler tekrar saldırabilir diye haber yayılınca yaralı sahâbîler “Allah bize yeter, O ne güzel vekildir” dedi ve yola çıktı.", "Âl-i İmrân 173; Buhârî (İbn Abbas)"),
+ "El-Bâis": ("Yanından harap bir köy geçen kişi “Allah burayı ölümünden sonra nasıl diriltecek?” dedi. Allah onu yüz yıl öldürüp sonra diriltti.", "Bakara 259"),
+ "El-Muhyî": ("Yanından harap bir köy geçen kişi “Allah burayı ölümünden sonra nasıl diriltecek?” dedi. Allah onu yüz yıl öldürüp sonra diriltti.", "Bakara 259"),
+ "El-Hayy": ("Übey b. Ka’b’a Peygamberimiz Kur’an’da hangi âyetin en büyük olduğunu sordu. Übey “Âyetü’l-Kürsî” dedi. Peygamberimiz göğsüne vurup “İlim sana mübarek olsun” buyurdu.", "Müslim (Übey b. Ka’b)"),
+ "El-Kayyûm": ("Übey b. Ka’b’a Peygamberimiz Kur’an’da hangi âyetin en büyük olduğunu sordu. Übey “Âyetü’l-Kürsî” dedi. Peygamberimiz göğsüne vurup “İlim sana mübarek olsun” buyurdu.", "Müslim (Übey b. Ka’b)"),
+ "Es-Samed": ("Müşrikler Peygamberimize “Rabbini bize anlat” dedi. Rivayete göre bunun üzerine İhlâs sûresi indi: “O Allah birdir, Allah sameddir.”", "Tirmizî (Übey b. Ka’b); rivayetin senedi hakkında farklı görüşler vardır"),
+ "El-Bedî'": ("Hz. Meryem “Bana bir beşer dokunmamışken nasıl çocuğum olur?” dedi. Melek “Allah bir şeye ‘ol’ der, o da olur” diye cevap verdi.", "Bakara 117; Âl-i İmrân 47"),
+ "El-Hâdî": ("Hz. İbrâhim, kavmiyle yaptığı tartışmalarda “Beni yaratan, bana doğru yolu gösteren O’dur” dedi.", "Şuarâ 78"),
+ "En-Nûr": ("Peygamberimiz gece namazına kalkınca “Allah’ım, hamd sanadır; sen göklerin ve yerin nûrusun” diye dua ederdi.", "Buhârî, Müslim (İbn Abbas); Nûr 35"),
+ "Et-Tevvâb": ("Hz. Âdem, yasak ağaçtan yedikten sonra Rabbinden bazı sözler aldı ve tövbe etti; Allah tövbesini kabul etti. Tebük’e katılmayan üç sahâbîye de elli gün sonra tövbeleri müjdelendi.", "Bakara 37; Tevbe 118"),
+ "El-Afüvv": ("Hz. Âişe Kadir gecesine denk gelirse ne diyeceğini sorunca Peygamberimiz ona “Allâhümme inneke afüvvün tuhıbbül afve fa’fü annî” duasını öğretti.", "Tirmizî, İbn Mâce"),
+ "Er-Raûf": ("Tevbe sûresi, Peygamberimizi müminlere “çok şefkatli ve merhametli” diye tanıtır: onların sıkıntıya düşmesi ona ağır gelir, onların hidayetine çok düşkündür.", "Tevbe 128"),
+ "Es-Sabûr": ("Peygamberimiz “Eziyet verici bir söz işitip de Allah’tan daha sabırlı kimse yoktur; insanlar O’na ortak koşuyor ve çocuk isnat ediyor, yine de onlara sağlık ve rızık veriyor” buyurdu.", "Buhârî, Müslim (Ebû Mûsâ)"),
+ "El-Kerîm": ("Peygamberimiz, Allah’ın hayâ eden ve kerîm olduğunu, kulunun ellerini kaldırıp dua ettiğinde onları boş çevirmekten hayâ ettiğini bildirdi.", "Ebû Dâvûd, Tirmizî (Selmân-ı Fârisî)"),
+ "El-Vehhâb": ("Hz. Süleymân “Rabbim, beni bağışla ve bana benden sonra kimseye yaraşmayacak bir mülk bağışla; şüphesiz sen çok bağışlayansın” diye dua etti. Allah rüzgârı ve cinleri onun emrine verdi.", "Sâd 35-38"),
+ "El-Bâkî": ("Bir koyun kesilip dağıtıldı. Peygamberimiz “Ondan ne kaldı?” diye sorunca Hz. Âişe “Sadece omuz kaldı” dedi. Peygamberimiz “Omuz dışında hepsi kaldı” buyurdu: Allah yolunda verilen baki kalır.", "Tirmizî (Hz. Âişe)"),
+ "En-Nâfi'": ("İbn Abbas’a Peygamberimiz “Bütün insanlar sana fayda vermek için toplansalar, Allah’ın senin için yazdığından fazlasını veremezler” diye öğüt verdi.", "Tirmizî (İbn Abbas)"),
+ "Ed-Dârr": ("İbn Abbas’a Peygamberimiz “Bütün insanlar sana zarar vermek için toplansalar, Allah’ın senin aleyhine yazdığından fazlasını yapamazlar” diye öğüt verdi.", "Tirmizî (İbn Abbas)"),
+ "El-Vâris": ("Hz. Zekeriyyâ çocuğu olmadığı için “Rabbim, beni yalnız bırakma; sen varislerin en hayırlısısın” diye yalvardı. Allah ona Yahyâ’yı müjdeledi.", "Enbiyâ 89-90"),
+ "El-Hasîb": ("İbn Abbas, “Hasbünallâhü ve ni’mel vekîl” (Allah bize yeter) sözünü Hz. İbrâhim ateşe atılırken, Peygamberimiz de “Düşman size karşı toplandı” denildiğinde söylediğini aktarır.", "Buhârî (İbn Abbas)"),
+}
+
+def _esma_hikaye_goster(ok, ayri=True):
+    """İsmin geçtiği olay veya bağlamı (varsa) açılır kutuda gösterir."""
+    v = _ESMA_HIKAYE.get(ok)
+    if v:
+        with st.expander("📖 Bu isim hangi olayda geçer?"):
+            st.write(v[0])
+            st.caption("Kaynak: " + v[1] + ". Rivayetler hakkında âlimlerin farklı değerlendirmeleri olabilir; ayrıntı için tefsir ve hadis kitaplarına bakınız.")
+
+
 def render_esma():
     st.title("✨ Esmâ-ül Hüsnâ")
     st.write("Allah'ın 99 güzel ismini öğrenin, ezberleyin ve kendinizi test edin.")
@@ -9874,6 +9928,7 @@ def render_esma():
                                 ezber.add(i)
                             else:
                                 ezber.discard(i)
+                            _esma_hikaye_goster(ok)
         if ezber != set(get_prog("esma_ezber", [])):
             set_prog("esma_ezber", sorted(ezber))
 
@@ -9886,6 +9941,8 @@ def render_esma():
         with st.container(key="kart_esk"):
             st.markdown(f'<div class="esk-k"><div class="esk-no">{ss.esma_kart + 1} / {len(ESMA)}</div><div class="ar esk-ar">{ar}</div>{ic}</div>', unsafe_allow_html=True)
             st.button("Aç / kapat", key="git_esk", on_click=_esma_ac)
+        if ss.esma_acik:
+            _esma_hikaye_goster(ok)
         c1, c2 = st.columns(2)
         c1.button("◀ Önceki", key="esn_onc", on_click=_esma_git, args=(-1,), use_container_width=True)
         c2.button("Sonraki ▶", key="esn_snr", on_click=_esma_git, args=(1,), use_container_width=True)
@@ -9918,6 +9975,7 @@ def render_esma():
                 st.success(f"Doğru! {dogru[1]}: {dogru[2]}")
             else:
                 st.error(f"Yanlış. Doğrusu {dogru[1]}: {dogru[2]}")
+            _esma_hikaye_goster(dogru[1])
             if st.button("Sonraki soru", key="esma_sonraki"):
                 ss.esma_q = random.randrange(len(ESMA))
                 ss.esma_n += 1
