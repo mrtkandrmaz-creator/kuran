@@ -3967,7 +3967,7 @@ SIYER = [
     "metin": [
      "Cinlerin Kur’an’ı dinleyip iman ettiği olay, Kur’an’da Ahkâf sûresinde (29-32) ve Cin sûresinin başında anlatılır: “Bir grup cini sana yöneltmiştik; Kur’an’ı dinlediler, ‘Susun’ dediler; okunması bitince kavimlerine uyarıcı olarak döndüler.” Rivayetlerde bu buluşmanın Mekke’de geçtiği, iki farklı zamanda yaşandığı ve ayrıntılarında farklı anlatımlar bulunduğu belirtilir.",
      "Mekke’de bugün Hacûn civarında “Mescid-i Cin” diye bilinen yer, kaynaklarda cinlerle buluşma anısına bağlanır. Müslim ve Tirmizî’de geçen rivayetlerde İbn Mes’ûd’un o gece Peygamberimizle birlikte olmadığı, bazı rivayetlerde ise Peygamberimizin onun etrafına bir daire çizip ayrıldığı anlatılır; bu ayrıntılarda âlimler arasında sahihlik farkları vardır.",
-     "Asıl mesaj şudur: Tâif’te taşlanıp yalnız kalan Peygamberimize, görünmeyen bir âlemden bir topluluk iman ederek geldi. Yardım beklemediği bir yerden yardım gelmişti. Kur’an’ın evrensel bir çağrı olduğu, yalnızca insanlara değil, cinlere de ulaştığı bu olayla vurgulanır.",
+     "Yakınında ağacın Peygamberimize geldiği yer olarak anılan Mescid-i Şecere de bulunur (bir sonraki sayfaya bakın). Asıl mesaj şudur: Tâif’te taşlanıp yalnız kalan Peygamberimize, görünmeyen bir âlemden bir topluluk iman ederek geldi. Yardım beklemediği bir yerden yardım gelmişti. Kur’an’ın evrensel bir çağrı olduğu, yalnızca insanlara değil, cinlere de ulaştığı bu olayla vurgulanır.",
     ],
     "ders": "Kur’an’ın çağrısı evrenseldir; güçlük anında bile Allah, beklenmedik bir yerden destek gönderir."
    },
@@ -3988,7 +3988,7 @@ SIYER = [
     "metin": [
      "İbn Abbas’tan Tirmizî’de nakledilen bir rivayete göre bir bedevî Peygamberimize gelip “Senin peygamber olduğunu neyle bileyim?” dedi. Peygamberimiz “Şu hurma ağacının dalını çağırsam, bana şahitlik eder mi?” buyurdu. Bedevî “Evet” dedi. Rivayeti nakleden Tirmizî “hasen-garîb” demiştir; yani sahih seviyenin altında, fakat kabul edilebilir bir rivayettir.",
      "Peygamberimiz ağacın dalını çağırdı. Dal hurma ağacından inip yerden ilerledi ve Peygamberimizin önüne geldi. Sonra “Geri dön” buyurdu, dal yerine döndü. Bunun üzerine bedevî Müslüman oldu. Rivayetin ayrıntıları ve şekli konusunda farklı anlatımlar da bulunur.",
-     "Bu tür olaylar, Peygamberimizin mûcizelerinin insanları iman etmeye sevk eden işaretler olduğunu gösterir. Fakat asıl ve en büyük mûcize, Kur’an’dır. Peygamberimiz mûcize göstermeyi bir gösteriş değil, doğruya işaret etmek için kullanırdı.",
+     "Mekke’de Hacûn civarında, Mescid-i Cin’e yakın bir yerde bulunan ve “Mescid-i Şecere” (Ağaç Mescidi) diye anılan mescid, bu ağacın Peygamberimize geldiği yer olarak hatırlanır. Yerin bu şekilde anılması sonraki asırlardaki yerel bir gelenektir; Medine yolundaki Zülhuleyfe’deki Mescid-i Şecere ise ayrı bir yerdir. Bu tür olaylar, Peygamberimizin mûcizelerinin insanları iman etmeye sevk eden işaretler olduğunu gösterir. Fakat asıl ve en büyük mûcize, Kur’an’dır. Peygamberimiz mûcize göstermeyi bir gösteriş değil, doğruya işaret etmek için kullanırdı.",
     ],
     "ders": "Mûcizeler Allah’ın izniyledir; gösteriş için değil, gönlü iman ve teslimiyete açmak içindir."
    },
@@ -5785,6 +5785,16 @@ SIYER = [
     "ders": "Tövbeyle gelen kişiye kapıyı kapatmamak, Peygamberimizin merhametli yönetim anlayışının bir örneğidir."
    },
    {
+    "baslik": "Cirâne’den Umre",
+    "tarih": "Yer ve ibadet · Cirâne, Zilkade 8/630",
+    "metin": [
+     "Huneyn ve Tâif’ten sonra ganimetler Mekke ile Tâif arasındaki Cirâne’de toplanmıştı. Ganimetler paylaşılıp Hevâzin heyetinin durumu sonuçlandırıldıktan sonra Peygamberimiz, Cirâne’den umre için ihrama girdi. Bu bilgiyi Ebû Dâvûd ve Tirmizî gibi kaynaklardaki rivayetler nakleder; bilginlerin çoğu Peygamberimizin hayatında dört umre yaptığını söyler ve Cirâne umresini bunlar arasında sayar.",
+     "Gece Mekke’ye girip umresini yaptı ve kimse fark etmeden Cirâne’ye döndü; sabah orada yatmış gibi görünüyordu. Rivayete göre geceyi Cirâne’de geçirmiş görüntüsü verdiği için bazı insanlar umreyi sonradan öğrendi. Fetihten sonra Mekke artık onun şehriydi; ama o, ihramlı olarak, sadelikle ve telaşsız biçimde Kâbe’ye yöneldi.",
+     "Bugün Cirâne, Mekke’de oturanların umre için ihrama girdiği mîkât benzeri yerlerden biri olarak bilinir. Cirâne, ganimetin paylaşıldığı yer olduğu kadar ibadetin de yoğunlaştığı bir duraktır: zaferin ardından gelen şükür umre ile sürdü.",
+    ],
+    "ders": "Zafer ve ganimetin ardından gelen şükür, ibadetle tamamlanır; dünyalık kazanç kalbi ibadetten uzaklaştırmamalıdır."
+   },
+   {
     "baslik": "Hz. İbrâhim'in Doğumu ve Hz. Zeyneb'in Vefatı",
     "tarih": "Zilhicce 8 / Mart-Nisan 630",
     "metin": [
@@ -6035,7 +6045,7 @@ SIYER = [
     "ders": "İbadeti öğretmenin en iyi yolu, onu bizzat yaşayıp göstermektir."
    },
    {
-    "baslik": "Mescid-i Şecere: Zülhuleyfe’de Ağacın Altında",
+    "baslik": "Zülhuleyfe Mîkâtı: Ağacın Altındaki Konak",
     "tarih": "Veda Haccı yolculuğu, Zülhuleyfe",
     "metin": [
      "Veda Haccı için Medine’den çıkan Peygamberimiz ve beraberindeki büyük kalabalık, Mekke’ye doğru giderken Zülhuleyfe denilen yerde durdu. Bu yer Medine’den yaklaşık on küsur kilometre uzaktaydı ve ihrama girilecek yerdi. Kaynaklarda Peygamberimizin burada bir ağacın altında konakladığı ve bugün “Mescid-i Şecere” (Ağaç Mescidi) olarak anılan yerde namaz kıldığı anlatılır.",
@@ -6043,6 +6053,16 @@ SIYER = [
      "Bu sayfa bir mûcize değil, yer ve ibadet bilgisi anlatır; ancak ağacın altında konaklayan Peygamberimizin sükûnet, sadelik ve kararlılığı, bu yolculuğun ruhunu anlamak için iyi bir sahnedir. Yüz binin üzerinde hacı, ihram bezlerine bürünüp telbiyeyle yola çıktı: “Lebbeyk Allâhümme lebbeyk.”",
     ],
     "ders": "İhram, herkesin Allah’ın huzurunda eşit ve sade olduğu anlamına gelir; mîkât, yolculuğun niyetle başladığı yerdir."
+   },
+   {
+    "baslik": "Arafat: Nemire, Urene ve Vakfe",
+    "tarih": "Yer ve ibadet · Arafat, 9 Zilhicce 10/632",
+    "metin": [
+     "Câbir b. Abdullah’ın Müslim’de nakledilen uzun Veda Haccı rivayetine göre Peygamberimiz sabah Mina’dan çıkıp Arafat’a gitti. Kureyşliler onun Müzdelife’de duracağını sanıyordu; fakat o Arafat’a geçti ve Nemire’de kendisi için kurulmuş çadırda öğleye kadar bekledi. Güneş tepeden kayınca devesi Kasvâ’ya bindirilip Urene vadisinin içine gelindi ve hutbe orada okundu.",
+     "Hutbeden sonra ezan ve kamet okundu; öğle, ardından ikindi namazı birleştirilerek kıldırıldı. Sonra Peygamberimiz vakfe yerine, kayalıkların yanına gitti ve yüzünü kıbleye çevirip günbatımına kadar ellerini açarak dua etti. Tirmizî’de geçen “Hac Arafat’tır” hadisi ve “Arafat’ın tamamı vakfe yeridir” (Ebû Dâvûd, İbn Mâce) rivayeti bu anı özetler. Arafat günü duası, “duaların en hayırlısı” sayılır (Tirmizî).",
+     "Arafat, insanların Allah’ın huzurunda eşit ve çıplak ihramlarla durduğu yerdir; kimlik, makam ve servet geride kalır. Adem ile Havva’nın yeryüzünde tanıştıkları yer olarak da anıldığı rivayet edilir; bu rivayet ise sahih bir kaynağa dayanmaz. Buradaki asıl mesaj “vakfe”dir: bir gün boyunca bekleyip Allah’a yönelmek.",
+    ],
+    "ders": "Arafat vakfesi, kulun bütün unvanlarını bırakıp yalnızca Allah’a kul olarak durduğu gündür."
    },
    {
     "baslik": "Arafat'ta Veda Hutbesi",
@@ -6073,6 +6093,26 @@ SIYER = [
      "Âyetin ifade ettiği tamamlanma, İslâm'ın sonradan ilâve edilecek bir hükme ihtiyaç duymadığı anlamına gelir. Müslümanlar için bu, hem sevinç hem de sorumluluk demektir: Din artık bütündür ve onu korumak ve yaşamak ümmete düşer. Böylece Arafat'taki o gün, dinin sadece bir hukuk düzeni değil, bir hayat tarzı olarak kemâle erdiği gün olarak hafızalara yazıldı."
     ],
     "ders": "Din tamamlanmıştır; bizim görevimiz ona bir şey katmak değil, onu doğru yaşamaktır."
+   },
+   {
+    "baslik": "Müzdelife: Akşamla Yatsı Bir Arada",
+    "tarih": "Yer ve ibadet · Müzdelife, 9-10 Zilhicce 10/632",
+    "metin": [
+     "Güneş batınca Peygamberimiz Arafat’tan yola çıktı. Üsâme b. Zeyd’in Buhârî ve Müslim’deki rivayetine göre deveyi hızlı sürdü; yol açık olunca hızlandı, sıkışık yerlerde ise yavaşladı. Yanındakilere ise “Ey insanlar, sükûnetle gidin; acele etmek iyilik değildir” buyurdu.",
+     "Müzdelife’ye gelince abdest aldı; akşam ve yatsı namazlarını tek bir ezanla ve iki kametle birleştirerek kıldırdı, iki namaz arasında nâfile kılmadı. Sabaha kadar uyudu; fecir doğunca erkenden sabah namazını kıldı. Sonra Meş’ar-i Haram’a gelip kıbleye döndü ve ortalık iyice aydınlanıncaya kadar dua etti, tekbir ve tehlil getirdi (Müslim, Câbir).",
+     "İbn Abbas’tan nakledilen bir rivayette, zayıf ve özürlü olanların geceleyin erken gönderildiği de geçer (Buhârî, Müslim). Güneş doğmadan önce Vâdî Muhassir’den hızlıca geçip Mina’ya yöneldi. Müzdelife, taşların toplandığı ve yolculuğun bir dinlenme durağı olduğu kadar, Meş’ar-i Haram’ın anıldığı duraktır.",
+    ],
+    "ders": "Müzdelife’de bir gece, telaşın ortasında sükûneti ve Allah’ı anmayı öğretir; sükûnet yolculuğun adabıdır."
+   },
+   {
+    "baslik": "Mina: Cemre, Kurban ve Bayram Hutbesi",
+    "tarih": "Yer ve ibadet · Mina, 10 Zilhicce 10/632",
+    "metin": [
+     "Müzdelife’den Mina’ya varan Peygamberimiz, Cemre-i Akabe’ye devesinin üstünden yedi küçük taş attı ve her taşla tekbir getirdi (Müslim, Câbir). Kurban günü bayram hutbesini, Buhârî’de geçtiği üzere, devesinin üzerinde veya hayvanlar arasında okudu; kan, mal ve namusun dokunulmazlığını yeniden vurguladı.",
+     "Ardından Mina’daki kurbanlık alanına gitti; Câbir’in anlatımına göre altmış üç deveyi kendi eliyle kesti, kalanını Ali’ye bıraktı. Kurbanlıkların her birinden bir parça alınıp pişirildi, Peygamberimiz ve Ali bu etten yedi ve suyundan içti. Sonra berberi çağırıp saçını kestirdi ve saçları yakınındakilere dağıtıldı.",
+     "Mina, bu yüzden çadırların kurulduğu, taşların atıldığı ve kurbanların kesildiği gün oldu. Taş atmak İbrâhim’in şeytanı kovmasını hatırlatır; kurban ise teslimiyetin sembolüdür. Peygamberimiz bu günlerde “Bunlar yeme, içme ve Allah’ı anma günleridir” (Müslim) buyurdu.",
+    ],
+    "ders": "Mina, taşla şeytanı kovmayı, kurbanla paylaşmayı ve bayramda yeme-içme ile Allah’ı anmayı bir araya getirir."
    },
    {
     "baslik": "Gadîr-i Hum Dönüşü",
