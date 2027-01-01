@@ -14825,6 +14825,7 @@ KARTLAR = {
     "savaslar": ("⚔️", "Savaşlar ve Seferler", "Bedir, Uhud, Hendek, Mekke’nin fethi… hikâyeleriyle", "render_savaslar"),
     "siyer": ("🕌", "Peygamberimizin Hayatı", "Mekke, Medine ve Peygamberler Tarihi, sesli kitaplar", "render_siyer"),
     "sahabe": ("🌟", "Hayâtü's-Sahâbe", "Sahâbenin hayatı, menüden seçerek", "render_sahabe"),
+    "tarihseridi": ("🕰️", "Tarih Şeridi", "Peygamberimizin hayatı ve peygamberler, zaman çizgisinde", "render_tarihseridi"),
     "profil": ("👤", "Profilim", "Günlük, haftalık, aylık, yıllık", "render_profil"),
     "meal": ("📜", "Meal", "Sûre sûre meal, okunuş ve Arapça; kitap sayfası gibi", "render_meal"),
     "sureler": ("🌙", "Kısa Sûreler", "Ezber için sûre, meal ve ses", "render_sureler"),
@@ -14852,7 +14853,7 @@ KARTLAR = {
 
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
-    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "meal", "hatim"]),
+    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "tarihseridi", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "meal", "hatim"]),
     ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "recep", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
@@ -14961,6 +14962,89 @@ def _gunun_paylas_ac():
 def _gunun_hikaye_ac(kid):
     _kissa_ac(kid)
     _git("kissalar")
+
+
+# ---- Tarih şeridi: (miladî yıl, hicrî yıl, olay, açıklama, kitap, sayfa başlığı parçası)
+_TARIH_OLAYLAR = [
+    ("571", "Hicretten ~53 yıl önce", "Fil Olayı ve doğum", "Mekke’ye saldıran Ebrehe’nin ordusunun helâk edilmesi; aynı yıl Peygamberimizin doğumu.", "mekke", "Ebrehe ve Fil Olayı"),
+    ("595", "Hicretten ~27 yıl önce", "Hz. Hatice ile evlilik", "Ticaretteki güvenilirliği sayesinde Hz. Hatice ile evlendi.", "mekke", "Hz. Hatice ile Evlilik"),
+    ("610", "Hicretten ~13 yıl önce", "İlk vahiy", "Hira’da Ramazan ayında ilk âyetler indi.", "mekke", "İkra: İlk Vahiy"),
+    ("613", "Hicretten ~10 yıl önce", "Açık davet", "Safâ Tepesinde akrabalar ve Mekkeliler İslâm’a açıkça çağrıldı.", "mekke", "Safâ Tepesinde Açık Davet"),
+    ("615", "Hicretten ~8 yıl önce", "Habeşistan’a ilk hicret", "Eziyet gören Müslümanlar Necâşî’nin ülkesine sığındı.", "mekke", "Habeşistan’a Birinci Hicret"),
+    ("616–619", "Hicretten ~7–4 yıl önce", "Şi’b-i Ebî Tâlib boykotu", "Kureyş’in üç yıllık kuşatma ve boykotu.", "mekke", "Şi'b-i Ebî Tâlib'e Çekilmek"),
+    ("619", "Hicretten ~3 yıl önce", "Hüzün Yılı", "Ebû Tâlib ve Hz. Hatice’nin vefatı.", "mekke", "Hüzün Yılı"),
+    ("620", "Hicretten ~2 yıl önce", "Tâif yolculuğu", "Tâif’te taşlandı; ünlü Tâif duası.", "mekke", "Tâif'te Taşlanma ve Dua"),
+    ("621", "Hicretten ~1 yıl önce", "İsrâ ve Mi’râc, Akabe Biatları", "Mescid-i Haram’dan Mescid-i Aksâ’ya yolculuk; Medineli Müslümanlarla Akabe’de biat. Tarih ayrıntıları kaynaklarda farklıdır.", "mekke", "Akabe Gecesi ve Abbas’ın Konuşması"),
+    ("622", "Hicretin 1. yılı", "Hicret", "Mekke’den Medine’ye yolculuk; Sevr Mağarası, Kubâ ve Medine’ye giriş.", "mekke", "Evden Çıkış"),
+    ("622", "1 H.", "Mescid-i Nebevî’nin inşası", "Medine’de ilk mescid ve kardeşlik bağları.", "medine", "Mescid-i Nebevî’nin İnşası"),
+    ("624", "2 H.", "Kıblenin değişmesi ve Bedir", "Kıble Kâbe’ye çevrildi; Ramazan’da Bedir Savaşı.", "medine", "Bedir’de Dua ve Melekler"),
+    ("625", "3 H.", "Uhud Savaşı", "Okçular Tepesi olayı ve Uhud şehitleri.", "medine", "Uhud’da Okçular Tepesi ve Abdullah b. Cübeyr"),
+    ("627", "5 H.", "Hendek Savaşı", "Medine çevresinde hendek kazıldı; Kurayza olayı.", "medine", "Hendek’e Hazırlık"),
+    ("628", "6 H.", "Hudeybiye Antlaşması", "Umre niyetiyle çıkıldı; Rıdvan Biatı ve barış antlaşması.", "medine", "Rıdvan Biatı ve Hudeybiye Antlaşması"),
+    ("628–629", "7 H.", "Hayber’in fethi", "Hayber kaleleri fethedildi.", "medine", "Hayber'in Fethi ve Ortakçılık Anlaşması"),
+    ("629", "7–8 H.", "Umretü’l-Kazâ ve Mûte", "Yedinci yılda umre; sonrasında Mûte Savaşı.", "medine", "Mûte Savaşı"),
+    ("630", "8 H.", "Mekke’nin fethi ve Huneyn", "Kâbe putlardan temizlendi; ardından Huneyn ve Tâif.", "medine", "Kâbe'nin Putlardan Temizlenmesi ve Bilâl'in Ezanı"),
+    ("630–631", "9 H.", "Tebük seferi ve Heyetler Yılı", "Tebük’e yürüyüş; Arabistan’dan gelen heyetler.", "medine", "Tebük'e Yürüyüş ve Mescid-i Dırâr"),
+    ("632", "10 H.", "Veda Haccı", "Arafat’ta Veda Hutbesi.", "medine", "Arafat'ta Veda Hutbesi"),
+    ("632", "11 H.", "Vefat", "Rebîülevvel ayında Peygamberimiz vefat etti.", "medine", "Vefat"),
+]
+
+# Peygamber sırası -> kıssa kimliği (25 peygamberlik çizelgedeki sıra ile aynı)
+_PEY_KISSA = ["adem", "idris", "nuh", "hud", "salih", "ibrahim", "lut", "ismail", "ishak", "ishak", "yusuf", "eyyub",
+              "suayb", "musa", "harun", "zulkifl", "davud", "suleyman", "zulkifl", "elyesa", "yunus", "zekeriyya", "zekeriyya", "meryem", None]
+
+
+def _siyer_sayfa_bul(kitap, parca):
+    kt = next((b for b in SIYER if b["id"] == kitap), None)
+    if not kt:
+        return None
+    ad = lambda x: x.replace("’", "'").lower()
+    for i, p in enumerate(kt["sayfalar"]):
+        if ad(parca) in ad(p["baslik"]):
+            return i
+    return None
+
+
+def _tarih_ac(kitap, sayfa):
+    _sy_ac("siyer", kitap, sayfa)
+    _git("siyer")
+
+
+def render_tarihseridi():
+    import html as _h
+    st.title("🕰️ Tarih Şeridi")
+    tur = st.radio("Şerit", ["🕌 Peygamberimizin hayatı", "🕊️ Peygamberler"], horizontal=True, key="ts_tur", label_visibility="collapsed")
+    if tur.startswith("🕌"):
+        st.caption("Doğumdan vefata ana olaylar. Tarihler yaklaşıktır; kaynaklarda farklı rivayetler bulunabilir. Bir olaya dokunarak ilgili kitap sayfasını açın.")
+        onceki = None
+        for n, (mil, hic, baslik, acik, kitap, parca) in enumerate(_TARIH_OLAYLAR):
+            donem = "🕋 Mekke dönemi" if kitap == "mekke" or n == 9 else "🌴 Medine dönemi"
+            if donem != onceki:
+                st.markdown(f"**{donem}**")
+                onceki = donem
+            renk = "#b8963e" if donem.startswith("🕋") else "#3f8a5f"
+            with st.container(key=f"ts_{n}"):
+                st.markdown(
+                    f'<div style="border-left:4px solid {renk};padding:.15rem 0 .15rem .8rem;margin:.2rem 0 .1rem">'
+                    f'<div style="font-size:.85rem;opacity:.75">M. {_h.escape(mil)} · {_h.escape(hic)}</div>'
+                    f'<div style="font-weight:700">{_h.escape(baslik)}</div>'
+                    f'<div style="font-size:.92rem">{_h.escape(acik)}</div></div>', unsafe_allow_html=True)
+                i = _siyer_sayfa_bul(kitap, parca)
+                if i is not None:
+                    st.button("Sayfayı aç ›", key=f"ts_g_{n}", on_click=_tarih_ac, args=(kitap, i))
+        return
+    st.caption("Kur’an’da adı geçen 25 peygamber geleneksel sırayla. Kesin tarih verilmez. Bir peygambere dokunarak kıssasını açın.")
+    for n, (ad, ozet, kaynak) in enumerate(d.PEYGAMBER_25):
+        kid = _PEY_KISSA[n] if n < len(_PEY_KISSA) else None
+        with st.container(key=f"tsp_{n}"):
+            st.markdown(
+                f'<div style="border-left:4px solid #7a4fb3;padding:.15rem 0 .15rem .8rem;margin:.2rem 0 .1rem">'
+                f'<div style="font-size:.85rem;opacity:.75">{n + 1}. peygamber · {_h.escape(kaynak)}</div>'
+                f'<div style="font-weight:700">{_h.escape(ad)}</div>'
+                f'<div style="font-size:.92rem">{_h.escape(ozet)}</div></div>', unsafe_allow_html=True)
+            if kid:
+                st.button("Kıssayı aç ›", key=f"tsp_g_{n}", on_click=_gunun_hikaye_ac, args=(kid,))
+    st.button("🎧 Peygamberler Tarihi sesli kitabı", key="tsp_kitap", on_click=_pey_kitap_ac, use_container_width=True)
 
 
 def _ozet():
