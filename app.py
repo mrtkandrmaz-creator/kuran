@@ -13689,6 +13689,8 @@ def _kitap_oku(m):
                     f'<div class="sy-ka">{maks} / {n} sayfa</div></div>',
                     unsafe_allow_html=True)
                 st.button("Aç", key=f"git_syk_{m}_{kt['id']}", on_click=_sy_ac, args=(m, kt["id"]))
+    if m == "siyer":
+        st.button("🕰️ Tarih Şeridi: hayatı ve peygamberleri zaman çizgisinde gör", key="siyer_ts_ac", on_click=_siyer_ts, args=(True,), use_container_width=True)
     for kt in kitaplar.values():
         st.markdown(f"**{kt['emoji']} {kt['ad']}**: {kt['tanitim']}")
     with st.expander("İçindekiler"):
@@ -13699,6 +13701,9 @@ def _kitap_oku(m):
 
 
 def render_siyer():
+    if st.session_state.get("siyer_ts") and not st.session_state.get("siyer_kitap"):
+        render_tarihseridi()
+        return
     _kitap_oku("siyer")
 
 
@@ -14825,7 +14830,6 @@ KARTLAR = {
     "savaslar": ("⚔️", "Savaşlar ve Seferler", "Bedir, Uhud, Hendek, Mekke’nin fethi… hikâyeleriyle", "render_savaslar"),
     "siyer": ("🕌", "Peygamberimizin Hayatı", "Mekke, Medine ve Peygamberler Tarihi, sesli kitaplar", "render_siyer"),
     "sahabe": ("🌟", "Hayâtü's-Sahâbe", "Sahâbenin hayatı, menüden seçerek", "render_sahabe"),
-    "tarihseridi": ("🕰️", "Tarih Şeridi", "Peygamberimizin hayatı ve peygamberler, zaman çizgisinde", "render_tarihseridi"),
     "profil": ("👤", "Profilim", "Günlük, haftalık, aylık, yıllık", "render_profil"),
     "meal": ("📜", "Meal", "Sûre sûre meal, okunuş ve Arapça; kitap sayfası gibi", "render_meal"),
     "sureler": ("🌙", "Kısa Sûreler", "Ezber için sûre, meal ve ses", "render_sureler"),
@@ -14853,7 +14857,7 @@ KARTLAR = {
 
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
-    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "tarihseridi", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "meal", "hatim"]),
+    ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "meal", "hatim"]),
     ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "recep", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
@@ -15006,12 +15010,18 @@ def _siyer_sayfa_bul(kitap, parca):
 
 
 def _tarih_ac(kitap, sayfa):
+    st.session_state["siyer_ts"] = False
     _sy_ac("siyer", kitap, sayfa)
     _git("siyer")
 
 
+def _siyer_ts(ac):
+    st.session_state["siyer_ts"] = ac
+
+
 def render_tarihseridi():
     import html as _h
+    st.button("◀ Siyer kitapları", key="ts_geri", on_click=_siyer_ts, args=(False,))
     st.title("🕰️ Tarih Şeridi")
     tur = st.radio("Şerit", ["🕌 Peygamberimizin hayatı", "🕊️ Peygamberler"], horizontal=True, key="ts_tur", label_visibility="collapsed")
     if tur.startswith("🕌"):
