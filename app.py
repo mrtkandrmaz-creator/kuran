@@ -4485,6 +4485,16 @@ SIYER = [
     "ders": "Kur’an’ı ezberlemek ve öğrenmek, onu hayatta yaşamakla tamamlanan güzel bir yolculuktur."
    },
    {
+    "baslik": "Suffe Ehline Bir Kadeh Süt",
+    "tarih": "Medine dönemi, Suffe",
+    "metin": [
+     "Ebû Hüreyre’nin Buhârî’de nakledilen anlatımına göre bir gün açlıktan dayanamaz hale gelmişti; karnını yere yapıştırıyor, bazen karnına taş bağlıyordu. Yolda Ebû Bekir’e, sonra Ömer’e rastladı ve onlara yalnızca bir âyeti sordu; niyeti, âyeti bahane ederek kendisini doyurmalarıydı. Fakat ikisi de onun halini fark etmeden yoluna devam etti.",
+     "Sonra Peygamberimiz çıkageldi. Yüzüne bakar bakmaz içindekini anladı, “Ebû Hirr!” diyerek ona seslendi ve “Gel benimle” buyurdu. Evde bir kadeh süt buldular; bu, birinin hediyesiydi. Peygamberimiz Ebû Hüreyre’ye, gidip Suffe ehlini çağırmasını söyledi. Ebû Hüreyre içinden “Bu bir kadeh süt bu kadar insana ne olur, ilk ben içmeliydim” diye geçirdi ama emri yerine getirdi.",
+     "Suffe’dekiler geldi. Kadehi Peygamberimiz Ebû Hüreyre’ye uzattı, o da sırayla herkese içirdi; hepsi doyuncaya kadar içti. En sonda Peygamberimiz kadehi alıp Allah’ın adını andı ve kalanını kendisi içti. Bu olay, bereketin paylaşmakta olduğunu, ikram edenin en son içmesi gerektiğini ve komşusunun açlığını fark eden bir önderi gösterir.",
+    ],
+    "ders": "Ev sahibi, sofradakilere önce ikram eder ve kendisi en sona kalır; açlığı, söylenmeden de fark etmek iyi bir gönül ister."
+   },
+   {
     "baslik": "Hz. Peygamber’in Evleri",
     "tarih": "623 (Hicrî 1)",
     "metin": [
@@ -4493,6 +4503,16 @@ SIYER = [
      "Evlerin mescide bitişik olması, evin ve toplumun birbirinden kopuk olmadığını gösteriyordu. Vahiy çoğu zaman bu odalarda da gelirdi. Peygamber’in vefatından sonra Hz. Âişe’nin odası aynı zamanda Hz. Peygamber’in kabri oldu; sonraki dönemlerde odalar mescide katılarak bugünkü Mescid-i Nebevî’nin içinde kaldı. Bu sade evlerde yaşanan hayat, Müslüman ailenin örnek modeli olarak sonraki nesillere aktarılmıştır."
     ],
     "ders": "Büyüklük, geniş saraylarda değil, sade bir evde bile adaletli ve merhametli davranabilmekte görülür."
+   },
+   {
+    "baslik": "Evde Ev Halkından Biri",
+    "tarih": "Medine dönemi, Peygamberimizin evleri",
+    "metin": [
+     "Esved b. Yezîd, Hz. Âişe’ye Peygamberimizin evde ne yaptığını sordu. Buhârî’de nakledilen cevap çok sadedir: “Ailesinin işinde olurdu; namaz vakti gelince de namaza çıkardı.” Yani dışarıda insanlara önderlik eden, vahiy alan ve devleti yöneten kişi, evine girince kendisini hizmetin dışında tutmuyordu.",
+     "Ahmed b. Hanbel’in Müsned’inde, Hz. Âişe’den gelen bir rivayette evde elbisesini yamadığı, ayakkabısını diktiği ve bir erkeğin evinde yaptığı işleri yaptığı anlatılır. Başka rivayetlerde koyununu sağdığı ve kendi hizmetini kendisinin gördüğü de geçer. Hizmetçi bulmak, o günün şartlarında kolay olmayabilirdi ama asıl mesele güç değil, gönüldü.",
+     "Bu tablo, Peygamberimizin “Sizin en hayırlınız, ailesine karşı en hayırlı olanınızdır” (Tirmizî) sözünün evdeki karşılığıdır. Namaz vakti gelince işi bırakıp mescide gitmesi de ev işiyle ibadetin birbirine rakip olmadığını, ikisinin de hayatın parçası olduğunu öğretir.",
+    ],
+    "ders": "Büyüklük, evde hizmet etmekten küçülmek değildir; en hayırlı insan, ailesine en iyi davranandır."
    },
    {
     "baslik": "Muhacir-Ensâr Kardeşliği",
@@ -4513,6 +4533,16 @@ SIYER = [
      "Sabah Ebû Talha Peygamberimizin yanına gelince “Allah, bu geceki sizin yaptığınıza güldü” veya “hoşnut oldu” buyurdu. Buhârî’deki rivayete göre Haşr sûresi 9. âyet bu olay üzerine indi. Âyetin anlamı şöyledir: “Kendileri ihtiyaç içinde olsalar bile onları kendilerine tercih ederler.” Müfessirler, âyetin Ensâr’ın genel tutumunu anlattığını da belirtir; olay bu tutumun en güzel örneklerinden biridir.",
     ],
     "ders": "Gerçek cömertlik, elindekinin azlığına bakmadan başkasını kendine tercih edebilmektir."
+   },
+   {
+    "baslik": "Enes: On Yıl Hizmet, Bir Kez Bile “Üf” Denmedi",
+    "tarih": "Medine dönemi, Peygamberimizin hizmetinde",
+    "metin": [
+     "Hicretten sonra Enes b. Mâlik’in annesi Ümmü Süleym, henüz çocuk yaştaki oğlunu Peygamberimize götürdü ve “Ey Allah’ın Resûlü, Enes senin hizmetinde olsun” dedi. Enes yaklaşık on yıl boyunca Peygamberimizin yanında kaldı; abdest suyunu hazırlar, ihtiyaçlarını görür, onunla birlikte yaşardı.",
+     "Enes sonraları şunu anlatırdı (Buhârî, Müslim): “Ona on yıl hizmet ettim; bana hiç ‘üf’ demedi. Bir şeyi yaptığımda ‘Niçin yaptın?’, yapmadığımda ‘Niçin yapmadın?’ demedi.” Çocuk elbette hata yapardı, eşya kırar, bir işi unuturdu. Peygamberimiz bunların hiçbirinde ona kırıcı bir söz söylemedi.",
+     "Enes ayrıca onun ahlâkının herkesin en güzeli olduğunu söylerdi. Hizmet eden biriyle hizmet ettiren arasında, bugün bile kolayca soğuyabilecek ilişkiyi şefkat ve sabırla sıcak tutmak Peygamberimizin sünnetindendir.",
+    ],
+    "ders": "Çocuğa, çırağa ve yardımcıya karşı sabır; hatayı büyütmemek ve kırıcı konuşmamak sünnettir."
    },
    {
     "baslik": "Medine Vesikası",
@@ -4553,6 +4583,16 @@ SIYER = [
      "Peygamberimiz “Peki Müslüman olursa?” diye sorunca, Yahudiler “Allah onu bundan korusun” dediler. O sırada Abdullah dışarı çıkıp şahâdet getirdi. Bu kez Yahudiler “O bizim en kötümüz ve en kötümüzün oğludur” diyerek onu kötülemeye başladılar. Abdullah, “İşte korktuğum buydu, ey Allah’ın Resûlü” dedi. Bu olay, bir insanın hakkı gördükten sonra topluluğun beklentisine değil vicdanına uyabileceğini gösterir.",
     ],
     "ders": "Hakkı gören kişi, çevresinin tepkisi ne olursa olsun doğru bildiğini söyleme cesaretini gösterir."
+   },
+   {
+    "baslik": "Hasta Yahudi Çocuğun Yatağı Başında",
+    "tarih": "Medine dönemi",
+    "metin": [
+     "Enes b. Mâlik’in Buhârî’de nakline göre Peygamberimize hizmet eden bir Yahudi genç hastalanmıştı. Peygamberimiz onu ziyarete gitti, başucunda oturdu ve ona “Müslüman ol” dedi. Genç, yanında bulunan babasına baktı. Babası “Ebu’l-Kâsım’a (Peygamberimize) uy” dedi; genç de Müslüman oldu.",
+     "Peygamberimiz evden çıkarken “Onu ateşten kurtaran Allah’a hamdolsun” buyurdu. Burada dikkat çeken şey, gencin dinî farklılığına rağmen ziyaret edilmesi, hasta yatağında yalnız bırakılmamasıdır. Davet de baskıyla değil, babasının gözü önünde, onun rızasıyla yapıldı.",
+     "Hasta ziyareti Peygamberimizin müslümanın müslüman üzerindeki haklarından saydığı (Buhârî, Müslim) bir görevdir. Bu olay, merhametin ve ziyaretin sadece kendi çevresine değil, Medine’de birlikte yaşadığı herkese uzandığını gösterir.",
+    ],
+    "ders": "Hasta ziyareti, insanı gönülden yakınlaştırır; iyi davranış da çoğu zaman en güçlü davettir."
    },
    {
     "baslik": "Münafıklar ve Abdullah b. Übey",
@@ -4605,6 +4645,26 @@ SIYER = [
     "ders": "Kimsenin gözünde değeri olmayan biri, Allah ve Resûlü katında büyük bir yer edinebilir."
    },
    {
+    "baslik": "“Bizi Aldatan Bizden Değildir”",
+    "tarih": "Medine dönemi, çarşı",
+    "metin": [
+     "Ebû Hüreyre’nin Müslim’de nakledilen anlatımına göre Peygamberimiz bir gün çarşıda bir buğday yığınının yanından geçti. Elini yığının içine daldırınca parmaklarının ıslandığını fark etti. Satıcıya “Bu nedir?” diye sordu. Adam “Yağmur yağdı, Ey Allah’ın Resûlü” dedi.",
+     "Peygamberimiz “Öyleyse onu, insanların görebileceği şekilde yığının üstüne koysaydın ya!” buyurdu ve ardından şu ölçüyü koydu: “Bizi aldatan bizden değildir.” Islak buğdayı altta saklayıp kuru olanı üstte göstermek, alıcıyı kusurdan habersiz bırakmak demekti.",
+     "Bu kısa olay, Medine çarşısının ahlâk kanununu özetler: Malın ayıbı saklanmaz, alıcı kandırılmaz. Peygamberimiz gençliğinden beri “el-Emîn” diye anılmış bir tüccardı ve bu sözü, o sıfatın çarşıdaki devamıdır.",
+    ],
+    "ders": "Ticarette dürüstlük, malın kusurunu saklamamaktır; aldatmak, imanla bağdaşmaz."
+   },
+   {
+    "baslik": "Şaka Yapan Ama Hakkı Söyleyen",
+    "tarih": "Medine dönemi, sahâbîlerle sohbet",
+    "metin": [
+     "Ebû Hüreyre’nin Tirmizî’de nakledilen rivayetinde sahâbîler Peygamberimize, “Ey Allah’ın Resûlü, sen bizimle şakalaşıyorsun” dediler. O da “Evet, ama ben ancak hakkı söylerim” buyurdu. Yani şakası da yalan ve incitme içermezdi.",
+     "Enes b. Mâlik’ten gelen rivayetlerde Peygamberimizin ona “Ey iki kulaklı!” diye latife ettiği anlatılır. Yine Tirmizî’de geçen bir olayda yaşlı bir kadın ondan kendisi için dua etmesini isteyince “Yaşlı kadınlar cennete girmez” buyurmuş, kadın üzülüp ağlamaya başlayınca da “Cennete yaşlı olarak girmeyecek, genç olarak girecek” manasındaki âyeti hatırlatmıştır (Vâkıa, 35-37).",
+     "Bu örneklerde gülmek için kimse üzülmedi; şaka bir ders ve sevgi aracına dönüştü. Aynı zamanda Peygamberimizin yüzündeki tebessüm, ashabına yakınlık duygusu verdi.",
+    ],
+    "ders": "Şaka, yalana ve kırıcılığa dönüşmedikçe sünnete aykırı değil, gönül kazanmanın yoludur."
+   },
+   {
     "baslik": "Kıblenin Kâbe’ye Çevrilmesi",
     "tarih": "624, Receb-Şaban (Hicrî 2)",
     "metin": [
@@ -4623,6 +4683,16 @@ SIYER = [
      "Buhârî’de şu olay da nakledilir: Peygamberimizle birlikte namaz kılan bir sahâbî, sonra Ensâr’dan bir topluluğun mescidine uğradı. Onlar rükûda iken Peygamberimizle Kâbe’ye doğru namaz kıldığına şahitlik etti. Cemaat hemen yönünü Kâbe’ye çevirdi. Medine’deki mescid, iki kıbleye doğru namaz kılındığı için sonradan “Mescid-i Kıbleteyn” (iki kıbleli mescid) diye anıldı. Böylece ümmetin yönü ve birliği de belirlenmiş oldu.",
     ],
     "ders": "Sahâbe, emir gelir gelmez namazın ortasında bile yönünü değiştirerek Allah’ın ve Peygamber’in emrine teslimiyetin güzel bir örneğini göstermiştir."
+   },
+   {
+    "baslik": "Susuz Köpeği Sulayan Adam",
+    "tarih": "Medine dönemi, Peygamberimizin anlattığı bir kıssa",
+    "metin": [
+     "Ebû Hüreyre’den Buhârî ve Müslim’de nakledilen hadise göre Peygamberimiz şunu anlattı: Bir adam yolda giderken çok susadı. Bir kuyu buldu, içine inip su içti ve çıktı. Bir de baktı ki bir köpek susuzluktan dilini çıkarmış, nemli toprağı yalıyor.",
+     "Adam “Bu köpeğe de benim gibi susuzluk erişmiş” diyerek kuyuya yeniden indi. Mestini suyla doldurdu, ağzıyla tutup yukarı çıkardı ve köpeği suladı. Allah bu davranışından dolayı ondan razı oldu ve onu bağışladı.",
+     "Sahâbîler “Ey Allah’ın Resûlü, hayvanlara yaptığımız iyilikte de sevap var mı?” diye sorunca Peygamberimiz “Her canlı ciğer sahibine yapılan iyilikte sevap vardır” buyurdu. Aynı Buhârî ve Müslim’de bir kadının, yiyecek ve içecek vermeden kapattığı kedi yüzünden azaba uğradığı da anlatılır. Rahmet Peygamberi’nin merhameti, hayvanı da kapsıyordu.",
+    ],
+    "ders": "Merhamet yalnız insana değil, canlı her varlığa yönelir; küçük görünen bir iyilik büyük bir bağışlanmaya vesile olabilir."
    },
    {
     "baslik": "Oruç ve Zekâtın Farz Kılınması",
@@ -5053,6 +5123,16 @@ SIYER = [
      "Âlimler bu hadisten, çocuklarla şakalaşmanın, onlara güzel bir dille hitap etmenin ve küçük kayıplarında teselli etmenin caiz ve güzel olduğunu çıkarmışlardır. Enes, Peygamberimizin kendisine on yıl hizmet ettiğini, hiç “Üf” demediğini ve “Niçin yaptın?” diye azarlamadığını da anlatır; bu da Peygamberimizin çocuklara ve hizmetinde bulunanlara tutumunu gösterir.",
     ],
     "ders": "Çocuğun küçük görünen üzüntüsünü ciddiye almak, onun kalbine değer verildiğini hissettirmektir."
+   },
+   {
+    "baslik": "Âişe ile Koşu Yarışı",
+    "tarih": "Medine dönemi, evlilik hayatından bir sahne",
+    "metin": [
+     "Ahmed b. Hanbel ve Ebû Dâvûd’da nakledilen bir rivayette Hz. Âişe bir seferde Peygamberimizle birlikteydi. Henüz kilo almamıştı, Peygamberimiz yanındakilere “Siz ilerleyin” dedi; sonra Âişe’ye “Gel seninle yarışalım” buyurdu. Âişe yarışı kazandı. Peygamberimiz bunu ona bir şey söylemeden karşıladı.",
+     "Yıllar sonra Âişe yine aynı yolculuklardan birindeydi. Artık kilo almıştı; yarıştıklarında bu sefer Peygamberimiz önde çıktı ve gülerek “Bu, o günün karşılığıdır” buyurdu. Rivayet, ev hayatında oyun, neşe ve karşılıklı eğlencenin bulunduğunu gösteren samimi bir sahnedir.",
+     "Hz. Âişe’nin anlattığı başka rivayetlerde Habeşlilerin mescidde mızrak oyunu oynamasını Peygamberimizin arkasından, omzunun üstünden seyrettiği de geçer (Buhârî, Müslim). Peygamberimiz evdeki huzuru yalnızca ciddiyet üzerine kurmadı; oyuna ve gülüşe de yer verdi.",
+    ],
+    "ders": "Aile sevgisi, ciddiyet kadar neşe ve oyunla da beslenir."
    },
    {
     "baslik": "Benî Mustalik Seferi",
@@ -5655,6 +5735,16 @@ SIYER = [
     "ders": "Evlat acısı ve evlat sevinci, peygamberlerin bile hayatından çıkmaz; Hz. Peygamber her ikisinde de şefkat ve teslimiyetin örneğidir."
    },
    {
+    "baslik": "Torunu Umâme Omzunda, Namazda",
+    "tarih": "Medine dönemi, Mescid-i Nebevî",
+    "metin": [
+     "Ebû Katâde’nin Buhârî ve Müslim’de nakledilen rivayetine göre Peygamberimiz mescidde insanlara namaz kıldırırken kızı Zeyneb’in küçük kızı Umâme’yi omzunda taşıyordu. Rükûya giderken onu yere bırakıyor, secdeden kalkınca tekrar omzuna alıyordu.",
+     "Mescid, cemaat, imamlık; hepsi ciddi bir mekândı. Yine de küçük bir çocuk, Peygamberimizin ibadetinin ortasında bile onun yanında yer bulabiliyordu. Âlimler bu olaydan namazın kaç rekâtta ve hangi şartlarda bozulmayacağına dair hükümler çıkarır; fakat hadisin asıl anlattığı, onun çocuğa olan tahammülü ve sevgisidir.",
+     "Hz. Zeyneb’in vefatından sonra bu torunun Peygamberimiz için ayrı bir anlam taşıdığını düşünmek mümkündür. Rivayetlerde Umâme’nin Hz. Fâtıma’nın vefatından sonra Hz. Ali ile evlendiği de geçer.",
+    ],
+    "ders": "Çocuk, ibadetin ve mescidin dışına itilecek biri değil, sevgiyle yanında büyütülecek bir emanettir."
+   },
+   {
     "baslik": "Tebük Seferi Hazırlığı ve Hz. Osman'ın İnfakı",
     "tarih": "Receb 9 / Ekim 630",
     "metin": [
@@ -5845,6 +5935,26 @@ SIYER = [
     "ders": "İslâm, iyilik yaparken bile aileyi ve mirasçıları ihtiyaç içinde bırakmamayı, dengeli ve adil davranmayı öğretir."
    },
    {
+    "baslik": "Secdede Sırtına Binen Hasan ve Hüseyin",
+    "tarih": "Medine dönemi, Mescid-i Nebevî",
+    "metin": [
+     "Nesâî ve Ahmed’in Müsned’inde anlatılır: Peygamberimiz akşam veya yatsı namazını kıldırırken torunlarından biri, Hasan veya Hüseyin, mescide girdi ve secdede olan Peygamberimizin sırtına çıktı. Peygamberimiz secdeyi olağandan çok uzattı.",
+     "Cemaat bu uzun secde karşısında endişelendi; namazdan sonra sorduklarında Peygamberimiz şöyle buyurdu: “Oğlum (torunum) bana binmişti. Ben de onun isteğini tamamlamadan kalkmayı istemedim.” Yani çocuğun sevincini bozmamak için ibadetin ortasında bile acele etmedi.",
+     "Bu olay hem çocuklara yönelik şefkatini hem de ashabın ona duyduğu saygıyı gösterir. Hasan ve Hüseyin sevgi ve şefkatle büyütülmüş torunlardı; Peygamberimiz onlar için “Bunlar, dünyadaki reyhanlarımdır” (Buhârî) derdi.",
+    ],
+    "ders": "Çocuğun sevincine saygı göstermek, büyüklüğün incelik tarafıdır."
+   },
+   {
+    "baslik": "Hasan’ı Öpen Peygamber ve Akra’ b. Hâbis",
+    "tarih": "Medine dönemi",
+    "metin": [
+     "Ebû Hüreyre’den Buhârî ve Müslim’de nakledilir: Peygamberimiz torunu Hasan b. Ali’yi öpüyordu. Yanında oturan Akra’ b. Hâbis et-Temîmî şaşırdı ve “Benim on çocuğum var, hiçbirini öpmedim” dedi.",
+     "Peygamberimiz ona baktı ve şöyle buyurdu: “Merhamet etmeyene merhamet olunmaz.” Başka bir Buhârî rivayetinde ise bir bedevî “Siz çocukları öpüyor musunuz? Biz öpmeyiz” deyince, “Allah kalbinden merhameti çıkardıysa ben ne yapabilirim?” cevabını verdi.",
+     "Toplumda sertliğin erkeklik sayıldığı çevrelerde bu söz çok güçlü bir uyarıydı. Sevgiyi göstermek, çocuğu kucaklamak, öpmek, yumuşak konuşmak zayıflık değil; Allah’ın rahmetine layık olmanın yolu sayıldı.",
+    ],
+    "ders": "Rahmet göstermek, Allah’ın rahmetine vesile olur; sevgiyi saklamak değil, göstermek gerekir."
+   },
+   {
     "baslik": "Veda Haccı Yolculuğu",
     "tarih": "25 Zilkade - 4 Zilhicce, 10. yıl (632)",
     "metin": [
@@ -6023,6 +6133,36 @@ SIYER = [
      "Fazla konuşmaz, konuştuğunda sözlerini net ve anlaşılır biçimde söylerdi. Gülüşü çoğunlukla tebessümdü. Yoksulla oturur, köleyi ve hizmetçiyi hor görmezdi. Kur'an, onu Kalem sûresinde “Sen elbette büyük bir ahlâk üzeresin” diye över. Bu tasvirler, Peygamberimizi uzak bir kahraman değil, yakın bir örnek olarak gösterir."
     ],
     "ders": "Güzel görünüşten daha değerli olan, güzel ahlâktır; Peygamberimizin en büyük mucizesi örnek hayatıdır."
+   },
+   {
+    "baslik": "Yürüyüşü ve Gülüşü",
+    "tarih": "Şemâil: Peygamberimizin yürüyüşü ve gülüşü",
+    "metin": [
+     "Hz. Ali’nin Tirmizî’nin Şemâil’inde aktarılan tarifine göre Peygamberimiz yürürken adımlarını güçlü atar, sanki yokuştan iniyormuş gibi öne doğru hafifçe eğilerek yürürdü. Bu tarifte acele ve telaş değil; kararlı, canlı ve ölçülü bir yürüyüş vardır.",
+     "Abdullah b. Hâris b. Cez’ (Tirmizî) şöyle demiştir: “Resûlullah’tan daha çok gülümseyen kimse görmedim.” Aynı rivayetlerde gülüşünün çoğunlukla tebessüm olduğu, bazen azı dişlerinin göründüğü anlatılır. Kahkaha atması ise nadirdi.",
+     "Bu tarifler, Peygamberimizin ciddiyetle güler yüzü birleştiren bir kişilik olduğunu gösterir. Yine Tirmizî’de “Müslüman kardeşine tebessüm etmen sadakadır” hadisi bulunur. Güler yüz, küçük ama değerli bir iyiliktir.",
+    ],
+    "ders": "Tebessüm bir sadakadır; ölçülü yürümek ve güler yüzlü olmak sünnetin ahlâk tarafıdır."
+   },
+   {
+    "baslik": "Yemeği Ayıplamazdı",
+    "tarih": "Şemâil: Sofra adabı",
+    "metin": [
+     "Ebû Hüreyre’nin Buhârî ve Müslim’de nakledilen sözü şöyledir: “Peygamberimiz hiçbir yemeği ayıplamamıştır. Canı çekerse yer, çekmezse bırakırdı.” Sofraya konan yemeğe “Bu çok tuzlu” ya da “Bu kötü olmuş” demez, sadece istemediğini yemezdi.",
+     "Bir keresinde sofrasında kertenkele (dabb) eti olduğunda yemedi, fakat sahâbîlerin yemesine engel de olmadı ve “Bu, benim kavmimin yemediği bir yemek; onu hoş bulmuyorum” dedi (Buhârî, Müslim). Hem kendi zevkini belirtti hem de yemek ikram edenin gönlünü kırmadı.",
+     "Bu sade tavır, sofrada emek verenin emeğine saygıdır. Peygamberimiz yemeğe besmeleyle başlar, sağ eliyle ve önünden yer, doymadan kalkmaya özen gösterirdi.",
+    ],
+    "ders": "İkram edilen yemeği ayıplamamak, emeğe ve ikram edene saygıdır."
+   },
+   {
+    "baslik": "Hasırın İzi ve Sade Hayat",
+    "tarih": "Şemâil: Yatağı ve evi",
+    "metin": [
+     "Hz. Ömer’in Buhârî ve Müslim’de nakledilen anlatımına göre bir gün Peygamberimizin odasına girdi. Hasırın üzerinde yatıyordu ve hasır yanında iz bırakmıştı. Odada bir avuç arpa, bir köşede bir deri ve birkaç eşya vardı.",
+     "Ömer ağladı ve “Kisrâ ile Kayser nimet içinde yüzüyor, sen ise Allah’ın elçisi olduğun hâlde böylesin” dedi. Peygamberimiz “Ey Ömer, bunların dünyada nimeti, bizim ise âhirette nimetimiz olmasına razı olmaz mısın?” buyurdu.",
+     "Bu olay Peygamberimizin zahit ve sade bir hayat sürdüğünü gösterir. Fakat bu, nimeti küçümsemek veya meşru kazancı dışlamak anlamına gelmez; asıl mesele kalbin dünyaya bağlanmamasıdır.",
+    ],
+    "ders": "Gerçek zenginlik, kalbin doyumudur; sadelik de bir ahlâk ve özgürlüktür."
    },
    {
     "baslik": "İbadet, Şefkat, Aile ve Miras: Kitabın Kapanışı",
