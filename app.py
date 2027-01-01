@@ -11363,6 +11363,10 @@ def render_paylasim(baslangic: int = 0):
     import json as _json
     import streamlit.components.v1 as components
     st.title("🌟 Günün Kartı ve Paylaşım")
+    tur = st.radio("Kart türü", ["📖 Âyet kartı", "🤲 Dua · Esma · Zikir"], horizontal=True, key="pk_tur", label_visibility="collapsed")
+    if tur.startswith("📖"):
+        _gpaylas_ayet()
+        return
     st.caption("Her gün farklı bir dua, esma ve zikir kartı hazır. İstersen kaynağı değiştirip istediğin duayı, esmayı, zikri ya da kendi metnini seç; temayı seç; resim olarak kaydet ya da paylaş.")
     veri = {"dualar": [list(x)[:4] for x in d.DUALAR], "esma": [list(x)[:3] for x in d.ESMA],
             "zikir": [list(x)[:5] for x in d.ZIKIRLER]}
@@ -14441,7 +14445,8 @@ def _meal_paylas(no, a1, a2, tema, baslik):
     ss["gp_mod"] = "Sûre ve âyet seç"
     ss["gp_sure"], ss["gp_a1"], ss["gp_a2"] = f"{no}. {_sure_adi(no)}", a1, a2
     ss["gp_tema_yazi"], ss["gp_baslik"] = tema, baslik
-    _git("gpaylas")
+    ss["pk_tur"] = "📖 Âyet kartı"
+    _git("paylasim")
 
 
 def render_meal():
@@ -14612,11 +14617,10 @@ def _gp_gunun_ayeti():
     return NAMAZ_SERISI[_dt.date.fromisoformat(today()).toordinal() % len(NAMAZ_SERISI)]
 
 
-def render_gpaylas():
+def _gpaylas_ayet():
     import json as _json
     import streamlit.components.v1 as components
     ss = st.session_state
-    st.title("📤 Günlük Paylaşım")
     aktivite_kaydet("gpaylas", 0)
     st.caption("Bir sûreden âyet seç; meal, okunuş ve Arapçasıyla kart olsun. Resmi WhatsApp, Instagram ya da istediğin yere gönder.")
     mod = st.radio("Kaynak", ["Günün âyeti", "Sûre ve âyet seç"], horizontal=True, key="gp_mod")
@@ -14812,7 +14816,6 @@ KARTLAR = {
     "tesbihat": ("🧎", "Namaz Tesbihatı", "Namazdan sonra okunacaklar", "render_tesbihat"),
     "esma": ("✨", "Esmâ-ül Hüsnâ", "99 isim, kartlar ve test", "render_esma"),
     "zikir": ("📿", "Günlük Zikir", "Zikirmatik ve günlük hedefler", "render_zikir"),
-    "gpaylas": ("📤", "Günlük Paylaşım", "Âyet kartı, resim olarak WhatsApp, Instagram'a", "render_gpaylas"),
     "recep": ("🌙", "Recep İstiğfarı", "70.000 estağfirullah, Recep sonuna kadar", "render_recep"),
     "tefriciye": ("🌹", "Salâtı Tefriciye", "4444 hedefli kalıcı sayaç", "render_tefriciye"),
     "yasin41": ("📖", "41 Yâsîn", "41 kez okuma sayacı ve sûre", "render_yasin41"),
@@ -14825,7 +14828,7 @@ KARTLAR = {
     "umre": ("🕋", "Umre ve Kutsal Şehirler", "Tavaf, sa'y, Kutsal Mekânlar, Mekke ve Medine", "render_umre"),
     "kutsal": ("📖", "Kutsal Mekânlar", "Kâbe, Kubâ, ihram yerleri ve hikâyeleri", "render_kutsal"),
     "ilmihal": ("🧑‍🏫", "İlmihal Rehberi", "Abdest, namaz, oruç, zekât… sorularla", "render_ilmihal"),
-    "paylasim": ("🌟", "Günün Kartı ve Paylaşım", "Her gün yeni kart; dua, esma, zikri resim yap", "render_paylasim"),
+    "paylasim": ("🌟", "Günün Kartı ve Paylaşım", "Her gün yeni kart: âyet, dua, esma, zikir; resim yapıp paylaş", "render_paylasim"),
     "mekke": ("🌇", "Mekke Gezi Rehberi", "Gezilecek yerler ve harita", "render_mekke"),
     "medine": ("🌴", "Medine Gezi Rehberi", "Ziyaret yerleri ve harita", "render_medine"),
 }
@@ -14833,7 +14836,7 @@ KARTLAR = {
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "meal", "hatim"]),
-    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "recep", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "gpaylas", "kible"]),
+    ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "recep", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "kible"]),
     ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
 ]
 
@@ -14897,6 +14900,50 @@ def _ozet_git(hedef: str):
         son = next((n for n in KISA_SURELER if n not in ezber), None)
     ss["sure_ac"] = son
     _git("sureler")
+
+
+# ---- Günün kartı: her gün değişen âyet, hadis, dua ve hikâye (tarihe göre sabit seçim)
+_GUNUN_AYET = [(2, 286, 'Allah kimseye gücünün yettiğinden fazlasını yüklemez.'), (94, 5, 'Şüphesiz zorlukla beraber bir kolaylık vardır.'), (13, 28, "Biliniz ki kalpler ancak Allah'ı anmakla huzur bulur."), (2, 152, 'Öyleyse beni anın ki ben de sizi anayım.'), (39, 53, "De ki: Ey kendilerine zulmeden kullarım! Allah'ın rahmetinden ümit kesmeyin. Şüphesiz Allah bütün günahları bağışlar."), (65, 3, "Kim Allah'a tevekkül ederse O ona yeter."), (49, 13, 'Şüphesiz Allah katında en değerli olanınız, en çok takvâ sahibi olanınızdır.'), (2, 153, 'Ey iman edenler! Sabır ve namazla yardım dileyin. Şüphesiz Allah sabredenlerle beraberdir.'), (3, 139, 'Gevşemeyin, üzülmeyin. Eğer gerçekten inanıyorsanız en üstün olan sizsiniz.'), (55, 13, 'O halde Rabbinizin hangi nimetlerini yalanlıyorsunuz?'), (93, 3, 'Rabbin seni ne terk etti ne de sana darıldı.'), (20, 114, 'Rabbim! İlmimi artır.'), (57, 4, 'Nerede olursanız olun, O sizinle beraberdir.'), (50, 16, 'Biz ona şah damarından daha yakınız.'), (29, 45, 'Şüphesiz namaz, hayâsızlıktan ve kötülükten alıkoyar.'), (33, 21, "Andolsun ki Allah'ın Resûlü'nde sizin için güzel bir örnek vardır."), (21, 107, 'Biz seni ancak âlemlere rahmet olarak gönderdik.'), (68, 4, 'Şüphesiz sen büyük bir ahlâk üzerindesin.'), (9, 40, 'Üzülme, şüphesiz Allah bizimle beraberdir.'), (6, 162, 'De ki: Şüphesiz namazım, ibadetlerim, yaşamım ve ölümüm, âlemlerin Rabbi Allah içindir.'), (112, 1, "De ki: O, Allah'tır, tektir."), (7, 156, 'Benim rahmetim her şeyi kuşatmıştır.'), (39, 10, 'Sabredenlere mükâfatları hesapsız olarak verilecektir.'), (14, 7, 'Eğer şükrederseniz, elbette size nimetimi artırırım.'), (16, 128, 'Şüphesiz Allah, takvâ sahipleriyle ve iyilik edenlerle beraberdir.'), (2, 186, 'Kullarım sana beni sorarsa bilsinler ki ben yakınım. Bana dua edene, dua ettiğinde cevap veririm.'), (17, 23, 'Rabbin, yalnız Kendisine kulluk etmenizi ve anne babaya iyilik etmenizi kesin olarak emretti.'), (16, 90, 'Şüphesiz Allah adaleti, iyilik yapmayı ve yakınlara yardım etmeyi emreder.'), (103, 3, 'Ancak iman edip salih ameller işleyenler, birbirlerine hakkı ve sabrı tavsiye edenler hariç.'), (3, 173, 'Allah bize yeter; O ne güzel vekildir.')]
+
+_GUNUN_HADIS = [('Ameller niyetlere göredir.', 'Buhârî, Müslim (Hz. Ömer)'), ("Sizin en hayırlınız, Kur'an'ı öğrenen ve öğretendir.", 'Buhârî (Hz. Osman)'), ('Müslüman, diğer Müslümanların elinden ve dilinden güvende olduğu kimsedir.', 'Buhârî, Müslim'), ('Sizden biriniz, kendisi için istediğini kardeşi için de istemedikçe gerçek anlamda iman etmiş olmaz.', 'Buhârî, Müslim (Enes b. Mâlik)'), ('Güzel söz sadakadır.', 'Buhârî, Müslim (Ebû Hüreyre)'), ('Kardeşine tebessüm etmen sadakadır.', 'Tirmizî (Ebû Zer)'), ('Temizlik imanın yarısıdır.', "Müslim (Ebû Mâlik el-Eş'arî)"), ('Din, nasihattir (samimiyettir).', 'Müslim (Temîm ed-Dârî)'), ('Allah sizin suretlerinize ve mallarınıza bakmaz; kalplerinize ve amellerinize bakar.', 'Müslim (Ebû Hüreyre)'), ("Allah'a ve ahiret gününe inanan kimse ya hayır söylesin ya da sussun.", 'Buhârî, Müslim (Ebû Hüreyre)'), ('Güçlü kimse güreşte rakibini yenen değil, öfke anında nefsine hâkim olandır.', 'Buhârî, Müslim (Ebû Hüreyre)'), ('Kim ilim öğrenmek için bir yola girerse Allah ona cennete giden yolu kolaylaştırır.', 'Müslim (Ebû Hüreyre)'), ('Sadaka malı eksiltmez.', 'Müslim (Ebû Hüreyre)'), ('İki nimet vardır ki insanların çoğu onlarda aldanmıştır: sağlık ve boş vakit.', 'Buhârî (İbn Abbas)'), ('Dünyada sanki bir garip veya bir yolcu gibi ol.', 'Buhârî (Abdullah b. Ömer)'), ('Dua, ibadetin özüdür.', 'Tirmizî (Enes b. Mâlik)'), ('Mümin mümine, parçaları birbirini destekleyen bir bina gibidir.', 'Buhârî, Müslim (Ebû Mûsâ)'), ('Kolaylaştırın, zorlaştırmayın; müjdeleyin, nefret ettirmeyin.', 'Buhârî, Müslim (Enes b. Mâlik)'), ('Merhamet edenlere Rahmân merhamet eder. Yeryüzündekilere merhamet edin ki göktekiler de size merhamet etsin.', 'Ebû Dâvûd, Tirmizî (Abdullah b. Amr)'), ('Kim bir Müslümanın ihtiyacını giderirse Allah da onun ihtiyacını giderir.', 'Buhârî, Müslim (Abdullah b. Ömer)'), ('Hiçbir iyiliği küçümseme; kardeşini güler yüzle karşılaman bile bir iyiliktir.', 'Müslim (Ebû Zer)'), ('Doğruluk iyiliğe, iyilik de cennete götürür.', "Buhârî, Müslim (Abdullah b. Mes'ûd)"), ('Ben ve yetimi koruyan kimse cennette şöyle beraberiz.', "Buhârî (Sehl b. Sa'd)"), ("İki kelime vardır ki dile hafif, mizanda ağırdır: Sübhânallâhi ve bihamdihî, Sübhânallâhi'l-azîm.", 'Buhârî, Müslim (Ebû Hüreyre)'), ('Hayâ imandandır.', 'Buhârî, Müslim (Abdullah b. Ömer)'), ('Şüphesiz Allah güzeldir, güzeli sever.', "Müslim (Abdullah b. Mes'ûd)"), ("Allah'a ve ahiret gününe inanan kimse komşusuna ikram etsin.", 'Buhârî, Müslim (Ebû Hüreyre)'), ('Müminlerin imanca en olgunu, ahlâkça en güzel olanıdır.', 'Tirmizî (Ebû Hüreyre)'), ("Nerede olursan ol Allah'tan kork; kötülüğün ardından bir iyilik yap ki onu silsin; insanlara güzel ahlâkla davran.", 'Tirmizî (Ebû Zer)'), ('Kim sabretmeye çalışırsa Allah ona sabır verir.', 'Buhârî, Müslim (Ebû Saîd el-Hudrî)')]
+
+
+def _gunun_kart():
+    """Ana ekranda Türkiye saatine göre her gün değişen kısa kart: âyet, hadis, dua ve kıssa."""
+    gun = bugun_tr().toordinal()
+    k = _kuran_metni()
+    sn, an, anlam = _GUNUN_AYET[gun % len(_GUNUN_AYET)]
+    hadis, hkaynak = _GUNUN_HADIS[(gun * 7 + 3) % len(_GUNUN_HADIS)]
+    dua = DUALAR[(gun * 5 + 1) % len(DUALAR)]
+    kis = d.KISSALAR[(gun * 3 + 2) % len(d.KISSALAR)]
+    with st.container(border=True):
+        st.markdown(f"**🌅 Günün kartı** · {bugun_tr().strftime('%d.%m.%Y')}")
+        t1, t2, t3, t4 = st.tabs(["📖 Âyet", "🗣️ Hadis", "🤲 Dua", "📚 Hikâye"])
+        with t1:
+            arabic(k["ay"][sn - 1][an - 1], 1.7)
+            st.write(anlam + " (mealen)")
+            st.caption(f"{k['tr'][sn - 1]} sûresi, {an}. âyet")
+        with t2:
+            st.write(f"“{hadis}”")
+            st.caption(f"Kaynak: {hkaynak}. Mealen/anlam olarak aktarılmıştır.")
+        with t3:
+            dua_block(dua[0], dua[1], dua[2], dua[3], 1.5)
+        with t4:
+            st.markdown(f"**{kis['emoji']} {kis['ad']}**")
+            st.write(kis["ozet"][0])
+            st.button("Hikâyenin devamını oku ›", key="gunun_hikaye", on_click=_gunun_hikaye_ac, args=(kis["id"],))
+        st.button("📤 Günün kartını resim yapıp paylaş ›", key="gunun_paylas", on_click=_gunun_paylas_ac, use_container_width=True)
+
+
+def _gunun_paylas_ac():
+    st.session_state["pk_tur"] = "📖 Âyet kartı"
+    st.session_state["gp_mod"] = "Günün âyeti"
+    _git("paylasim")
+
+
+def _gunun_hikaye_ac(kid):
+    _kissa_ac(kid)
+    _git("kissalar")
 
 
 def _ozet():
@@ -15118,6 +15165,7 @@ def ana_sayfa():
     )
     _profil_seridi()
     _ana_serit()
+    _gunun_kart()
     _ozet()
     for ad, renk, anahtarlar in GRUPLAR:
         st.markdown(f'<div class="grup" style="--c:{renk}"><i></i>{ad}</div>', unsafe_allow_html=True)
