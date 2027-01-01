@@ -11362,6 +11362,78 @@ def render_medine():
 # ======================================================================
 # modules/dualar.py
 # ======================================================================
+# ---- Dualar: "bu dua hangi olayda?" notları (başlık -> (anlatım, kaynak))
+_DUA_OLAY = {
+ "Uykudan uyanınca": ("Hz. Huzeyfe anlatır: Peygamberimiz uyumak için yatağına girince “Allah’ım, senin adınla ölür ve dirilirim” derdi, uyanınca da bu duayı okurdu. Uykuyu küçük bir ölüme, uyanmayı da diriliş hatırasına benzetirdi.", "Buhârî"),
+ "Yemekten önce": ("Ömer b. Ebî Seleme küçükken Peygamberimizle sofraya oturmuş, eli tabakta dolaşıyordu. Peygamberimiz ona “Besmele çek, sağ elinle ye ve önünden ye” diye öğretti.", "Buhârî, Müslim"),
+ "Yemekten sonra": ("Muâz b. Enes’ten nakledilen rivayete göre Peygamberimiz, yemekten sonra bu duayı okuyanın geçmiş günahlarının bağışlanacağını müjdelemiştir. Yemek, nimeti hatırlatan bir şükür vesilesi olur.", "Ebû Dâvûd, Tirmizî"),
+ "Evden çıkarken": ("Enes b. Mâlik’ten nakledildiğine göre Peygamberimiz, bu duayı okuyana “Doğru yola iletildin, korundun, sana yeterli oldu” denileceğini, şeytanın da ondan uzaklaşacağını bildirdi.", "Ebû Dâvûd, Tirmizî"),
+ "Tuvaletten çıkarken": ("Hz. Âişe, Peygamberimizin tuvaletten çıkınca “Gufrâneke” (bağışlamanı dilerim) dediğini anlatır. Bu kısa söz, hem nimetin hem de kusurun farkında olmanın ifadesidir.", "Ebû Dâvûd, Tirmizî"),
+ "Hasta için şifa duası": ("Hz. Âişe anlatır: Peygamberimiz hastalardan birini ziyaret ettiğinde veya hasta biri getirildiğinde sağ eliyle onu mesheder ve bu duayı okurdu. Şifa veren yalnız Allah’tır.", "Buhârî, Müslim"),
+ "Musibet anında": ("Ebû Seleme vefat edince Ümmü Seleme, Peygamberimizin öğrettiği şekilde “İnnâ lillâhi…” deyip “Allah’ım, musibetimde beni ecirlendir ve bana ondan daha hayırlısını ver” diye dua etti. Sonraları Allah ona Peygamberimizi eş olarak nasip etti.", "Müslim"),
+ "İlim artması için": ("Vahiy gelirken Peygamberimiz, unutmamak için âyetleri aceleyle tekrar etmeye çalışırdı. İbn Abbas’ın aktardığına göre âyet, vahiy tamamlanmadan acele etmemesini ve “Rabbim, ilmimi artır” demesini öğretti.", "Tefsir kaynakları (İbn Abbas)"),
+ "Sıkıntıda kolaylık için": ("Hz. Mûsâ, Firavun’a tebliğ için gönderilirken Allah’a şöyle dua etti: gönlüme genişlik ver, işimi kolaylaştır, dilimdeki düğümü çöz (Tâhâ 25-28). Bu dua, büyük bir görevin ağırlığı karşısındaki teslimiyeti gösterir.", "Tâhâ sûresi"),
+ "Bağışlanma için": ("Hz. Âdem ile Hz. Havva, yasak ağaçtan yedikten sonra hatalarını anlayınca bu duayı ettiler. Allah tövbelerini kabul etti. Hata etmek insanî, tövbe etmek ise güzeldir.", "A’râf 23"),
+ "Anne baba ve müminler için": ("Hz. İbrâhim, eşi Hacer ve oğlu İsmâil’i Mekke’nin kurak vadisine bıraktıktan sonra Allah’a yalvardı ve ailesi ile müminler için dualar etti.", "İbrâhim sûresi; Buhârî (İbn Abbas)"),
+ "Namaz ve soyu için": ("Hz. İbrâhim, terk ettiği ailesinin ve çocuklarının namazı dosdoğru kılanlardan olması için Allah’a dua etti. Kabe çevresinde yaşayacak nesillerin ibadetle yaşaması onun en büyük arzusuydu.", "İbrâhim 37, 40"),
+ "Kalbin dinde sabit kalması için": ("Hz. Ümmü Seleme, Peygamberimizin en çok yaptığı duanın bu olduğunu anlatır. “Niçin bu duayı çok okuyorsun?” diye sorunca, Peygamberimiz kalplerin Allah’ın parmaklarından iki parmağı arasında olduğunu bildirmiştir.", "Tirmizî"),
+ "Sabır için": ("Tâlût ordusu Câlût’un büyük ordusunun karşısına çıkınca Müminler bu duayı ettiler. Hz. Dâvûd, Câlût’u öldürdü ve Allah galibiyeti nasip etti. Sabır ve teslimiyet zaferin kapısıdır.", "Bakara 250"),
+ "Unutma ve yanılma için": ("Bakara 284. âyet inince sahâbîler, içlerinden geçenlerden bile hesaba çekileceklerini düşünüp çok endişelendiler. Sonra bu dua âyetleri indi. Müslim’deki rivayette her cümlenin ardından Allah’ın “Yaptım” (kabul ettim) dediği bildirilir.", "Müslim (İbn Abbas)"),
+ "Sıkıntıdan kurtulmak için (Yûnus duası)": ("Hz. Yûnus, balığın karnında karanlıklar içinde bu duayı etti ve Allah onu kurtardı. Sa’d b. Ebî Vakkâs’tan nakledilen hadise göre Peygamberimiz, hangi Müslüman bu duayı yaparsa Allah’ın kabul edeceğini bildirmiştir.", "Enbiyâ 87; Tirmizî"),
+ "Allah'a dayanmak için": ("Uhud’dan sonra Mekkeliler geri dönüp saldırabilir diye haber yayıldı. Yaralı sahâbîler yine de yola çıktı ve “Allah bize yeter” dediler. İbn Abbas’a göre bu sözü Hz. İbrâhim ateşe atılırken de söylemişti.", "Buhârî; Âl-i İmrân 173"),
+ "Af ve afiyet için": ("Hz. Âişe, Kadir gecesine denk gelirse ne demesi gerektiğini sorduğunda Peygamberimiz ona bu duayı öğretti: “Allah’ım, sen affedicisin, affı seversin; beni affet.”", "Tirmizî, İbn Mâce"),
+ "Kederden ve borçtan sığınma": ("Enes b. Mâlik, Peygamberimizin sıkça bu sözlerle Allah’a sığındığını anlatır: tasadan, üzüntüden, âcizlikten, tembellikten, cimrilikten, korkaklıktan, borç yükünden ve insanların baskısından.", "Buhârî"),
+ "Helâl rızık için": ("Bir kölenin, özgürlük bedelini ödeyemediğini söylemesi üzerine Hz. Ali ona Peygamberimizin öğrettiği bu duayı anlattı. Peygamberimiz bu dua ile Allah’ın dağ kadar borcu bile ödeyeceğini söylemişti.", "Tirmizî (Hz. Ali)"),
+ "Zikir, şükür ve güzel ibadet için": ("Peygamberimiz, Muâz b. Cebel’in elinden tutup “Vallahi seni seviyorum” dedi ve her namazdan sonra bu duayı okumayı bırakmamasını tavsiye etti.", "Ebû Dâvûd, Nesâî"),
+ "Nimete şükretmek için": ("Hz. Süleyman, ordusuyla giderken bir karıncanın diğerlerini uyardığını duydu, güldü ve Allah’a böyle dua etti. Güç ve nimetin şükre götürmesi bu duada öğretilir.", "Neml 19"),
+ "Yağmur yağarken": ("Hz. Âişe, Peygamberimizin yağmur yağdığını görünce “Allah’ım, faydalı bir yağmur ver” dediğini anlatır. Yağmur, Allah’ın rahmetinin bir işareti olarak karşılanırdı.", "Buhârî"),
+ "Salavat": ("Ahzâb 56. âyet inince sahâbîler Peygamberimize “Size nasıl selâm vereceğimizi biliyoruz; salâtı nasıl getireceğiz?” diye sordu. Peygamberimiz onlara salavat duasını öğretti.", "Buhârî, Müslim (Ka’b b. Ucre)"),
+ "Amellerin kabulü için": ("Hz. İbrâhim ile oğlu Hz. İsmâil, Kâbe’nin duvarlarını yükseltirken Allah’a “Rabbimiz, bizden kabul et” diye dua ettiler. İbadet ve hizmet, kabul duasıyla tamamlanır.", "Bakara 127"),
+ "Teslimiyet ve nesil için": ("Hz. İbrâhim ve Hz. İsmâil Kâbe’yi inşa ederken kendilerini ve soylarını Allah’a teslim olanlardan kılması için dua ettiler.", "Bakara 128"),
+ "Müslüman olarak ölmek için": ("Firavun’un sihirbazları Hz. Mûsâ’ya iman edince Firavun onları öldürmekle tehdit etti. Onlar korkmadan “Rabbimiz, üzerimize sabır yağdır ve bizi Müslüman olarak vefat ettir” dediler.", "A’râf 126"),
+ "İyilerle birlikte olmak için": ("Hz. Yûsuf, kardeşlerine ve babasına kavuşup ona mülk ve ilim verildikten sonra şükrederek bu duayı etti. Dünyalık başarı onun için asıl hedefi, yani güzel bir âkıbeti unutturmadı.", "Yûsuf 101"),
+ "Zalimlerin fitnesinden korunmak için": ("Mûsâ’nın kavmi Firavun’dan korktuğunda Mûsâ onlara Allah’a tevekkül etmelerini söyledi. Onlar da “Allah’a güvendik; Rabbimiz, bizi zalimlerin fitnesine uğratma” dediler.", "Yûnus 85-86"),
+ "Bilmediğimiz şeyi istemekten korunmak için": ("Hz. Nûh oğlunun kurtulması için Allah’a yalvarınca uyarıldı; o da bilgisi olmayan şeyi istemekten Allah’a sığındı ve bağışlanma diledi.", "Hûd 47"),
+ "Rahmet ve doğruluk için": ("Ashâb-ı Kehf, zalim kralın baskısından kaçıp mağaraya sığındıklarında bu duayı ettiler. Allah onları uzun süre uyuttu ve korudu.", "Kehf 10"),
+ "Cehennem azabından korunmak için": ("Furkân sûresi, Rahmân’ın kullarının özelliklerini sayarken onların geceyi secde ve kıyamla geçirdiklerini ve “Rabbimiz, cehennem azabını bizden uzaklaştır” dediklerini anlatır.", "Furkân 65"),
+ "Hikmet ve salihlerle olmak için": ("Hz. İbrâhim, putperest kavmi ve babasıyla yaptığı tartışmadan sonra Allah’ı över, ona hikmet vermesini ve salihlerle birlikte olmayı diler. Bu dua onun kalbinin yönünü gösterir.", "Şuarâ 83"),
+ "Hatadan sonra tevbe için": ("Hz. Mûsâ, bir Mısırlıyı yumrukla vurup ölümüne sebep olunca hemen pişman oldu ve “Rabbim, kendime zulmettim, beni bağışla” dedi. Allah onu bağışladı.", "Kasas 15-16"),
+ "Bozguncuklara karşı yardım için": ("Hz. Lût, kavmini azgın bir fuhuştan vazgeçirmeye çalışıp başaramadığında Allah’tan yardım istedi. Bu dua, haksızlık karşısında Allah’a sığınmayı öğretir.", "Ankebût 30"),
+ "Kardeşlik ve kalp temizliği için": ("Haşr sûresi, önce Muhacirleri ve Ensâr’ı, sonra onlardan sonra gelenleri över. Sonrakilerin duası şudur: önce gelen iman kardeşlerini bağışla ve kalplerimizde müminlere karşı kin bırakma.", "Haşr 10"),
+ "Nûrun tamamlanması için": ("Tahrîm sûresine göre kıyamet gününde müminlerin nûru önlerinde ve sağlarında koşar; onlar da “Rabbimiz, nûrumuzu tamamla ve bizi bağışla” derler.", "Tahrîm 8"),
+ "Aile ve müminler için bağışlanma": ("Hz. Nûh, kavmini uzun yıllar davet ettikten sonra yine kendisi, anne babası, evine mümin olarak girenler ve bütün müminler için bu duayı etti.", "Nûh 28"),
+ "Yalnız Allah'a kulluk ve doğru yol": ("Hadis-i kudsîye göre Allah, Fâtiha’yı namazı kendisiyle kulu arasında ikiye böldüğünü bildirir. Kul “Yalnız sana ibadet ederiz” dediğinde “Bu benimle kulum arasındadır” buyurur.", "Müslim (Ebû Hüreyre)"),
+ "Konuşmanın kolaylaşması için": ("Hz. Mûsâ, dilindeki zorluk sebebiyle Firavun’a giderken çekindi ve “Dilimdeki düğümü çöz ki sözümü anlasınlar” diye dua etti; kardeşi Hârûn’u da yardımcı diledi.", "Tâhâ 27-30"),
+ "Yalnızlıktan ve nesilsizlikten sığınma": ("Hz. Zekeriyyâ yaşlanmış, çocuğu olmamıştı. Hz. Meryem’in yanındaki rızkı görünce umutlanıp Allah’a “Beni yalnız bırakma” diye yalvardı. Allah ona Yahyâ’yı müjdeledi.", "Enbiyâ 89; Âl-i İmrân 37-39"),
+ "Girişin ve çıkışın hayırlı olması için": ("Bazı tefsirlerde, bu âyetin Peygamberimizin Mekke’den Medine’ye hicreti sırasında indiği ve “doğru giriş” ile Medine’ye girişin kastedildiği belirtilir. İniş sebebiyle ilgili başka yorumlar da vardır.", "İsrâ 80; Tirmizî (İbn Abbas)"),
+ "Ezandan sonra": ("Câbir b. Abdullah’tan nakledilen hadise göre Peygamberimiz, ezanı işitince bu duayı okuyana kıyamet günü şefaatinin helâl olacağını müjdelemiştir.", "Buhârî"),
+ "Abdestten sonra (şehadet)": ("Peygamberimiz, abdest alıp güzelce tamamladıktan sonra şehâdet getirene cennetin sekiz kapısının açılacağını, istediğinden gireceğini bildirdi. Böylece abdest, manevî bir hazırlık hâline gelir.", "Müslim (Ukbe b. Âmir, Hz. Ömer)"),
+ "Rükûda": ("Vâkıa 74. âyet inince Peygamberimiz “Bunu rükûunuzda kılın” buyurdu; A’lâ 1. âyet inince de “Bunu secdenizde kılın” dedi. Rükûda ve secdede tesbih okumanın bu olayla başladığı rivayet edilir.", "Ebû Dâvûd, İbn Mâce (Ukbe b. Âmir)"),
+ "Secdede": ("Vâkıa 74. âyet inince Peygamberimiz “Bunu rükûunuzda kılın” buyurdu; A’lâ 1. âyet inince de “Bunu secdenizde kılın” dedi. Rükûda ve secdede tesbih okumanın bu olayla başladığı rivayet edilir.", "Ebû Dâvûd, İbn Mâce (Ukbe b. Âmir)"),
+ "Namazdan sonra": ("Sevbân anlatır: Peygamberimiz namazdan selâm verince üç kere istiğfar eder, sonra bu duayı okurdu. Günahın bağışlanmasını istemek, namazın hemen ardından da devam eder.", "Müslim"),
+ "Evlenenlere": ("Abdurrahmân b. Avf evlendiğinde üzerinde sarı bir iz görünce Peygamberimiz ona “Allah mübarek etsin. Bir koyunla da olsa bir düğün yemeği ver” dedi. Düğün duası böylece öğretildi.", "Buhârî (Enes b. Mâlik)"),
+ "Hapşırınca": ("Peygamberimizin yanında iki kişi hapşırdı; birine “Allah sana merhamet etsin” dedi, diğerine demedi. Sebebi sorulunca “Biri Allah’a hamd etti, diğeri hamd etmedi” buyurdu.", "Buhârî (Enes b. Mâlik)"),
+ "Öfkelenince": ("Peygamberimizin yanında iki kişi kavga ediyordu; birinin yüzü öfkeden kızarmıştı. Peygamberimiz “Bir söz biliyorum ki onu söylese öfkesi geçer: Eûzü billâhi mineşşeytânirracîm” buyurdu.", "Buhârî, Müslim (Süleymân b. Surad)"),
+ "Araca binerken": ("Hz. Ali’nin anlattığına göre Peygamberimiz bineğine binip bu duayı okudu, sonra güldü. Sebebini sorunca “Kul ‘günahlarımı bağışla’ dediğinde Rabbim güler” buyurdu.", "Ebû Dâvûd, Tirmizî; Zuhruf 13-14"),
+ "Hastayı ziyaret ederken": ("Peygamberimiz hasta bir bedevîyi ziyaret etti ve “Zararı yok, inşallah günahlardan arındırır” dedi. Bedevî “Hayır, bu yaşlı adamda kabre sokacak bir ateştir” deyince Peygamberimiz “Öyleyse öyle olsun” buyurdu.", "Buhârî (İbn Abbas)"),
+ "Yemek ikram edene": ("Abdullah b. Büsr anlatır: Peygamberimiz babamın evine konuk olmuştu, yemekten sonra bu duayı okuyarak ev halkına dua etti.", "Müslim"),
+ "Kabir ziyaretinde": ("Hz. Âişe anlatır: Peygamberimiz Cibrîl’in emriyle Bakî’ mezarlığına gitti, orada yatanlara bu şekilde selâm verdi ve onlar için bağışlanma diledi. Hz. Âişe de sorunca aynı duayı öğrendi.", "Müslim"),
+ "Cenaze duası": ("Avf b. Mâlik anlatır: Peygamberimizin bir cenaze namazında okuduğu duayı ezberledim; o kadar içten okumuştu ki, ölen ben olsaydım diye arzu ettim.", "Müslim"),
+ "Güzel ahlâk için": ("Hz. Ali’den nakledildiğine göre Peygamberimiz namaza başladığında şöyle dua ederdi: “Beni en güzel ahlâka ilet; ona senden başkası iletemez.”", "Müslim"),
+ "Faydasız ilimden sığınma": ("Zeyd b. Erkam’ın anlattığına göre Peygamberimiz, “Allah’ım, fayda vermeyen ilimden, huşû duymayan kalpten, doymayan nefisten ve kabul edilmeyen duadan sana sığınırım” diye dua ederdi.", "Müslim"),
+ "Nazardan ve zararlılardan korunmak için": ("İbn Abbas anlatır: Peygamberimiz torunları Hasan ve Hüseyin’i bu sözlerle Allah’a emanet ederdi ve Hz. İbrâhim’in de oğulları İsmâil ve İshâk’ı böyle koruması için dua ettiğini söylerdi.", "Buhârî"),
+ "Düşmanın şerrinden korunmak için": ("Ebû Mûsâ el-Eş’arî’nin aktardığına göre Peygamberimiz bir topluluktan korktuğunda “Allah’ım, seni onların karşısına koyuyor, şerlerinden sana sığınıyoruz” derdi.", "Ebû Dâvûd, Nesâî"),
+}
+
+def _dua_olay_goster(baslik):
+    """Duanın hangi olayda öğretildiğini/yapıldığını anlatan kısa not (varsa)."""
+    v = _DUA_OLAY.get(baslik)
+    if v:
+        with st.expander("📖 Bu dua hangi olayda?"):
+            st.write(v[0])
+            st.caption("Kaynak: " + v[1] + ". Rivayetler hakkında âlimlerin farklı değerlendirmeleri olabilir; ayrıntı için hadis ve tefsir kitaplarına bakınız.")
+
+
 def _dua_ac(i):
     st.session_state["dua_ac"] = i
 
@@ -11882,6 +11954,7 @@ def render_dualar():
         _t = _dua_tema(DUALAR[ac][0])
         st.caption(f"{_t[1]} {_t[0]} · {ac + 1}/{len(DUALAR)}")
         dua_block(*DUALAR[ac])
+        _dua_olay_goster(DUALAR[ac][0])
         st.caption("🎙️ Dinle'ye basınca Ahmet duanın okunuşunu ve anlamını okur. Arapçasını kâri sesiyle dinlemek için aşağıya bak (ayet olan dualarda).")
         _ahmet_dinle(["Okunuşu: " + DUALAR[ac][2], "Anlamı: " + DUALAR[ac][3]], (DUALAR[ac][0],), kayit="dua:" + str(ac), baslik=DUALAR[ac][0])
         _ref = _dua_ayet(DUALAR[ac][3])
