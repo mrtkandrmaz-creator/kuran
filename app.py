@@ -4425,6 +4425,16 @@ SIYER = [
     "ders": "Yeni bir toplumun ilk adımı, herkesin omuz verdiği bir mescidle atılır; takvâ üzerine kurulan işin temeli sağlam olur."
    },
    {
+    "baslik": "Kubâ Mescidi: Takvâ Üzerine Kurulan İlk Mescid",
+    "tarih": "Yer ve ibadet · Kubâ, Rebîülevvel 1/622",
+    "metin": [
+     "Peygamberimiz Kubâ’da kaldığı günlerde, Kulsûm b. Hidm’in evinin yakınında bir mescid temelini attı. Kaynaklara göre bu, İslâm’ın ilk mescididir ve Hz. Peygamber’in kendi eliyle taş taşıyarak yer aldığı bir inşaat oldu. Ammâr b. Yâsir’in, mescidin yapımı sırasında gayretli çalıştığı ve ağır taşları taşıdığı anlatılır. Kur’an’da bu mescid için “Temeli ilk günden takvâ üzerine kurulan mescid, içinde namaz kılmana daha lâyıktır” buyurulur (Tevbe, 108).",
+     "Aynı âyetin devamında oraya gelenler için “Orada temizlenmeyi seven erkekler vardır; Allah da temizlenenleri sever” denir. Ebû Dâvûd ve Tirmizî’deki rivayetlere göre bu, Kubâ halkının tuvaletten sonra temizlikte su da kullanmalarıyla ilgili olarak açıklanmıştır; âyetin nüzûlüne dair rivayetlerde farklılık vardır. Kubâ halkı, temizlik konusundaki titizlikleriyle anılırdı.",
+     "İbn Ömer’in Buhârî ve Müslim’de nakledilen rivayetine göre Peygamberimiz her cumartesi Kubâ Mescidi’ne bazen yaya, bazen binekle gelir ve iki rekât namaz kılardı. Sehl b. Huneyf’ten Nesâî ve İbn Mâce’de nakledilen bir hadiste ise “Kim evinde güzelce abdest alır, sonra Kubâ Mescidi’ne gelip orada namaz kılarsa, ona bir umre sevabı vardır” buyrulur. Bugün Medine’ye gelen ziyaretçiler bu sünnetle Kubâ’yı ziyaret ederler.",
+    ],
+    "ders": "Temiz kalp, temiz beden ve takvâ temeli; ilk mescidin mesajı budur."
+   },
+   {
     "baslik": "Medine’ye Giriş ve Hz. Ebû Eyyûb’un Evi",
     "tarih": "622, Rebîülevvel (Cuma)",
     "metin": [
@@ -4845,6 +4855,16 @@ SIYER = [
     "ders": "Allah yolunda gayret edene Allah yardım eder; elindekiyle yetinmeyen değil, elinden geleni yapan yardımı görür."
    },
    {
+    "baslik": "Bedir’de Bir Avuç Çakıl",
+    "tarih": "Mûcize ve âyet · Bedir, Ramazan 2/624",
+    "metin": [
+     "Bedir’de iki ordu karşı karşıya geldiğinde Peygamberimiz çadırında uzun süre dua etti. Savaş kızışınca yerden bir avuç çakıl aldı ve müşriklere doğru “Yüzler çirkin olsun!” diyerek fırlattı. Müslim’de Selemete b. el-Ekvâ’ ve başka sahâbîlerden benzer bir olay anlatılmıştır; Bedir’deki ayrıntılar ise İbn İshak ve sîret kaynaklarında geçer.",
+     "Kur’an’da bu olay şöyle hatırlatılır: “Onları siz öldürmediniz, fakat Allah öldürdü. Attığın zaman da sen atmadın, fakat Allah attı” (Enfâl, 17). Âyet, zaferin müminlerin gücünden değil, Allah’ın yardımından geldiğini vurgular.",
+     "Sahâbîler, sayıca üç kat az olmalarına rağmen galip geldiler. Melekler Bedir’de onlara yardım etti (Âl-i İmrân, 123-125). Bu âyetler, hazırlıkla birlikte tevekkülün ve duanın zaferdeki yerini gösterir.",
+    ],
+    "ders": "Zafer, hazırlık ve gayrete rağmen Allah’tan gelir; kul, sebeplere sarılır ama sonucu Allah’a bırakır."
+   },
+   {
     "baslik": "Bedir’in Sonucu",
     "tarih": "624, 17 Ramazan (Hicrî 2)",
     "metin": [
@@ -4873,6 +4893,16 @@ SIYER = [
      "Yine Buhârî’de Rifâa b. Râfi’den nakledildiğine göre Cebrâil, Peygamberimiz’e Bedir’e katılanları Müslümanlar arasında nasıl gördüğünü sordu; Resûlullah onların en üstünlerinden olduklarını söyledi. Bir başka rivayette Resûlullah, Allah’ın Bedir ehline bakıp onları bağışladığını bildirmiştir. Bedir’e katılanlar, Müslümanlar arasında her zaman büyük bir saygıyla anılmıştır; ancak bu üstünlük, onlara bir ayrıcalık değil, sorumluluk yüklemiştir.",
     ],
     "ders": "Allah yolunda gayret edenlerin fedakârlığı unutulmaz; onlara saygı göstermek de bizim vazifemizdir."
+   },
+   {
+    "baslik": "Ebû Cehil’in Sonu: İki Genç ve İbn Mes’ûd",
+    "tarih": "Bedir, Ramazan 2/624",
+    "metin": [
+     "Abdurrahmân b. Avf’ın Buhârî ve Müslim’de nakledilen anlatımına göre Bedir’de safta dururken iki genç ona yaklaşıp “Amcacığım, Ebû Cehil’i tanır mısın?” diye sordular. “Ne yapacaksınız?” dedi. Gençler “Onun Peygamberimize söz ettiğini duyduk; onu görürsem ondan ayrılmayacağım, biri ölünceye kadar” dediler. Bunlar Muâz b. Amr b. Cemûh ve Muâz b. Afrâ idi.",
+     "Abdurrahmân Ebû Cehil’i işaret edince iki genç kılıçlarıyla üzerine atıldı ve onu yere serdi. Peygamberimiz ikisine de “Hanginiz öldürdü?” diye sorunca ikisi de “Ben öldürdüm” dedi. Kılıçlarını görünce “İkiniz de öldürdünüz” buyurdu. Ganimet ise Muâz b. Amr b. Cemûh’a verildi.",
+     "Savaş bittikten sonra Abdullah b. Mes’ûd, yaralı Ebû Cehil’i son nefesinde buldu ve işini bitirdi. Peygamberimiz bu haberi duyunca “Allah’a hamdolsun” dedi; Ebû Cehil’i “bu ümmetin firavunu” diye andığı rivayet edilir (Ahmed, İbn İshak). Ebû Cehil, Mekke’de Müslümanlara yıllarca eziyet etmişti. Bedir’in sonunda onun ölümü, zulmün sonunu da temsil etti.",
+    ],
+    "ders": "Bir gencin imanı ve cesareti, büyük bir zorbanın sonunu hazırlayabilir; fakat asıl galip Allah’tır."
    },
    {
     "baslik": "Bedir Esirleri ve Fidye",
@@ -5045,6 +5075,16 @@ SIYER = [
     "ders": "Şehadet, en sevilenlerin bile feda edildiği bir yoldur; öfkenin yerini merhamet, intikamın yerini af alabildiğinde İslâm’ın ahlâkı görünür olur."
    },
    {
+    "baslik": "Hanzala: Melekler Yıkadı",
+    "tarih": "Uhud, Şevval 3/625",
+    "metin": [
+     "Hanzala b. Ebî Âmir, düğününün ilk gecesini geçirmişti. Uhud’a çıkılacağını duyunca yeni eşini bırakıp gusül bile almadan savaşa koşmuştu. İbn İshak’ın sîretinde ve Hâkim’in rivayetinde anlatıldığına göre Uhud’da düşmana saldırırken müşrik komutan Ebû Süfyân’a yaklaştı ve şehit oldu.",
+     "Rivayete göre Peygamberimiz şöyle buyurdu: “Arkadaşınızı (Hanzala’yı) melekler yıkıyor; ailesine sorun, durumu nedir?” Eşine sorduklarında, Hanzala’nın cünüp olarak savaşa çıktığını söyledi. Peygamberimiz “İşte bu yüzden melekler yıkıyor” buyurdu. Bu sebeple Hanzala’ya “Gasîlü’l-Melâike” (Meleklerin yıkadığı) denilmiştir.",
+     "Bu olayın ravilerinin sahihlik derecesi konusunda âlimler farklı değerlendirme yapmışlardır; yine de çok meşhur bir sîret hikâyesidir. Hanzala’nın yeni evliliğini ve dünya hazzını bırakıp Peygamber’in çağrısına koşması, vatan, din ve ahirete olan bağlılığın canlı bir örneğidir.",
+    ],
+    "ders": "Allah yolunda vazife çağrısı, en tatlı günde bile geri çevrilmez."
+   },
+   {
     "baslik": "Mus’ab b. Umeyr’in Şehadeti ve Dağılan Saflar",
     "tarih": "Hicrî 3. yıl, Şevval",
     "metin": [
@@ -5063,6 +5103,16 @@ SIYER = [
      "Aynı sıralarda Sa’d b. Ebî Vakkâs, Resûlullah’ın kendisine “At, anam babam sana feda olsun” diyerek ok attırdığını anlatmıştır. Ebû Talha ve Ebû Dücâne de Peygamberimizi kendi bedenleriyle örttü. Ümmü Umâre (Nesîbe bint Ka’b) gibi kadın sahâbîler de bu anlarda Resûlullah’ı korumak için savaştı. Peygamberimizin kendisine eziyet edenlere beddua etmeye yöneldiğinde Âl-i İmrân 128. âyetin indiği, “Karar vermek sana ait değildir” buyurulduğu rivayet edilir. Resûlullah böylece onlara beddua yerine hidayet dilemiştir."
     ],
     "ders": "Gerçek sadakat, kolay günde değil, en zor anda dostun yanında durmaktır; peygamber ahlâkı, yaralıyken bile merhameti bırakmamayı öğretir."
+   },
+   {
+    "baslik": "Ümmü Umâre (Nesîbe): Peygamberi Savunan Kadın",
+    "tarih": "Uhud, Şevval 3/625",
+    "metin": [
+     "Uhud’da müslümanlar dağıldığında Peygamberimizin yanında sayılı sahâbî kalmıştı. Ensâr’dan Nesîbe bint Ka’b, yani Ümmü Umâre, yaralılara su taşımak için savaş alanına gelmişti. Ama Peygamberimizin tehlikede olduğunu görünce kılıç ve yay ile ona yaklaşıp savundu (İbn Sa’d, İbn Hişâm).",
+     "Peygamberimizin “Uhud günü sağımda solumda hangi tarafa baksam Ümmü Umâre’yi benim için savaşırken görüyordum” dediği nakledilir. Nesîbe’nin oğulları ve kocası da onunla beraberdi. Kaynaklarda onun vücudunda birçok yara bulunduğu, bunlardan birinin ise omzunda büyük bir yara olduğu anlatılır.",
+     "Sonradan Peygamberimizden, kendisi ve ailesinin cennette arkadaşı olması için dua istedi; Peygamberimiz de bu duayı yaptı. Bu rivayetin ayrıntıları sîret kaynaklarına aittir. Uhud’da kadınların rolünü göstermesi bakımından çok önemlidir: İslâm’ın ilk yıllarında kadınlar savaş alanında yaralı bakımında ve gerektiğinde savunmada da yer aldı.",
+    ],
+    "ders": "Sıkıntıda Peygamber’in yanında durmak; cesaret, vefa ve gönül bağıdır."
    },
    {
     "baslik": "Savaşın Sonu, Şehitlerin Defni ve Hamrâülesed",
@@ -5675,6 +5725,16 @@ SIYER = [
     "ders": "Geçmişte hata yapmış biri, samimi tövbe ve hizmetle Allah katında yüksek bir yere ulaşabilir."
    },
    {
+    "baslik": "Mûte: Üç Komutan, İki Kanat",
+    "tarih": "Mûte Savaşı, Cemâziyelevvel 8/629",
+    "metin": [
+     "Mûte’ye giden ordunun başına Peygamberimiz sırasıyla Zeyd b. Hârise, Ca’fer b. Ebî Tâlib ve Abdullah b. Revâha’yı tayin etti ve “Zeyd şehit olursa Ca’fer, o da şehit olursa İbn Revâha komutan olsun” buyurdu (Buhârî). Ordu, Rum ve müttefiklerinin çok büyük bir ordusuyla karşılaştı.",
+     "Üç komutan da sırasıyla şehit düştü. Enes’in Buhârî’de nakline göre Peygamberimiz Medine’de, haber gelmeden, ashabına “Bayrağı Zeyd aldı, şehit oldu; sonra Ca’fer aldı, o da şehit oldu; sonra İbn Revâha aldı, o da şehit oldu” dedi; gözlerinden yaşlar akıyordu. Sonra bayrağı “Allah’ın kılıçlarından bir kılıç” (Hâlid b. Velîd) aldı.",
+     "Abdullah b. Ömer, Ca’fer’in cesedinde doksan küsur yara saydıklarını söyler; yaraların hepsi önden, yani cepheden alınmıştı (Buhârî). Rivayetlere göre Peygamberimiz Ca’fer için “Cennette iki kanadıyla uçuyor” buyurdu; bu yüzden ona “Ca’fer-i Tayyâr” (uçan Ca’fer) denir. Bu ayrıntının bazı rivayetleri zayıf kabul edilse de ana fikir çok meşhurdur.",
+    ],
+    "ders": "Emanet edilen bayrak, düşse de elden ele geçer; şehitlik kaybetmek değil, cennete kavuşmaktır."
+   },
+   {
     "baslik": "Hudeybiye'nin Bozulması",
     "tarih": "Şaban-Ramazan 8 / Ocak 630",
     "metin": [
@@ -5793,6 +5853,16 @@ SIYER = [
      "Savaşın sonunda çok sayıda esir ve ganimet alındı. Bir süre sonra Hevâzin heyeti Peygamberimize gelip Müslüman olduklarını bildirdi ve esirlerinin geri verilmesini istedi. Peygamberimiz onlara esirlerini mi yoksa mallarını mı tercih ettiklerini sordu; onlar esirlerini seçti (Buhârî). Peygamberimiz kendi payını ve ailesinin payını bağışladı, sahâbe de gönül rızasıyla hakkından vazgeçti. Böylece esirler özgürlüğe kavuştu.",
     ],
     "ders": "Çokluğa ve güce değil Allah’a güvenmek gerekir; zaferden sonra bile merhamet ve cömertlik esastır."
+   },
+   {
+    "baslik": "Huneyn: “Ben Peygamberim, Yalan Yok”",
+    "tarih": "Huneyn Savaşı, Şevval 8/630",
+    "metin": [
+     "Huneyn’de Müslümanlar vadide pusuya düşürülüp okçuların ani baskınıyla dağılınca, Peygamberimiz bir an bile geri çekilmedi. Berâ’ b. Âzib’in Buhârî ve Müslim’de nakledilen anlatımına göre Peygamberimiz beyaz katırının üzerindeydi, yanında yalnızca Ebû Süfyân b. Hâris ve birkaç sahâbî vardı.",
+     "O anda Peygamberimiz şöyle diyordu: “Ben peygamberim, yalan yok! Ben Abdülmuttalib’in oğluyum!” Sonra katırından inip Allah’tan yardım istedi, bir avuç toprak alıp düşmana attı. Amcası Abbâs’a yüksek sesle “Ey Ensâr topluluğu! Ey Hudeybiye’de biat edenler!” diye çağırmasını söyledi.",
+     "Sahâbîler çağrıyı duyunca, “Lebbeyk!” diyerek toplandılar ve çarpışma yeniden başladı. Huneyn’de Allah, “Kalabalığınız size bir şey kazandırmadı” (Tevbe, 25) âyetiyle sayıya güvenmenin yanlışlığını bildirmişti. Zafer bu kez sabır, duruş ve Allah’a yönelmekle geldi.",
+    ],
+    "ders": "Bir önder, en zor anda geri çekilmeyerek ümidi ayakta tutar."
    },
    {
     "baslik": "Tâif Kuşatması ve Cirâne'de Ganimetlerin Taksimi",
