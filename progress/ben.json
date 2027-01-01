@@ -266,7 +266,7 @@
     "1_1"
   ],
   "esma_ezber": [],
-  "cuz_son": 23,
+  "cuz_son": 1,
   "hatim_ilerleme": {
     "1": 10,
     "30": 34,
@@ -1025,6 +1025,9 @@
       ],
       "peygamberler": [
         "0"
+      ],
+      "kuran": [
+        "1:9"
       ]
     }
   },
