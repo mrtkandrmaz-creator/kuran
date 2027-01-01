@@ -12012,7 +12012,7 @@ ISTANBUL_BILGI = {
  hikaye=["Cami, İstanbul’un en büyük camisi olarak anılır; çok sayıda cemaat kapasitesi, altı minare ve geniş bir külliyesi vardır.","Mimarlar, klasik Osmanlı cami mimarisini çağdaş tekniklerle birleştirmeyi hedefledi. Rakamlar için resmî kaynaklara bakınız."],
  adres="Kısıklı Mh., Çamlıca Tepesi, Üsküdar / İstanbul", zikir=None),
 
-"yahya": dict(yapan="Şeyh Yahyâ Efendi (tekke); türbesini II. Selim yaptırdı", mimar="Yahyâ Efendi Türbesi’nin Mimar Sinan’ın tasarımı olduğu belirtilir; külliyenin mimarı kaynakta yazılmaz", yil="Kuruluş yaklaşık 1538; Yahyâ Efendi 1571’de vefat etti; bugünkü hâli 1873 onarımıyla oluştu",
+"yahya": dict(foto_kat="Yahya Efendi Külliyesi", yapan="Şeyh Yahyâ Efendi (tekke); türbesini II. Selim yaptırdı", mimar="Yahyâ Efendi Türbesi’nin Mimar Sinan’ın tasarımı olduğu belirtilir; külliyenin mimarı kaynakta yazılmaz", yil="Kuruluş yaklaşık 1538; Yahyâ Efendi 1571’de vefat etti; bugünkü hâli 1873 onarımıyla oluştu",
  neden="Yahyâ Efendi, Beşiktaş Yıldız’da bir mescid-tevhidhâne, medrese, hamam, çeşme ve evlerden oluşan bir tekke (dergâh) topluluğu kurdu. Halk ve müritler burada zikir ve ilim için toplanırdı.",
  hikaye=["Yahyâ Efendi, Üveysî olduğu ve büyük şöhret kazandığı anlatılan bir mutasavvıftır; TDV İslâm Ansiklopedisi’ne göre Kanûnî Sultan Süleyman’ın kızı Râziye Sultan onun manevî evladıdır ve türbededir. Türbesi İstanbul’da en çok ziyaret edilen yerlerden biridir.","Külliyede Güzelce Ali Paşa’nın türbesi (1621), Cezayirli Gazi Hasan Paşa’nın çeşmesi (1777), II. Mahmud’un onarımı (1812), Pertevniyal Valide Sultan’ın büyük onarımı (1873), Hacı Mahmud Efendi Kütüphanesi (1901) ve Şehzadeler Türbesi bulunur. Tekkeler 1925’te kapatılınca tevhidhâne cami olarak kullanılmıştır. Son postnişin Şeyh Abdülhay Efendi 1961’de vefat etmiştir."],
  adres="Yıldız Mh., Yahyâ Efendi Çıkmazı (Çırağan Cd.’ne bağlanır, Yıldız Parkı girişi yanı), Beşiktaş / İstanbul", zikir=zk("Pazar günleri sabah namazı sonrası ve Perşembe günleri yatsı namazı sonrası")),
@@ -12078,6 +12078,59 @@ ISTANBUL_BILGI = {
 
 
 
+_COMMONS_KAT_ONBELLEK = {}
+
+
+def _commons_kat_foto(kat):
+    """Commons kategorisinden bir dış görünüş fotoğrafı seçer; telif bilgisini (yazar, lisans) API'den alır. Ağ yoksa None."""
+    import json as _j, time as _t, urllib.parse as _u, urllib.request as _r
+    eski = _COMMONS_KAT_ONBELLEK.get(kat)
+    if eski and _t.time() - eski[0] < 86400:
+        return eski[1]
+    sonuc = None
+    try:
+        q = _u.urlencode({"action": "query", "format": "json", "generator": "categorymembers", "gcmtitle": "Category:" + kat,
+                          "gcmtype": "file", "gcmlimit": "30", "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
+                          "iiurlwidth": "900"})
+        ist = _r.Request("https://commons.wikimedia.org/w/api.php?" + q, headers={"User-Agent": "KuranOgren/1.0 (educational app)"})
+        veri = _j.loads(_r.urlopen(ist, timeout=6).read().decode("utf-8"))
+        adaylar = []
+        for sf in (veri.get("query", {}).get("pages", {}) or {}).values():
+            ii = (sf.get("imageinfo") or [{}])[0]
+            if not ii.get("thumburl") or "jpeg" not in ii.get("mime", ""):
+                continue
+            ad = sf.get("title", "")
+            puan = sum(w in ad.lower() for w in ("cami", "mosque", "tevhid", "külliye", "complex", "tekke", "exterior"))
+            puan -= sum(w in ad.lower() for w in ("interior", "iç", "çeşme", "fountain", "tomb", "türbe", "mezar", "map"))
+            adaylar.append((puan, ad, ii))
+        if adaylar:
+            adaylar.sort(key=lambda x: (-x[0], x[1]))
+            _, ad, ii = adaylar[0]
+            em = ii.get("extmetadata", {}) or {}
+            import re as _re
+            temiz = lambda k: _re.sub(r"<[^>]+>", "", (em.get(k, {}) or {}).get("value", "") or "").strip()
+            sonuc = {"url": ii["thumburl"], "sayfa": ii.get("descriptionurl", ""), "ad": ad,
+                     "sanatci": temiz("Artist"), "lisans": temiz("LicenseShortName")}
+    except Exception:
+        sonuc = None
+    _COMMONS_KAT_ONBELLEK[kat] = (_t.time() - (0 if sonuc else 86400 - 300), sonuc)  # başarısızsa 5 dk sonra tekrar dene
+    return sonuc
+
+
+def _ist_foto_bilgi(b):
+    """Caminin fotoğrafı: {"url", "sayfa", "sanatci", "lisans"} ya da None."""
+    import urllib.parse as _u
+    if not b:
+        return None
+    if b.get("foto"):
+        f = b["foto"]
+        return {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/" + _u.quote(f) + "?width=900",
+                "sayfa": "https://commons.wikimedia.org/wiki/File:" + _u.quote(f.replace(" ", "_")), "ad": f, "sanatci": "", "lisans": ""}
+    if b.get("foto_kat"):
+        return _commons_kat_foto(b["foto_kat"])
+    return None
+
+
 def _ist_zikir_listesi():
     with st.expander("📿 Haftalık zikir yapılan camiler (liste)"):
         st.markdown(
@@ -12105,10 +12158,10 @@ def render_istanbul():
     liste = _zl if grup == "zikir" else _dg
     import urllib.parse as _up2
     def _ist_ikon(k):
-        f = (ISTANBUL_BILGI.get(k) or {}).get("foto")
-        if not f:
+        fi = _ist_foto_bilgi(ISTANBUL_BILGI.get(k))
+        if not fi:
             return "🕌"
-        return ('<img src="https://commons.wikimedia.org/wiki/Special:FilePath/' + _up2.quote(f) + '?width=500" alt="" loading="lazy" '
+        return ('<img src="' + fi["url"].replace("width=900", "width=500") + '" alt="" loading="lazy" '
                 'style="width:100%;height:100%;object-fit:cover;display:block">')
     secenekler = [(k, _ist_ikon(k), ad, semt, _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(liste)]
     if grup == "zikir":
@@ -12121,10 +12174,15 @@ def render_istanbul():
         st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
         return
     ad = next(a for k, a, _ in ISTANBUL_CAMILER if k == sec)
-    if b.get("foto"):
-        _fd = b["foto"]
-        st.image("https://commons.wikimedia.org/wiki/Special:FilePath/" + _up.quote(_fd) + "?width=900", use_container_width=True)
-        st.caption("Fotoğraf: Wikimedia Commons (" + _fd + "). Fotoğrafçı ve lisans bilgisi için: https://commons.wikimedia.org/wiki/File:" + _up.quote(_fd.replace(" ", "_")))
+    fi = _ist_foto_bilgi(b)
+    if fi:
+        st.image(fi["url"], use_container_width=True)
+        _k = "Fotoğraf: Wikimedia Commons"
+        if fi.get("sanatci"):
+            _k += " · " + fi["sanatci"][:80]
+        if fi.get("lisans"):
+            _k += " · " + fi["lisans"]
+        st.caption(_k + " · Dosya sayfası: " + (fi.get("sayfa") or ""))
     st.markdown("**Yaptıran:** " + b["yapan"])
     st.markdown("**Mimar:** " + b["mimar"])
     st.markdown("**Ne zaman:** " + b["yil"])
