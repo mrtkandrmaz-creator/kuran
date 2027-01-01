@@ -12103,7 +12103,14 @@ def render_istanbul():
         st.caption("İstanbul'daki önemli cami ve mescitler: kim, ne zaman, neden yaptırdı; adresi, haritası ve haftalık zikir bilgisi. Önce bir grup seç.")
         return
     liste = _zl if grup == "zikir" else _dg
-    secenekler = [(k, "🕌", ad, semt + ("" if (ISTANBUL_BILGI.get(k) or {}).get("yapan", "Hazırlanıyor") != "" else " · Yakında"), _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(liste)]
+    import urllib.parse as _up2
+    def _ist_ikon(k):
+        f = (ISTANBUL_BILGI.get(k) or {}).get("foto")
+        if not f:
+            return "🕌"
+        return ('<img src="https://commons.wikimedia.org/wiki/Special:FilePath/' + _up2.quote(f) + '?width=500" alt="" loading="lazy" '
+                'style="width:100%;height:110px;object-fit:cover;border-radius:10px;display:block">')
+    secenekler = [(k, _ist_ikon(k), ad, semt, _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(liste)]
     if grup == "zikir":
         _ist_zikir_listesi()
     sec = _alt_kartlar("ist_alt", secenekler)
