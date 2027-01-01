@@ -11852,6 +11852,11 @@ def render_ilmihal():
     st.caption(_ILM_NOT)
 
 
+def render_istanbul():
+    st.title("🕌 İstanbul'un Camileri")
+    st.info("Bu bölüm hazırlanıyor. İstanbul'daki önemli cami ve mescitler, tarihçeleri ve hikâyeleriyle yakında burada olacak.")
+
+
 def render_kutsal():
     st.title("📖 Kutsal Mekânlar")
     ss = st.session_state
@@ -15283,13 +15288,14 @@ KARTLAR = {
     "paylasim": ("🌟", "Günün Kartı ve Paylaşım", "Her gün yeni kart: âyet, dua, esma, zikir; resim yapıp paylaş", "render_paylasim"),
     "mekke": ("🌇", "Mekke Gezi Rehberi", "Gezilecek yerler ve harita", "render_mekke"),
     "medine": ("🌴", "Medine Gezi Rehberi", "Ziyaret yerleri ve harita", "render_medine"),
+    "istanbul": ("🕌", "İstanbul'un Camileri", "Önemli cami ve mescitler, hikâyeleri (yakında)", "render_istanbul"),
 }
 
 # (bölüm adı, renk, kart anahtarları)
 GRUPLAR = [
     ("Kur'an öğren", "#1b7f5a", ["elifba", "cuzler", "anliyorum", "kissalar", "siyer", "savaslar", "sahabe", "peygamberler", "tecvid", "sureler", "meal", "hatim"]),
     ("Günlük ibadet", "#2b70c9", ["ilmihal", "namaz", "tesbihat", "esma", "zikir", "recep", "tefriciye", "yasin41", "kandiller", "gorevler", "ezber", "dualar", "paylasim", "kible"]),
-    ("Umre ve kutsal şehirler", "#b8860b", ["umre"]),
+    ("Umre ve kutsal şehirler", "#b8860b", ["umre", "istanbul"]),
 ]
 
 
