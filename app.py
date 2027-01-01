@@ -6212,6 +6212,48 @@ def _siyer_kopru():
 _siyer_kopru()
 
 
+_PEY_KOPRU = {
+ "kabil": "Hz. Âdem’den sonra insanlık tarihinin ilk büyük ibreti onun iki oğlu arasında yaşandı: Kâbil ile Hâbil’in kıssası.",
+ "idris": "Âdem’in çocuklarından sonra gelen peygamberlerden biri Hz. İdrîs’tir; Kur’an onun doğruluğunu ve sabrını över. Şimdi Hz. İdrîs’i dinliyoruz.",
+ "nuh": "İnsanlar çoğalıp yoldan sapınca Allah, Hz. Nûh’u gönderdi. Sırada Hz. Nûh ve Tufan kıssası var.",
+ "lutesi": "Hz. Nûh’un kıssasının ardından, peygamber eşi olmanın tek başına kurtuluşa yetmediğini gösteren kısa bir ibret var: Hz. Nûh ve Hz. Lût’un eşleri.",
+ "hud": "Tufan’dan sonra yeryüzü yeniden dolarken güçlü yapılarıyla anılan Âd kavmine Hz. Hûd gönderildi. Şimdi Hz. Hûd ve Âd kavmini dinliyoruz.",
+ "salih": "Hûd’un ardından Semûd kavmine Hz. Sâlih gönderildi. Sırada Hz. Sâlih ve dişi deve kıssası var.",
+ "ibrahim": "Şimdi tevhidin büyük önderi Hz. İbrâhim’e geliyoruz. Onun hayatı, Kur’an’da imtihanlarla anlatılır.",
+ "nemrut": "İbrâhim’in ilk sınavı, kavmiyle ve hükümdar Nemrut’la karşılaşmasıydı. Sırada Hz. İbrâhim ve Nemrut var.",
+ "dortkus": "Hz. İbrâhim kalbinin huzur bulması için Allah’tan bir delil istedi. Bu delil dört kuş olayıdır.",
+ "ismail": "Hz. İbrâhim’in en büyük imtihanlarından biri, uzun bir beklemeden sonra doğan oğlu İsmâil’le ilgiliydi. Şimdi Hz. İsmâil ve kurban olayı var.",
+ "kabe": "Bu imtihanlardan sonra baba oğul, Allah’ın evi Kâbe’yi birlikte inşa ettiler. Sırada Kâbe’nin inşası kıssası var.",
+ "lut": "Hz. İbrâhim’in akrabası olarak anlatılan Hz. Lût ise Sodom halkına gönderildi. Şimdi Hz. Lût ve kavmini dinliyoruz.",
+ "ishak": "Hz. İbrâhim’e ayrıca İshâk ve ondan Yâkub müjdelenmişti. Sırada Hz. İshak ve Hz. Yâkub var.",
+ "yusuf": "Hz. Yâkub’un oğullarından biri, Kur’an’ın “en güzel kıssa” dediği hikâyenin kahramanıdır. Şimdi Hz. Yûsuf’un hikâyesi başlıyor.",
+ "eyyub": "Yûsuf’un sabrından sonra, sabrıyla mesel olmuş bir peygambere geliyoruz: Hz. Eyyûb.",
+ "suayb": "Ölçüde ve tartıda hile yapan Medyen halkına Hz. Şuayb gönderildi. Şimdi Hz. Şuayb ve Medyen halkını dinliyoruz.",
+ "musadogum": "Şimdi Kur’an’da en çok anlatılan peygamberlerden Hz. Mûsâ’nın kıssasına, doğumuyla başlıyoruz.",
+ "medyen": "Mısır’dan ayrılan Mûsâ, Medyen’e vardı. Sırada Hz. Mûsâ ve Medyen kızları var.",
+ "tur": "Medyen’den dönerken Mûsâ’ya Tûr dağında Allah tarafından seslenildi. Şimdi bu buluşmayı dinliyoruz.",
+ "musa": "Vahyi aldıktan sonra Mûsâ, Firavun’a gitti. Sırada Hz. Mûsâ ve Firavun’un mücadelesi var.",
+ "harun": "Bu mücadelede Mûsâ’nın yardımcısı kardeşi Hz. Hârûn’du. Şimdi Hz. Hârûn’u anlatan kıssa var.",
+ "karun": "Mûsâ’nın kavminden Kârûn ise servetiyle şımarıp kibre kapıldı. Sırada Kârûn’un kıssası var.",
+ "buzagi": "Mûsâ, Allah’ın huzuruna gidince kavmi bir hataya düştü. Şimdi altın buzağı olayını dinliyoruz.",
+ "inek": "Benî İsrâil’in ilâhî emirlere nasıl yaklaştığını gösteren bir olay daha var: sığır olayı.",
+ "hizir": "Mûsâ, ilim yolunda bir yolculuğa da çıktı. Şimdi Hz. Mûsâ ve Hızır’ın kıssası başlıyor.",
+ "zulkifl": "İsrâiloğulları peygamberlerinden Zülkifl ve İlyâs’ı da anmak gerekir. Sırada Hz. Zülkifl ve Hz. İlyâs var.",
+ "talut": "Mûsâ’dan sonra İsrâiloğulları yeniden bir önderlik istedi ve Talût kral seçildi. Şimdi Talût’un seçilmesini dinliyoruz.",
+ "davud": "Talût’un ordusunda, Câlût’a karşı çıkan genç bir asker vardı: Dâvûd. Sırada Hz. Dâvûd ve Câlût var.",
+ "suleyman": "Dâvûd’un oğlu Hz. Süleymân da peygamber ve hükümdardı. Şimdi Hz. Süleymân, karınca ve Belkıs’ın kıssası var.",
+ "hudhud": "Süleymân’ın kuşları yoklaması, önemli bir haberin ortaya çıkmasına vesile oldu. Sırada Hz. Süleymân ve Hüdhüd var.",
+ "elyesa": "Şimdi Kur’an’da çok az bilgiyle anılan, ama salih peygamberlerden sayılan Hz. Elyesa’yı hatırlıyoruz.",
+ "yunus": "Sonra Ninova halkına gönderilen Hz. Yûnus’a geliyoruz. Onu balığın karnındaki duasıyla tanırız.",
+ "zekeriyya": "Şimdi Hz. Îsâ’nın doğumuna yaklaşırken, Hz. Meryem’in bakımını üstlenen Zekeriyyâ ile oğlu Yahyâ’nın kıssasına geliyoruz.",
+ "meryemdogum": "Îsâ’nın annesi Meryem’in doğumu ve adanışı, bu kıssanın başlangıcıdır. Şimdi onu dinliyoruz.",
+ "meryem": "Meryem büyüdü ve Allah ona büyük bir müjde verdi. Sırada Hz. Meryem ve Hz. Îsâ’nın kıssası var.",
+ "isabesik": "Îsâ daha beşikteyken konuştu. Şimdi bu mucizeyi ve sonraki mucizelerini dinliyoruz.",
+ "havariler": "Îsâ’nın etrafında ona yardımcı olan havâriler vardı. Sırada Hz. Îsâ ve havâriler var.",
+ "maide": "Havârîlerin bir isteği ve bu isteğe verilen cevap, kıssaların sonunda yer alıyor: Havârîlerin istediği sofra."
+}
+
+
 def _peygamber_kitabi():
     """Kıssaları geleneksel sırayla (Âdem'den Îsâ'ya) tek kitaba dizer; siyer kitaplarındaki tek oynatıcı ile dinlenir."""
     kd = {k["id"]: k for k in KISSALAR}
@@ -6227,7 +6269,7 @@ def _peygamber_kitabi():
     }]
     for n, k in enumerate(sira, 1):
         ozet = list(k["ozet"])
-        ilk = f"Şimdi sırada {k['ad']} kıssası var."
+        ilk = _PEY_KOPRU.get(k["id"]) or f"Şimdi sırada {k['ad']} kıssası var."
         parcalar, cur, w = [], [], 0
         for p in ozet:
             c = len(p.split())
