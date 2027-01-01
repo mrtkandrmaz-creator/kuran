@@ -4895,16 +4895,6 @@ SIYER = [
     "ders": "Allah yolunda gayret edenlerin fedakârlığı unutulmaz; onlara saygı göstermek de bizim vazifemizdir."
    },
    {
-    "baslik": "Ebû Cehil’in Sonu: İki Genç ve İbn Mes’ûd",
-    "tarih": "Bedir, Ramazan 2/624",
-    "metin": [
-     "Abdurrahmân b. Avf’ın Buhârî ve Müslim’de nakledilen anlatımına göre Bedir’de safta dururken iki genç ona yaklaşıp “Amcacığım, Ebû Cehil’i tanır mısın?” diye sordular. “Ne yapacaksınız?” dedi. Gençler “Onun Peygamberimize söz ettiğini duyduk; onu görürsem ondan ayrılmayacağım, biri ölünceye kadar” dediler. Bunlar Muâz b. Amr b. Cemûh ve Muâz b. Afrâ idi.",
-     "Abdurrahmân Ebû Cehil’i işaret edince iki genç kılıçlarıyla üzerine atıldı ve onu yere serdi. Peygamberimiz ikisine de “Hanginiz öldürdü?” diye sorunca ikisi de “Ben öldürdüm” dedi. Kılıçlarını görünce “İkiniz de öldürdünüz” buyurdu. Ganimet ise Muâz b. Amr b. Cemûh’a verildi.",
-     "Savaş bittikten sonra Abdullah b. Mes’ûd, yaralı Ebû Cehil’i son nefesinde buldu ve işini bitirdi. Peygamberimiz bu haberi duyunca “Allah’a hamdolsun” dedi; Ebû Cehil’i “bu ümmetin firavunu” diye andığı rivayet edilir (Ahmed, İbn İshak). Ebû Cehil, Mekke’de Müslümanlara yıllarca eziyet etmişti. Bedir’in sonunda onun ölümü, zulmün sonunu da temsil etti.",
-    ],
-    "ders": "Bir gencin imanı ve cesareti, büyük bir zorbanın sonunu hazırlayabilir; fakat asıl galip Allah’tır."
-   },
-   {
     "baslik": "Bedir Esirleri ve Fidye",
     "tarih": "624, Ramazan-Şevval (Hicrî 2)",
     "metin": [
