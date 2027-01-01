@@ -6205,6 +6205,61 @@ def _siyer_kopru():
 _siyer_kopru()
 
 
+def _peygamber_kitabi():
+    """Kıssaları geleneksel sırayla (Âdem'den Îsâ'ya) tek kitaba dizer; siyer kitaplarındaki tek oynatıcı ile dinlenir."""
+    kd = {k["id"]: k for k in KISSALAR}
+    sira = [kd[i] for i in PEYGAMBER_SIRA if i in kd]
+    sayfalar = [{
+        "baslik": "Peygamberler Tarihine Giriş",
+        "tarih": "Âdem’den Hz. Muhammed’e",
+        "metin": [
+            "Bu kitapta peygamberlerin ve onlarla ilgili Kur’an kıssalarının hikâyesini, geleneksel anlatıdaki sıraya göre sırayla dinleyeceksin. Peygamberler, Allah’ın insanlara doğru yolu göstermek için seçtiği ve vahiy verdiği kullardır. Kur’an’da yirmi beş peygamberin adı geçer; bunların ilki Hz. Âdem, sonuncusu Hz. Muhammed’dir (s.a.v.).",
+            "Kıssalar kesin tarih vermez; amaç olayları takvime oturtmak değil, onlardan ibret almaktır. Anlatılanlar kısa özetlerdir. Ayrıntı için Kur’an’ın kendisine ve güvenilir tefsir kitaplarına bakmak gerekir. Şimdi ilk insan ve ilk peygamber Hz. Âdem ile başlıyoruz.",
+        ],
+        "ders": "Kıssalar eğlence için değil, ibret almak için anlatılır.",
+    }]
+    for n, k in enumerate(sira, 1):
+        ozet = list(k["ozet"])
+        ilk = f"Şimdi sırada {k['ad']} kıssası var."
+        parcalar, cur, w = [], [], 0
+        for p in ozet:
+            c = len(p.split())
+            if cur and w + c > 230:
+                parcalar.append(cur)
+                cur, w = [], 0
+            cur.append(p)
+            w += c
+        if cur:
+            parcalar.append(cur)
+        for j, grup in enumerate(parcalar):
+            metin = ([ilk] if j == 0 else []) + grup
+            son = j == len(parcalar) - 1
+            sayfalar.append({
+                "baslik": k["ad"] + (f" ({j + 1}/{len(parcalar)})" if len(parcalar) > 1 else ""),
+                "tarih": f"{k['kaynak']} · Peygamberler Tarihi, {n}/{len(sira)}",
+                "metin": metin,
+                "ders": " ".join(k["dersler"][:2]) if son and k.get("dersler") else "",
+            })
+    sayfalar.append({
+        "baslik": "Son Peygamber: Hz. Muhammed (s.a.v.)",
+        "tarih": "Peygamberler Tarihinin devamı",
+        "metin": [
+            "Bu kıssalarda gördüğümüz gibi, her peygamber kavmini Allah’ın birliğine, doğruluğa ve adalete çağırdı. Hz. Muhammed (s.a.v.) bu zincirin son halkasıdır; onunla vahiy tamamlandı ve Kur’an bütün insanlığa indirildi.",
+            "Peygamberimizin hayatını, doğumundan vefatına kadar, bu kütüphanedeki “Mekke Hayatı” ve “Medine Hayatı” kitaplarında sırayla dinleyebilirsin. Allah hepimizi onun yoluna uyanlardan eylesin.",
+        ],
+        "ders": "Bütün peygamberler aynı hakikate çağırdı; son halka Hz. Muhammed’dir.",
+    })
+    return {
+        "id": "peygamber", "ad": "Peygamberler Tarihi", "emoji": "🕊️",
+        "alt": "Âdem’den Îsâ’ya, sırayla dinle",
+        "tanitim": "Hz. Âdem’den Hz. Îsâ’ya kadar peygamberlerin ve Kur’an kıssalarının geleneksel sırayla tek kitapta derlenmiş hâli. Tek oynatıcıyla baştan sona dinleyebilirsin.",
+        "sayfalar": sayfalar,
+    }
+
+
+SIYER.append(_peygamber_kitabi())
+
+
 # ---------- Hayâtü's-Sahâbe (menüden seçilen sahâbî sayfaları; yeni sahâbî eklemek için "sayfalar" listesine eleman ekleyin) ----------
 SAHABE = [
     {"id": "sahabe", "ad": "Hayâtü's-Sahâbe", "emoji": "🌟", "alt": "Sahâbenin hayatından sayfalar",
@@ -13138,7 +13193,7 @@ _SY_GUL = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><
            '<circle cx="9" cy="17" r="4.6"/><circle cx="7" cy="11" r="4.6"/></g><circle cx="12" cy="12.5" r="3.2" fill="#fff" opacity=".5"/></svg>')
 
 # Mekke: kum/altın tonları; Medine: yeşil ve gül tonları
-_SY_TEMA = {"mekke": ("#b8963e", "#8a7a3a", "#a67c1f"), "medine": ("#c2557a", "#3f8a5f", "#1b7f5a")}
+_SY_TEMA = {"mekke": ("#b8963e", "#8a7a3a", "#a67c1f"), "medine": ("#c2557a", "#3f8a5f", "#1b7f5a"), "peygamber": ("#7a4fb3", "#8a7a3a", "#a67c1f")}
 
 
 _SIYER_RESIM_AD = {
@@ -13505,13 +13560,15 @@ def _kitap_oku(m):
                             unsafe_allow_html=True)
                         st.button("Aç", key=f"git_sr_sh{i}", on_click=_sy_ac, args=(m, "sahabe", i))
         return
-    st.caption("İki kitap: Mekke ve Medine hayatı. Her sayfanın altında önceki ve sonraki sayfa düğmeleri vardır; kaldığınız yer kaydedilir.")
+    st.caption("Kitaplar: Mekke hayatı, Medine hayatı ve Peygamberler Tarihi. Her sayfanın altında önceki ve sonraki sayfa düğmeleri vardır; kaldığınız yer kaydedilir.")
     if son in kitaplar:
         kt = kitaplar[son]
         sf = min(int(il.get(son, 0)), len(kt["sayfalar"]) - 1)
         st.button(f"▶ Kaldığın yerden devam et: {kt['ad']}, {sf + 1}. sayfa ({kt['sayfalar'][sf]['baslik']})", key=f"{m}_devam", on_click=_sy_ac, args=(m, son, sf), use_container_width=True, type="primary")
-    with st.container(key=f"{m}row_k"):
-        for kol, kt in zip(st.columns(2), kitaplar.values()):
+    _kl = list(kitaplar.values())
+    for _r in range(0, len(_kl), 2):
+      with st.container(key=f"{m}row_k{_r}"):
+        for kol, kt in zip(st.columns(2), _kl[_r:_r + 2]):
             n = len(kt["sayfalar"])
             maks = min(int(il.get(kt["id"] + "_maks", 0)), n)
             with kol, st.container(key=f"kart_syk_{m}_{kt['id']}"):
@@ -13657,6 +13714,7 @@ def render_kissalar():
                 _kd = {k["id"]: k for k in d.KISSALAR}
                 liste = [dict(_kd[i], ad=f"{n}. {_kd[i]['ad']}") for n, i in enumerate((x for x in d.PEYGAMBER_SIRA if x in _kd), 1)]
                 st.caption("Peygamberlerin hayatı geleneksel sıraya göre. Her kart ilgili kıssayı açar; Dinle ile Ahmet okur.")
+                st.button("🎧 Sesli kitap olarak baştan sona dinle", key="pey_kitap", on_click=_pey_kitap_ac, use_container_width=True, type="primary")
                 with st.expander("🕰️ 25 Peygamber: zaman çizelgesi"):
                     _peygamber_cizelge()
             else:
@@ -13671,6 +13729,11 @@ def render_kissalar():
                                     f'<div class="es-ok-ad">{k["ad"]}</div><div class="es-an">{k["kaynak"]}</div></div>',
                                     unsafe_allow_html=True)
                                 st.button("Aç", key=f"git_sr_{k['id']}", on_click=_kissa_ac, args=(k["id"],))
+
+
+def _pey_kitap_ac():
+    _sy_ac("siyer", "peygamber")
+    _git("siyer")
 
 
 def _peygamber_cizelge():
@@ -14632,7 +14695,7 @@ KARTLAR = {
     "anliyorum": ("💡", "Kur'an'ı Anlıyorum", "30 cüzün konuları, görsel ve özet", "render_anliyorum"),
     "kissalar": ("📚", "Kıssalar ve Hikâyeler", "Sûre kıssaları, dinî hikâyeler", "render_kissalar"),
     "savaslar": ("⚔️", "Savaşlar ve Seferler", "Bedir, Uhud, Hendek, Mekke’nin fethi… hikâyeleriyle", "render_savaslar"),
-    "siyer": ("🕌", "Peygamberimizin Hayatı", "Mekke ve Medine hayatı, iki kitap", "render_siyer"),
+    "siyer": ("🕌", "Peygamberimizin Hayatı", "Mekke, Medine ve Peygamberler Tarihi, sesli kitaplar", "render_siyer"),
     "sahabe": ("🌟", "Hayâtü's-Sahâbe", "Sahâbenin hayatı, menüden seçerek", "render_sahabe"),
     "profil": ("👤", "Profilim", "Günlük, haftalık, aylık, yıllık", "render_profil"),
     "meal": ("📜", "Meal", "Sûre sûre meal, okunuş ve Arapça; kitap sayfası gibi", "render_meal"),
