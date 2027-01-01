@@ -1798,7 +1798,7 @@ TESBIHAT_NOT = (
 # Peygamberler Tarihi: mevcut kıssaların geleneksel (Âdem'den Îsâ'ya) sırası
 PEYGAMBER_SIRA = ["adem", "kabil", "idris", "nuh", "lutesi", "hud", "salih", "ibrahim", "nemrut", "dortkus", "ismail", "kabe", "lut", "ishak",
                   "yusuf", "eyyub", "suayb", "musadogum", "medyen", "tur", "musa", "harun", "karun", "buzagi", "inek", "hizir", "zulkifl", "talut", "davud",
-                  "suleyman", "hudhud", "yunus", "zekeriyya", "meryemdogum", "meryem", "isabesik", "havariler", "maide"]
+                  "suleyman", "hudhud", "elyesa", "yunus", "zekeriyya", "meryemdogum", "meryem", "isabesik", "havariler", "maide"]
 
 # ---- Peygamberler zaman çizelgesi: Kur'an'da adı geçen 25 peygamber (geleneksel sıra)
 PEYGAMBER_25 = [
@@ -3120,6 +3120,13 @@ KISSALAR = [
          "Hz. Peygamber'in Tebük seferi sırasında Hz. Ali'ye söylediği söz, bu kardeşliğe işaret eder. Buhârî ve Müslim'deki rivayete göre ona şöyle buyurdu: Mûsâ'ya göre Hârûn'un konumunda olmak seni memnun etmez mi? Ancak benden sonra peygamber yoktur. Böylece Hârûn, vekâlet ve yardımcılık konusunda örnek bir isim olarak hafızalarda kaldı.",
      ],
      "dersler": ["Büyük bir davayı taşımak için güvenilir, samimi bir yoldaşa ihtiyaç vardır.", "Hz. Mûsâ'nın duası, ekip çalışmasının ve yardımlaşmanın değerini gösterir.", "Kavmin sapması karşısında kardeşler arasında ayrılık çıkarmamak, sabır ve hikmet ister.", "Hata karşısında öfke ile merhamet, dua ile birleştiğinde adalet doğar.", "Peygamberlerin kıssalarında Kur'an'ın verdiği bilgiyle yetinmek, doğru bir edeptir."]},
+    {"id": "elyesa", "tur": "sure", "emoji": "🌾", "ad": "Hz. Elyesa'", "kaynak": "En'âm, 86; Sâd, 48",
+     "ozet": [
+         "Hz. Elyesa', Kur'an'da adı yalnızca iki yerde geçen peygamberlerdendir. En'âm sûresinde İsmâil, Elyesa', Yûnus ve Lût'un adları birlikte anılır ve mealen “Hepsini âlemlere üstün kıldık” buyrulur. Sâd sûresinde ise Peygamberimize İsmâil, Elyesa' ve Zülkifl'i anması emredilir; onların hepsinin “hayırlı kimselerden” olduğu bildirilir.",
+         "Kur'an, Elyesa'nın hayatı hakkında ayrıntı vermez. Tefsir ve kıssa kitaplarında ise onun Hz. İlyâs'ın yanında yetiştiği, ondan sonra İsrâiloğulları'nı tevhide çağırmaya devam ettiği aktarılır. Bu bilgiler Kur'an'da ve sahih hadislerde geçmeyen, sonraki kaynaklardaki rivayetlerdir; bu yüzden kesin bir tarih veya olay anlatmak doğru olmaz.",
+         "Bir peygamberin hakkında az bilgi verilmesi, onun değerini azaltmaz. Kur'an, Elyesa'yı diğer büyük peygamberlerle birlikte anar ve onu üstün kılınanlar arasında sayar. Bu, müminin peygamberlere saygıda ve iman etmekte onların arasında ayrım yapmaması gerektiğini de hatırlatır.",
+     ],
+     "dersler": ["Bilgi az olsa da iman ve saygı bütün peygamberlere karşı eşittir.", "Kur'an'da anlatılanlarla yetinmek, bilmediğimiz konuda söz üretmemek edeptir."]},
     {"id": "ishak", "tur": "sure", "emoji": "🌱", "ad": "Hz. İshak ve Hz. Yâkub", "kaynak": "Hûd, 69-73; Sâffât, 112-113; Yûsuf, 6; Bakara, 132-133",
      "ozet": [
          "Hz. İshak, Hz. İbrâhim'in oğlu ve Hz. Yâkub'un babasıdır. Kur'an onu peygamberlerin soyundan gelen, salih ve seçkin bir peygamber olarak anar. Hakkında Kur'an'ın verdiği bilgiler kısa ve öz olduğu için bu yazı da o sınırlar içinde kalacaktır.",
