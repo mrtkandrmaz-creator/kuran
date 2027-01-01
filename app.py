@@ -4283,6 +4283,16 @@ SIYER = [
     "ders": "Fedakârlığa karşılık fedakârlık, bir toplumu kardeşlikle kurar."
    },
    {
+    "baslik": "Hz. Ömer’in Açıktan Hicreti",
+    "tarih": "Sahâbî portresi · Mekke’den Medine’ye, 1/622",
+    "metin": [
+     "Hz. Ömer Müslüman olduktan sonra Müslümanların güç kazandığı anlatılır. İbn Mes’ûd’un Buhârî’de nakledilen sözüne göre “Ömer Müslüman olana kadar Kâbe’de açıkça namaz kılamıyorduk; o Müslüman olunca Kureyş’le mücadele edip namaz kıldık.” Hicret zamanı geldiğinde de diğer birçok muhacir gizlice çıkmıştı.",
+     "Hz. Ali’ye nispet edilen, sîret ve tarih kitaplarında geçen bir rivayete göre Ömer hicret ederken kılıcını kuşandı, yayını ve oklarını aldı, Kâbe’ye geldi ve Kureyş’in ileri gelenlerinin önünde tavaf etti. Sonra “Kim annesini evlat acısıyla, çocuklarını yetim, eşini dul bırakmak istiyorsa şu vadide benimle karşılaşsın” dedi. Kimse ona yaklaşamadı. Bu rivayetin senedi konusunda âlimler tereddüt etmişlerdir; bu sebeple olay kesin bilgi olarak değil, yaygın bir sîret anlatısı olarak aktarılır.",
+     "Hicretin sırrı gizlilikti; Peygamberimiz Ebû Bekir ile birlikte Sevr’de saklandı. Ömer’in açıktan hicreti ise bu yüzden, rivayet sahih de olsa olmasa da, onun kişiliğini özetleyen bir hikâye olarak hatırlanır.",
+    ],
+    "ders": "Herkesin yolu ve üslûbu farklıdır; asıl olan, Allah yolunda ihlâsla hicret etmektir."
+   },
+   {
     "baslik": "Dârünnedve Toplantısı",
     "tarih": "622, Safer sonu",
     "metin": [
@@ -4515,6 +4525,16 @@ SIYER = [
     "ders": "Bir kütüğün bile Peygamber’e hasret çektiği anlatılan bu olay, insanın ona sevgi ve bağlılığının ne kadar büyük olması gerektiğini hatırlatır."
    },
    {
+    "baslik": "Ammâr Mescid İçin Tuğla Taşıyor",
+    "tarih": "Sahâbî portresi · Mescid-i Nebevî inşası, 1/622",
+    "metin": [
+     "Mescid-i Nebevî yapılırken Peygamberimiz ve ashabı birlikte çalıştı. Ebû Saîd el-Hudrî’nin Buhârî’de nakledilen anlatımına göre herkes birer tuğla taşırken Ammâr b. Yâsir ikişer tuğla taşıyordu. Peygamberimiz onun saçındaki tozu silkerken şöyle buyurdu: “Vah Ammâr’a! Onu isyancı bir topluluk öldürecek; o ise onları cennete çağıracak, onlar onu ateşe çağıracaklar.”",
+     "Ammâr ile ailesi Mekke’de en ağır işkenceleri görenler arasındaydı; annesi Sümeyye İslâm’ın ilk şehididir. Ammâr Medine’de ise mescidin yapımında en gayretli çalışanlardandı. Hadis, ileride olacak bir olayın haberini verir; âlimler bu haberi, Ammâr’ın daha sonraki yıllarda şehit düşmesiyle ilişkilendirmişlerdir.",
+     "Ammâr’ın ömrü boyunca sabır, gayret ve Peygamber sevgisiyle anıldığı nakledilir. Tuğla taşıyan bir sahâbî, Allah Resûlü’nün yanında bir ömür boyu hizmet etmenin örneğidir.",
+    ],
+    "ders": "Ağır işe ilk koşmak, ibadetin bir parçasıdır; Ammâr’ın gayreti ona Peygamber’in duasını kazandırdı."
+   },
+   {
     "baslik": "Suffe ve Ashâb-ı Suffe",
     "tarih": "623 ve sonrası (Hicrî 1-2)",
     "metin": [
@@ -4593,6 +4613,26 @@ SIYER = [
      "Enes ayrıca onun ahlâkının herkesin en güzeli olduğunu söylerdi. Hizmet eden biriyle hizmet ettiren arasında, bugün bile kolayca soğuyabilecek ilişkiyi şefkat ve sabırla sıcak tutmak Peygamberimizin sünnetindendir.",
     ],
     "ders": "Çocuğa, çırağa ve yardımcıya karşı sabır; hatayı büyütmemek ve kırıcı konuşmamak sünnettir."
+   },
+   {
+    "baslik": "Abdurrahmân b. Avf: “Bana Çarşıyı Gösterin”",
+    "tarih": "Sahâbî portresi · Muhacir-Ensâr kardeşliği, 1/622",
+    "metin": [
+     "Enes b. Mâlik’in Buhârî’de nakledilen anlatımına göre Abdurrahmân b. Avf Medine’ye geldiğinde Peygamberimiz onu Ensâr’dan Sa’d b. er-Rebî’ ile kardeş yaptı. Sa’d zengindi; ona “Benim malım çok, malımın yarısını sana vereyim. İki hanımım var, hangisini beğenirsen onu boşayayım, iddeti bitince onunla evlenirsin” dedi.",
+     "Abdurrahmân ise şöyle cevap verdi: “Allah malında ve ailende sana bereket versin. Bana çarşının yolunu göster.” Çarşıya gitti, ticarete başladı, az zamanda peynir ve tereyağı ticaretiyle biraz kazanıp evlenecek hâle geldi. Hiçbir zaman yardımı kabul etmek yerine çalışmayı seçti.",
+     "Abdurrahmân, ileride Müslümanların en zenginlerinden biri oldu; fakat malını Allah yolunda harcamasıyla da tanındı. Cennetle müjdelenen on sahâbîden biridir. Bu olay, hem Ensâr’ın cömertliğini hem de muhacirin onurunu, emeğini ve çalışma azmini gösterir.",
+    ],
+    "ders": "Yardımı kabul etmemek değil, emeğin değerini bilmek; cömertlik ve çalışkanlık bir arada olabilir."
+   },
+   {
+    "baslik": "Selmân-ı Fârisî’nin Arayışı",
+    "tarih": "Sahâbî portresi · Medine, 1/622",
+    "metin": [
+     "Selmân, İran’da Mecûsî bir ailede büyümüş, bir Hristiyan ile tanıştıktan sonra hakikati aramaya çıkmıştı. Ahmed b. Hanbel’in Müsned’inde uzun bir rivayetle anlatılan hikâyeye göre onu Suriye, Musul ve başka yerlerdeki rahipler birbirine yönlendirdi. Sonunda ondan sonra gelecek peygamberin Arap ülkesinde, iki kara taşlığı arasındaki hurmalıklı bir yerde çıkacağını söylediler.",
+     "Selmân yolda esir düşürülüp köle olarak satıldı ve Medine’ye getirildi. Peygamberimiz Medine’ye gelince, ona sadaka getirip yalnız yiyenin sadakalardan yemeyeceğini görmek ve hediyeyi ayırt etmek için bir deneme yaptı; sonra omuzlar arasındaki peygamberlik mührünü gördü ve Müslüman oldu. Bu rivayetlerin bazı ayrıntıları zayıf görülmüştür, fakat Selmân’ın arayış hikâyesi temel olarak sabit bir şöhret taşır.",
+     "Selmân, kendisini hürriyete kavuşturmak için yüz hurma fidanı dikip belli miktar altın ödedi; Peygamberimiz bu işte ona yardım etti. Hendek’te hendek kazma fikri de ondan çıktı. “Selmân-ı Hayr” (Hayırlı Selmân) diye anılır.",
+    ],
+    "ders": "Hakikat arayışı sabır ister; Selmân, yıllar süren yolculuğunda hak olan ne ise onu buldu."
    },
    {
     "baslik": "Medine Vesikası",
@@ -5945,6 +5985,16 @@ SIYER = [
     "ders": "Geçmiş kavimlerin yıkıntıları bir gezi yeri değil, haksızlığın ve isyanın sonunu gösteren bir ibret yeridir."
    },
    {
+    "baslik": "“Ailene Ne Bıraktın?” Ebû Bekir ve Ömer’in Yarışı",
+    "tarih": "Sahâbî portresi · Tebük hazırlığı, 9/630",
+    "metin": [
+     "Tebük seferi için Peygamberimiz sadaka istedi. Hz. Ömer’in Tirmizî ve Ebû Dâvûd’da nakledilen anlatımına göre o sırada elinde bir mal vardı. “Bugün Ebû Bekir’i geçerim” diye düşünüp malının yarısını getirdi. Peygamberimiz ona “Ailene ne bıraktın?” diye sordu; “Bunun bir mislini” dedi.",
+     "Sonra Ebû Bekir bütün malını getirdi. Peygamberimiz ona da “Ailene ne bıraktın?” diye sordu. Ebû Bekir “Allah’ı ve Resûlü’nü bıraktım” cevabını verdi. Ömer bunun üzerine “Bir şeyde asla seni geçemeyeceğim” dedi. Tirmizî bu rivayeti hasen kabul etmiştir.",
+     "Bu olay, iki büyük sahâbînin Allah yolunda yarışını anlatır. Aynı seferde Hz. Osman da çok büyük bir yardım yapmıştı. Ebû Bekir’in tavrı, malı değil gönlü; rızkı veren Allah’a güveni gösterir.",
+    ],
+    "ders": "Tevekkül, elini işten çekmek değil, mal ve aile üzerindeki güveni Allah’a bağlamaktır."
+   },
+   {
     "baslik": "Tebük'e Yürüyüş ve Mescid-i Dırâr",
     "tarih": "Receb-Ramazan 9 / Ekim-Aralık 630",
     "metin": [
@@ -6023,6 +6073,16 @@ SIYER = [
      "Sonunda bir anlaşma yapıldı. Necrân halkı, dinlerinde serbest bırakıldı; karşılığında yıllık bir vergi ödemeyi kabul ettiler ve can, mal ve ibadet güvenceleri verildi. Peygamberimiz onların istediği üzere, güvenilir bir kişi olarak Ebû Ubeyde b. Cerrâh'ı onlarla birlikte gönderdi. Bu anlaşma, gayrimüslimlerin İslâm devleti içindeki haklarının ilk örneklerinden biri olarak kabul edilir."
     ],
     "ders": "Hak olduğuna güvenen, hesaplaşmaktan korkmaz; İslâm, inançları zorla değil, delil ve güvenceyle yaşatır."
+   },
+   {
+    "baslik": "Necrân Heyeti ve “Eminü’l-Ümme”",
+    "tarih": "Sahâbî portresi · Necrân, 9/631",
+    "metin": [
+     "Huzeyfe’nin Buhârî ve Müslim’de nakledilen rivayetine göre Necrân ahalisi Peygamberimize gelip “Bize bir emin adam gönder; gerçekten emin biri olsun” dediler. Ashâb hep bu şerefi beklemeye başladı. Peygamberimiz “Size gerçekten emin bir adam göndereceğim” buyurdu ve Ebû Ubeyde b. Cerrâh’ı seçti, ona “Kalk, ey Ebû Ubeyde b. Cerrâh” dedi.",
+     "Peygamberimiz ayrıca “Her ümmetin bir emini vardır; bu ümmetin emini Ebû Ubeyde’dir” buyurdu (Buhârî, Müslim). Ebû Ubeyde, ilk Müslümanlardandı; Habeşistan’a hicret etti, Bedir ve Uhud’da bulundu. Uhud’da Peygamberimizin yüzündeki miğfer halkalarını dişleriyle çekerken iki ön dişi düştü.",
+     "Onun hayatındaki sadelik, yönetimdeki adâlet ve ordu komutanlığındaki mütevazılık sahâbîlerce örnek kabul edildi. Emin olmak, yalnız para işinde değil, söz, görev ve ilişkilerde güvenilir olmaktır.",
+    ],
+    "ders": "Emin olmak, bir topluluk için en büyük sermayedir; Peygamberimiz bunu bir ünvan olarak Ebû Ubeyde’ye verdi."
    },
    {
     "baslik": "Adî b. Hâtim'in İslâm'a Gelişi",
