@@ -3962,6 +3962,16 @@ SIYER = [
     "ders": "Kur'an'ın çağrısı yalnızca bir kavme değil, tüm yaratılmışlara yöneliktir; insanlar yüz çevirse bile hakikat kendine bir muhatap bulur."
    },
    {
+    "baslik": "Mescid-i Cin ve Kur’an Dinleyen Cinler",
+    "tarih": "Mûcize ve hâdise · Mekke, Hacûn civarı",
+    "metin": [
+     "Cinlerin Kur’an’ı dinleyip iman ettiği olay, Kur’an’da Ahkâf sûresinde (29-32) ve Cin sûresinin başında anlatılır: “Bir grup cini sana yöneltmiştik; Kur’an’ı dinlediler, ‘Susun’ dediler; okunması bitince kavimlerine uyarıcı olarak döndüler.” Rivayetlerde bu buluşmanın Mekke’de geçtiği, iki farklı zamanda yaşandığı ve ayrıntılarında farklı anlatımlar bulunduğu belirtilir.",
+     "Mekke’de bugün Hacûn civarında “Mescid-i Cin” diye bilinen yer, kaynaklarda cinlerle buluşma anısına bağlanır. Müslim ve Tirmizî’de geçen rivayetlerde İbn Mes’ûd’un o gece Peygamberimizle birlikte olmadığı, bazı rivayetlerde ise Peygamberimizin onun etrafına bir daire çizip ayrıldığı anlatılır; bu ayrıntılarda âlimler arasında sahihlik farkları vardır.",
+     "Asıl mesaj şudur: Tâif’te taşlanıp yalnız kalan Peygamberimize, görünmeyen bir âlemden bir topluluk iman ederek geldi. Yardım beklemediği bir yerden yardım gelmişti. Kur’an’ın evrensel bir çağrı olduğu, yalnızca insanlara değil, cinlere de ulaştığı bu olayla vurgulanır.",
+    ],
+    "ders": "Kur’an’ın çağrısı evrenseldir; güçlük anında bile Allah, beklenmedik bir yerden destek gönderir."
+   },
+   {
     "baslik": "Hac Mevsimlerinde Kabilelere Davet",
     "tarih": "Nübüvvetin 10. yılından itibaren (yaklaşık 620)",
     "metin": [
@@ -3971,6 +3981,16 @@ SIYER = [
      "Bu uzun ve çoğu zaman sonuçsuz görünen temaslar, aslında Medine'nin kapısını aralayan sürecin ilk basamaklarıydı. Peygamber sürekli reddedilirken, bu çalışmanın içinde Evs ve Hazrec ile karşılaşma imkânı doğdu. Kabilelerin çoğu reddetmişti, ancak onlardan hiçbir şey kaybedilmemişti; çünkü davet, her seferinde bir tohumdu."
     ],
     "ders": "Sürekli yapılan, sonuç vermiyormuş gibi görünen ısrarlı çalışma, doğru zamanda bir kapıyı açan anahtar hâline gelebilir."
+   },
+   {
+    "baslik": "Ağacı Çağıran Peygamber",
+    "tarih": "Mûcize · Mekke ve çevresi",
+    "metin": [
+     "İbn Abbas’tan Tirmizî’de nakledilen bir rivayete göre bir bedevî Peygamberimize gelip “Senin peygamber olduğunu neyle bileyim?” dedi. Peygamberimiz “Şu hurma ağacının dalını çağırsam, bana şahitlik eder mi?” buyurdu. Bedevî “Evet” dedi. Rivayeti nakleden Tirmizî “hasen-garîb” demiştir; yani sahih seviyenin altında, fakat kabul edilebilir bir rivayettir.",
+     "Peygamberimiz ağacın dalını çağırdı. Dal hurma ağacından inip yerden ilerledi ve Peygamberimizin önüne geldi. Sonra “Geri dön” buyurdu, dal yerine döndü. Bunun üzerine bedevî Müslüman oldu. Rivayetin ayrıntıları ve şekli konusunda farklı anlatımlar da bulunur.",
+     "Bu tür olaylar, Peygamberimizin mûcizelerinin insanları iman etmeye sevk eden işaretler olduğunu gösterir. Fakat asıl ve en büyük mûcize, Kur’an’dır. Peygamberimiz mûcize göstermeyi bir gösteriş değil, doğruya işaret etmek için kullanırdı.",
+    ],
+    "ders": "Mûcizeler Allah’ın izniyledir; gösteriş için değil, gönlü iman ve teslimiyete açmak içindir."
    },
    {"baslik": "Benî Şeybân ile Mefrûk b. Amr Görüşmesi", "tarih": "Nübüvvetin 10-11. yılı hac mevsimi (yaklaşık 620)", "metin": ["Peygamberimiz hac mevsiminde Mina’da kabile kamplarını dolaşarak İslâm’ı anlatıyordu. Bir gün yanında Hz. Ebû Bekir ve Hz. Ali ile Benî Şeybân b. Sa’lebe kabilesinin yanına gitti. Kaynaklarda bu kabilenin ileri gelenlerinden Mefrûk b. Amr, Hânî b. Kabîsa, Müsennâ b. Hârise ve Nu’mân b. Şerîk gibi kişilerin adı geçer. Ebû Bekir onlara Peygamberimizi tanıttı.", "Mefrûk, Peygamberimizin ne anlattığını sordu. Peygamberimiz, Allah’tan başka ilâh olmadığını, kendisinin Allah’ın elçisi olduğunu ve onların kendisine sığınıp yardım etmelerini istedi; ayrıca Kur’an’dan bir bölüm okudu. Mefrûk bu sözlerin yeryüzü insanlarının sözü olmadığını söyleyerek beğenisini belirtti. Müsennâ ise sözleri çok güzel bulduğunu, ama kendilerinin Kisrâ ile yaptığı bir anlaşma yüzünden kesin karar veremeyeceğini bildirdi.", "Peygamberimiz, onların dürüst cevabına karşılık, Allah’ın dinini ancak her yönüyle kuşatanın desteğinin faydalı olabileceğini söyleyerek ayrıldı. Rivayetin ayrıntıları İbn Kesîr gibi kaynaklarda farklı sözlerle geçer. Her hâlükârda bu olay, Peygamberimizin hiçbir fırsatı kaçırmadan, sabırla yeni yurt aradığını gösterir."], "ders": "Dürüst bir ret, aldatıcı bir kabulden daha değerlidir; Peygamberimiz de bu dürüstlüğe saygı gösterdi."},
    {
@@ -4465,6 +4485,16 @@ SIYER = [
     "ders": "Bilmeden hata yapan kişiyi kırmadan, yumuşaklıkla ve öğreterek düzeltmek Peygamberimizin yoludur."
    },
    {
+    "baslik": "Hurma Kütüğünün İniltisi",
+    "tarih": "Mûcize · Medine dönemi, Mescid-i Nebevî",
+    "metin": [
+     "Mescid-i Nebevî’nin ilk yıllarında Peygamberimiz hutbe verirken mescidin direği olan bir hurma kütüğüne dayanırdı. Sonra sahâbîler ona, insanların onu daha iyi görebilmesi için üç basamaklı bir minber yaptı. Peygamberimiz ilk kez minbere çıkıp hutbeye başlayınca kütükten, yavrusunu kaybetmiş bir deve gibi bir inleme sesi yükseldi.",
+     "Câbir b. Abdullah’ın Buhârî’de nakledilen anlatımına göre o inleme, mescidi dolduran herkesin duyacağı kadar belirgindi. Peygamberimiz minberden indi, kütüğe sarıldı; kütük, teselli edilen çocuk gibi hıçkırıkları yavaşlatarak sustu. Rivayetin Buhârî’deki bu ana çizgisi sahih kabul edilir.",
+     "Hasan-ı Basrî’ye nispet edilen bir sözde şöyle denir: “Bir odun parçası Peygamber’e hasret duyup inlerse, ona kavuşmak isteyen insanlar buna daha layıktır.” Bu olay, Peygamberimizin yalnız insanlara değil, kâinata da rahmet olduğunu ve ona duyulan özlemin bir mûcize olarak gösterildiğini anlatır.",
+    ],
+    "ders": "Bir kütüğün bile Peygamber’e hasret çektiği anlatılan bu olay, insanın ona sevgi ve bağlılığının ne kadar büyük olması gerektiğini hatırlatır."
+   },
+   {
     "baslik": "Suffe ve Ashâb-ı Suffe",
     "tarih": "623 ve sonrası (Hicrî 1-2)",
     "metin": [
@@ -4613,6 +4643,16 @@ SIYER = [
      "Sabah ezanında “namaz uykudan hayırlıdır” ifadesi de daha sonra eklenmiştir. Bilâl, Mekke’nin fethinde Kâbe’nin damına çıkarak ezan okudu. Peygamber’in vefatından sonra uzun süre ezan okumak istemedi, Şam’a taşınarak orada vefat etti. Ezan, geçen yüzyıllar boyunca dünyanın her yerinde aynı lafızlarla okunan, Müslümanları ortak bir çağrıda buluşturan bir ibadet çağrısı olarak devam etmiştir."
     ],
     "ders": "İslâm, insanı soyuna ve rengine göre değil, imanına ve ahlâkına göre yüceltir; bir köle, bu dinin çağrısını ilk haykıran kişi olmuştur."
+   },
+   {
+    "baslik": "Yağmur Duası ve Etrafa Yağan Bulutlar",
+    "tarih": "Mûcize · Medine dönemi, Cuma hutbesi",
+    "metin": [
+     "Enes b. Mâlik’in Buhârî ve Müslim’de nakledilen anlatımına göre Medine’de kuraklık vardı. Bir Cuma günü Peygamberimiz hutbe verirken bir bedevî ayağa kalkıp “Ey Allah’ın Resûlü, mallar helak oldu, aileler aç kaldı; Allah’a dua et” dedi. Peygamberimiz ellerini kaldırdı ve yağmur duası etti.",
+     "Enes der ki: “Gökte ne bir bulut parçası ne de bir lekesi vardı; aramızda Sel’ dağı ile evler dışında bir şey yoktu. Derken dağın arkasından kalkan kalkan gibi bir bulut yükseldi, gökyüzünün ortasına gelince dağıldı ve yağmur yağdı.” Yağmur günlerce, hatta bir sonraki Cuma’ya kadar devam etti.",
+     "Ertesi Cuma aynı ya da başka bir adam kalkıp “Evler yıkıldı, mallar boğuldu; Allah’a dua et, yağmuru kessin” dedi. Peygamberimiz ellerini kaldırıp “Allah’ım, etrafımıza (yağdır), üzerimize değil” buyurdu ve bulutlar Medine’den açılıp çevreye dağıldı. Bu, duanın hem gelmesine hem kesilmesine sebep olan bir dua mûcizesi olarak anlatılır.",
+    ],
+    "ders": "Yağmuru da kuraklığı da veren Allah’tır; dua, Peygamberimizin ölçülü istek ve şükür sünnetidir."
    },
    {
     "baslik": "Hz. Âişe ile Zifaf",
@@ -5315,6 +5355,16 @@ SIYER = [
     "ders": "Peygamberimize duyulan sevgi ve saygı, zorlamayla değil, onun güzel ahlâkı ve gerçek önderliğiyle kazanılmış bir bağlılıktı."
    },
    {
+    "baslik": "Hudeybiye’de Parmaklarının Arasından Su",
+    "tarih": "Mûcize · Hudeybiye, 6/628",
+    "metin": [
+     "Hudeybiye’de kalabalık bir topluluk vardı, fakat kuyudaki su azalmıştı. Câbir b. Abdullah’ın Buhârî’de nakledilen anlatımına göre insanlar susuzluktan yakınınca Peygamberimizin önünde küçük bir su kabı vardı. Onunla abdest aldı. Sonra insanlar üşüşüp ona yaklaştılar.",
+     "Peygamberimiz “Size ne oluyor?” diye sordu. Onlar “Ey Allah’ın Resûlü, abdest alacak ve içecek suyumuz yok; yalnızca senin önündeki kapta su var” dediler. Bunun üzerine elini kabın içine koydu; Câbir’in ifadesiyle su, parmaklarının arasından pınar gibi kaynamaya başladı.",
+     "Câbir sözünü şöyle tamamlar: “Hepimiz içtik ve abdest aldık.” Kaç kişi olduklarını soranlara da “Yüz bin olsaydık yeterdi; biz bin beş yüz kişiydik” diyordu (Buhârî). Hudeybiye’deki bu mûcize, antlaşmadan önceki zor bir anda sahâbîlerin imanını ve sabrını güçlendirdi.",
+    ],
+    "ders": "Yokluğun en çok hissedildiği anda bereket, Allah’ın lutfuyla gelir; sabır ve tevekkül bu bereketin kapısıdır."
+   },
+   {
     "baslik": "Rıdvan Biatı ve Hudeybiye Antlaşması",
     "tarih": "Hicrî 6. yıl, Zilkâde",
     "metin": [
@@ -5373,6 +5423,16 @@ SIYER = [
      "Hayber tek bir kale değil, birbirinden ayrı birkaç kale kümesinden oluşuyordu; Nâim, Kamûs, Sa'b b. Muâz, Vatîh ve Sülâlim bunların bilinenleriydi. Müslümanlar kaleleri tek tek kuşattı. Gatafân'ın yardıma gelmek üzere yola çıktığı, ancak geride bıraktıkları mallar ve aileleri için endişelenerek geri döndüğü rivayet edilir. Böylece Hayber halkı yalnız bırakıldı ve kuşatma günlerce sürdü."
     ],
     "ders": "Güvenliği tehdit eden ittifakı dağıtmak, sabır ve doğru zamanlamayla mümkün olur; Hz. Peygamber hazırlıksız bir saldırı yerine planlı ve tedbirli bir kuşatmayı seçmiştir."
+   },
+   {
+    "baslik": "Hayber’de Hz. Ali’nin Gözü",
+    "tarih": "Mûcize · Hayber, 7/628",
+    "metin": [
+     "Hayber kuşatması uzayınca Peygamberimiz bir akşam “Yarın bayrağı, Allah ve Resûlü’nü seven, Allah ve Resûlü’nün de sevdiği bir kişiye vereceğim; Allah fethi onun eliyle nasip edecek” buyurdu. Sahâbîler geceyi bayrağın kime verileceğini merak ederek geçirdi. Sehl b. Sa’d’ın Buhârî ve Müslim’deki rivayeti budur.",
+     "Sabah olunca herkes bayrağı almak için hazırdı, fakat Peygamberimiz “Ali nerede?” diye sordu. “Gözleri ağrıyor, Ey Allah’ın Resûlü” dediler. Hz. Ali getirildi. Peygamberimiz mübarek tükürüğünü onun gözlerine sürüp dua etti; Ali öyle iyileşti ki sanki hiç ağrısı olmamıştı.",
+     "Peygamberimiz ona bayrağı verdi ve “Yavaş ve sakin git; onları İslâm’a davet et, Allah hakkında neyin gerektiğini anlat. Allah’a yemin olsun, senin sayende bir kişinin doğru yola gelmesi, senin için kızıl develerden hayırlıdır” buyurdu. Burada dikkat çeken husus, savaş sırasında bile asıl amacın davet ve hidayet olmasıdır.",
+    ],
+    "ders": "Gerçek kahramanlık, savaşta bile insanın doğru yola gelmesini istemektir; bunun ölçüsü “kızıl develerden hayırlı” sözüyle verilir."
    },
    {
     "baslik": "Hayber'in Fethi ve Ortakçılık Anlaşması",
@@ -5785,6 +5845,16 @@ SIYER = [
     "ders": "İbadet adı altında fitne çıkarmak bile mümkündür; mescit, birlik ve ihlâs üzerine kurulmalıdır."
    },
    {
+    "baslik": "Tebük’te Suyu Gürül Gürül Akan Pınar",
+    "tarih": "Mûcize · Tebük, 9/630",
+    "metin": [
+     "Tebük seferinde ordu çok zor şartlardaydı; sıcak şiddetliydi, yiyecek ve su azdı. Muâz b. Cebel’in Müslim’de nakledilen anlatımına göre Peygamberimiz ordudan önce gitmemelerini, kendisi gelinceye kadar Tebük pınarına dokunmamalarını söyledi. Ancak iki kişi önden gidip pınarın kıt suyunu kullanmıştı.",
+     "Peygamberimiz pınarın başına geldiğinde “Suyundan aldınız mı?” diye sordu; “Evet” dediler ve onları azarlayıp yapmaları gerekeni söyledi. Sonra insanlar eliyle az az su toplayıp bir kaba doldurdu. Peygamberimiz yüzünü ve ellerini bu suyla yıkayıp suyu tekrar pınara döktü. Pınar, Muâz’ın ifadesiyle “çok bol bir su” ile akmaya başladı.",
+     "Bu olaydan sonra herkes suya kanıncaya kadar içti. Peygamberimiz Muâz’a “Ömrün uzun olursa, buranın bahçelerle dolduğunu göreceksin” buyurdu. Bu, Tebük’te zorlu bir sınavdan geçen ordunun ihtiyaç duyduğu su ve müjdesiydi.",
+    ],
+    "ders": "Emir ve disiplin, sıkıntının en ağır olduğu anda bile kurtuluşun parçasıdır; sabır bereketi getirir."
+   },
+   {
     "baslik": "Geri Kalan Üç Sahâbî ve Tövbeleri",
     "tarih": "Ramazan 9 / Aralık 630",
     "metin": [
@@ -5963,6 +6033,16 @@ SIYER = [
      "Bu hac, Peygamberimizin yaşamında tek “hacc-ı ekber” oldu ve bu yüzden “Veda haccı” adıyla bilinir. Çünkü orada ümmete bir vedâ niteliğinde sözler söyledi ve “Belki bu seneden sonra sizinle bir daha buluşamam” buyurdu. Bu yolculuk, yalnızca bir ibadet değil, aynı zamanda İslâm'ın temel ilkelerinin topluca ilân edildiği ve ümmetin birliğinin görüldüğü bir toplantıdır. Müslümanlar, Peygamberimizin yaptığı her hareketi dikkatle izleyip kendilerine örnek aldılar; hac menâsikinin büyük kısmı bu sebeple bu hacdan öğrenildi."
     ],
     "ders": "İbadeti öğretmenin en iyi yolu, onu bizzat yaşayıp göstermektir."
+   },
+   {
+    "baslik": "Mescid-i Şecere: Zülhuleyfe’de Ağacın Altında",
+    "tarih": "Veda Haccı yolculuğu, Zülhuleyfe",
+    "metin": [
+     "Veda Haccı için Medine’den çıkan Peygamberimiz ve beraberindeki büyük kalabalık, Mekke’ye doğru giderken Zülhuleyfe denilen yerde durdu. Bu yer Medine’den yaklaşık on küsur kilometre uzaktaydı ve ihrama girilecek yerdi. Kaynaklarda Peygamberimizin burada bir ağacın altında konakladığı ve bugün “Mescid-i Şecere” (Ağaç Mescidi) olarak anılan yerde namaz kıldığı anlatılır.",
+     "İbn Ömer’in Buhârî ve Müslim’de geçen rivayetine göre Peygamberimiz Medine’den hac veya umre için çıkarken Şecere yolundan gider, dönerken Mu’arres yolundan gelirdi; Zülhuleyfe vadisinin bereketli yerinde namaz kılar, geceyi orada geçirirdi. Medineliler için mîkât, yani ihrama girilecek yer burasıdır.",
+     "Bu sayfa bir mûcize değil, yer ve ibadet bilgisi anlatır; ancak ağacın altında konaklayan Peygamberimizin sükûnet, sadelik ve kararlılığı, bu yolculuğun ruhunu anlamak için iyi bir sahnedir. Yüz binin üzerinde hacı, ihram bezlerine bürünüp telbiyeyle yola çıktı: “Lebbeyk Allâhümme lebbeyk.”",
+    ],
+    "ders": "İhram, herkesin Allah’ın huzurunda eşit ve sade olduğu anlamına gelir; mîkât, yolculuğun niyetle başladığı yerdir."
    },
    {
     "baslik": "Arafat'ta Veda Hutbesi",
