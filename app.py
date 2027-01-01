@@ -1800,6 +1800,36 @@ PEYGAMBER_SIRA = ["adem", "kabil", "idris", "nuh", "lutesi", "hud", "salih", "ib
                   "yusuf", "eyyub", "suayb", "musadogum", "medyen", "tur", "musa", "harun", "karun", "buzagi", "inek", "hizir", "zulkifl", "talut", "davud",
                   "suleyman", "hudhud", "yunus", "zekeriyya", "meryemdogum", "meryem", "isabesik", "havariler", "maide"]
 
+# ---- Peygamberler zaman çizelgesi: Kur'an'da adı geçen 25 peygamber (geleneksel sıra)
+PEYGAMBER_25 = [
+    ("Hz. Âdem", "İlk insan ve ilk peygamber. Cennetten yeryüzüne indirildi.", "Bakara 30-39; A'râf 11-25"),
+    ("Hz. İdrîs", "Doğru ve sabırlı biri; “yüksek bir makama yükseltildi”. Dönemi ve yeri hakkında kesin bilgi yok.", "Meryem 56-57; Enbiyâ 85"),
+    ("Hz. Nûh", "Kavmini uzun yıllar davet etti; Tufan'dan gemiyle kurtuldu.", "Hûd 25-49; Nûh sûresi"),
+    ("Hz. Hûd", "Âd kavmine gönderildi; kavmi kuvvetine güvenip inkâr etti.", "A'râf 65-72; Hûd 50-60"),
+    ("Hz. Sâlih", "Semûd kavmine gönderildi; mucize olarak dişi deve verildi.", "A'râf 73-79; Şuarâ 141-159"),
+    ("Hz. İbrâhim", "Tevhid önderi; Nemrut'un ateşi ve Kâbe'nin inşası onun hayatında anılır.", "Enbiyâ 51-70; Bakara 124-131"),
+    ("Hz. Lût", "Sodom halkını uyardı; kavmi helâk edildi.", "Hûd 77-83; Şuarâ 160-175"),
+    ("Hz. İsmâil", "Hz. İbrâhim'in oğlu; Mekke'de yaşadı ve Kâbe'nin inşasına katıldı.", "Sâffât 100-111; Bakara 127"),
+    ("Hz. İshâk", "Hz. İbrâhim'in oğlu; Şam bölgesinde yaşadı.", "Sâffât 112-113; Hûd 71"),
+    ("Hz. Yâkub", "Hz. İshâk'ın oğlu; on iki oğlunun babası; Yûsuf'un babası.", "Yûsuf 4-101; Bakara 132-133"),
+    ("Hz. Yûsuf", "Kuyudan Mısır'a, zindandan hazine sorumluluğuna uzanan hayat.", "Yûsuf sûresi"),
+    ("Hz. Eyyûb", "Uzun bir hastalık ve kayıplar karşısındaki sabrıyla anılır.", "Enbiyâ 83-84; Sâd 41-44"),
+    ("Hz. Şuayb", "Medyen halkını ölçü ve tartıda adalete çağırdı.", "A'râf 85-93; Hûd 84-95"),
+    ("Hz. Mûsâ", "Firavun'a karşı Benî İsrâil'i kurtardı; Tevrat ona verildi.", "Tâhâ, Kasas, Şuarâ"),
+    ("Hz. Hârûn", "Hz. Mûsâ'nın kardeşi ve yardımcısı.", "Tâhâ 29-36; A'râf 142"),
+    ("Hz. Zülkifl", "Sabırlı kişi olarak anılır; kimliği hakkında farklı görüşler vardır.", "Enbiyâ 85; Sâd 48"),
+    ("Hz. Dâvûd", "Câlût'u yendi; Zebûr verildi; hükümdar ve peygamberdi.", "Sâd 17-26; Bakara 251"),
+    ("Hz. Süleymân", "Hz. Dâvûd'un oğlu; kuşların ve karıncanın dilini anlardı.", "Neml 15-44; Enbiyâ 78-82"),
+    ("Hz. İlyâs", "Ba'l adlı puta tapan kavmini tevhide çağırdı.", "Sâffât 123-132; En'âm 85"),
+    ("Hz. Elyesa'", "Hakkında kısa bilgi verilir; salih peygamberler arasında sayılır.", "En'âm 86; Sâd 48"),
+    ("Hz. Yûnus", "Balığın karnındaki duasıyla ve Ninova halkıyla anılır.", "Sâffât 139-148; Enbiyâ 87-88"),
+    ("Hz. Zekeriyyâ", "Yaşlılığında oğul müjdelendi; Hz. Meryem'in bakımını üstlendi.", "Meryem 1-11; Âl-i İmrân 37-41"),
+    ("Hz. Yahyâ", "Hz. Zekeriyyâ'nın oğlu; çocukluğunda hikmetle donatıldı.", "Meryem 12-15"),
+    ("Hz. Îsâ", "Babasız doğdu; beşikte konuştu; İncil verildi.", "Meryem 16-36; Âl-i İmrân 45-59"),
+    ("Hz. Muhammed (s.a.v.)", "Son peygamber; Kur'an'ı tebliğ etti. Mekke ve Medine'de yaşadı.", "Fetih 29; Ahzâb 40"),
+]
+
+
 KISSALAR = [
     {"id": "yusuf", "tur": "sure", "emoji": "🌟", "ad": "Hz. Yûsuf'un Hikâyesi", "kaynak": "Yûsuf sûresi, 4-101",
      "ozet": [
@@ -13627,6 +13657,8 @@ def render_kissalar():
                 _kd = {k["id"]: k for k in d.KISSALAR}
                 liste = [dict(_kd[i], ad=f"{n}. {_kd[i]['ad']}") for n, i in enumerate((x for x in d.PEYGAMBER_SIRA if x in _kd), 1)]
                 st.caption("Peygamberlerin hayatı geleneksel sıraya göre. Her kart ilgili kıssayı açar; Dinle ile Ahmet okur.")
+                with st.expander("🕰️ 25 Peygamber: zaman çizelgesi"):
+                    _peygamber_cizelge()
             else:
                 liste = [k for k in d.KISSALAR if k["tur"] == tur]
             for r in range(0, len(liste), 2):
@@ -13639,6 +13671,21 @@ def render_kissalar():
                                     f'<div class="es-ok-ad">{k["ad"]}</div><div class="es-an">{k["kaynak"]}</div></div>',
                                     unsafe_allow_html=True)
                                 st.button("Aç", key=f"git_sr_{k['id']}", on_click=_kissa_ac, args=(k["id"],))
+
+
+def _peygamber_cizelge():
+    """25 peygamberi geleneksel sırayla, dikey bir zaman çizelgesi olarak gösterir."""
+    import html as _hh
+    satirlar = ""
+    for n, (ad, ozet, kaynak) in enumerate(d.PEYGAMBER_25, 1):
+        satirlar += (f'<div style="display:flex;gap:.7rem;margin:0 0 .9rem"><div style="flex:0 0 2rem;text-align:center">'
+                     f'<div style="width:1.8rem;height:1.8rem;border-radius:50%;background:#7a4fb3;color:#fff;font-size:.8rem;line-height:1.8rem;font-weight:700">{n}</div></div>'
+                     f'<div style="flex:1;min-width:0;border-left:2px solid rgba(122,79,179,.35);padding-left:.8rem;margin-left:-1.1rem;padding-bottom:.1rem">'
+                     f'<div style="font-weight:700">{_hh.escape(ad)}</div>'
+                     f'<div style="font-size:.95rem">{_hh.escape(ozet)}</div>'
+                     f'<div style="font-size:.8rem;opacity:.7">{_hh.escape(kaynak)}</div></div></div>')
+    st.markdown(satirlar, unsafe_allow_html=True)
+    st.caption("Kur'an'da adı geçen 25 peygamber geleneksel anlatıdaki sırayla verilmiştir; kesin tarih verilmez. Ayrıntılar için aşağıdaki kıssa kartlarına ve güvenilir tefsir kitaplarına bakınız.")
 
 
 def _kissa_dinle(k):
