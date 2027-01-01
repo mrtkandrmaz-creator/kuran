@@ -14866,6 +14866,8 @@ GRUPLAR = [
 def _git(sayfa):
     kaydet_bulut()
     ss = st.session_state
+    if sayfa != "siyer":
+        ss["siyer_ts"] = False  # Tarih Şeridi, Siyer'den çıkınca kendiliğinden kapanır
     if ss.get("sayfa", "ana") != sayfa:
         ss["onceki"] = ss.get("sayfa", "ana")
     ss.sayfa = sayfa
