@@ -14613,8 +14613,9 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(yenile);
 
 
 def _gp_gunun_ayeti():
-    import datetime as _dt
-    return NAMAZ_SERISI[_dt.date.fromisoformat(today()).toordinal() % len(NAMAZ_SERISI)]
+    """Ana ekrandaki Günün kartıyla aynı âyet (aynı gün, aynı seçim)."""
+    sn, an, _anlam = _GUNUN_AYET[bugun_tr().toordinal() % len(_GUNUN_AYET)]
+    return sn, an, an, "Günün âyeti", "Günün âyeti"
 
 
 def _gpaylas_ayet():
@@ -14648,11 +14649,14 @@ def _gpaylas_ayet():
         bas_yazi = st.text_input("Büyük başlık", key="gp_baslik", max_chars=40) or "Âyetler ne diyor?"
     tema = st.radio("Renk", ["krem", "koyu", "yesil"], horizontal=True, key="gp_tema", format_func=lambda x: {"krem": "Krem", "koyu": "Koyu", "yesil": "Yeşil"}[x])
     k = _kuran_metni()
-    try:
-        meal = _meal_sure(no)
-    except Exception:
-        meal = {}
-        st.caption("Meal şu an alınamadı (internet gerekir); kartta Arapça ve okunuş olur.")
+    if mod == "Günün âyeti":
+        meal = {a1: _GUNUN_AYET[bugun_tr().toordinal() % len(_GUNUN_AYET)][2]}  # ana ekrandaki kartla aynı meal, internet gerekmez
+    else:
+        try:
+            meal = _meal_sure(no)
+        except Exception:
+            meal = {}
+            st.caption("Meal şu an alınamadı (internet gerekir); kartta Arapça ve okunuş olur.")
     satirlar = []
     for an in range(a1, a2 + 1):
         ham = k["ay"][no - 1][an - 1]
