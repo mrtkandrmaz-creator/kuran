@@ -14581,6 +14581,16 @@ function ciz(final) {
       for (j = 0; j < al.length; j++) { y += 100; if (draw) { c.fillStyle = T.ar; c.font = "400 66px " + AR; c.direction = "rtl"; c.textAlign = "right"; c.fillText(al[j], W - PAD, y); } }
       y += 34;
     }
+    if (D.hadis) {
+      if (draw) { c.fillStyle = T.line; c.fillRect(PAD, y, W - 2 * PAD, 2); }
+      y += 64;
+      if (draw) { c.fillStyle = T.ac; c.font = "800 26px " + SANS; c.direction = "ltr"; c.textAlign = "left"; c.fillText("GÜNÜN HADİSİ".split("").join(String.fromCharCode(8202)), PAD, y); }
+      var hl = sar(c, "\u201C" + D.hadis.m + "\u201D", "italic 600 40px " + SANS, W - 2 * PAD, false);
+      for (var q = 0; q < hl.length; q++) { y += q ? 56 : 64; if (draw) { c.fillStyle = T.ink; c.font = "italic 600 40px " + SANS; c.direction = "ltr"; c.textAlign = "left"; c.fillText(hl[q], PAD, y); } }
+      y += 44;
+      if (draw) { c.fillStyle = T.soft; c.font = "400 28px " + SANS; c.direction = "ltr"; c.textAlign = "left"; c.fillText(D.hadis.k, PAD, y); }
+      y += 30;
+    }
     if (draw) { c.fillStyle = T.line; c.fillRect(PAD, y, W - 2 * PAD, 2); }
     y += 90;
     if (draw) { c.fillStyle = T.soft; c.font = "700 24px " + SANS; c.direction = "ltr"; c.textAlign = "left"; c.fillText(D.alt.split("").join(String.fromCharCode(8202)), PAD, y); }
@@ -14596,7 +14606,7 @@ function ciz(final) {
 var cv = null, url = "";
 function yenile() { try { cv = ciz(); url = cv.toDataURL("image/png"); document.getElementById("im").src = url; } catch (e) { document.getElementById("ms").textContent = "Kart oluşturulamadı: " + e; } }
 function blob(cb) { cv.toBlob(cb, "image/png"); }
-function metin() { var t = D.kicker + "\n" + D.baslik + "\n\n"; D.satirlar.forEach(function (s) { t += s.no + ". " + s.meal + "\n" + s.ok + "\n" + s.ar + "\n\n"; }); return t.trim() + "\n\n" + D.alt; }
+function metin() { var t = D.kicker + "\n" + D.baslik + "\n\n"; D.satirlar.forEach(function (s) { t += s.no + ". " + s.meal + "\n" + s.ok + "\n" + s.ar + "\n\n"; }); t = t.trim(); if (D.hadis) t += "\n\nGünün hadisi: \u201C" + D.hadis.m + "\u201D (" + D.hadis.k + ")"; return t + "\n\n" + D.alt; }
 function mesaj(m) { document.getElementById("ms").textContent = m; }
 document.getElementById("wa").href = "https://wa.me/?text=" + encodeURIComponent(metin());
 document.getElementById("pp").onclick = function () { blob(function (bl) {
@@ -14666,6 +14676,9 @@ def _gpaylas_ayet():
     aralik = f"{a1}. âyet" if a1 == a2 else f"{a1}–{a2}. âyetler"
     kicker = f"{aralik} · {tema_yazi}" if tema_yazi else f"{aralik} · {_sure_adi(no)} sûresi"
     veri = {"tema": tema, "kicker": kicker, "baslik": bas_yazi, "sayac": "01", "alt": f"{_sure_adi(no)} · {no}:{a1}–{a2}", "satirlar": satirlar}
+    if mod == "Günün âyeti":  # günün hadisi ayet kartının altına eklenir (ana ekrandaki kartla aynı)
+        _hm, _hk = _GUNUN_HADIS[(bugun_tr().toordinal() * 7 + 3) % len(_GUNUN_HADIS)]
+        veri["hadis"] = {"m": _hm, "k": _hk}
     js = _json.dumps(veri, ensure_ascii=False).replace("</", "<\\/")
     components.html("<!doctype html><html><head><meta charset=utf-8></head><body><div id=r></div><script>" + _GP_JS.replace("__DATA__", js) + "</script></body></html>", height=1500, scrolling=True)
     st.caption("Paylaş düğmesi telefonda WhatsApp, Instagram gibi uygulamaları açar. Bilgisayarda ya da desteklemeyen tarayıcıda resmi kaydedip yükleyebilirsin. Meal: Diyanet İşleri.")
