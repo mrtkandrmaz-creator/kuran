@@ -6315,6 +6315,16 @@ SIYER = [
     "ders": "Ramazan, Kur’ân’la bağ kurmanın ve cömertliğin ayıdır; sevgili Peygamberimiz bunu son yılına kadar artırarak sürdürmüştür."
    },
    {
+    "baslik": "Cennetü’l-Bakî: Medine’nin Kabristanı",
+    "tarih": "Hicrî 11, Safer sonları, Medine",
+    "metin": [
+     "Bakî, Medine’de Mescid-i Nebevî’nin güneydoğusunda yer alan kabristandır; “Bakîu’l-Garkad” (Garkad çalılığı) adıyla da anılır. Hicretten sonra Müslümanlar ölülerini burada defnetmeye başladı. Rivayete göre buraya defnedilen ilk muhâcir, Osman b. Maz’ûn’dur; Peygamberimiz onun mezarının başına bir taş koydurarak yerini belli ettiği rivayet edilir. Oğlu İbrâhim de buraya defnedildi.",
+     "Hz. Âişe’nin anlattığına göre Peygamberimiz geceleyin Bakî’ye çıkar, orada yatanlar için dua ederdi: “Selâm olsun size, ey mü’min diyarının sakinleri. Allah dilerse yakında size kavuşacağız. Allah’ım, Bakî ehlini bağışla.” Bu ziyaretlerden biri, Safer ayının sonlarında, son hastalığının başladığı döneme denk gelir. O gece Bakî’den dönerken başının ağrımaya başladığı rivayet edilir.",
+     "Sonraki yıllarda Hz. Osman, Hz. Hasan, Peygamberimizin hanımları ve amcası Abbâs gibi birçok kişinin burada defnedildiği aktarılır; Hz. Fâtıma’nın kabrinin yeri ise âlimler arasında tartışmalıdır. Bugün kabristanda kubbeli yapı yoktur; mezarlar sade işaretlerle durur. Müslümanlar burayı ziyaret eder, ölülere selâm verip dua eder. Bakî’ye dair bazı ayrıntılar rivayetlere dayanır; kesin bilinenler ile rivayetler ayrı tutulmalıdır.",
+    ],
+    "ders": "Kabir ziyareti, ölümü hatırlatır ve ölülere dua vesilesidir; asıl olan süslü bir mezar değil, geride kalanların hayır duasıdır."
+   },
+   {
     "baslik": "Son Hastalık",
     "tarih": "Safer sonu - Rebîülevvel başı, 11. yıl (632)",
     "metin": [
@@ -13730,7 +13740,7 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 [data-testid="stHorizontalBlock"]:has([class*="st-key-kart_syk"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-kart_syk"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_syk"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-kart_syk"]{--c:#b8963e;padding:.9rem .6rem!important;border:1px solid rgba(184,150,62,.5)!important;border-radius:20px!important;background:linear-gradient(165deg,rgba(27,127,90,.12),rgba(184,150,62,.14))!important;margin-bottom:.4rem}
-.sy-kp{text-align:center}.sy-ke{font-size:2.4rem;line-height:1.1}.sy-ke:has(img){font-size:0;height:auto;border-radius:12px;overflow:hidden;margin-bottom:.4rem}.sy-ke img{width:100%;height:auto;display:block}.sy-kt{font-weight:800;font-size:1.05rem;margin:.2rem 0}.sy-ka{font-size:.78rem;opacity:.75}
+.sy-kp{text-align:center}.sy-ke{font-size:2.4rem;line-height:1.1}.sy-ke:has(img){font-size:0;aspect-ratio:600/1119;background:#04060e;border-radius:12px;overflow:hidden;margin-bottom:.4rem}.sy-ke img{width:100%;height:100%;object-fit:contain;display:block}.sy-kt{font-weight:800;font-size:1.05rem;margin:.2rem 0}.sy-ka{font-size:.78rem;opacity:.75}
 .sy-kb{height:6px;border-radius:6px;background:rgba(128,128,128,.25);margin:.5rem .3rem .25rem;overflow:hidden}.sy-kb i{display:block;height:100%;background:linear-gradient(90deg,#1b7f5a,#b8963e)}
 .pf-ust{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;border-radius:22px;border:1px solid rgba(124,58,237,.35);background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(184,150,62,.12));margin:.3rem 0 .6rem}
 .pf-av{flex:0 0 auto;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:rgba(128,128,128,.18)}
@@ -14202,9 +14212,57 @@ def _siyer_resim_uri(ad: str) -> str:
         return ""
 
 
+# (başlıkta geçen ifadeler, Commons kategori adayları, alt yazı): gerçek, güncel fotoğraflar uygulama açılırken Commons'tan çekilir
+_SIYER_YER_FOTO = [
+    (("Kubâ Mescidi",), ("Quba Mosque", "Masjid Quba"), "Kubâ Mescidi, Medine"),
+    (("Kıbleteyn",), ("Masjid al-Qiblatayn", "Masjid al-Qiblatain"), "Mescid-i Kıbleteyn, Medine"),
+    (("Mescid-i Nebevî’de",), ("Al-Masjid an-Nabawi", "Prophet's Mosque"), "Mescid-i Nebevî, Medine"),
+    (("Cennetü’l-Bakî",), ("Al-Baqi Cemetery", "Jannat al-Baqi"), "Bakî Mezarlığı, Medine"),
+    (("Mescid-i Fetih",), ("Al-Masjid al-Fath", "Masjid al-Fath"), "Mescid-i Fetih (Hendek), Medine"),
+    (("Mescid-i Cin",), ("Masjid al-Jinn", "Masjid Al-Jinn"), "Mescid-i Cin, Mekke"),
+    (("Âişe Mescidi",), ("Masjid Aisha", "Masjid Aisha, Mecca"), "Hz. Âişe Mescidi (Ten’im), Mekke"),
+    (("Mescid-i Râye",), ("Masjid al-Raya", "Masjid Al-Raya"), "Mescid-i Râye, Mekke"),
+    (("Zülhuleyfe",), ("Abyar Ali Mosque", "Masjid Dhul Hulayfah"), "Zülhuleyfe Mîkâtı (Ebyâr-ı Alî), Medine"),
+    (("Kâbe’nin Yenilenmesi", "Kâbe’nin Bina", "Kâbe'nin Putlardan", "Hacerülesved"), ("Kaaba", "Al-Masjid al-Haram"), "Kâbe, Mescid-i Haram, Mekke"),
+    (("Zemzem",), ("Zamzam Well", "Zamzam"), "Zemzem, Mescid-i Haram, Mekke"),
+    (("Hira",), ("Jabal al-Nour", "Cave of Hira"), "Nûr Dağı ve Hira Mağarası, Mekke"),
+    (("Sevr",), ("Jabal Thawr", "Thawr Cave"), "Sevr Dağı, Mekke"),
+    (("Uhud",), ("Mount Uhud", "Uhud"), "Uhud Dağı, Medine"),
+    (("Arafat",), ("Mount Arafat", "Jabal al-Rahmah"), "Arafat ve Rahmet Dağı"),
+    (("Müzdelife",), ("Muzdalifah",), "Müzdelife"),
+    (("Mina:",), ("Mina, Saudi Arabia", "Mina"), "Mina"),
+    (("Mescid-i Aksâ",), ("Al-Aqsa Mosque",), "Mescid-i Aksâ, Kudüs"),
+]
+
+
+def _siyer_yer_foto_html(baslik: str) -> str:
+    """Başlığa uyan yer için Commons'tan gerçek fotoğraf; yoksa boş."""
+    import html as _hh
+    for anahtarlar, katlar, ad in _SIYER_YER_FOTO:
+        if any(a in baslik for a in anahtarlar):
+            for kat in katlar[:2]:
+                fi = _commons_kat_foto(kat)
+                if fi and fi.get("url"):
+                    _k = _hh.escape(ad) + " (fotoğraf: Wikimedia Commons"
+                    if fi.get("sanatci"):
+                        _k += ", " + _hh.escape(fi["sanatci"][:60])
+                    if fi.get("lisans"):
+                        _k += ", " + _hh.escape(fi["lisans"])
+                    _k += ")"
+                    if fi.get("sayfa"):
+                        _k = f'<a href="{_hh.escape(fi["sayfa"])}" target="_blank" rel="noopener" style="color:inherit">{_k}</a>'
+                    return (f'<div class="sy-res"><img src="{_hh.escape(fi["url"])}" alt="{_hh.escape(ad)}" loading="lazy" referrerpolicy="no-referrer">'
+                            f'<div class="sy-rc">{_k}</div></div>')
+            return ""
+    return ""
+
+
 def _siyer_resim_html(baslik: str) -> str:
     """Sayfa başlığına ait tasvir varsa (figür içermeyen, çizim) kart HTML'i döner."""
     import html as _hh
+    _g = _siyer_yer_foto_html(baslik)
+    if _g:
+        return _g
     for ad, (on, alt) in _SIYER_RESIM_AD.items():
         if baslik.startswith(on):
             u = _siyer_resim_uri(ad)
