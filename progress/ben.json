@@ -419,10 +419,11 @@
       "mekke:2",
       "mekke:1",
       "mekke:0",
-      "medine:0"
+      "medine:0",
+      "medine:1"
     ],
-    "medine_maks": 1,
-    "medine": 0
+    "medine_maks": 2,
+    "medine": 1
   },
   "aktivite": {
     "2026-12-17": {
