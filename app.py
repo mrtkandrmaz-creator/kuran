@@ -12056,7 +12056,7 @@ ISTANBUL_BILGI = {
 "hacipir": dict(yapan="Hazırlanıyor", mimar="Hazırlanıyor", yil="Hazırlanıyor", neden="Hazırlanıyor",
  hikaye=["Beyoğlu’nda “Hacı Piri Camii, Tekke ve Çevresi” için 2013 tarihli bir restorasyon projesi bulunduğu görülür; fakat yaptıranı ve yapım yılı hakkında güvenilir bir kaynak bulamadım. Aynı adla Yedikule’de 17. yüzyılda debbağ Hacı Pîrî’nin yaptırdığı bir mescid de kayıtlıdır (1947’de yıkılmıştır); bu iki yapının aynı olduğu doğrulanmadı, bu yüzden bilgi karıştırılmadı.","Tarihçesi doğrulanmış kaynaklarla hazırlanıyor."],
  adres="Beyoğlu / İstanbul (sokak adresi doğrulanamadı)", zikir=zk("Salı günleri akşam namazı sonrası")),
-"bahcekent": dict(yapan="Hazırlanıyor", mimar="Hazırlanıyor", yil="Hazırlanıyor", neden="Hazırlanıyor",
+"bahcekent": dict(foto_yerel="bahcekent", yapan="Hazırlanıyor", mimar="Hazırlanıyor", yil="Hazırlanıyor", neden="Hazırlanıyor",
  hikaye=["Bahçekent Emlak Konut Camii, Bahçeşehir’deki Bahçekent Emlak Konut yerleşimindeki çağdaş bir mahalle camiidir. Yapım yılı ve mimarı hakkında güvenilir bir kaynak bulamadım, bu yüzden bilgi vermiyorum.","Zikir programı haftada bir Pazar sabahıdır; camiye gitmeden önce teyit edin."],
  adres="Bahçeşehir, Başakşehir / İstanbul", zikir=zk("Pazar günleri sabah namazı sonrası")),
 "atikvalide": dict(foto="Atik Valide Mosque.jpg", yapan="Nurbanu Sultan (II. Selim’in eşi, III. Murad’ın annesi)", mimar="Mimar Sinan", yil="1579–1583",
