@@ -11906,7 +11906,7 @@ def kisa(ad, semt, zikir, ek=None):
     return dict(yapan="Hazırlanıyor", mimar="Hazırlanıyor", yil="Hazırlanıyor", neden="Hazırlanıyor", hikaye=h, adres=ad, zikir=zikir)
 
 ISTANBUL_BILGI = {
-"ayasofya": dict(yapan="Bizans İmparatoru I. Jüstinyanos; 1453’ten sonra Fâtih Sultan Mehmed camiye çevirdi", mimar="Anthemios (Tralleslı) ve Isidoros (Miletli)", yil="532–537 (kilise); 1453 (cami); 1934 (müze); 24 Temmuz 2020 (yeniden cami)",
+"ayasofya": dict(foto="Hagia Sophia Mars 2013.jpg", yapan="Bizans İmparatoru I. Jüstinyanos; 1453’ten sonra Fâtih Sultan Mehmed camiye çevirdi", mimar="Anthemios (Tralleslı) ve Isidoros (Miletli)", yil="532–537 (kilise); 1453 (cami); 1934 (müze); 24 Temmuz 2020 (yeniden cami)",
  neden="Önceki kilise Nika isyanında yanınca Jüstinyanos imparatorluğun en görkemli kilisesini yaptırmak istedi. İstanbul’un fethinden sonra Fâtih, şehrin en büyük yapısını camiye çevirerek fethin simgesi yaptı.",
  hikaye=["Yapımına beş yıl kadar sürede ulaşılan ve devrine göre çok büyük olan kubbe, yüzyıllarca dünyanın en büyük kapalı mekânlarından biri sayıldı. Fâtih Sultan Mehmed 1453’te şehre girdikten sonra ilk Cuma namazını burada kıldığı ve yapıyı vakfettiği anlatılır.","Osmanlı döneminde minareler, medrese ve türbeler eklendi; Mimar Sinan da yapıyı payandalarla güçlendirdi. Cumhuriyet döneminde 1934’te müzeye çevrildi, 2020’de yeniden ibadete açıldı."],
  adres="Sultanahmet Mh., Ayasofya Meydanı No:1, Fatih / İstanbul", zikir=None),
