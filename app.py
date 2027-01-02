@@ -12311,13 +12311,6 @@ def _ist_galeri_onyukle(sec, ad):
 
 
 def _ist_galeri(sec, ad):
-    anahtar = "ist_gal_ac_" + sec
-    ac = st.session_state.get(anahtar, False)
-    if st.button(("▼ Galeriyi kapat" if ac else "🖼️ Galeri: tüm fotoğraflar"), key="ist_gal_btn_" + sec, use_container_width=True):
-        st.session_state[anahtar] = not ac
-        ac = not ac
-    if not ac:
-        return
     liste = _commons_galeri(sec, ad)
     if not liste:
         st.caption("Bu cami için uygun fotoğraf bulunamadı ya da şu an yüklenemiyor. Biraz sonra tekrar dene."
@@ -12383,39 +12376,54 @@ def render_istanbul():
         st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
         return
     ad = next(a for k, a, _ in ISTANBUL_CAMILER if k == sec)
-    fi = _ist_foto_bilgi(dict(b, _anahtar=sec))
-    if fi:
-        st.image(fi.get("bytes") or fi["url"], use_container_width=True)
-        _k = "Fotoğraf: " + ("" if fi.get("bytes") else "Wikimedia Commons")
-        if fi.get("sanatci"):
-            _k += " · " + fi["sanatci"][:80]
-        if fi.get("lisans"):
-            _k += " · " + fi["lisans"]
-        st.caption(_k + ((" · Dosya sayfası: " + fi["sayfa"]) if fi.get("sayfa") else ""))
+    ss = st.session_state
+    if ss.get("ist_cami_sec") != sec:  # başka cami açıldıysa iç menü başa dönsün
+        ss["ist_cami_sec"] = sec
+        ss.pop("ist_cami", None)
     _ist_galeri_onyukle(sec, ad)
-    _ist_galeri(sec, ad)
-    st.markdown("**Yaptıran:** " + b["yapan"])
-    st.markdown("**Mimar:** " + b["mimar"])
-    st.markdown("**Ne zaman:** " + b["yil"])
-    st.markdown("**Neden yapıldı:** " + b["neden"])
-    st.markdown("#### Hikâyesi")
-    for par in b["hikaye"]:
-        st.write(par)
+    ic = _alt_kartlar("ist_cami", [
+        ("galeri", "🖼️", "Galeri", "Dışı, içi, çevresi: fotoğraflar", "#2b70c9"),
+        ("hakkinda", "📜", "Cami hakkında", "Hikâyesi, yapım bilgileri, zikir", "#8a3dd1"),
+        ("ulasim", "🧭", "İletişim ve ulaşım", "Adres, harita, yol tarifi", "#0f6b4c"),
+    ])
+    if ic is None:
+        return
+    if ic == "galeri":
+        _ist_galeri(sec, ad)
+        return
+    if ic == "hakkinda":
+        fi = _ist_foto_bilgi(dict(b, _anahtar=sec))
+        if fi:
+            st.image(fi.get("bytes") or fi["url"], use_container_width=True)
+            _k = "Fotoğraf: " + ("" if fi.get("bytes") else "Wikimedia Commons")
+            if fi.get("sanatci"):
+                _k += " · " + fi["sanatci"][:80]
+            if fi.get("lisans"):
+                _k += " · " + fi["lisans"]
+            st.caption(_k + ((" · Dosya sayfası: " + fi["sayfa"]) if fi.get("sayfa") else ""))
+        st.markdown("**Yaptıran:** " + b["yapan"])
+        st.markdown("**Mimar:** " + b["mimar"])
+        st.markdown("**Ne zaman:** " + b["yil"])
+        st.markdown("**Neden yapıldı:** " + b["neden"])
+        st.markdown("#### Hikâyesi")
+        for par in b["hikaye"]:
+            st.write(par)
+        st.markdown("#### Haftalık zikir")
+        if b.get("zikir"):
+            st.write(b["zikir"])
+            st.caption("Programlar değişebilir; gitmeden önce teyit edin.")
+        else:
+            st.caption("Bilinen bir haftalık zikir programı listede yok. Emin olmak için ilçe müftülüğüne sorun.")
+        st.caption("Tarih bilgileri genel kaynaklardan derlenmiştir; tarihçe bölümü din görevlisi veya yerel müftülük tarafından gözden geçirilmelidir.")
+        return
     st.markdown("#### Adres ve harita")
     st.write(b["adres"])
     q = _up.quote(ad + " " + b["adres"] + " İstanbul")
     c1, c2 = st.columns(2)
     c1.link_button("🗺️ Haritada aç", "https://www.google.com/maps/search/?api=1&query=" + q, use_container_width=True)
     c2.link_button("🧭 Yol tarifi", "https://www.google.com/maps/dir/?api=1&destination=" + q, use_container_width=True)
-    st.markdown("#### Haftalık zikir")
-    if b.get("zikir"):
-        st.write(b["zikir"])
-        st.caption("Programlar değişebilir; gitmeden önce teyit edin.")
-    else:
-        st.caption("Bilinen bir haftalık zikir programı listede yok. Emin olmak için ilçe müftülüğüne sorun.")
     st.markdown("#### İletişim")
     st.caption("Cami telefonları sık değişir; güncel bilgi için bağlı olduğu ilçe müftülüğüne veya Diyanet Alo 190 hattına başvurun.")
-    st.caption("Adres ve tarih bilgileri genel kaynaklardan derlenmiştir; tarihçe bölümü din görevlisi veya yerel müftülük tarafından gözden geçirilmelidir.")
 
 
 def render_kutsal():
