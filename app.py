@@ -12207,6 +12207,7 @@ def _ist_foto_bilgi(b):
 
 
 _GAL_ONB = {}
+_GAL_HATA = [""]
 _GAL_SEKMELER = ("Dış görünüş", "İç mekân", "Çevresi")
 _GAL_HARIC = ("map", "plan", "drawing", "engraving", "painting", "lithograph", "haritas", "çizim", "logo", "icon", "poster", "stamp", "coin")
 _GAL_IC = ("interior", "inside", "iç mekan", "i̇ç", "mihrab", "minbar", "ceiling", "chandelier", "tile", "carpet", "gallery", "kubbe içi")
@@ -12223,7 +12224,7 @@ ISTANBUL_GALERI = {
 }
 
 
-def _gal_api(prm, kelimeler, sekme):
+def _gal_api(prm, kelimeler, sekme, suz=True):
     """Commons API'den JPEG dosya listesi: [{url, sayfa, ad, sanatci, lisans}]."""
     import json as _j, re as _re, urllib.parse as _u, urllib.request as _r
     prm = dict(prm, action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|mime", iiurlwidth="700")
@@ -12238,16 +12239,17 @@ def _gal_api(prm, kelimeler, sekme):
             continue
         if any(w in al for w in _GAL_HARIC):
             continue
-        if kelimeler and not any(w in al for w in kelimeler):
-            continue
-        ic = any(w in al for w in _GAL_IC)
-        cv = any(w in al for w in _GAL_CEVRE)
-        if sekme == "İç mekân" and not ic:
-            continue
-        if sekme == "Dış görünüş" and ic:
-            continue
-        if sekme == "Çevresi" and not cv:
-            continue
+        if suz:  # kategori elle seçildiyse başlığa göre süzmeye gerek yok (dosya adları çoğu zaman yer adı taşımaz)
+            if kelimeler and not any(w in al for w in kelimeler):
+                continue
+            ic = any(w in al for w in _GAL_IC)
+            cv = any(w in al for w in _GAL_CEVRE)
+            if sekme == "İç mekân" and not ic:
+                continue
+            if sekme == "Dış görünüş" and ic:
+                continue
+            if sekme == "Çevresi" and not cv:
+                continue
         em = ii.get("extmetadata", {}) or {}
         tmz = lambda k: _re.sub(r"<[^>]+>", "", (em.get(k, {}) or {}).get("value", "") or "").strip()
         out.append({"url": ii["thumburl"], "sayfa": ii.get("descriptionurl", ""), "ad": ad.replace("File:", "").rsplit(".", 1)[0],
@@ -12276,14 +12278,17 @@ def _commons_galeri(sec, ad, sekme, n=6):
     sonuc = []
     try:
         for kat in kats:
-            sonuc = _gal_api({"generator": "categorymembers", "gcmtitle": "Category:" + kat, "gcmtype": "file", "gcmlimit": "60"}, kelimeler, sekme)
+            sonuc = _gal_api({"generator": "categorymembers", "gcmtitle": "Category:" + kat, "gcmtype": "file", "gcmlimit": "40"}, kelimeler, sekme, suz=False)
             if sonuc:
                 break
         if len(sonuc) < 3:
             ek = _gal_api({"generator": "search", "gsrsearch": sorgu, "gsrnamespace": "6", "gsrlimit": "50"}, kelimeler, sekme)
             var = {x["url"] for x in sonuc}
             sonuc += [x for x in ek if x["url"] not in var]
-    except Exception:
+        if not sonuc and cfg:  # elle ayarlı camide son çare: süzgeçsiz arama sonucu
+            sonuc = _gal_api({"generator": "search", "gsrsearch": sorgu, "gsrnamespace": "6", "gsrlimit": "30"}, kelimeler, sekme, suz=False)
+    except Exception as e:
+        _GAL_HATA[0] = type(e).__name__ + ": " + str(e)[:80]
         sonuc = []
     sonuc = sonuc[:n]
     _GAL_ONB[anahtar] = (_t.time(), sonuc)
@@ -12298,7 +12303,8 @@ def _ist_galeri(sec, ad):
             return
         liste = _commons_galeri(sec, ad, sekme)
         if not liste:
-            st.caption("Bu başlık için uygun fotoğraf bulunamadı ya da şu an yüklenemiyor. Biraz sonra tekrar dene.")
+            st.caption("Bu başlık için uygun fotoğraf bulunamadı ya da şu an yüklenemiyor. Biraz sonra tekrar dene."
+                       + (f" (Teknik not: {_GAL_HATA[0]})" if _GAL_HATA[0] else ""))
             return
         for j in range(0, len(liste), 2):
             cols = st.columns(2)
