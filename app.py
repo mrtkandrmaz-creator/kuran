@@ -14160,8 +14160,8 @@ _SY_TEMA = {"mekke": ("#b8963e", "#8a7a3a", "#a67c1f"), "medine": ("#c2557a", "#
 
 
 _SIYER_KITAP_FOTO = {
-    "mekke": "Kaaba, Masjid Al Haram, Mecca.jpg",
-    "medine": "Masjid Nabawi The Prophet's Mosque, Madina.jpg",
+    "mekke": "mekke",
+    "medine": "medine",
 }
 
 _SIYER_RESIM_AD = {
@@ -14542,9 +14542,12 @@ def _kitap_oku(m):
             with kol, st.container(key=f"kart_syk_{m}_{kt['id']}"):
                 _ik = kt["emoji"]
                 if m == "siyer" and kt["id"] in _SIYER_KITAP_FOTO:
-                    import urllib.parse as _upk
-                    _ik = ('<img src="https://commons.wikimedia.org/wiki/Special:FilePath/' + _upk.quote(_SIYER_KITAP_FOTO[kt["id"]]) +
-                           '?width=600" alt="" loading="lazy">')
+                    try:
+                        import base64 as _b64k
+                        _kb = (Path(__file__).parent / "resim" / "siyer" / (_SIYER_KITAP_FOTO[kt["id"]] + "_kart.jpg")).read_bytes()
+                        _ik = '<img src="data:image/jpeg;base64,' + _b64k.b64encode(_kb).decode() + '" alt="">'
+                    except Exception:
+                        pass
                 st.markdown(
                     f'<div class="sy-kp"><div class="sy-ke">{_ik}</div><div class="sy-kt">{kt["ad"]}</div>'
                     f'<div class="sy-ka">{kt["alt"]}</div><div class="sy-kb"><i style="width:{round(100 * maks / n)}%"></i></div>'
