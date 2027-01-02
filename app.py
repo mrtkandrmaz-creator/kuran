@@ -11908,6 +11908,7 @@ ISTANBUL_CAMILER = [
     ("semsipasa", "Şemsi Paşa Camii", "Üsküdar"),
     ("karaahmed", "Kara Ahmed Paşa Camii", "Topkapı"),
     ("nisanci", "Nişancı Mehmet Paşa Camii", "Tuzla, Aydınlı"),
+    ("elmalili", "Elmalılı Hamdi Yazır Camii", "Pendik"),
 ]
 
 
@@ -12091,6 +12092,10 @@ ISTANBUL_BILGI = {
  neden="Yaptırma sebebi kaynakta belirtilmiyor; bilgi uydurmuyorum.",
  hikaye=["Aydınlı, Tuzla’nın tarihî köy yerleşimlerinden biridir ve cami, köyün mahalle camisi olarak bilinir. Kültür Envanteri, yapının kare planlı bir Osmanlı camisi olduğunu, yapımına 1714’te başlandığını, 1894’te bağışlarla tamamlandığını, 1896’da onarıldığını, depremde hasar gören minarenin onarılıp 1897’de yeniden bakım gördüğünü yazar; camiye ve çeşmesine ait birer kitâbe bulunduğunu da belirtir. Kaynak olarak Mustafa Özdemir’in “Tuzla Tarihi” (2018) adlı eseri gösterilir.","Önemli not: Yaptıran olarak anılan Nişancı Mehmet Paşa’nın kim olduğu ve bu tarihlerin birbirleriyle uyumu bu kaynaktan doğrulanamadı; bu yüzden kesin hüküm vermiyorum. Yerel bir tarih kitabı veya Tuzla Müftülüğü’nden teyit edilmesi en sağlıklısıdır."],
  adres="Aydınlı Mh., Tuzla / İstanbul (yaklaşık koordinat 40.8699, 29.3269)", zikir=None),
+"elmalili": dict(yapan="Kaynakta belirtilmiyor (yenileme projesi)", mimar="Mimarlık İşleri (stüdyo; tek bir mimar adı belirtilmiyor)", yil="Yenilenmiş hâli 2026’da mimarlık haberlerinde yer aldı; açılış yılı kaynakta yok",
+ neden="Eski cami ve lojmanın depreme dayanıklı olmaması nedeniyle yıkılıp yerine yenisi yapıldı.",
+ hikaye=["Cami, Pendik’te, Kur’an müfessiri Elmalılı Muhammed Hamdi Yazır’ın (1878–1942) adını taşır. Hamdi Yazır, “Hak Dini Kur’an Dili” adlı tefsiriyle tanınır.","Mimarlık yazısına göre eski cami ve lojman depreme dayanıklı olmadığı için yıkıldı; yerine cami, lojman, şadırvan, çay ocağı, kütüphane ve çok amaçlı salondan oluşan bir yapı topluluğu kuruldu. Yapılar ortak bir avlunun çevresinde, kemerli revaklarla birbirine bağlanır. Eski cami–lojman–avlu düzeni korunmuş; kıble yönündeki park alanı ve arazi kotları mahalleyle bağı güçlendirecek biçimde düzenlenmiştir.","Yapıda sade geometrik hacimler, tekrar eden revaklar ve tuğla öne çıkar; iç mekânda küfeki taşı kullanılmıştır. Mihrap duvarındaki delikli tuğla kafes gün ışığını ölçülü biçimde içeri alır. Kubbe tek büyük kubbe yerine ışıklıklı birkaç küçük kubbeye bölünmüştür; kadınlar mahfili üst katta U planlı olup mihrap duvarına kadar uzanır.","Yapım yılı, yaptıran kurum ve ayrıntılar için Pendik Müftülüğü’nden teyit almak sağlıklıdır."],
+ adres="Pendik / İstanbul (mahalle bilgisi doğrulanmadı; haritada adıyla aratılır)", zikir=None),
 }
 # ISTANBUL_BILGI_SON
 
