@@ -12227,7 +12227,7 @@ ISTANBUL_GALERI = {
 def _gal_api(prm, kelimeler, sekme, suz=True):
     """Commons API'den JPEG dosya listesi: [{url, sayfa, ad, sanatci, lisans}]."""
     import json as _j, re as _re, urllib.parse as _u, urllib.request as _r
-    prm = dict(prm, action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|mime", iiurlwidth="700")
+    prm = dict(prm, action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|mime", iiurlwidth="560")
     ist = _r.Request("https://commons.wikimedia.org/w/api.php?" + _u.urlencode(prm), headers={"User-Agent": "KuranOgren/1.0 (educational app)"})
     veri = _j.loads(_r.urlopen(ist, timeout=6).read().decode("utf-8"))
     out = []
@@ -12258,61 +12258,78 @@ def _gal_api(prm, kelimeler, sekme, suz=True):
     return out
 
 
-def _commons_galeri(sec, ad, sekme, n=6):
-    """Bir caminin galeri sekmesi için en çok n fotoğraf. Ağ yoksa boş liste (5 dk sonra tekrar dener)."""
+def _commons_galeri(sec, ad, n=12):
+    """Bir caminin tüm galeri fotoğrafları (dış, iç, çevre birlikte); istekler paralel. Ağ yoksa boş liste (5 dk sonra tekrar dener)."""
     import time as _t
-    anahtar = (sec, sekme)
-    eski = _GAL_ONB.get(anahtar)
+    from concurrent.futures import ThreadPoolExecutor
+    eski = _GAL_ONB.get(sec)
     if eski and _t.time() - eski[0] < (86400 if eski[1] else 300):
         return eski[1]
     cfg = ISTANBUL_GALERI.get(sec)
+    isler = []  # (parametre, süz)
     if cfg:
         kelimeler = cfg["kelimeler"]
-        kats, sorgu = cfg[sekme]
+        for sk in _GAL_SEKMELER:
+            kats, sorgu = cfg[sk]
+            for kat in kats:
+                isler.append(({"generator": "categorymembers", "gcmtitle": "Category:" + kat, "gcmtype": "file", "gcmlimit": "30"}, False))
+            isler.append(({"generator": "search", "gsrsearch": sorgu, "gsrnamespace": "6", "gsrlimit": "30"}, True))
     else:
         ara = ISTANBUL_FOTO_ARA.get(sec)
         temel = ara[0] if ara else ad
         kelimeler = [w.lower() for w in (ara[1] if ara else [ad.split()[0]])]
-        kats = []
-        sorgu = temel + {"Dış görünüş": " exterior", "İç mekân": " interior", "Çevresi": " courtyard"}[sekme]
-    sonuc = []
-    try:
-        for kat in kats:
-            sonuc = _gal_api({"generator": "categorymembers", "gcmtitle": "Category:" + kat, "gcmtype": "file", "gcmlimit": "40"}, kelimeler, sekme, suz=False)
-            if sonuc:
-                break
-        if len(sonuc) < 3:
-            ek = _gal_api({"generator": "search", "gsrsearch": sorgu, "gsrnamespace": "6", "gsrlimit": "50"}, kelimeler, sekme)
-            var = {x["url"] for x in sonuc}
-            sonuc += [x for x in ek if x["url"] not in var]
-        if not sonuc and cfg:  # elle ayarlı camide son çare: süzgeçsiz arama sonucu
-            sonuc = _gal_api({"generator": "search", "gsrsearch": sorgu, "gsrnamespace": "6", "gsrlimit": "30"}, kelimeler, sekme, suz=False)
-    except Exception as e:
-        _GAL_HATA[0] = type(e).__name__ + ": " + str(e)[:80]
-        sonuc = []
+        for ek in ("", " interior", " courtyard"):
+            isler.append(({"generator": "search", "gsrsearch": temel + ek, "gsrnamespace": "6", "gsrlimit": "30"}, True))
+
+    def _calis(x):
+        try:
+            return _gal_api(x[0], kelimeler, "Hepsi", suz=x[1])
+        except Exception as e:
+            _GAL_HATA[0] = type(e).__name__ + ": " + str(e)[:80]
+            return []
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        parcalar = list(ex.map(_calis, isler))
+    sonuc, var = [], set()
+    for pr in parcalar:  # kategori sonuçları önce gelir
+        for x in pr:
+            if x["url"] not in var:
+                var.add(x["url"])
+                sonuc.append(x)
+    if not sonuc and cfg:
+        sonuc = _calis(({"generator": "search", "gsrsearch": cfg["Dış görünüş"][1], "gsrnamespace": "6", "gsrlimit": "30"}, False))
     sonuc = sonuc[:n]
-    _GAL_ONB[anahtar] = (_t.time(), sonuc)
+    _GAL_ONB[sec] = (_t.time(), sonuc)
     return sonuc
 
 
+def _ist_galeri_onyukle(sec, ad):
+    """Cami sayfası açılır açılmaz galeriyi arka planda hazırlar; kullanıcı kartı açtığında bekletmez."""
+    import threading
+    if sec in _GAL_ONB:
+        return
+    threading.Thread(target=_commons_galeri, args=(sec, ad), daemon=True).start()
+
+
 def _ist_galeri(sec, ad):
-    with st.expander("🖼️ Galeri: dışı, içi, çevresi"):
-        sekme = st.radio("Galeri", _GAL_SEKMELER, index=None, horizontal=True, key="ist_gal_" + sec, label_visibility="collapsed")
-        if not sekme:
-            st.caption("Bir başlık seç: fotoğraflar Wikimedia Commons'tan gelir, internet gerekir.")
-            return
-        liste = _commons_galeri(sec, ad, sekme)
-        if not liste:
-            st.caption("Bu başlık için uygun fotoğraf bulunamadı ya da şu an yüklenemiyor. Biraz sonra tekrar dene."
-                       + (f" (Teknik not: {_GAL_HATA[0]})" if _GAL_HATA[0] else ""))
-            return
-        for j in range(0, len(liste), 2):
-            cols = st.columns(2)
-            for col, f in zip(cols, liste[j:j + 2]):
-                with col:
-                    st.image(f["url"], use_container_width=True)
-                    st.caption(" · ".join(x for x in (f["ad"][:60], f["sanatci"], f["lisans"]) if x))
-        st.caption("Dosya sayfaları: " + " · ".join(f"[{i + 1}]({f['sayfa']})" for i, f in enumerate(liste) if f.get("sayfa")))
+    anahtar = "ist_gal_ac_" + sec
+    ac = st.session_state.get(anahtar, False)
+    if st.button(("▼ Galeriyi kapat" if ac else "🖼️ Galeri: tüm fotoğraflar"), key="ist_gal_btn_" + sec, use_container_width=True):
+        st.session_state[anahtar] = not ac
+        ac = not ac
+    if not ac:
+        return
+    liste = _commons_galeri(sec, ad)
+    if not liste:
+        st.caption("Bu cami için uygun fotoğraf bulunamadı ya da şu an yüklenemiyor. Biraz sonra tekrar dene."
+                   + (f" (Teknik not: {_GAL_HATA[0]})" if _GAL_HATA[0] else ""))
+        return
+    for j in range(0, len(liste), 2):
+        cols = st.columns(2)
+        for col, f in zip(cols, liste[j:j + 2]):
+            with col:
+                st.image(f["url"], use_container_width=True)
+                st.caption(" · ".join(x for x in (f["ad"][:50], f["sanatci"], f["lisans"]) if x))
+    st.caption("Fotoğraflar Wikimedia Commons'tan. Dosya sayfaları: " + " · ".join(f"[{i + 1}]({f['sayfa']})" for i, f in enumerate(liste) if f.get("sayfa")))
 
 
 def _ist_zikir_listesi():
@@ -12373,6 +12390,7 @@ def render_istanbul():
         if fi.get("lisans"):
             _k += " · " + fi["lisans"]
         st.caption(_k + ((" · Dosya sayfası: " + fi["sayfa"]) if fi.get("sayfa") else ""))
+    _ist_galeri_onyukle(sec, ad)
     _ist_galeri(sec, ad)
     st.markdown("**Yaptıran:** " + b["yapan"])
     st.markdown("**Mimar:** " + b["mimar"])
