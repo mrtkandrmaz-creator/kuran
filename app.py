@@ -12007,7 +12007,7 @@ ISTANBUL_BILGI = {
  neden="Celvetî tarikatının pîri olan Aziz Mahmud Hüdâyî, Üsküdar’da talebe yetiştirmek ve halkı irşat etmek için bir dergâh kurdu.",
  hikaye=["Aziz Mahmud Hüdâyî (1541–1628), dönemin padişahı I. Ahmed’in de manevî rehberi olarak bilinir. Üsküdar’daki külliyesinde camisi, çilehanesi ve türbesi bulunur.","İstiklal gazetesinin listesine göre Pazar sabah namazından sonra burada zikir programı yapılır; güncel durumu teyit edin."],
  adres="Bağlarbaşı Mh., Tunusbağı Cd., Üsküdar / İstanbul", zikir="Kadiri zikri: Pazar günleri sabah namazı sonrası (istiklal.com.tr listesi, Kasım 2025)"),
-"camlica": dict(foto_kat="Çamlıca Mosque", yapan="Cumhurbaşkanlığı ve Diyanet Vakfı projesi (devlet eliyle)", mimar="Bahar Mızrak ve Hayriye Gül Tümer", yil="2013 (temel); 2019 (ibadete açıldı)",
+"camlica": dict(foto="Çamlıca Mosque front view.jpg", yapan="Cumhurbaşkanlığı ve Diyanet Vakfı projesi (devlet eliyle)", mimar="Bahar Mızrak ve Hayriye Gül Tümer", yil="2013 (temel); 2019 (ibadete açıldı)",
  neden="Üsküdar ve Ümraniye arasındaki Çamlıca Tepesi’nde İstanbul’un her yerinden görülebilen, geniş cemaat kapasiteli bir cami yapılması amaçlandı.",
  hikaye=["Cami, İstanbul’un en büyük camisi olarak anılır; çok sayıda cemaat kapasitesi, altı minare ve geniş bir külliyesi vardır.","Mimarlar, klasik Osmanlı cami mimarisini çağdaş tekniklerle birleştirmeyi hedefledi. Rakamlar için resmî kaynaklara bakınız."],
  adres="Kısıklı Mh., Çamlıca Tepesi, Üsküdar / İstanbul", zikir=None),
