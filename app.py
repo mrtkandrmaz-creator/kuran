@@ -11946,7 +11946,7 @@ ISTANBUL_BILGI = {
  neden="Yapılış sebebi kaynakta açıklanmaz; İskender Paşa’nın Kanlıca’da cami, medrese, türbe ve hamamdan oluşan bir hayır külliyesi yaptırmak istemesidir.",
  hikaye=["Kanlıca’daki İskender Paşa Camii, Beykoz ilçesinde Mimar Sinan’ın Boğaz’daki eserlerindendir. Enine dikdörtgen planlı, ahşap tavanlı ve kiremit çatılı, tek minareli bir camidir.","Külliyenin hamamı 1917 yangınından sonra harap olmuş, medrese ve çevre yapılar 1925’teki yol genişletmelerinde yıkılmıştır. Bugün cami ile İskender Paşa’nın ve oğlu Ahmed Paşa’nın yattığı türbe ayaktadır. Kanlıca iskele meydanındadır."],
  adres="Kanlıca Mh., İskele Meydanı, Beykoz / İstanbul", zikir=None),
-"muhassi": dict(yapan="Muhaşşi Sinan Efendi (Kanûnî devri İstanbul kadısı)", mimar="Kaynakta mimar adı yok (Mimar Sinan’a atfedilmez)", yil="1574; 2018’de restore edildi",
+"muhassi": dict(foto_yerel="muhassi_sinan", yapan="Muhaşşi Sinan Efendi (Kanûnî devri İstanbul kadısı)", mimar="Kaynakta mimar adı yok (Mimar Sinan’a atfedilmez)", yil="1574; 2018’de restore edildi",
  neden="Kadı Muhaşşi Sinan Efendi, Anadolu Hisarı’nda halkın ibadeti için bir mahalle camii yaptırdı.",
  hikaye=["Caminin en özel yanı, tek şerefeli minaresinin tepesindeki güneş saatidir; tarihçi Mehmet Dilbaz’a göre benzeri İstanbul’da ve Osmanlı coğrafyasında yoktur. Minarenin altında tarihî bir çeşme bulunur.","Cami ve minare, 2018’de Vakıflar Genel Müdürlüğü ve Beykoz Belediyesi tarafından onarılmıştır. Kimi kaynaklarda “Sinan” adından dolayı Mimar Sinan’a karıştırılır; yaptıran kişi Muhaşşi Sinan Efendi’dir."],
  adres="Anadolu Hisarı Mh., Cami Sk. ile Tepeüstü Sk. kesişimi, Beykoz / İstanbul", zikir=None),
@@ -12168,6 +12168,16 @@ def _ist_foto_bilgi(b):
     import urllib.parse as _u
     if not b:
         return None
+    if b.get("foto_yerel"):
+        try:
+            import base64 as _b64
+            kok = Path(__file__).parent / "resim" / "istanbul"
+            tam = (kok / (b["foto_yerel"] + ".jpg")).read_bytes()
+            kart = (kok / (b["foto_yerel"] + "_kart.jpg")).read_bytes()
+            return {"url": "data:image/jpeg;base64," + _b64.b64encode(kart).decode(), "bytes": tam, "sayfa": "", "ad": b["foto_yerel"],
+                    "sanatci": "Uygulama sahibinin katkısı", "lisans": ""}
+        except Exception:
+            return None
     if b.get("foto"):
         f = b["foto"]
         return {"url": "https://commons.wikimedia.org/wiki/Special:FilePath/" + _u.quote(f) + "?width=900",
@@ -12231,13 +12241,13 @@ def render_istanbul():
     ad = next(a for k, a, _ in ISTANBUL_CAMILER if k == sec)
     fi = _ist_foto_bilgi(dict(b, _anahtar=sec))
     if fi:
-        st.image(fi["url"], use_container_width=True)
-        _k = "Fotoğraf: Wikimedia Commons"
+        st.image(fi.get("bytes") or fi["url"], use_container_width=True)
+        _k = "Fotoğraf: " + ("" if fi.get("bytes") else "Wikimedia Commons")
         if fi.get("sanatci"):
             _k += " · " + fi["sanatci"][:80]
         if fi.get("lisans"):
             _k += " · " + fi["lisans"]
-        st.caption(_k + " · Dosya sayfası: " + (fi.get("sayfa") or ""))
+        st.caption(_k + ((" · Dosya sayfası: " + fi["sayfa"]) if fi.get("sayfa") else ""))
     st.markdown("**Yaptıran:** " + b["yapan"])
     st.markdown("**Mimar:** " + b["mimar"])
     st.markdown("**Ne zaman:** " + b["yil"])
