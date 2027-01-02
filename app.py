@@ -14401,6 +14401,18 @@ _SIYER_YER_FOTO = [
     (("Hudeybiye",), ("Al-Shumaisi", "Hudaybiyyah"), "Hudeybiye (Şümeysî), Mekke yakını"),
     (("Mûte",), ("Mu'tah", "Mutah"), "Mûte, Ürdün"),
     (("Huneyn",), ("Hunayn", "Hunain"), "Huneyn, Mekke-Tâif arası"),
+    (("Kervan Yolları Üzerinde Bir Vadi: Mekke",), ("Mecca",), "Mekke"),
+    (("İkra:",), ("Jabal al-Nour", "Cave of Hira"), "Nûr Dağı ve Hira Mağarası, Mekke"),
+    (("Alak Sûresi ve Kâbe",), ("Kaaba", "Al-Masjid al-Haram"), "Kâbe, Mescid-i Haram, Mekke"),
+    (("Mi'râc", "Mi’râc", "Ümmü Hânî"), ("Al-Aqsa Mosque", "Dome of the Rock"), "Mescid-i Aksâ, Kudüs"),
+    (("Akabe",), ("Masjid al-Bay'ah", "Masjid al-Aqabah"), "Akabe bölgesi, Mina"),
+    (("Kubâ’ya Varış", "Kubâ’da"), ("Quba Mosque", "Masjid Quba"), "Kubâ Mescidi, Medine"),
+    (("Medine’de İlk Cuma",), ("Masjid al-Jumu'ah", "Masjid al-Jumuah"), "Mescid-i Cuma, Medine"),
+    (("Hannâne", "Suffe", "Ammâr Mescid", "Mescidde İdrar", "Ezanın Başlaması", "Ebû Lübâbe"), ("Al-Masjid an-Nabawi", "Prophet's Mosque"), "Mescid-i Nebevî, Medine"),
+    (("Medine’nin Havası",), ("Medina",), "Medine"),
+    (("Kıblenin Kâbe’ye",), ("Masjid al-Qiblatayn", "Masjid al-Qiblatain"), "Mescid-i Kıbleteyn, Medine"),
+    (("Hendek",), ("Al-Masjid al-Fath", "Masjid al-Fath"), "Hendek bölgesi (Mescid-i Fetih), Medine"),
+    (("Esedullah", "Hanzala", "Dağılan Saflar", "Peygamberimizin Yaralanması", "Ümmü Umâre", "Şehitlerin Defni", "Kureyş’in İntikam"), ("Mount Uhud", "Uhud"), "Uhud Dağı, Medine"),
 ]
 
 
