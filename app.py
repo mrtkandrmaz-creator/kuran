@@ -11909,6 +11909,7 @@ ISTANBUL_CAMILER = [
     ("karaahmed", "Kara Ahmed Paşa Camii", "Topkapı"),
     ("nisanci", "Nişancı Mehmet Paşa Camii", "Tuzla, Aydınlı"),
     ("elmalili", "Elmalılı Hamdi Yazır Camii", "Pendik"),
+    ("maltepemerkez", "Maltepe Merkez Camii", "Maltepe"),
 ]
 
 
@@ -12096,6 +12097,10 @@ ISTANBUL_BILGI = {
  neden="Eski cami ve lojmanın depreme dayanıklı olmaması nedeniyle yıkılıp yerine yenisi yapıldı.",
  hikaye=["Cami, Pendik’te, Kur’an müfessiri Elmalılı Muhammed Hamdi Yazır’ın (1878–1942) adını taşır. Hamdi Yazır, “Hak Dini Kur’an Dili” adlı tefsiriyle tanınır.","Mimarlık yazısına göre eski cami ve lojman depreme dayanıklı olmadığı için yıkıldı; yerine cami, lojman, şadırvan, çay ocağı, kütüphane ve çok amaçlı salondan oluşan bir yapı topluluğu kuruldu. Yapılar ortak bir avlunun çevresinde, kemerli revaklarla birbirine bağlanır. Eski cami–lojman–avlu düzeni korunmuş; kıble yönündeki park alanı ve arazi kotları mahalleyle bağı güçlendirecek biçimde düzenlenmiştir.","Yapıda sade geometrik hacimler, tekrar eden revaklar ve tuğla öne çıkar; iç mekânda küfeki taşı kullanılmıştır. Mihrap duvarındaki delikli tuğla kafes gün ışığını ölçülü biçimde içeri alır. Kubbe tek büyük kubbe yerine ışıklıklı birkaç küçük kubbeye bölünmüştür; kadınlar mahfili üst katta U planlı olup mihrap duvarına kadar uzanır.","Yapım yılı, yaptıran kurum ve ayrıntılar için Pendik Müftülüğü’nden teyit almak sağlıklıdır."],
  adres="Pendik / İstanbul (mahalle bilgisi doğrulanmadı; haritada adıyla aratılır)", zikir=None),
+"maltepemerkez": dict(yapan="Kaynaklarda belirtilmiyor", mimar="Kaynaklarda belirtilmiyor", yil="İnşaatına 1980’lerde başlandığı yazılıyor; bir turizm sitesi 2012’de tamamlandığını söylüyor (doğrulanmadı)",
+ neden="Yaptırma sebebi kaynaklarda belirtilmiyor; bilgi uydurmuyorum.",
+ hikaye=["Maltepe Merkez Camii, İstanbul’un Anadolu yakasındaki Maltepe’de, ilçenin merkezinde yer alır ve ilçenin en büyük camisi olarak anılır. (Ankara’daki Maltepe Camii ile karıştırılmamalıdır.)","Bir yerel haber yazısına göre cami dikdörtgen planlıdır; ortada büyük bir kubbe ve yanlarında iki küçük kubbe bulunur. Dört minaresinden ikisi köşelerde, ikisi yapıya bitişiktir ve her birinin üç şerefesi vardır. İki katlı iç mekânda geniş pencereler, ahşap müezzin mahfili, minber, mihrap ve büyük avizeler bulunur; zeminden ısıtma vardır. Geniş avlusunda sosyal etkinlikler yapılır, Ramazan’da çok yoğun olur.","Yapım yılı ve yaptıran konusunda kaynaklar birbirini tutmuyor. Kesin bilgi için Maltepe Müftülüğü’nden teyit almak sağlıklıdır."],
+ adres="Maltepe Merkez, Maltepe / İstanbul (açık adres doğrulanmadı; haritada adıyla aratılır)", zikir=None),
 }
 # ISTANBUL_BILGI_SON
 
