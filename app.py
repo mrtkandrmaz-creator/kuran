@@ -13730,7 +13730,7 @@ html,body,[data-testid="stApp"],[data-testid="stAppViewContainer"],[data-testid=
 [data-testid="stHorizontalBlock"]:has([class*="st-key-kart_syk"]){flex-direction:row!important;flex-wrap:nowrap!important;gap:.6rem!important}
 [data-testid="stHorizontalBlock"]:has([class*="st-key-kart_syk"])>[data-testid="stColumn"],[data-testid="stHorizontalBlock"]:has([class*="st-key-kart_syk"])>[data-testid="column"]{min-width:0!important;width:auto!important;flex:1 1 0!important}
 [class*="st-key-kart_syk"]{--c:#b8963e;padding:.9rem .6rem!important;border:1px solid rgba(184,150,62,.5)!important;border-radius:20px!important;background:linear-gradient(165deg,rgba(27,127,90,.12),rgba(184,150,62,.14))!important;margin-bottom:.4rem}
-.sy-kp{text-align:center}.sy-ke{font-size:2.4rem;line-height:1.1}.sy-kt{font-weight:800;font-size:1.05rem;margin:.2rem 0}.sy-ka{font-size:.78rem;opacity:.75}
+.sy-kp{text-align:center}.sy-ke{font-size:2.4rem;line-height:1.1}.sy-ke:has(img){font-size:0;height:120px;border-radius:12px;overflow:hidden;margin-bottom:.4rem}.sy-ke img{width:100%;height:100%;object-fit:cover;display:block}.sy-kt{font-weight:800;font-size:1.05rem;margin:.2rem 0}.sy-ka{font-size:.78rem;opacity:.75}
 .sy-kb{height:6px;border-radius:6px;background:rgba(128,128,128,.25);margin:.5rem .3rem .25rem;overflow:hidden}.sy-kb i{display:block;height:100%;background:linear-gradient(90deg,#1b7f5a,#b8963e)}
 .pf-ust{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;border-radius:22px;border:1px solid rgba(124,58,237,.35);background:linear-gradient(135deg,rgba(124,58,237,.14),rgba(184,150,62,.12));margin:.3rem 0 .6rem}
 .pf-av{flex:0 0 auto;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:rgba(128,128,128,.18)}
@@ -14159,6 +14159,11 @@ _SY_GUL = ('<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><
 _SY_TEMA = {"mekke": ("#b8963e", "#8a7a3a", "#a67c1f"), "medine": ("#c2557a", "#3f8a5f", "#1b7f5a"), "peygamber": ("#7a4fb3", "#8a7a3a", "#a67c1f")}
 
 
+_SIYER_KITAP_FOTO = {
+    "mekke": "Kaaba, Masjid Al Haram, Mecca.jpg",
+    "medine": "Masjid Nabawi The Prophet's Mosque, Madina.jpg",
+}
+
 _SIYER_RESIM_AD = {
     "sevr": ("Sevr Mağarası", "Sevr Mağarası (tasvir). Rivayete göre mağaranın girişine bir örümcek ağı örülmüştür; bu rivayetin sıhhati âlimler arasında tartışmalıdır."),
     "bedir": ("Bedir’de Dua ve Melekler", "Bedir şafağı (tasvir). Gökten inen ışıklar, Kur’ân’da bildirilen melek yardımını (Enfâl 9) hatırlatan bir semboldür."),
@@ -14535,8 +14540,13 @@ def _kitap_oku(m):
             n = len(kt["sayfalar"])
             maks = min(int(il.get(kt["id"] + "_maks", 0)), n)
             with kol, st.container(key=f"kart_syk_{m}_{kt['id']}"):
+                _ik = kt["emoji"]
+                if m == "siyer" and kt["id"] in _SIYER_KITAP_FOTO:
+                    import urllib.parse as _upk
+                    _ik = ('<img src="https://commons.wikimedia.org/wiki/Special:FilePath/' + _upk.quote(_SIYER_KITAP_FOTO[kt["id"]]) +
+                           '?width=600" alt="" loading="lazy">')
                 st.markdown(
-                    f'<div class="sy-kp"><div class="sy-ke">{kt["emoji"]}</div><div class="sy-kt">{kt["ad"]}</div>'
+                    f'<div class="sy-kp"><div class="sy-ke">{_ik}</div><div class="sy-kt">{kt["ad"]}</div>'
                     f'<div class="sy-ka">{kt["alt"]}</div><div class="sy-kb"><i style="width:{round(100 * maks / n)}%"></i></div>'
                     f'<div class="sy-ka">{maks} / {n} sayfa</div></div>',
                     unsafe_allow_html=True)
