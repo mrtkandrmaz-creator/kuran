@@ -12328,8 +12328,10 @@ def _ist_galeri(sec, ad):
         for col, f in zip(cols, liste[j:j + 2]):
             with col:
                 st.image(f["url"], use_container_width=True)
-                st.caption(" · ".join(x for x in (f["ad"][:50], f["sanatci"], f["lisans"]) if x))
-    st.caption("Fotoğraflar Wikimedia Commons'tan. Dosya sayfaları: " + " · ".join(f"[{i + 1}]({f['sayfa']})" for i, f in enumerate(liste) if f.get("sayfa")))
+    with st.expander("Fotoğraf kaynakları"):  # lisans gereği künye burada, varsayılan kapalı
+        for i, f in enumerate(liste):
+            st.caption(f"{i + 1}. " + " · ".join(x for x in (f["ad"][:60], f["sanatci"], f["lisans"]) if x)
+                       + (f" · [dosya sayfası]({f['sayfa']})" if f.get("sayfa") else ""))
 
 
 def _ist_zikir_listesi():
