@@ -14232,6 +14232,14 @@ _SIYER_YER_FOTO = [
     (("Müzdelife",), ("Muzdalifah",), "Müzdelife"),
     (("Mina:",), ("Mina, Saudi Arabia", "Mina"), "Mina"),
     (("Mescid-i Aksâ",), ("Al-Aqsa Mosque",), "Mescid-i Aksâ, Kudüs"),
+    (("Cirâne",), ("Al Ji'ranah", "Ji'ranah"), "Cirâne, Mekke yakını"),
+    (("Tâif",), ("Taif", "At Taif"), "Tâif"),
+    (("Hayber",), ("Khaybar", "Khaybar, Saudi Arabia"), "Hayber"),
+    (("Tebük",), ("Tabuk", "Tabuk, Saudi Arabia"), "Tebük"),
+    (("Bedir",), ("Badr, Saudi Arabia", "Badr"), "Bedir, Medine yakını"),
+    (("Hudeybiye",), ("Al-Shumaisi", "Hudaybiyyah"), "Hudeybiye (Şümeysî), Mekke yakını"),
+    (("Mûte",), ("Mu'tah", "Mutah"), "Mûte, Ürdün"),
+    (("Huneyn",), ("Hunayn", "Hunain"), "Huneyn, Mekke-Tâif arası"),
 ]
 
 
