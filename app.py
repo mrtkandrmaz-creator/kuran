@@ -10263,7 +10263,7 @@ def _alt_ac(anahtar, k):
     st.session_state[anahtar] = k
 
 
-def _alt_kartlar(anahtar: str, secenekler: list):
+def _alt_kartlar(anahtar: str, secenekler: list, geri: str = "Alt başlıklar", sessiz: bool = False):
     """Sekmelerin yerine ikili kartlar gösterir. Bir kart seçiliyse onun kimliğini, değilse None döndürür."""
     ss = st.session_state
     ac = ss.get(anahtar)
@@ -10278,7 +10278,9 @@ def _alt_kartlar(anahtar: str, secenekler: list):
                                 f'<div class="kz-o">{s[3]}</div></div>', unsafe_allow_html=True)
                     st.button(s[2], key=f"git_zkx{anahtar}{s[0]}", on_click=_alt_ac, args=(anahtar, s[0]))
         return None
-    st.button("◀ Alt başlıklar", key=f"geri_zkx{anahtar}", on_click=_alt_ac, args=(anahtar, None))
+    if sessiz:  # daha derin bir menü açık: geri düğmesi ve başlık orada gösterilir
+        return ac
+    st.button("◀ " + geri, key=f"geri_zkx{anahtar}", on_click=_alt_ac, args=(anahtar, None))
     _sec = next(x for x in secenekler if x[0] == ac)
     st.subheader(("🕌 " if str(_sec[1]).lstrip().startswith("<") else f"{_sec[1]} ") + _sec[2])
     return ac
@@ -12344,7 +12346,10 @@ def render_istanbul():
     st.title("🕌 İstanbul'un Camileri")
     _zl = [x for x in ISTANBUL_CAMILER if (ISTANBUL_BILGI.get(x[0]) or {}).get("zikir")]
     _dg = [x for x in ISTANBUL_CAMILER if x not in _zl]
-    grup = _alt_kartlar("ist_grup", [
+    ss = st.session_state
+    _tum = {x[0] for x in ISTANBUL_CAMILER}
+    _cami_acik = ss.get("ist_alt") in _tum
+    grup = _alt_kartlar("ist_grup", geri="Camiler", sessiz=_cami_acik, secenekler=[
         ("zikir", "📿", "Zikirli camiler", "Haftalık zikir yapılanlar · %d cami" % len(_zl), "#7a4fb3"),
         ("diger", "🕌", "Zikirsiz camiler", "Diğer önemli camiler · %d cami" % len(_dg), "#1b7f5a"),
     ])
@@ -12366,9 +12371,11 @@ def render_istanbul():
     except Exception:
         pass
     secenekler = [(k, _ist_ikon(k), ad, semt, _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(liste)]
-    if grup == "zikir":
+    if grup == "zikir" and not _cami_acik:
         _ist_zikir_listesi()
-    sec = _alt_kartlar("ist_alt", secenekler)
+    _grup_ad = "Zikirli camiler" if grup == "zikir" else "Zikirsiz camiler"
+    _ic_acik = ss.get("ist_cami") in ("galeri", "hakkinda", "ulasim") and ss.get("ist_cami_sec") == ss.get("ist_alt")
+    sec = _alt_kartlar("ist_alt", secenekler, geri=_grup_ad, sessiz=_ic_acik)
     if sec is None:
         return
     b = ISTANBUL_BILGI.get(sec)
@@ -12376,7 +12383,6 @@ def render_istanbul():
         st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
         return
     ad = next(a for k, a, _ in ISTANBUL_CAMILER if k == sec)
-    ss = st.session_state
     if ss.get("ist_cami_sec") != sec:  # başka cami açıldıysa iç menü başa dönsün
         ss["ist_cami_sec"] = sec
         ss.pop("ist_cami", None)
@@ -12385,9 +12391,10 @@ def render_istanbul():
         ("galeri", "🖼️", "Galeri", "Dışı, içi, çevresi: fotoğraflar", "#2b70c9"),
         ("hakkinda", "📜", "Cami hakkında", "Hikâyesi, yapım bilgileri, zikir", "#8a3dd1"),
         ("ulasim", "🧭", "İletişim ve ulaşım", "Adres, harita, yol tarifi", "#0f6b4c"),
-    ])
+    ], geri=ad)
     if ic is None:
         return
+    st.caption(ad)
     if ic == "galeri":
         _ist_galeri(sec, ad)
         return
