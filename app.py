@@ -3171,6 +3171,75 @@ KISSALAR = [
 ]
 
 
+# Kadınların kıssaları: yeni hikâyeler (tur="kadin") ve mevcut kıssalardan seçilen kadın kahramanlar
+KISSALAR += [
+    {"id": "hacer", "tur": "kadin", "emoji": "🏜️", "ad": "Hz. Hâcer ve Zemzem", "kaynak": "İbrâhîm, 37; Bakara, 158; Buhârî, Enbiyâ 9 (İbn Abbâs rivayeti)",
+     "ozet": [
+         "Hz. İbrâhîm, Allah’ın emriyle eşi Hâcer’i ve küçük oğlu İsmâîl’i, bugün Mekke’nin bulunduğu kurak vadiye götürdü. Orada ne su vardı ne ekin ne de insan. Yanlarında bir miktar hurma ve bir kırba su bırakıp geri dönmeye başladı. Hâcer arkasından seslendi: “Ey İbrâhîm! Bizi bu kimsesiz vadide bırakıp nereye gidiyorsun?” Üç kez sordu, cevap alamadı. Sonunda “Bunu sana Allah mı emretti?” dedi. İbrâhîm “Evet” deyince Hâcer, “O hâlde O bizi zayi etmez” dedi (Buhârî).",
+         "Su bitince İsmâîl susuzluktan kıvranmaya başladı. Hâcer, evlâdına bakamaz hâle gelince Safâ tepesine çıktı, bir şey görebilir miyim diye vadiye baktı; sonra koşarak Merve’ye gitti. Yedi kez Safâ ile Merve arasında gidip geldi. Bugün hac ve umrede yapılan sa’y, bu anne koşusunun hatırasıdır.",
+         "Yedinci turda bir ses duydu. Rivayete göre melek, yani Cebrâil, topuğuyla (veya kanadıyla) yere vurdu ve su fışkırdı. Hâcer suyun etrafını toprakla çevirip “zem zem” (dur, dur) diyerek topladı. Peygamberimiz, “Allah İsmâîl’in annesine rahmet etsin; Zemzem’i kendi haline bıraksaydı akarsu olurdu” buyurdu (Buhârî). Bir süre sonra Cürhüm kabilesi suyu görüp oraya yerleşti; Mekke böyle şehir olmaya başladı.",
+         "Hâcer’in hikâyesi, “Allah emrettiyse bizi zayi etmez” diyen teslimiyetin ve gösterilen çabanın kıssasıdır. Kaynaklarda ayrıntılar rivayetlerdir; temel olaylar sahih hadislerde geçer.",
+     ],
+     "dersler": ["Allah’a tam güvenmek, çaba göstermeyi bırakmak değildir; Hâcer hem tevekkül etti hem koştu.", "Bir annenin çabası, bir şehrin ve bir ibadetin başlangıcı olabilir.", "“Allah emrettiyse bizi zayi etmez” sözü, zor anlarda insana güç verir."]},
+    {"id": "sare", "tur": "kadin", "emoji": "🌸", "ad": "Hz. Sâre", "kaynak": "Hûd, 69-73; Zâriyât, 24-30; Buhârî, Enbiyâ",
+     "ozet": [
+         "Kur’an, Hz. İbrâhîm’in eşini adıyla anmaz; “İbrâhîm’in karısı” der. Kaynaklarda ismi “Sâre” olarak geçer. İbrâhîm ile birlikte yurdunu terk etti, gurbette onunla yaşadı.",
+         "Buhârî’deki bir hadise göre İbrâhîm ile Sâre, yolculukta zalim bir hükümdarın ülkesine uğradı. Hükümdar Sâre’ye kötü niyetle yaklaşmak istedi, ancak Sâre dua ettikçe hükümdarın elleri tutulup kaldı; sonunda ona dokunamadan bırakmak zorunda kaldı ve Hâcer’i ona hizmetçi olarak hediye etti. Hadiste geçen bu olay, iffetin Allah tarafından korunduğunu anlatır.",
+         "Yıllar sonra İbrâhîm’e misafir olarak melekler geldi ve ona oğlu İshâk’ı müjdelediler. Sâre o sırada yaşlıydı; gülüp şaşırdı, elini yüzüne vurarak “Ben yaşlı ve kısır bir kadınken mi?” dedi (Zâriyât, 29). Melekler, “Rabbinin sözü böyledir; O hikmet ve ilim sahibidir” dediler. Sâre’ye müjde, İshâk’ın arkasından Yâkub’un da geleceğiydi (Hûd, 71).",
+         "Sâre’nin kıssası, Allah’ın dilediği zaman imkânsız görüneni mümkün kıldığını, bekleyişin ve sabrın karşılığının zamanında geldiğini anlatır.",
+     ],
+     "dersler": ["Dünyevî şartlar, Allah’ın takdirini sınırlamaz.", "İffet ve dua, zor durumlarda bir kalkandır.", "Sabırla bekleyen, beklemediği anda müjdeye erişebilir."]},
+    {"id": "musaannesi", "tur": "kadin", "emoji": "🧺", "ad": "Mûsâ’nın Annesi ve Kız Kardeşi", "kaynak": "Kasas, 7-13; Tâhâ, 37-40",
+     "ozet": [
+         "Firavun, İsrailoğullarının erkek çocuklarını öldürtüyordu. Mûsâ doğduğunda annesi büyük bir korkuya kapıldı. Allah ona şöyle ilham etti: “Onu emzir. Korkarsan onu denize bırak; korkma, üzülme. Biz onu sana geri döndüreceğiz ve peygamberlerden kılacağız” (Kasas, 7).",
+         "Anne, ilhama uydu: bebeği bir sandığa koyup Nil’e bıraktı. Kalbi boşaldı, neredeyse her şeyi açığa vuracaktı; Allah kalbini sağlamlaştırdı (Kasas, 10). Kız kardeşine, “Onun izini sür” dedi. Kız, Mûsâ’nın sandığının saraya ulaşmasını uzaktan izledi.",
+         "Firavun’un ailesi bebeği alıp büyütmeye karar verince Mûsâ hiçbir sütanneyi kabul etmedi. Kız kardeş araya girip, “Size onu sizin için yetiştirecek bir aile göstereyim mi?” dedi (Kasas, 12). Böylece Mûsâ yine annesinin kucağına döndü. Allah’ın vaadi gerçekleşti: “Gözü aydın olsun, üzülmesin ve Allah’ın vaadinin hak olduğunu bilsin diye” (Kasas, 13).",
+         "Bu kıssa, bir annenin tevekkülünün, bir kız çocuğun cesaret ve akıllıca davranışının, Allah’ın planında nasıl bir araya geldiğini gösterir.",
+     ],
+     "dersler": ["Allah’a güvenen annenin çocuğu O’nun korumasındadır.", "Küçük görünen bir çocuğun cesareti ve zekâsı büyük bir işi tamamlayabilir.", "Allah’ın vaadi, korkulan yerden gerçekleşebilir."]},
+    {"id": "suaybkizlari", "tur": "kadin", "emoji": "🐑", "ad": "Şuayb’ın İki Kızı ve Mûsâ", "kaynak": "Kasas, 22-28",
+     "ozet": [
+         "Mısır’dan kaçan Mûsâ, Medyen’e vardı. Kuyu başında çobanlar sürülerini sularken iki kızın koyunlarını uzakta, geride tutarak beklediğini gördü. Onlara, “Sizin derdiniz nedir?” diye sordu. Kızlar, “Çobanlar sürülerini çekmeden biz sulayamıyoruz; babamız da çok yaşlıdır” dediler (Kasas, 23).",
+         "Mûsâ koyunları onlar için suladı, sonra bir gölgeye çekilip şöyle dua etti: “Rabbim, bana indireceğin her hayra muhtacım” (Kasas, 24). Kızlardan biri, utana utana yürüyerek geldi ve, “Babam, bizim için suladığın karşılık olarak seni çağırıyor” dedi.",
+         "Yaşlı babaları, Mûsâ’nın başından geçenleri dinleyip “Korkma, zalimler topluluğundan kurtuldun” dedi. Kızlardan biri, “Babacığım, onu ücretle tut; çünkü tutacağın kişilerin en hayırlısı, güçlü ve güvenilir olandır” dedi (Kasas, 26). Baba, Mûsâ’ya kızlarından biriyle evlenmesini, karşılığında sekiz yıl, isterse on yıl kendisine çalışmasını teklif etti. Mûsâ kabul etti.",
+         "Kur’an kızların adlarını vermez. Bazı tefsirlerde Safûrâ ve Leyyâ gibi isimler geçer, fakat bunlar rivayettir. Bu kıssa, hayâ ile çalışkanlığın, güç ile güvenin bir arada olmasının örneğidir.",
+     ],
+     "dersler": ["Hayâ, insanın kararlı ve akıllı olmasına engel değildir.", "İş ve ahlâk için ölçü, “güçlü ve güvenilir” olmaktır.", "Yardım eden, ihtiyaç anında dua ederek Allah’a yönelir; karşılığı beklemediği yerden gelir."]},
+    {"id": "nuhlutkadin", "tur": "kadin", "emoji": "🕯️", "ad": "Nûh ve Lût’un Eşleri: Bir İbret", "kaynak": "Tahrîm, 10-12",
+     "ozet": [
+         "Tahrîm sûresinde Allah, inkâr edenlere örnek olarak iki kadını anar: Nûh’un ve Lût’un eşleri. İkisi de salih iki kulun nikâhı altındaydı, ama onlara ihanet ettiler; Allah’a karşı bir fayda sağlayamadılar ve onlara, “Ateşe girenlerle birlikte siz de girin” denildi (Tahrîm, 10).",
+         "Müfessirlere göre buradaki ihanet, ahlâkî bir suç değil, inançta peygamberle aynı safta olmamaktır. Nûh’un eşinin, Nûh’a “deli” dediği; Lût’un eşinin ise kavmine müminleri haber verdiği rivayet edilir. Kur’an, bu rivayetlerin ayrıntısını vermez.",
+         "Aynı âyetlerde, buna karşılık iki kadın örnek gösterilir: Firavun’un eşi Âsiye ve Meryem. Böylece Kur’an, kurtuluşun ve helâkin akrabalıkla, ortamla ya da kimin eşi olduğunla değil, kişinin kendi imanı ve amelleriyle belirlendiğini vurgular.",
+     ],
+     "dersler": ["Peygamberle evli olmak iman yerine geçmez; herkes kendi imanından sorumludur.", "Kötü ortam, inancını korumaya engel değildir; Âsiye örneği bunu gösterir.", "Kurtuluş, soy ve akrabalıkla değil, iman ve ameldir."]},
+    {"id": "kopekkadin", "tur": "kadin", "emoji": "💧", "ad": "Susuz Köpeği Sulayan Kadın", "kaynak": "Buhârî, Enbiyâ 54 ve Müslim, Selâm 153 (mealen)",
+     "ozet": [
+         "Peygamberimiz şöyle anlattı: Bir köpek, susuzluktan dilini çıkarıp kuyunun başında soluyor, neredeyse ölecekti. İsrailoğullarından günahkâr bir kadın onu gördü, mestini çıkarıp kuyudan su çekti ve köpeği suladı. Allah, bu yüzden onu bağışladı (Buhârî, Müslim).",
+         "Ashâb, “Yâ Resûlallah, hayvanlara iyilik etmekte de bize sevap var mı?” diye sordu. Peygamberimiz, “Her canlı ciğer sahibine yapılan iyilikte sevap vardır” buyurdu (Buhârî).",
+         "Aynı konuda başka bir hadiste, bir kediyi hapsedip yemek ve su vermeyen, onu kendi başına yiyecek aramaya bırakmayan bir kadının bu yüzden azapla karşılaştığı anlatılır (Buhârî, Müslim). İki hadis birlikte, hayvana merhametin küçük bir iyilik olmadığını, Allah katında büyük bir yer tuttuğunu gösterir.",
+     ],
+     "dersler": ["Küçük görünen bir iyilik, Allah katında bir ömür boyu günahı silebilir.", "Merhamet yalnızca insana değil, bütün canlılara karşı gösterilir.", "Hiçbir iyiliği küçük görme; hiçbir kötülüğü de önemsiz sayma."]},
+    {"id": "havlekissa", "tur": "kadin", "emoji": "👂", "ad": "Havle ve Allah’ın İşittiği Şikâyet", "kaynak": "Mücâdele, 1-4; Buhârî (tâlik); siyer",
+     "ozet": [
+         "Medine’de Havle bint Sa’lebe’nin eşi Evs b. Sâmit öfkelenip ona, “Sen bana annemin sırtı gibisin” dedi. Câhiliyede bu söz (zıhâr) boşanma sayılır ve kadın ne evli ne boşanmış bir durumda bırakılırdı. Havle, Peygamberimize gelerek durumunu anlattı, Allah’a şikâyet etti.",
+         "Peygamberimiz o an için Allah’tan bir hüküm inmediğini söyledi; Havle ısrarla dua etti. Sonra Mücâdele sûresinin ilk âyetleri indi: “Allah, kocası hakkında seninle tartışan ve Allah’a şikâyette bulunan kadının sözünü işitti. Allah sizin konuşmanızı işitiyor” (Mücâdele, 1). Âyetler zıhârın boşanma olmadığını, kefaretini (köle azadı, iki ay oruç veya altmış yoksulu doyurma) bildirdi.",
+         "Hz. Âişe, “Sesleri kesiliyor gibi yandaki odadan duymakta zorlanıyordum, oysa Allah işitmişti” dedi (rivayet). Hz. Ömer halifeyken Havle ile yolda karşılaştığı, onun uzun konuştuğu ve Hz. Ömer’in sabırla dinlediği anlatılır; bu rivayetin isnadı tartışmalıdır.",
+         "Bu kıssa, haklı bir derdin Allah tarafından işitildiğini ve hükmün bir kadının şikâyeti üzerine indiğini gösterir.",
+     ],
+     "dersler": ["Allah, derdini yalnızca Ona açanın sözünü işitir.", "Haksızlığa uğrayan için hüküm iner; adalet, zayıfın hakkını gözetmektir.", "Bir toplum, kadının sesini duyduğu ölçüde adil olur."]},
+    {"id": "ummusuleym", "tur": "kadin", "emoji": "🤲", "ad": "Ümmü Süleym’in Sabrı", "kaynak": "Buhârî, Cenâiz 42; Müslim, Fedâil (mealen)",
+     "ozet": [
+         "Ebû Talha’nın küçük oğlu hastalanmıştı. Ebû Talha evden çıktığı sırada çocuk vefat etti. Eşi Ümmü Süleym çocuğu yıkayıp bir odaya yatırdı ve evdekilere, “Ebû Talha’ya ben söylemeden bir şey söylemeyin” dedi.",
+         "Ebû Talha akşam dönünce, “Oğlum nasıl?” diye sordu. Ümmü Süleym, “Huzura kavuştu” dedi. Yemek getirdi, Ebû Talha doyasıya yedi; sonra kendisi de hazırlanıp onunla birlikte oldu. Sabaha doğru, “Ey Ebû Talha! Bir topluluk, emanet aldıkları bir şeyi sahiplerine geri vermeyi reddederse ne dersin?” diye sordu. “Hayır, geri verirler” cevabını alınca, “Oğlun Allah’ın emanetiydi; Allah onu geri aldı” dedi.",
+         "Ebû Talha önce kızdı, sonra Peygamberimize gidip durumu anlattı. Peygamberimiz, “Allah geceniz hakkında size hayır versin” buyurdu. Bu olaydan sonra Ümmü Süleym’in hâmile kaldığı, doğan çocuğa Abdullah adı verildiği ve Abdullah’ın soyundan dokuz kişinin Kur’an’ı ezberleyen âlim çıktığı rivayet edilir (Buhârî).",
+         "Bu kıssa, yasta metanet ve anlayışlılığın, eşine olan hassasiyetle birleşmesinin örneğidir. Tarih ve ayrıntılarda rivayet farkları bulunur.",
+     ],
+     "dersler": ["Evlât, Allah’ın emanetidir; sabır bu emaneti teslim edebilmektir.", "Acıyı, aile huzurunu korumaya engel etmemek büyük bir olgunluktur.", "Sabredenin karşılığı, beklenmedik bir güzellikle gelir."]},
+]
+KADIN_KISSA_IDS = ["meryem", "asiye", "hacer", "sare", "musaannesi", "suaybkizlari", "suleyman", "nuhlutkadin", "havlekissa",
+                   "hatice", "sumeyye", "halime", "ummusuleym", "cureyc", "uhdud", "kopekkadin"]
+
+
 # ---------- Peygamberimizin hayatı (iki kitap) ----------
 SIYER = [
  {
@@ -14995,10 +15064,11 @@ def render_kissalar():
     st.caption("Kısa özetlerdir. Ayrıntılar için sûrenin kendisini ve güvenilir tefsir ve siyer kitaplarını okuyun.")
     sec = _alt_kartlar("kissa_alt", [("sure", "📜", "Sûrelerin kıssaları", "Kur'an'daki kıssalar", "#b8860b"),
                                      ("dini", "🌙", "Dinî hikâyeler", "Peygamber ve sahâbe hikâyeleri", "#2b9a72"),
+                                     ("kadin", "👩", "Kadınların kıssaları", "Meryem, Hâcer, Âsiye ve daha fazlası", "#c2547a"),
                                      ("pey", "🕊️", "Peygamberler Tarihi", "Âdem'den Îsâ'ya sırayla", "#7a4fb3")])
     if sec is None:
         return
-    for tab, tur in (("sure", "sure"), ("dini", "dini"), ("pey", "pey")):
+    for tab, tur in (("sure", "sure"), ("dini", "dini"), ("kadin", "kadin"), ("pey", "pey")):
         if tab == sec:
             if tur == "pey":
                 _kd = {k["id"]: k for k in d.KISSALAR}
@@ -15007,6 +15077,10 @@ def render_kissalar():
                 st.button("🎧 Sesli kitap olarak baştan sona dinle", key="pey_kitap", on_click=_pey_kitap_ac, use_container_width=True, type="primary")
                 with st.expander("🕰️ 25 Peygamber: zaman çizelgesi"):
                     _peygamber_cizelge()
+            elif tur == "kadin":
+                _kd = {k["id"]: k for k in d.KISSALAR}
+                liste = [_kd[i] for i in d.KADIN_KISSA_IDS if i in _kd]
+                st.caption("Kur'an ve hadislerde anlatılan kadınların hikâyeleri. Bazı kartlar Kur'an kıssalarından, bazıları dinî hikâyelerden alınmıştır.")
             else:
                 liste = [k for k in d.KISSALAR if k["tur"] == tur]
             for r in range(0, len(liste), 2):
