@@ -12075,7 +12075,7 @@ ISTANBUL_BILGI = {
  neden="Zal Mahmud Paşa, Eyüp’te geniş bir külliye (cami, medrese) yaptırdı.",
  hikaye=["Mimar Sinan’ın çok pencereli, aydınlık eserlerinden biridir. Caminin iki katlı düzeni, Sinan’ın mekânı hafifleten tasarım tecrübesinin örneğidir.","Eyüp’te bulunan ve Eyüp Sultan’a giden yolda gelip geçenlerin uğradığı tarihî yapılardandır."],
  adres="Eyüp Sultan Mh., Eyüpsultan / İstanbul", zikir=None),
-"semsipasa": dict(foto_kat="Şemsi Pasha Mosque", yapan="Şemsi Ahmed Paşa (Sultan Süleyman devri devlet adamı)", mimar="Mimar Sinan", yil="1580",
+"semsipasa": dict(foto="Istanbul asv2020-02 img54 Şemsi Paşa Mosque.jpg", yapan="Şemsi Ahmed Paşa (Sultan Süleyman devri devlet adamı)", mimar="Mimar Sinan", yil="1580",
  neden="Şemsi Paşa, Üsküdar’da Boğaz kıyısında küçük bir külliye yaptırdı.",
  hikaye=["Cami, Boğaz kıyısında, küçük bir kubbesiyle denizden görünen şirin yapılardan biridir.","Külliyede türbe ve medrese kalıntıları da bulunur; Mimar Sinan’ın küçük ölçekli, zarif tasarımını yansıtır."],
  adres="Mimar Sinan Mh., Şemsi Paşa Sk., Üsküdar / İstanbul", zikir=None),
