@@ -12078,20 +12078,64 @@ ISTANBUL_BILGI = {
 
 
 
+ISTANBUL_FOTO_ARA = {
+    "ayasofya": ("Hagia Sophia exterior", ["hagia", "sophia", "ayasofya"]),
+    "fatih": ("Fatih Mosque Istanbul exterior", ["fatih"]),
+    "yenicami": ("Yeni Mosque Eminönü", ["yeni"]),
+    "beyazit": ("Bayezid II Mosque Istanbul", ["bayezid", "beyazit", "beyazıt"]),
+    "sehzadebasi": ("Şehzade Mosque Istanbul", ["şehzade", "sehzade", "shehzade", "shahzade"]),
+    "yusa": ("Yuşa Tepesi Joshua's Hill mosque Beykoz", ["yuşa", "yusa", "joshua", "yûşa"]),
+    "iskender": ("İskender Paşa Mosque Kanlıca", ["iskender", "kanlıca", "kanlica"]),
+    "muhassi": ("Muhaşşi Sinan Camii Anadolu Hisarı", ["muhaşşi", "muhassi", "anadolu hisar"]),
+    "yavuz": ("Yavuz Selim Mosque Istanbul", ["yavuz selim"]),
+    "rustem": ("Rüstem Pasha Mosque", ["rüstem", "rustem"]),
+    "sokollu": ("Sokollu Mehmed Pasha Mosque Kadırga", ["sokollu"]),
+    "nuruosmaniye": ("Nuruosmaniye Mosque", ["nuruosmaniye"]),
+    "laleli": ("Laleli Mosque Istanbul", ["laleli"]),
+    "zeyrek": ("Zeyrek Mosque Pantokrator", ["zeyrek", "pantokrator"]),
+    "kariye": ("Chora Church Kariye Mosque exterior", ["chora", "kariye"]),
+    "kilicali": ("Kılıç Ali Paşa Mosque Tophane", ["kılıç ali", "kilic ali", "kilicali"]),
+    "nusretiye": ("Nusretiye Mosque Tophane", ["nusretiye"]),
+    "ortakoy": ("Ortaköy Mosque Büyük Mecidiye", ["ortaköy", "ortakoy", "mecidiye"]),
+    "dolmabahce": ("Dolmabahçe Mosque Bezmialem Valide Sultan", ["dolmabahçe", "dolmabahce", "bezmi"]),
+    "mihrimah": ("Mihrimah Sultan Mosque Üsküdar", ["mihrimah"]),
+    "yenivalide": ("Yeni Valide Mosque Üsküdar", ["valide"]),
+    "camlica": ("Çamlıca Mosque exterior", ["çamlıca", "camlica"]),
+    "atikvalide": ("Atik Valide Mosque Üsküdar", ["atik valide", "valide-i atik", "valide"]),
+    "edirnekapi": ("Mihrimah Sultan Mosque Edirnekapı", ["mihrimah", "edirnekapı", "edirnekapi"]),
+    "piyale": ("Piyale Paşa Mosque Kasımpaşa", ["piyale"]),
+    "zalmahmud": ("Zal Mahmud Paşa Mosque Eyüp", ["zal mahmud", "zal mahmut"]),
+    "semsipasa": ("Şemsi Paşa Mosque Üsküdar", ["şemsi", "semsi", "kuşkonmaz"]),
+    "karaahmed": ("Kara Ahmed Paşa Mosque Topkapı", ["kara ahmed", "karaahmed"]),
+    "sivas": ("Sivasi Tekke Mosque Fatih", ["sivasi", "sivâsî", "sivas tekke"]),
+    "nevruz": ("Şeyh Nevruz Mosque Çengelköy", ["nevruz"]),
+    "kaptanpasa": ("Kaptanpaşa Mosque Üsküdar", ["kaptanpaşa", "kaptan paşa", "kaptanpasa"]),
+    "bedevi": ("Bedevi Tekke Beylerbeyi", ["bedevi", "badawi"]),
+    "sultansah": ("Şah Sultan Mosque Eyüp", ["şah sultan", "sah sultan"]),
+    "yarhisar": ("Yarhisar Mosque Zeyrek", ["yarhisar"]),
+    "hacipir": ("Hacı Piri Mosque Istanbul", ["hacı pir", "haci pir", "hacıpir"]),
+    "bahcekent": ("Bahçekent Mosque Bahçeşehir", ["bahçekent", "bahcekent"]),
+}
+
+
 _COMMONS_KAT_ONBELLEK = {}
 
 
-def _commons_kat_foto(kat):
+def _commons_kat_foto(kat, anahtarlar=None):
     """Commons kategorisinden bir dış görünüş fotoğrafı seçer; telif bilgisini (yazar, lisans) API'den alır. Ağ yoksa None."""
     import json as _j, time as _t, urllib.parse as _u, urllib.request as _r
-    eski = _COMMONS_KAT_ONBELLEK.get(kat)
+    eski = _COMMONS_KAT_ONBELLEK.get((kat, tuple(anahtarlar or ())))
     if eski and _t.time() - eski[0] < 86400:
         return eski[1]
     sonuc = None
     try:
-        q = _u.urlencode({"action": "query", "format": "json", "generator": "categorymembers", "gcmtitle": "Category:" + kat,
-                          "gcmtype": "file", "gcmlimit": "30", "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
-                          "iiurlwidth": "900"})
+        if anahtarlar:
+            prm = {"action": "query", "format": "json", "generator": "search", "gsrsearch": kat, "gsrnamespace": "6", "gsrlimit": "25",
+                   "prop": "imageinfo", "iiprop": "url|extmetadata|mime", "iiurlwidth": "900"}
+        else:
+            prm = {"action": "query", "format": "json", "generator": "categorymembers", "gcmtitle": "Category:" + kat,
+                   "gcmtype": "file", "gcmlimit": "30", "prop": "imageinfo", "iiprop": "url|extmetadata|mime", "iiurlwidth": "900"}
+        q = _u.urlencode(prm)
         ist = _r.Request("https://commons.wikimedia.org/w/api.php?" + q, headers={"User-Agent": "KuranOgren/1.0 (educational app)"})
         veri = _j.loads(_r.urlopen(ist, timeout=6).read().decode("utf-8"))
         adaylar = []
@@ -12100,8 +12144,10 @@ def _commons_kat_foto(kat):
             if not ii.get("thumburl") or "jpeg" not in ii.get("mime", ""):
                 continue
             ad = sf.get("title", "")
+            if anahtarlar and not any(w in ad.lower() for w in anahtarlar):
+                continue  # başlıkta caminin adı geçmiyorsa başka bir yapının fotoğrafı olabilir
             puan = sum(w in ad.lower() for w in ("cami", "mosque", "tevhid", "külliye", "complex", "tekke", "exterior"))
-            puan -= sum(w in ad.lower() for w in ("interior", "iç", "çeşme", "fountain", "tomb", "türbe", "mezar", "map"))
+            puan -= sum(w in ad.lower() for w in ("interior", "iç", "çeşme", "fountain", "tomb", "türbe", "mezar", "map", "plan", "drawing", "engraving", "night", "mihrab", "minbar", "dome"))
             adaylar.append((puan, ad, ii))
         if adaylar:
             adaylar.sort(key=lambda x: (-x[0], x[1]))
@@ -12113,7 +12159,7 @@ def _commons_kat_foto(kat):
                      "sanatci": temiz("Artist"), "lisans": temiz("LicenseShortName")}
     except Exception:
         sonuc = None
-    _COMMONS_KAT_ONBELLEK[kat] = (_t.time() - (0 if sonuc else 86400 - 300), sonuc)  # başarısızsa 5 dk sonra tekrar dene
+    _COMMONS_KAT_ONBELLEK[(kat, tuple(anahtarlar or ()))] = (_t.time() - (0 if sonuc else 86400 - 300), sonuc)  # başarısızsa 5 dk sonra tekrar dene
     return sonuc
 
 
@@ -12128,6 +12174,9 @@ def _ist_foto_bilgi(b):
                 "sayfa": "https://commons.wikimedia.org/wiki/File:" + _u.quote(f.replace(" ", "_")), "ad": f, "sanatci": "", "lisans": ""}
     if b.get("foto_kat"):
         return _commons_kat_foto(b["foto_kat"])
+    if b.get("_anahtar") and b["_anahtar"] in ISTANBUL_FOTO_ARA:
+        sorgu, kelimeler = ISTANBUL_FOTO_ARA[b["_anahtar"]]
+        return _commons_kat_foto(sorgu, [w.lower() for w in kelimeler])
     return None
 
 
@@ -12158,11 +12207,17 @@ def render_istanbul():
     liste = _zl if grup == "zikir" else _dg
     import urllib.parse as _up2
     def _ist_ikon(k):
-        fi = _ist_foto_bilgi(ISTANBUL_BILGI.get(k))
+        fi = _ist_foto_bilgi(dict(ISTANBUL_BILGI.get(k) or {}, _anahtar=k))
         if not fi:
             return "🕌"
         return ('<img src="' + fi["url"].replace("width=900", "width=500") + '" alt="" loading="lazy" '
                 'style="width:100%;height:100%;object-fit:cover;display:block">')
+    try:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(8) as _ex:
+            list(_ex.map(lambda k: _ist_foto_bilgi(dict(ISTANBUL_BILGI.get(k) or {}, _anahtar=k)), [x[0] for x in liste]))
+    except Exception:
+        pass
     secenekler = [(k, _ist_ikon(k), ad, semt, _PEYG_RENK[n % len(_PEYG_RENK)]) for n, (k, ad, semt) in enumerate(liste)]
     if grup == "zikir":
         _ist_zikir_listesi()
@@ -12174,7 +12229,7 @@ def render_istanbul():
         st.info("Bu bölüm hazırlanıyor. Yakında burada olacak.")
         return
     ad = next(a for k, a, _ in ISTANBUL_CAMILER if k == sec)
-    fi = _ist_foto_bilgi(b)
+    fi = _ist_foto_bilgi(dict(b, _anahtar=sec))
     if fi:
         st.image(fi["url"], use_container_width=True)
         _k = "Fotoğraf: Wikimedia Commons"
