@@ -11904,6 +11904,7 @@ ISTANBUL_CAMILER = [
     ("zalmahmud", "Zal Mahmud Paşa Camii", "Eyüpsultan"),
     ("semsipasa", "Şemsi Paşa Camii", "Üsküdar"),
     ("karaahmed", "Kara Ahmed Paşa Camii", "Topkapı"),
+    ("nisanci", "Nişancı Mehmet Paşa Camii", "Tuzla, Aydınlı"),
 ]
 
 
@@ -12083,6 +12084,10 @@ ISTANBUL_BILGI = {
  neden="Kara Ahmed Paşa, Topkapı surları yakınında cami ve türbe yaptırdı.",
  hikaye=["Çinileriyle ünlü bu cami, Sinan’ın ilk dönem eserlerindendir ve süslemeleriyle Rüstem Paşa Camii’yle birlikte anılır.","Kara Ahmed Paşa’nın türbesi caminin yakınındaki mezarlıktadır."],
  adres="Kara Ahmed Paşa Mh., Topkapı, Fatih / İstanbul", zikir=None),
+"nisanci": dict(yapan="Kültür Envanteri’ne göre “Nişancı Mehmet Paşa”", mimar="Kaynakta belirtilmez", yil="Kaynakta 1714’te başladığı, 1894’te bağışlarla tamamlandığı yazılıdır (doğrulanmadı)",
+ neden="Yaptırma sebebi kaynakta belirtilmiyor; bilgi uydurmuyorum.",
+ hikaye=["Aydınlı, Tuzla’nın tarihî köy yerleşimlerinden biridir ve cami, köyün mahalle camisi olarak bilinir. Kültür Envanteri, yapının kare planlı bir Osmanlı camisi olduğunu, yapımına 1714’te başlandığını, 1894’te bağışlarla tamamlandığını, 1896’da onarıldığını, depremde hasar gören minarenin onarılıp 1897’de yeniden bakım gördüğünü yazar; camiye ve çeşmesine ait birer kitâbe bulunduğunu da belirtir. Kaynak olarak Mustafa Özdemir’in “Tuzla Tarihi” (2018) adlı eseri gösterilir.","Önemli not: Yaptıran olarak anılan Nişancı Mehmet Paşa’nın kim olduğu ve bu tarihlerin birbirleriyle uyumu bu kaynaktan doğrulanamadı; bu yüzden kesin hüküm vermiyorum. Yerel bir tarih kitabı veya Tuzla Müftülüğü’nden teyit edilmesi en sağlıklısıdır."],
+ adres="Aydınlı Mh., Tuzla / İstanbul (yaklaşık koordinat 40.8699, 29.3269)", zikir=None),
 }
 # ISTANBUL_BILGI_SON
 
