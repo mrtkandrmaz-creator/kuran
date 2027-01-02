@@ -10279,7 +10279,8 @@ def _alt_kartlar(anahtar: str, secenekler: list):
                     st.button(s[2], key=f"git_zkx{anahtar}{s[0]}", on_click=_alt_ac, args=(anahtar, s[0]))
         return None
     st.button("◀ Alt başlıklar", key=f"geri_zkx{anahtar}", on_click=_alt_ac, args=(anahtar, None))
-    st.subheader(next(f"{s[1]} {s[2]}" for s in secenekler if s[0] == ac))
+    _sec = next(x for x in secenekler if x[0] == ac)
+    st.subheader(("🕌 " if str(_sec[1]).lstrip().startswith("<") else f"{_sec[1]} ") + _sec[2])
     return ac
 
 
@@ -12205,6 +12206,109 @@ def _ist_foto_bilgi(b):
     return None
 
 
+_GAL_ONB = {}
+_GAL_SEKMELER = ("Dış görünüş", "İç mekân", "Çevresi")
+_GAL_HARIC = ("map", "plan", "drawing", "engraving", "painting", "lithograph", "haritas", "çizim", "logo", "icon", "poster", "stamp", "coin")
+_GAL_IC = ("interior", "inside", "iç mekan", "i̇ç", "mihrab", "minbar", "ceiling", "chandelier", "tile", "carpet", "gallery", "kubbe içi")
+_GAL_CEVRE = ("courtyard", "avlu", "square", "meydan", "hippodrome", "garden", "park", "fountain", "şadırvan", "street", "sokak", "view", "panorama", "skyline", "surround", "bosphorus", "boğaz", "market", "çarşı")
+
+# Elle hazırlanmış galeri ayarları: sekme -> (Commons kategori adayları, arama sorgusu)
+ISTANBUL_GALERI = {
+    "sultanahmet": {
+        "kelimeler": ["sultan ahmed", "sultanahmet", "sultan ahmet", "blue mosque", "sultanahmed"],
+        "Dış görünüş": (["Sultan Ahmed Mosque", "Blue Mosque, Istanbul"], "Sultan Ahmed Mosque exterior"),
+        "İç mekân": (["Interior of the Sultan Ahmed Mosque", "Sultan Ahmed Mosque interior"], "Sultan Ahmed Mosque interior"),
+        "Çevresi": (["Sultan Ahmed Mosque courtyard", "Sultanahmet Square"], "Sultan Ahmed Mosque courtyard"),
+    },
+}
+
+
+def _gal_api(prm, kelimeler, sekme):
+    """Commons API'den JPEG dosya listesi: [{url, sayfa, ad, sanatci, lisans}]."""
+    import json as _j, re as _re, urllib.parse as _u, urllib.request as _r
+    prm = dict(prm, action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|mime", iiurlwidth="700")
+    ist = _r.Request("https://commons.wikimedia.org/w/api.php?" + _u.urlencode(prm), headers={"User-Agent": "KuranOgren/1.0 (educational app)"})
+    veri = _j.loads(_r.urlopen(ist, timeout=6).read().decode("utf-8"))
+    out = []
+    for sf in (veri.get("query", {}).get("pages", {}) or {}).values():
+        ii = (sf.get("imageinfo") or [{}])[0]
+        ad = sf.get("title", "")
+        al = ad.lower()
+        if not ii.get("thumburl") or "jpeg" not in ii.get("mime", ""):
+            continue
+        if any(w in al for w in _GAL_HARIC):
+            continue
+        if kelimeler and not any(w in al for w in kelimeler):
+            continue
+        ic = any(w in al for w in _GAL_IC)
+        cv = any(w in al for w in _GAL_CEVRE)
+        if sekme == "İç mekân" and not ic:
+            continue
+        if sekme == "Dış görünüş" and ic:
+            continue
+        if sekme == "Çevresi" and not cv:
+            continue
+        em = ii.get("extmetadata", {}) or {}
+        tmz = lambda k: _re.sub(r"<[^>]+>", "", (em.get(k, {}) or {}).get("value", "") or "").strip()
+        out.append({"url": ii["thumburl"], "sayfa": ii.get("descriptionurl", ""), "ad": ad.replace("File:", "").rsplit(".", 1)[0],
+                    "sanatci": tmz("Artist")[:60], "lisans": tmz("LicenseShortName")})
+    out.sort(key=lambda x: x["ad"])
+    return out
+
+
+def _commons_galeri(sec, ad, sekme, n=6):
+    """Bir caminin galeri sekmesi için en çok n fotoğraf. Ağ yoksa boş liste (5 dk sonra tekrar dener)."""
+    import time as _t
+    anahtar = (sec, sekme)
+    eski = _GAL_ONB.get(anahtar)
+    if eski and _t.time() - eski[0] < (86400 if eski[1] else 300):
+        return eski[1]
+    cfg = ISTANBUL_GALERI.get(sec)
+    if cfg:
+        kelimeler = cfg["kelimeler"]
+        kats, sorgu = cfg[sekme]
+    else:
+        ara = ISTANBUL_FOTO_ARA.get(sec)
+        temel = ara[0] if ara else ad
+        kelimeler = [w.lower() for w in (ara[1] if ara else [ad.split()[0]])]
+        kats = []
+        sorgu = temel + {"Dış görünüş": " exterior", "İç mekân": " interior", "Çevresi": " courtyard"}[sekme]
+    sonuc = []
+    try:
+        for kat in kats:
+            sonuc = _gal_api({"generator": "categorymembers", "gcmtitle": "Category:" + kat, "gcmtype": "file", "gcmlimit": "60"}, kelimeler, sekme)
+            if sonuc:
+                break
+        if len(sonuc) < 3:
+            ek = _gal_api({"generator": "search", "gsrsearch": sorgu, "gsrnamespace": "6", "gsrlimit": "50"}, kelimeler, sekme)
+            var = {x["url"] for x in sonuc}
+            sonuc += [x for x in ek if x["url"] not in var]
+    except Exception:
+        sonuc = []
+    sonuc = sonuc[:n]
+    _GAL_ONB[anahtar] = (_t.time(), sonuc)
+    return sonuc
+
+
+def _ist_galeri(sec, ad):
+    with st.expander("🖼️ Galeri: dışı, içi, çevresi"):
+        sekme = st.radio("Galeri", _GAL_SEKMELER, index=None, horizontal=True, key="ist_gal_" + sec, label_visibility="collapsed")
+        if not sekme:
+            st.caption("Bir başlık seç: fotoğraflar Wikimedia Commons'tan gelir, internet gerekir.")
+            return
+        liste = _commons_galeri(sec, ad, sekme)
+        if not liste:
+            st.caption("Bu başlık için uygun fotoğraf bulunamadı ya da şu an yüklenemiyor. Biraz sonra tekrar dene.")
+            return
+        for j in range(0, len(liste), 2):
+            cols = st.columns(2)
+            for col, f in zip(cols, liste[j:j + 2]):
+                with col:
+                    st.image(f["url"], use_container_width=True)
+                    st.caption(" · ".join(x for x in (f["ad"][:60], f["sanatci"], f["lisans"]) if x))
+        st.caption("Dosya sayfaları: " + " · ".join(f"[{i + 1}]({f['sayfa']})" for i, f in enumerate(liste) if f.get("sayfa")))
+
+
 def _ist_zikir_listesi():
     with st.expander("📿 Haftalık zikir yapılan camiler (liste)"):
         st.markdown(
@@ -12263,6 +12367,7 @@ def render_istanbul():
         if fi.get("lisans"):
             _k += " · " + fi["lisans"]
         st.caption(_k + ((" · Dosya sayfası: " + fi["sayfa"]) if fi.get("sayfa") else ""))
+    _ist_galeri(sec, ad)
     st.markdown("**Yaptıran:** " + b["yapan"])
     st.markdown("**Mimar:** " + b["mimar"])
     st.markdown("**Ne zaman:** " + b["yil"])
